@@ -1,0 +1,20 @@
+{
+  "name": "showcase",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bgord/showcase.git"
+  },
+  "keywords": [],
+  "author": "Bartosz Gordon",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/bgord/showcase/issues"
+  },
+  "homepage": "https://github.com/bgord/showcase#readme"
+}
