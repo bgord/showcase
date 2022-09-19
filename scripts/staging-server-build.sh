@@ -69,6 +69,15 @@ info "Copied .env.staging"
 
 # ==========================================================
 
+if test -d prisma
+then
+  cp -r prisma/migrations $OUT_DIR
+  cp prisma/schema.prisma $OUT_DIR
+  info "Copied prisma files"
+else
+  info "prisma/ directory doesn't exist, step skipped"
+fi
+
 cp scripts/staging-server-start.sh $OUT_DIR
 info "Copied staging-server-start script"
 

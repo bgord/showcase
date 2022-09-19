@@ -60,7 +60,7 @@ export function Dashboard(props: RoutableProps) {
           style={{ width: "0.1px", height: "0.1px", opacity: "0" }}
         />
 
-        <label htmlFor="photo" data-z="2" data-cursor="pointer">
+        <label htmlFor="photo" data-cursor="pointer">
           <button
             type="button"
             class="c-button"
