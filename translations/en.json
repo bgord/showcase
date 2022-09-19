@@ -1,9 +1,11 @@
 {
   "app.clear": "clear",
   "app.error.general": "something went wrong",
-  "app.photo_explorer": "photo explorer",
   "app.logout": "logout",
   "app.name": "SHOWCASE",
+  "app.photo_explorer": "photo explorer",
   "app.preview": "preview",
-  "app.upload": "upload"
+  "app.upload": "upload",
+  "photo.upload.error": "photo upload error",
+  "photo.upload.success": "photo uploaded"
 }
