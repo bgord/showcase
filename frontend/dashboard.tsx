@@ -15,7 +15,7 @@ export function Dashboard(props: RoutableProps) {
       data-md-mb="72"
       data-max-width="1296"
     >
-      protected dashboard
+      protected dashboard autodeployed
     </main>
   );
 }
