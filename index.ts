@@ -1,6 +1,7 @@
 import express from "express";
 import * as bg from "@bgord/node";
 
+import * as VO from "./value-objects";
 import * as Routes from "./routes";
 import { Env } from "./env";
 import { ErrorHandler } from "./error-handler";
@@ -41,6 +42,17 @@ app.get(
   AuthShield.verify,
   bg.Cache.handle(bg.CacheStrategy.never),
   bg.Route(Routes.Dashboard)
+);
+
+app.post(
+  "/photo/upload",
+  AuthShield.verify,
+  ...bg.FileUploader.handle({
+    autoClean: false,
+    maxFilesSize: VO.MAX_PHOTO_SIZE_IN_BYTES,
+    uploadDir: "photos",
+  }),
+  bg.Route(Routes.PhotoUpload)
 );
 
 app.get("*", (_, response) => response.redirect("/"));
