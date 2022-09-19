@@ -65,8 +65,8 @@ export function Dashboard(props: RoutableProps) {
             type="button"
             class="c-button"
             data-variant="secondary"
-            style={{ pointerEvents: "none" }}
             disabled={photo.state === bg.UseFileState.selected}
+            data-pointer-events="none"
           >
             {t("app.photo_explorer")}
           </button>
