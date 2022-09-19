@@ -8,6 +8,13 @@ info "Starting server..."
 
 # ==========================================================
 
+cp node_modules/@bgord/design/dist/main.min.css static/
+cp node_modules/@bgord/design/dist/normalize.min.css static/
+info "Copied CSS from @bgord/design"
+
+
+# ==========================================================
+
 export NODE_ENV="local"
 
 npx ts-node-dev \

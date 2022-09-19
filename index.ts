@@ -1,13 +1,49 @@
 import express from "express";
 import * as bg from "@bgord/node";
 
+import * as Routes from "./routes";
 import { Env } from "./env";
+import { ErrorHandler } from "./error-handler";
 
 const app = express();
 
 bg.addExpressEssentials(app);
+bg.Handlebars.applyTo(app);
 
-app.get("/", (_request, response) => response.send("showcase"));
+const session = new bg.Session({
+  secret: Env.COOKIE_SECRET,
+  store: bg.SessionFileStore.build({ ttl: bg.Time.Days(3).toSeconds() }),
+});
+session.applyTo(app);
+
+const AuthShield = new bg.EnvUserAuthShield({
+  ADMIN_USERNAME: Env.ADMIN_USERNAME,
+  ADMIN_PASSWORD: Env.ADMIN_PASSWORD,
+});
+AuthShield.applyTo(app);
+
+app.get("/", (_request, response) => response.send("showcase homepage"));
+
+app.get("/login", bg.CsrfShield.attach, bg.Route(Routes.Login));
+app.post(
+  "/login",
+  bg.CsrfShield.verify,
+  AuthShield.attach,
+  (_request, response) => response.redirect("/dashboard")
+);
+app.get("/logout", AuthShield.detach, (request, response) =>
+  response.redirect("/")
+);
+
+app.get(
+  "/dashboard",
+  AuthShield.verify,
+  bg.Cache.handle(bg.CacheStrategy.never),
+  bg.Route(Routes.Dashboard)
+);
+
+app.get("*", (_, response) => response.redirect("/"));
+app.use(ErrorHandler.handle);
 
 const server = app.listen(Env.PORT, () =>
   bg.Reporter.info(`Server running on port: ${Env.PORT}`)
