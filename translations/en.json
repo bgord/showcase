@@ -1,5 +1,9 @@
 {
+  "app.clear": "clear",
   "app.error.general": "something went wrong",
+  "app.photo_explorer": "photo explorer",
   "app.logout": "logout",
-  "app.name": "SHOWCASE"
+  "app.name": "SHOWCASE",
+  "app.preview": "preview",
+  "app.upload": "upload"
 }

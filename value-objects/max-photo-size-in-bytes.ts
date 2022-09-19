@@ -1,0 +1,1 @@
+export const MAX_PHOTO_SIZE_IN_BYTES = 25_000_000; // 25 MB
