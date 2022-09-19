@@ -10,6 +10,8 @@ export function Dashboard(props: RoutableProps) {
   const t = bg.useTranslations();
   const photo = bg.useFile({ maxSize: MAX_PHOTO_SIZE_IN_BYTES });
 
+  const resolution = bg.useImageFileResolution(photo);
+
   return (
     <main data-display="flex" data-m="48">
       <form data-display="flex" data-cross="baseline" data-gap="24">
@@ -39,7 +41,10 @@ export function Dashboard(props: RoutableProps) {
 
         {photo.state === bg.UseFileState.selected && (
           <>
-            <span>{photo.data.name}</span>
+            <span>
+              {photo.data.name} (
+              {`${resolution.width ?? "-"} x ${resolution.height ?? "-"}`})
+            </span>
 
             <img
               alt={t("app.preview")}
