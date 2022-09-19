@@ -9,6 +9,7 @@ const app = express();
 
 bg.addExpressEssentials(app);
 bg.Handlebars.applyTo(app);
+bg.Language.applyTo(app, "translations");
 
 const session = new bg.Session({
   secret: Env.COOKIE_SECRET,
