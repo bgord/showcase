@@ -4,6 +4,7 @@ import { z } from "zod";
 import Emittery from "emittery";
 
 import * as VO from "./value-objects";
+import * as Repos from "./repositories";
 
 export const PHOTO_UPLOADED_EVENT = "PHOTO_UPLOADED_EVENT";
 export const PhotoUploadedEvent = bg.EventDraft.merge(
@@ -21,4 +22,6 @@ export const emittery = new Emittery<{
   PHOTO_UPLOADED_EVENT: PhotoUploadedEventType;
 }>();
 
-emittery.on(PHOTO_UPLOADED_EVENT, console.log);
+emittery.on(PHOTO_UPLOADED_EVENT, async (event) => {
+  await Repos.PhotoRepository.create(event.payload);
+});
