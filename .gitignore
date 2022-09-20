@@ -15,4 +15,5 @@ static/main.min.css
 static/normalize.css
 static/normalize.min.css
 static/*.jpg
+static/*.JPG
 tmp/
