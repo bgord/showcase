@@ -26,6 +26,8 @@ export const emittery = new Emittery<{
 emittery.on(PHOTO_UPLOADED_EVENT, async (event) => {
   await Repos.PhotoRepository.create(event.payload);
 
-  const filename = path.parse(event.payload.path);
-  await fs.copyFile(event.payload.path, `static/${filename.base}`);
+  await fs.copyFile(
+    `photos/${event.payload.path}`,
+    `static/${event.payload.path}`
+  );
 });

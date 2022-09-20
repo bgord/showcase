@@ -5,3 +5,4 @@ export * from "./photo-created-at";
 export * from "./photo-id";
 export * from "./photo-name";
 export * from "./photo-path";
+export * from "./photo-title";

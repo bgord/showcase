@@ -1,5 +1,6 @@
 import * as bg from "@bgord/node";
 import express from "express";
+import path from "path";
 
 import * as Events from "../events";
 import * as Repos from "../repositories";
@@ -11,6 +12,7 @@ export async function PhotoUpload(
   _next: express.NextFunction
 ) {
   const photo = bg.Schema.UploadedFile.parse(request.body?.file);
+  const title = VO.PhotoTitle.parse(request.body.title);
 
   const id = bg.UUID.generate();
 
@@ -21,8 +23,9 @@ export async function PhotoUpload(
       version: 1,
       payload: {
         id,
+        title,
         name: photo.originalFilename,
-        path: photo.path,
+        path: path.parse(photo.path).base,
         createdAt: Date.now(),
       },
     })

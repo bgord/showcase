@@ -3,6 +3,7 @@ import { h, Fragment } from "preact";
 import { useMutation } from "react-query";
 import * as bg from "@bgord/frontend";
 
+import * as types from "./types";
 import * as api from "./api";
 import { MAX_PHOTO_SIZE_IN_BYTES } from "../value-objects/max-photo-size-in-bytes";
 
@@ -10,6 +11,7 @@ export function PhotoUpload() {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
 
+  const title = bg.useField<types.PhotoType["title"]>("");
   const photo = bg.useFile({ maxSize: MAX_PHOTO_SIZE_IN_BYTES });
   const resolution = bg.useImageFileResolution(photo);
 
@@ -31,7 +33,7 @@ export function PhotoUpload() {
   return (
     <form
       data-display="flex"
-      data-cross="baseline"
+      data-cross="end"
       data-gap="24"
       onSubmit={(event) => {
         event.preventDefault();
@@ -41,6 +43,7 @@ export function PhotoUpload() {
 
         const form = new FormData();
         form.append("file", photo.data);
+        form.append("title", title.value);
 
         uploadPhoto.mutate(form);
       }}
@@ -69,17 +72,34 @@ export function PhotoUpload() {
         </button>
       </label>
 
+      <div data-display="flex" data-direction="column">
+        <label class="c-label" htmlFor="photo-title">
+          {t("title")}
+        </label>
+        <input
+          id="photo-title"
+          name="photo-title"
+          class="c-input"
+          placeholder="Describe the photo..."
+          required
+          value={title.value}
+          onInput={(event) => title.set(event.currentTarget.value)}
+        />
+      </div>
+
       {shouldDisplayUploadForm && (
         <>
-          <span>
-            {photo.data.name} (
-            {`${resolution.width ?? "-"} x ${resolution.height ?? "-"}`})
-          </span>
+          <div data-display="flex" data-direction="column">
+            <span>{photo.data.name}</span>
+            <span>{`${resolution.width ?? "-"} x ${
+              resolution.height ?? "-"
+            }`}</span>
+          </div>
 
           <img
             alt={t("app.preview")}
             src={photo.actions.previewFile()}
-            height={36}
+            height={60}
             data-self="end"
             data-bw="1"
             data-bc="gray-600"
