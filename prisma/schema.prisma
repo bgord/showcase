@@ -17,7 +17,7 @@ model Event {
 }
 
 model Photo {
-  id        String   @id @default(uuid())
+  id        String @id @default(uuid())
   createdAt Int
   name      String
   path      String
