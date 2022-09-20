@@ -5,7 +5,7 @@ import * as bg from "@bgord/node";
 import * as Repos from "../repositories";
 import * as Services from "../services";
 
-import { App } from "../frontend/app";
+import { App, InitialDataType } from "../frontend/app";
 
 export async function Dashboard(
   request: express.Request,
@@ -17,13 +17,15 @@ export async function Dashboard(
     request.translationsPath
   );
 
-  const state = {
+  const state: InitialDataType = {
     ...Repos.BuildRepository.getAll(),
     language: request.language,
     translations,
+    url: request.url,
+    photos: await Repos.PhotoRepository.list(),
   };
 
-  const frontend = render(App({ ...state, url: request.url }));
+  const frontend = render(App(state));
   const html = Services.Html.process({
     frontend,
     state,

@@ -1,1 +1,1 @@
-export type { PhotoType } from "../value-objects/photo";
+export type { Photo as PhotoType } from "../db";

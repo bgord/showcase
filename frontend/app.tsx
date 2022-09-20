@@ -23,6 +23,8 @@ const queryClient = new QueryClient({
 });
 
 export function App(props: InitialDataType) {
+  queryClient.setQueryData("photos", props.photos);
+
   return (
     <QueryClientProvider client={queryClient}>
       <bg.TranslationsContextProvider
