@@ -1,8 +1,6 @@
 import * as bg from "@bgord/node";
-import * as fs from "fs/promises";
 import { z } from "zod";
 import Emittery from "emittery";
-import path from "path";
 
 import * as VO from "./value-objects";
 import * as Repos from "./repositories";
@@ -25,9 +23,4 @@ export const emittery = new Emittery<{
 
 emittery.on(PHOTO_UPLOADED_EVENT, async (event) => {
   await Repos.PhotoRepository.create(event.payload);
-
-  await fs.copyFile(
-    `photos/${event.payload.path}`,
-    `static/${event.payload.path}`
-  );
 });

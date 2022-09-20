@@ -50,7 +50,7 @@ app.post(
   ...bg.FileUploader.handle({
     autoClean: false,
     maxFilesSize: VO.MAX_PHOTO_SIZE_IN_BYTES,
-    uploadDir: "photos",
+    uploadDir: "static",
   }),
   bg.Route(Routes.PhotoUpload)
 );

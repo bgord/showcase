@@ -17,7 +17,7 @@ export function PhotoList() {
   }
 
   return (
-    <ul data-mt="48">
+    <ul data-mt="48" data-display="flex" data-direction="column" data-gap="24">
       {photos.data?.map((photo) => (
         <li key={photo.id} data-display="flex" data-gap="12">
           <img
@@ -25,6 +25,8 @@ export function PhotoList() {
             alt={photo.title}
             height={60}
             data-self="start"
+            data-bw="1"
+            data-bc="gray-600"
           />
           <strong>{photo.title}</strong>
         </li>

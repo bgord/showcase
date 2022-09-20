@@ -19,10 +19,12 @@ export function PhotoUpload() {
     onSuccess: () => {
       notify({ message: t("photo.upload.success") });
       photo.actions.clearFile();
+      title.clear();
     },
     onError: () => {
       notify({ message: t("photo.upload.error") });
       photo.actions.clearFile();
+      title.clear();
     },
   });
 
