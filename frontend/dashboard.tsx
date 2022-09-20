@@ -6,6 +6,8 @@ import * as bg from "@bgord/frontend";
 import * as api from "./api";
 import { MAX_PHOTO_SIZE_IN_BYTES } from "../value-objects/max-photo-size-in-bytes";
 
+import { PhotoList } from "./photo-list";
+
 export type InitialDashboardDataType = {};
 
 export function Dashboard(props: RoutableProps) {
@@ -31,7 +33,7 @@ export function Dashboard(props: RoutableProps) {
     (uploadPhoto.isIdle || uploadPhoto.isLoading);
 
   return (
-    <main data-display="flex" data-m="48">
+    <main data-display="flex" data-direction="column" data-m="48">
       <form
         data-display="flex"
         data-cross="baseline"
@@ -109,6 +111,8 @@ export function Dashboard(props: RoutableProps) {
           </>
         )}
       </form>
+
+      <PhotoList />
     </main>
   );
 }

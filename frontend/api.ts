@@ -1,5 +1,6 @@
 import * as bg from "@bgord/frontend";
 
+import * as types from "./types";
 import { ServerError } from "./server-error";
 
 export const _api: typeof fetch = (input, init) =>
@@ -23,4 +24,10 @@ export async function uploadPhoto(form: FormData) {
   })
     .then(ServerError.extract)
     .catch(ServerError.handle);
+}
+
+export async function getPhotoList(): Promise<types.PhotoType[]> {
+  return _api("/photo/list").then((response) =>
+    response.ok ? response.json() : []
+  );
 }
