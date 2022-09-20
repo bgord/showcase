@@ -55,6 +55,8 @@ app.post(
   bg.Route(Routes.PhotoUpload)
 );
 
+app.get("/photo/list", AuthShield.verify, bg.Route(Routes.PhotoList));
+
 app.get("*", (_, response) => response.redirect("/"));
 app.use(ErrorHandler.handle);
 

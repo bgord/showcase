@@ -8,4 +8,8 @@ export class PhotoRepository {
   static async create(photo: VO.PhotoType) {
     return db.photo.create({ data: photo });
   }
+
+  static async list() {
+    return db.photo.findMany();
+  }
 }

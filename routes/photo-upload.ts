@@ -19,7 +19,12 @@ export async function PhotoUpload(
       stream: `photo-${id}`,
       name: Events.PHOTO_UPLOADED_EVENT,
       version: 1,
-      payload: { id, name: photo.originalFilename, path: photo.path },
+      payload: {
+        id,
+        name: photo.originalFilename,
+        path: photo.path,
+        createdAt: Date.now(),
+      },
     })
   );
 
