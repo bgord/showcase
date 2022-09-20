@@ -9,11 +9,11 @@ export function PhotoList() {
 
   const photos = useQuery("photos", api.getPhotoList);
 
-  if (photos.isLoading) return <div>Loading photos...</div>;
-  if (photos.isError) return <div>Cannot load photos.</div>;
+  if (photos.isLoading) return <div data-mt="48">Loading photos...</div>;
+  if (photos.isError) return <div data-mt="48">Cannot load photos.</div>;
 
   if (photos.isSuccess && photos.data.length === 0) {
-    return <div>Add a photo above.</div>;
+    return <div data-mt="48">Add a photo above.</div>;
   }
 
   return (
