@@ -47,6 +47,7 @@ export class Photo {
     const path = parse(payload.file.path).base;
 
     const metadata = await Services.EXIF.read(payload.file.path);
+    await Services.EXIF.clear(payload.file.path);
 
     await Repos.EventRepository.save(
       Events.PhotoUploadedEvent.parse({

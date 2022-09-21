@@ -21,4 +21,8 @@ export class EXIF {
       height: result[0].image.geometry.height,
     };
   }
+
+  static async clear(path: string) {
+    return execa("mogrify", ["-strip", path]);
+  }
 }
