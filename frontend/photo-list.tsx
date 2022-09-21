@@ -28,7 +28,12 @@ export function PhotoList() {
             data-bw="1"
             data-bc="gray-600"
           />
-          <strong>{photo.title}</strong>
+          <div data-display="flex" data-direction="column">
+            <strong>{photo.title}</strong>
+            <span data-fs="14">
+              {photo.width} x {photo.height}
+            </span>
+          </div>
         </li>
       ))}
     </ul>

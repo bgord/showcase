@@ -1,18 +1,22 @@
 import { z } from "zod";
 
 import { PhotoCreatedAt } from "./photo-created-at";
+import { PhotoHeight } from "./photo-height";
 import { PhotoId } from "./photo-id";
 import { PhotoName } from "./photo-name";
 import { PhotoPath } from "./photo-path";
 import { PhotoTitle } from "./photo-title";
+import { PhotoWidth } from "./photo-width";
 
 export const Photo = z
   .object({
+    createdAt: PhotoCreatedAt,
+    height: PhotoHeight,
     id: PhotoId,
     name: PhotoName,
     path: PhotoPath,
-    createdAt: PhotoCreatedAt,
     title: PhotoTitle,
+    width: PhotoWidth,
   })
   .brand<"photo">();
 

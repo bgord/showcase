@@ -4,6 +4,7 @@ import { parse } from "path";
 import * as Events from "../events";
 import * as VO from "../value-objects";
 import * as Repos from "../repositories";
+import * as Services from "../services";
 
 export class Photo {
   stream: bg.EventType["stream"];
@@ -41,17 +42,21 @@ export class Photo {
     const id = bg.UUID.generate() as VO.PhotoIdType;
     const path = parse(payload.file.path).base;
 
+    const metadata = await Services.EXIF.read(payload.file.path);
+
     await Repos.EventRepository.save(
       Events.PhotoUploadedEvent.parse({
         stream: Photo.getStream(id),
         name: Events.PHOTO_UPLOADED_EVENT,
         version: 1,
         payload: {
+          createdAt: Date.now(),
+          height: metadata.height,
           id,
-          title: payload.title,
           name: payload.file.originalFilename,
           path,
-          createdAt: Date.now(),
+          title: payload.title,
+          width: metadata.width,
         },
       })
     );

@@ -1,6 +1,6 @@
 import { RoutableProps } from "preact-router";
 import { h, Fragment } from "preact";
-import { useMutation } from "react-query";
+import { useMutation, useQueryClient } from "react-query";
 import * as bg from "@bgord/frontend";
 
 import * as types from "./types";
@@ -10,6 +10,7 @@ import { MAX_PHOTO_SIZE_IN_BYTES } from "../value-objects/max-photo-size-in-byte
 export function PhotoUpload() {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
+  const queryClient = useQueryClient();
 
   const title = bg.useField<types.PhotoType["title"]>("");
   const photo = bg.useFile({ maxSize: MAX_PHOTO_SIZE_IN_BYTES });
@@ -17,6 +18,7 @@ export function PhotoUpload() {
 
   const uploadPhoto = useMutation(api.uploadPhoto, {
     onSuccess: () => {
+      queryClient.invalidateQueries("photos");
       notify({ message: t("photo.upload.success") });
       photo.actions.clearFile();
       title.clear();
