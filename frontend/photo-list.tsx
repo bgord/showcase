@@ -24,17 +24,27 @@ export function PhotoList() {
           <img
             src={`/${photo.path}`}
             alt={photo.title}
-            height={72}
+            height={96}
             data-self="start"
             data-bw="1"
             data-bc="gray-600"
           />
-          <div data-display="flex" data-direction="column">
-            <strong>{photo.title}</strong>
-            <span data-fs="14">
+
+          <div data-display="flex" data-direction="column" data-fs="14">
+            <strong data-color="gray-600">{photo.title}</strong>
+            <span>
               {photo.width} x {photo.height}
             </span>
-            <span data-fs="14">{prettyBytes(photo.originalSizeInBytes)}</span>
+            <span>{prettyBytes(photo.originalSizeInBytes)}</span>
+            <span
+              data-fs="12"
+              data-bg="gray-100"
+              data-color="gray-800"
+              data-self="start"
+              data-px="12"
+            >
+              {photo.status}
+            </span>
           </div>
         </li>
       ))}

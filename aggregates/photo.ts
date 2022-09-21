@@ -11,6 +11,8 @@ export class Photo {
 
   id: VO.PhotoIdType;
 
+  entity: VO.PhotoType | null = null;
+
   constructor(id: VO.PhotoIdType) {
     this.id = id;
     this.stream = Photo.getStream(id);
@@ -25,6 +27,8 @@ export class Photo {
     for (const event of events) {
       switch (event.name) {
         case Events.PHOTO_UPLOADED_EVENT:
+          this.entity = event.payload;
+          this.entity.status = VO.PhotoStatusEnum.uploaded;
           break;
 
         default:

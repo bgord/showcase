@@ -25,4 +25,5 @@ model Photo {
   width               Int
   height              Int
   originalSizeInBytes Int
+  status              String
 }
