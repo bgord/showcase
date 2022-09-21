@@ -54,6 +54,7 @@ export class Photo {
           height: metadata.height,
           id,
           name: payload.file.originalFilename,
+          originalSizeInBytes: payload.file.size,
           path,
           title: payload.title,
           width: metadata.width,

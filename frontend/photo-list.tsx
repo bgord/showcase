@@ -1,6 +1,7 @@
 import { h } from "preact";
 import { useQuery } from "react-query";
 import * as bg from "@bgord/frontend";
+import prettyBytes from "pretty-bytes-es5";
 
 import * as api from "./api";
 
@@ -23,7 +24,7 @@ export function PhotoList() {
           <img
             src={`/${photo.path}`}
             alt={photo.title}
-            height={60}
+            height={72}
             data-self="start"
             data-bw="1"
             data-bc="gray-600"
@@ -33,6 +34,7 @@ export function PhotoList() {
             <span data-fs="14">
               {photo.width} x {photo.height}
             </span>
+            <span data-fs="14">{prettyBytes(photo.originalSizeInBytes)}</span>
           </div>
         </li>
       ))}
