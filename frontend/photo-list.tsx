@@ -10,15 +10,15 @@ export function PhotoList() {
 
   const photos = useQuery("photos", api.getPhotoList);
 
-  if (photos.isLoading) return <div data-mt="48">Loading photos...</div>;
-  if (photos.isError) return <div data-mt="48">Cannot load photos.</div>;
+  if (photos.isLoading) return <div>Loading photos...</div>;
+  if (photos.isError) return <div>Cannot load photos.</div>;
 
   if (photos.isSuccess && photos.data.length === 0) {
-    return <div data-mt="48">Add a photo above.</div>;
+    return <div>Add a photo above.</div>;
   }
 
   return (
-    <ul data-mt="48" data-display="flex" data-direction="column" data-gap="24">
+    <ul data-display="flex" data-direction="column" data-gap="48">
       {photos.data?.map((photo) => (
         <li key={photo.id} data-display="flex" data-gap="12">
           <img
@@ -27,17 +27,18 @@ export function PhotoList() {
             height={96}
             data-self="start"
             data-bw="1"
-            data-bc="gray-600"
+            data-bc="gray-300"
           />
 
-          <div data-display="flex" data-direction="column" data-fs="14">
-            <strong data-color="gray-600">{photo.title}</strong>
+          <div data-display="flex" data-direction="column" data-fs="12">
+            <strong data-color="gray-600" data-fs="14">
+              {photo.title}
+            </strong>
             <span>
-              {photo.width} x {photo.height}
+              {photo.originalWidth} x {photo.originalHeight}
             </span>
             <span>{prettyBytes(photo.originalSizeInBytes)}</span>
             <span
-              data-fs="12"
               data-bg="gray-100"
               data-color="gray-800"
               data-self="start"

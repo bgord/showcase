@@ -11,7 +11,7 @@ export type InitialDashboardDataType = {
 
 export function Dashboard(props: RoutableProps) {
   return (
-    <main data-display="flex" data-direction="column" data-m="48">
+    <main data-display="flex" data-direction="column" data-m="48" data-gap="48">
       <PhotoUpload />
       <PhotoList />
     </main>

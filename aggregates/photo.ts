@@ -55,13 +55,13 @@ export class Photo {
         version: 1,
         payload: {
           createdAt: Date.now(),
-          height: metadata.height,
+          originalHeight: metadata.height,
           id,
           name: payload.file.originalFilename,
           originalSizeInBytes: payload.file.size,
           path,
           title: payload.title,
-          width: metadata.width,
+          originalWidth: metadata.width,
         },
       })
     );

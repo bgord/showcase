@@ -22,8 +22,8 @@ model Photo {
   name                String
   path                String
   title               String
-  width               Int
-  height              Int
+  originalWidth       Int
+  originalHeight      Int
   originalSizeInBytes Int
   status              String
 }
