@@ -33,7 +33,7 @@ app.post(
   AuthShield.attach,
   (_request, response) => response.redirect("/dashboard")
 );
-app.get("/logout", AuthShield.detach, (request, response) =>
+app.get("/logout", AuthShield.detach, (_request, response) =>
   response.redirect("/")
 );
 
