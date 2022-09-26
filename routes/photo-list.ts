@@ -1,4 +1,3 @@
-import * as bg from "@bgord/node";
 import express from "express";
 
 import * as Repos from "../repositories";

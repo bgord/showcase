@@ -1,5 +1,5 @@
 import * as bg from "@bgord/node";
-import { parse } from "path";
+import { parse, resolve } from "path";
 
 import * as Events from "../events";
 import * as VO from "../value-objects";
@@ -66,6 +66,16 @@ export class Photo {
         },
       })
     );
+  }
+
+  async prepare() {
+    if (!this.entity) return;
+
+    const input = VO.PhotoPath.parse(resolve("static/", this.entity.path));
+    const output = "output.jpg";
+    const width = VO.PHOTO_SHOWCASE_HEIGHT as bg.Schema.WidthType;
+
+    await Services.ImageResizer.resize({ input, output, width });
   }
 
   static getStream(id: VO.PhotoIdType) {
