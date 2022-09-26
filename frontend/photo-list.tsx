@@ -3,6 +3,7 @@ import { useQuery } from "react-query";
 import * as bg from "@bgord/frontend";
 import prettyBytes from "pretty-bytes-es5";
 
+import * as types from "./types";
 import * as api from "./api";
 
 export function PhotoList() {
@@ -24,7 +25,7 @@ export function PhotoList() {
           <img
             src={`/${photo.path}`}
             alt={photo.title}
-            height={96}
+            height={108}
             data-self="start"
             data-bw="1"
             data-bc="gray-300"
@@ -38,14 +39,23 @@ export function PhotoList() {
               {photo.originalWidth} x {photo.originalHeight}
             </span>
             <span>{prettyBytes(photo.originalSizeInBytes)}</span>
-            <span
-              data-bg="gray-100"
-              data-color="gray-800"
-              data-self="start"
-              data-px="12"
-            >
-              {photo.status}
-            </span>
+
+            <div data-display="flex" data-gap="12">
+              <span
+                data-self="center"
+                data-bg="gray-100"
+                data-color="gray-800"
+                data-px="12"
+              >
+                {photo.status}
+              </span>
+
+              {photo.status === types.PhotoStatusEnum.uploaded && (
+                <button class="c-button" data-variant="bare" type="button">
+                  {t("prepare")}
+                </button>
+              )}
+            </div>
           </div>
         </li>
       ))}
