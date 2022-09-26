@@ -5,7 +5,7 @@ export * from "./photo-created-at";
 export * from "./photo-height";
 export * from "./photo-id";
 export * from "./photo-name";
-export * from "./photo-original-size-in-bytes";
+export * from "./photo-size-in-bytes";
 export * from "./photo-path";
 export * from "./photo-showcase-height";
 export * from "./photo-status";

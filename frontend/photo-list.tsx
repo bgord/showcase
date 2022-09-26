@@ -21,7 +21,7 @@ export function PhotoList() {
       {photos.data?.map((photo) => (
         <li key={photo.id} data-display="flex" data-gap="12">
           <img
-            src={`/${photo.path}`}
+            src={`/${photo.originalName}`}
             alt={photo.title}
             height={108}
             data-self="start"

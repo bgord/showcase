@@ -1,5 +1,5 @@
 import * as bg from "@bgord/node";
-import { parse, resolve } from "path";
+import { parse } from "path";
 
 import * as Events from "../events";
 import * as VO from "../value-objects";
@@ -44,10 +44,12 @@ export class Photo {
     title: VO.PhotoTitleType;
   }) {
     const id = bg.UUID.generate() as VO.PhotoIdType;
-    const path = parse(payload.file.path).base;
 
-    const metadata = await Services.EXIF.read(payload.file.path);
-    await Services.EXIF.clear(payload.file.path);
+    const path = payload.file.path;
+    const name = parse(payload.file.path).base;
+
+    const metadata = await Services.EXIF.read(path);
+    await Services.EXIF.clear(path);
 
     await Repos.EventRepository.save(
       Events.PhotoUploadedEvent.parse({
@@ -56,12 +58,12 @@ export class Photo {
         version: 1,
         payload: {
           createdAt: Date.now(),
-          originalHeight: metadata.height,
           id,
-          name: payload.file.originalFilename,
-          originalSizeInBytes: payload.file.size,
-          path,
           title: payload.title,
+          originalHeight: metadata.height,
+          originalName: name,
+          originalPath: path,
+          originalSizeInBytes: payload.file.size,
           originalWidth: metadata.width,
         },
       })
@@ -71,11 +73,11 @@ export class Photo {
   async prepare() {
     if (!this.entity) return;
 
-    const input = VO.PhotoPath.parse(resolve("static/", this.entity.path));
-    const output = "output.jpg";
-    const width = VO.PHOTO_SHOWCASE_HEIGHT as bg.Schema.WidthType;
-
-    await Services.ImageResizer.resize({ input, output, width });
+    await Services.ImageResizer.resize({
+      input: this.entity.originalPath,
+      output: "output.jpg",
+      width: VO.PHOTO_SHOWCASE_HEIGHT,
+    });
   }
 
   static getStream(id: VO.PhotoIdType) {
