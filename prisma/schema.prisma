@@ -18,9 +18,14 @@ model Event {
 
 model Photo {
   createdAt           Int
+  height              Int?
   id                  String @id @default(uuid())
+  name                String?
+  path                String?
+  sizeInBytes         Int?
   status              String
   title               String
+  width               Int?
   originalHeight      Int
   originalName        String
   originalPath        String
