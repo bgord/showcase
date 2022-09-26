@@ -31,6 +31,16 @@ export class Photo {
           this.entity.status = VO.PhotoStatusEnum.uploaded;
           break;
 
+        case Events.PHOTO_PREPARED_EVENT:
+          if (!this.entity) continue;
+          this.entity.height = event.payload.height;
+          this.entity.name = event.payload.name;
+          this.entity.path = event.payload.path;
+          this.entity.sizeInBytes = event.payload.sizeInBytes;
+          this.entity.status = VO.PhotoStatusEnum.prepared;
+          this.entity.width = event.payload.width;
+          break;
+
         default:
           continue;
       }
@@ -73,11 +83,41 @@ export class Photo {
   async prepare() {
     if (!this.entity) return;
 
+    const output = Photo.getOutput(this.entity.originalName);
+
     await Services.ImageResizer.resize({
       input: this.entity.originalPath,
-      output: "output.jpg",
+      output: output.path,
       width: VO.PHOTO_SHOWCASE_HEIGHT,
     });
+
+    const metadata = await Services.EXIF.read(output.path);
+
+    await Repos.EventRepository.save(
+      Events.PhotoPreparedEvent.parse({
+        stream: this.stream,
+        name: Events.PHOTO_PREPARED_EVENT,
+        version: 1,
+        payload: {
+          id: this.entity.id,
+          height: metadata.height,
+          name: output.name,
+          path: output.path,
+          sizeInBytes: metadata.sizeInBytes,
+          status: VO.PhotoStatusEnum.prepared,
+          width: metadata.width,
+        },
+      })
+    );
+  }
+
+  static getOutput(originalName: VO.PhotoNameType) {
+    const filename = parse(originalName);
+
+    const name = VO.PhotoName.parse(`${filename.base}-prepared${filename.ext}`);
+    const path = VO.PhotoPath.parse(`static/${name}`);
+
+    return { name, path };
   }
 
   static getStream(id: VO.PhotoIdType) {

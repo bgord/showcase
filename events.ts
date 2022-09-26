@@ -21,10 +21,12 @@ export const PhotoPreparedEvent = bg.EventDraft.merge(
     name: z.literal(PHOTO_PREPARED_EVENT),
     version: z.literal(1),
     payload: z.object({
+      id: VO.PhotoId,
       height: VO.PhotoHeight,
       name: VO.PhotoName,
       path: VO.PhotoPath,
       sizeInBytes: VO.PhotoSizeInBytes,
+      status: VO.PhotoStatus,
       width: VO.PhotoWidth,
     }),
   })
@@ -42,4 +44,6 @@ emittery.on(PHOTO_UPLOADED_EVENT, async (event) => {
   await Repos.PhotoRepository.create(event.payload);
 });
 
-emittery.on(PHOTO_PREPARED_EVENT, async () => {});
+emittery.on(PHOTO_PREPARED_EVENT, async (event) => {
+  await Repos.PhotoRepository.prepare(event.payload);
+});
