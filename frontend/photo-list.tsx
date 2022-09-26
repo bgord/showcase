@@ -1,7 +1,8 @@
+import * as bg from "@bgord/frontend";
+import * as Icons from "iconoir-react";
+import prettyBytes from "pretty-bytes-es5";
 import { h } from "preact";
 import { useQuery, useMutation, useQueryClient } from "react-query";
-import * as bg from "@bgord/frontend";
-import prettyBytes from "pretty-bytes-es5";
 
 import * as types from "./types";
 import * as api from "./api";
@@ -41,6 +42,31 @@ export function PhotoList() {
               data-bc="gray-300"
             />
           )}
+
+          <div data-display="flex" data-direction="column" data-mt="3">
+            {photo.status === types.PhotoStatusEnum.uploaded && (
+              <bg.OutboundLink
+                data-display="flex"
+                href={`/${photo.originalName}`}
+              >
+                <Icons.OpenNewWindow
+                  width="20"
+                  height="20"
+                  data-color="gray-700"
+                />
+              </bg.OutboundLink>
+            )}
+
+            {photo.status === types.PhotoStatusEnum.prepared && (
+              <bg.OutboundLink data-display="flex" href={`/${photo.name}`}>
+                <Icons.OpenNewWindow
+                  width="20"
+                  height="20"
+                  data-color="gray-700"
+                />
+              </bg.OutboundLink>
+            )}
+          </div>
 
           <div data-display="flex" data-direction="column" data-fs="12">
             <strong data-color="gray-600" data-fs="14">
@@ -82,7 +108,7 @@ export function PhotoList() {
 
               {photo.status === types.PhotoStatusEnum.prepared && (
                 <button class="c-button" data-variant="bare" type="button">
-                  {t("publish")}
+                  {t("photo.publish")}
                 </button>
               )}
             </div>
@@ -113,10 +139,10 @@ function PhotoPrepare(props: { id: types.PhotoType["id"] }) {
       type="button"
       onClick={() => preparePhoto.mutate(props.id)}
     >
-      {preparePhoto.isIdle && t("prepare")}
-      {preparePhoto.isLoading && t("preparing")}
-      {preparePhoto.isSuccess && t("prepared")}
-      {preparePhoto.isError && t("prepare")}
+      {preparePhoto.isIdle && t("photo.prepare")}
+      {preparePhoto.isLoading && t("photo.preparing")}
+      {preparePhoto.isSuccess && t("photo.prepared")}
+      {preparePhoto.isError && t("photo.prepare")}
     </button>
   );
 }
