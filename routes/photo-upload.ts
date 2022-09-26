@@ -1,6 +1,5 @@
 import * as bg from "@bgord/node";
 import express from "express";
-import path from "path";
 
 import * as Aggregates from "../aggregates";
 import * as VO from "../value-objects";
