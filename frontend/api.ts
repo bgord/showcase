@@ -1,5 +1,3 @@
-import * as bg from "@bgord/frontend";
-
 import * as types from "./types";
 import { ServerError } from "./server-error";
 
@@ -30,4 +28,8 @@ export async function getPhotoList(): Promise<types.PhotoType[]> {
   return _api("/photo/list").then((response) =>
     response.ok ? response.json() : []
   );
+}
+
+export async function preparePhoto(id: types.PhotoType["id"]) {
+  return _api(`/photo/${id}/prepare`, { method: "POST" });
 }

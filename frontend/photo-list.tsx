@@ -1,5 +1,5 @@
 import { h } from "preact";
-import { useQuery } from "react-query";
+import { useQuery, useMutation } from "react-query";
 import * as bg from "@bgord/frontend";
 import prettyBytes from "pretty-bytes-es5";
 
@@ -7,8 +7,6 @@ import * as types from "./types";
 import * as api from "./api";
 
 export function PhotoList() {
-  const t = bg.useTranslations();
-
   const photos = useQuery("photos", api.getPhotoList);
 
   if (photos.isLoading) return <div>Loading photos...</div>;
@@ -51,14 +49,33 @@ export function PhotoList() {
               </span>
 
               {photo.status === types.PhotoStatusEnum.uploaded && (
-                <button class="c-button" data-variant="bare" type="button">
-                  {t("prepare")}
-                </button>
+                <PhotoPrepare id={photo.id} />
               )}
             </div>
           </div>
         </li>
       ))}
     </ul>
+  );
+}
+
+function PhotoPrepare(props: { id: types.PhotoType["id"] }) {
+  const t = bg.useTranslations();
+  const notify = bg.useToastTrigger();
+
+  const preparePhoto = useMutation(api.preparePhoto, {
+    onSuccess: () => notify({ message: t("photo.prepare.success") }),
+    onError: () => notify({ message: t("photo.prepare.error") }),
+  });
+
+  return (
+    <button
+      class="c-button"
+      data-variant="bare"
+      type="button"
+      onClick={() => preparePhoto.mutate(props.id)}
+    >
+      {t("prepare")}
+    </button>
   );
 }

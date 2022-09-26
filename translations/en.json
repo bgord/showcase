@@ -7,5 +7,7 @@
   "app.preview": "preview",
   "app.upload": "upload",
   "photo.upload.error": "photo upload error",
-  "photo.upload.success": "photo uploaded"
+  "photo.upload.success": "photo uploaded",
+  "photo.prepare.success": "photo prepared",
+  "photo.prepare.error": "photo prepare error"
 }
