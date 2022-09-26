@@ -97,6 +97,8 @@ export class Photo {
       width: VO.PHOTO_SHOWCASE_HEIGHT,
     });
 
+    await Services.ImageCompressor.compress({ input: output.path });
+
     const metadata = await Services.EXIF.read(output.path);
 
     await Repos.EventRepository.save(

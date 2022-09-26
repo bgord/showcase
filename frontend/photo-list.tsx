@@ -45,10 +45,7 @@ export function PhotoList() {
 
           <div data-display="flex" data-direction="column" data-mt="3">
             {photo.status === types.PhotoStatusEnum.uploaded && (
-              <bg.OutboundLink
-                data-display="flex"
-                href={`/${photo.originalName}`}
-              >
+              <bg.OutboundLink data-display="flex" href={`/${photo.name}`}>
                 <Icons.OpenNewWindow
                   width="20"
                   height="20"
