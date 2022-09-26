@@ -20,7 +20,7 @@ export class Photo {
 
   async build() {
     const events = await Repos.EventRepository.find(
-      [Events.PhotoUploadedEvent],
+      [Events.PhotoUploadedEvent, Events.PhotoPreparedEvent],
       Photo.getStream(this.id)
     );
 

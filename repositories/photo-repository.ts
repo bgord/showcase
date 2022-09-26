@@ -1,5 +1,5 @@
 import * as VO from "../value-objects";
-import { Prisma, db } from "../db";
+import { db } from "../db";
 
 export class PhotoRepository {
   static async create(photo: VO.PhotoType) {

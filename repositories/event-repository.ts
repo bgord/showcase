@@ -4,7 +4,9 @@ import { db } from "../db";
 
 import * as Events from "../events";
 
-type AcceptedEvent = typeof Events.PhotoUploadedEvent;
+type AcceptedEvent =
+  | typeof Events.PhotoUploadedEvent
+  | typeof Events.PhotoPreparedEvent;
 type AcceptedEventType = z.infer<AcceptedEvent>;
 
 export class EventRepository {
