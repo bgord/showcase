@@ -45,7 +45,7 @@ export class Photo {
   }) {
     const id = bg.UUID.generate() as VO.PhotoIdType;
 
-    const path = payload.file.path;
+    const path = payload.file.path as bg.Schema.PathType;
     const name = parse(payload.file.path).base;
 
     const metadata = await Services.EXIF.read(path);
@@ -63,7 +63,7 @@ export class Photo {
           originalHeight: metadata.height,
           originalName: name,
           originalPath: path,
-          originalSizeInBytes: payload.file.size,
+          originalSizeInBytes: metadata.sizeInBytes,
           originalWidth: metadata.width,
         },
       })
