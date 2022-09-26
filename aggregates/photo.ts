@@ -3,6 +3,7 @@ import { parse } from "path";
 
 import * as Events from "../events";
 import * as VO from "../value-objects";
+import * as Policies from "../policies";
 import * as Repos from "../repositories";
 import * as Services from "../services";
 
@@ -82,6 +83,11 @@ export class Photo {
 
   async prepare() {
     if (!this.entity) return;
+
+    await Policies.PhotoStatusTransition.perform({
+      from: this.entity.status,
+      to: VO.PhotoStatusEnum.prepared,
+    });
 
     const output = Photo.getOutput(this.entity.originalName);
 
