@@ -54,7 +54,7 @@ export class Photo {
     file: bg.Schema.UploadedFileType;
     title: VO.PhotoTitleType;
   }) {
-    const id = bg.UUID.generate() as VO.PhotoIdType;
+    const id = VO.PhotoId.parse(bg.UUID.generate());
 
     const path = payload.file.path as bg.Schema.PathType;
     const name = parse(payload.file.path).base;
