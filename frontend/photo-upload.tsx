@@ -1,4 +1,3 @@
-import { RoutableProps } from "preact-router";
 import { h, Fragment } from "preact";
 import { useMutation, useQueryClient } from "react-query";
 import * as bg from "@bgord/frontend";
@@ -78,7 +77,7 @@ export function PhotoUpload() {
 
       <div data-display="flex" data-direction="column">
         <label class="c-label" htmlFor="photo-title">
-          {t("title")}
+          {t("photo.title")}
         </label>
         <input
           id="photo-title"

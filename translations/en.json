@@ -6,8 +6,12 @@
   "app.photo_explorer": "photo explorer",
   "app.preview": "preview",
   "app.upload": "upload",
-  "photo.upload.error": "photo upload error",
-  "photo.upload.success": "photo uploaded",
+  "photo.prepare": "prepare",
+  "photo.prepare.error": "photo prepare error",
   "photo.prepare.success": "photo prepared",
-  "photo.prepare.error": "photo prepare error"
+  "photo.prepared": "prepared",
+  "photo.preparing": "preparing",
+  "photo.title": "title",
+  "photo.upload.error": "photo upload error",
+  "photo.upload.success": "photo uploaded"
 }
