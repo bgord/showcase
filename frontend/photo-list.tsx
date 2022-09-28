@@ -20,7 +20,7 @@ export function PhotoList() {
   return (
     <ul data-display="flex" data-direction="column" data-gap="48">
       {photos.data?.map((photo) => (
-        <li key={photo.id} data-display="flex" data-gap="12">
+        <li key={photo.id} data-display="flex" data-gap="24">
           <div
             data-display="flex"
             data-main="end"
@@ -55,7 +55,7 @@ export function PhotoList() {
             data-display="flex"
             data-direction="column"
             data-mt="3"
-            data-gap="6"
+            data-gap="12"
           >
             {photo.status === types.PhotoStatusEnum.uploaded && (
               <bg.OutboundLink
@@ -85,10 +85,19 @@ export function PhotoList() {
             )}
 
             <PhotoDelete id={photo.id} />
+
+            {photo.status !== types.PhotoStatusEnum.published && (
+              <PhotoEdit {...photo} />
+            )}
           </div>
 
           <div data-display="flex" data-direction="column" data-fs="12">
-            <div data-display="flex" data-gap="6">
+            <div
+              data-display="flex"
+              data-gap="6"
+              data-bcb="gray-200"
+              data-bwb="1"
+            >
               <strong data-color="gray-600">{photo.title}</strong>
 
               <span data-color="gray-500">{`// ${photo.date}`}</span>
@@ -349,6 +358,7 @@ function PhotoDelete(props: { id: types.PhotoType["id"] }) {
         data-cross="center"
         onClick={dialog.enable}
         disabled={deletePhoto.isLoading}
+        style={{ border: "none", height: "auto" }}
       >
         <Icons.DeleteCircledOutline
           width="20"
@@ -382,6 +392,114 @@ function PhotoDelete(props: { id: types.PhotoType["id"] }) {
             {t("app.cancel")}
           </button>
         </div>
+      </bg.Dialog>
+    </>
+  );
+}
+
+function PhotoEdit(props: types.PhotoType) {
+  const t = bg.useTranslations();
+  const notify = bg.useToastTrigger();
+  const queryClient = useQueryClient();
+
+  const dialog = bg.useToggle();
+  const title = bg.useField<types.PhotoType["title"]>(props.title);
+  const date = bg.useField<types.PhotoType["date"]>(props.date);
+
+  const editPhoto = useMutation(api.editPhoto, {
+    onSuccess: () => {
+      dialog.disable();
+      notify({ message: t("photo.edit.success") });
+      queryClient.invalidateQueries("photos");
+    },
+    onError: () => notify({ message: t("photo.edit.error") }),
+  });
+
+  return (
+    <>
+      <button
+        type="button"
+        class="c-button"
+        data-variant="bare"
+        data-display="flex"
+        data-main="center"
+        data-cross="center"
+        onClick={dialog.enable}
+        disabled={editPhoto.isLoading}
+        style={{ border: "none", height: "auto" }}
+      >
+        <Icons.EditPencil width="20" height="20" data-color="gray-700" />
+      </button>
+
+      <bg.Dialog {...dialog} data-gap="24" data-fs="14">
+        <form
+          data-display="flex"
+          data-direction="column"
+          data-gap="24"
+          onSubmit={(event) => {
+            event.preventDefault();
+
+            if (props.title === title.value && props.date === date.value)
+              return;
+
+            return editPhoto.mutate({
+              id: props.id,
+              title: title.value,
+              date: date.value,
+            });
+          }}
+        >
+          <div data-display="flex" data-direction="column">
+            <label class="c-label" htmlFor="photo-title">
+              {t("photo.title")}
+            </label>
+            <input
+              id="photo-title"
+              name="photo-title"
+              class="c-input"
+              placeholder="Describe the photo..."
+              required
+              value={title.value}
+              onInput={(event) => title.set(event.currentTarget.value)}
+              style={{ minWidth: "300px" }}
+            />
+          </div>
+
+          <div data-display="flex" data-direction="column">
+            <label class="c-label" htmlFor="photo-date">
+              {t("photo.date")}
+            </label>
+            <input
+              id="photo-date"
+              name="photo-date"
+              class="c-input"
+              type="date"
+              required
+              value={date.value}
+              onInput={(event) =>
+                date.set(bg.DateFormatter.form(event.currentTarget.valueAsDate))
+              }
+            />
+          </div>
+
+          <div data-display="flex" data-gap="24" data-mx="auto">
+            <button type="submit" class="c-button" data-variant="primary">
+              {editPhoto.isIdle && t("photo.edit")}
+              {editPhoto.isLoading && t("photo.editing")}
+              {editPhoto.isSuccess && t("photo.edited")}
+              {editPhoto.isError && t("photo.edite")}
+            </button>
+
+            <button
+              type="button"
+              class="c-button"
+              data-variant="bare"
+              onClick={dialog.disable}
+            >
+              {t("app.cancel")}
+            </button>
+          </div>
+        </form>
       </bg.Dialog>
     </>
   );

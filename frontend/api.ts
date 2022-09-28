@@ -45,3 +45,14 @@ export async function unpublishPhoto(id: types.PhotoType["id"]) {
 export async function deletePhoto(id: types.PhotoType["id"]) {
   return _api(`/photo/${id}`, { method: "DELETE" });
 }
+
+export async function editPhoto(
+  payload: Pick<types.PhotoType, "id" | "title" | "date">
+) {
+  const { id, ...data } = payload;
+
+  return _api(`/photo/${id}/edit`, {
+    method: "PATCH",
+    body: JSON.stringify(data),
+  });
+}
