@@ -87,6 +87,7 @@ export function PhotoUpload() {
           required
           value={title.value}
           onInput={(event) => title.set(event.currentTarget.value)}
+          style={{ minWidth: "300px" }}
         />
       </div>
 
@@ -105,7 +106,7 @@ export function PhotoUpload() {
             height={60}
             data-self="end"
             data-bw="1"
-            data-bc="gray-600"
+            data-bc="gray-300"
           />
 
           <button

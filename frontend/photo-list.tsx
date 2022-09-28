@@ -21,30 +21,35 @@ export function PhotoList() {
     <ul data-display="flex" data-direction="column" data-gap="48">
       {photos.data?.map((photo) => (
         <li key={photo.id} data-display="flex" data-gap="12">
-          {photo.status === types.PhotoStatusEnum.uploaded && (
-            <img
-              src={`/${photo.originalName}`}
-              alt={photo.title}
-              height={108}
-              data-self="start"
-              data-bw="1"
-              data-bc="gray-300"
-            />
-          )}
-          {[
-            types.PhotoStatusEnum.prepared,
-            types.PhotoStatusEnum.published,
-            types.PhotoStatusEnum.unpublished,
-          ].includes(photo.status as types.PhotoStatusEnum) && (
-            <img
-              src={`/${photo.name}`}
-              alt={photo.title}
-              height={108}
-              data-self="start"
-              data-bw="1"
-              data-bc="gray-300"
-            />
-          )}
+          <div
+            data-display="flex"
+            data-main="end"
+            style={{ minWidth: "144px" }}
+          >
+            {photo.status === types.PhotoStatusEnum.uploaded && (
+              <img
+                src={`/${photo.originalName}`}
+                alt={photo.title}
+                height={108}
+                data-bw="1"
+                data-bc="gray-300"
+              />
+            )}
+
+            {[
+              types.PhotoStatusEnum.prepared,
+              types.PhotoStatusEnum.published,
+              types.PhotoStatusEnum.unpublished,
+            ].includes(photo.status as types.PhotoStatusEnum) && (
+              <img
+                src={`/${photo.name}`}
+                alt={photo.title}
+                height={108}
+                data-bw="1"
+                data-bc="gray-300"
+              />
+            )}
+          </div>
 
           <div
             data-display="flex"
