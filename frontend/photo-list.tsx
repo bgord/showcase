@@ -1,7 +1,7 @@
 import * as bg from "@bgord/frontend";
 import * as Icons from "iconoir-react";
 import prettyBytes from "pretty-bytes-es5";
-import { h } from "preact";
+import { h, Fragment } from "preact";
 import { useQuery, useMutation, useQueryClient } from "react-query";
 
 import * as types from "./types";
@@ -162,6 +162,7 @@ function PhotoPrepare(props: { id: types.PhotoType["id"] }) {
       data-variant="bare"
       type="button"
       onClick={() => preparePhoto.mutate(props.id)}
+      disabled={preparePhoto.isLoading}
     >
       {preparePhoto.isIdle && t("photo.prepare")}
       {preparePhoto.isLoading && t("photo.preparing")}
@@ -176,8 +177,11 @@ function PhotoPublish(props: { id: types.PhotoType["id"] }) {
   const notify = bg.useToastTrigger();
   const queryClient = useQueryClient();
 
+  const dialog = bg.useToggle();
+
   const publishPhoto = useMutation(api.publishPhoto, {
     onSuccess: () => {
+      dialog.disable();
       notify({ message: t("photo.publish.success") });
       queryClient.invalidateQueries("photos");
     },
@@ -185,17 +189,47 @@ function PhotoPublish(props: { id: types.PhotoType["id"] }) {
   });
 
   return (
-    <button
-      class="c-button"
-      data-variant="bare"
-      type="button"
-      onClick={() => publishPhoto.mutate(props.id)}
-    >
-      {publishPhoto.isIdle && t("photo.publish")}
-      {publishPhoto.isLoading && t("photo.publishing")}
-      {publishPhoto.isSuccess && t("photo.published")}
-      {publishPhoto.isError && t("photo.publish")}
-    </button>
+    <>
+      <button
+        class="c-button"
+        data-variant="bare"
+        type="button"
+        onClick={dialog.enable}
+        disabled={publishPhoto.isLoading}
+      >
+        {publishPhoto.isIdle && t("photo.publish")}
+        {publishPhoto.isLoading && t("photo.publishing")}
+        {publishPhoto.isSuccess && t("photo.published")}
+        {publishPhoto.isError && t("photo.publish")}
+      </button>
+
+      <bg.Dialog {...dialog} data-gap="24">
+        <div>Are you sure you want to publish this photo?</div>
+
+        <div data-display="flex" data-gap="48" data-mx="auto">
+          <button
+            type="button"
+            class="c-button"
+            data-variant="primary"
+            onClick={() => {
+              dialog.disable();
+              publishPhoto.mutate(props.id);
+            }}
+          >
+            Publish
+          </button>
+
+          <button
+            type="button"
+            class="c-button"
+            data-variant="bare"
+            onClick={dialog.disable}
+          >
+            Cancel
+          </button>
+        </div>
+      </bg.Dialog>
+    </>
   );
 }
 
@@ -204,8 +238,11 @@ function PhotoUnpublish(props: { id: types.PhotoType["id"] }) {
   const notify = bg.useToastTrigger();
   const queryClient = useQueryClient();
 
+  const dialog = bg.useToggle();
+
   const unpublishPhoto = useMutation(api.unpublishPhoto, {
     onSuccess: () => {
+      dialog.disable();
       notify({ message: t("photo.unpublish.success") });
       queryClient.invalidateQueries("photos");
     },
@@ -213,16 +250,46 @@ function PhotoUnpublish(props: { id: types.PhotoType["id"] }) {
   });
 
   return (
-    <button
-      class="c-button"
-      data-variant="bare"
-      type="button"
-      onClick={() => unpublishPhoto.mutate(props.id)}
-    >
-      {unpublishPhoto.isIdle && t("photo.unpublish")}
-      {unpublishPhoto.isLoading && t("photo.unpublishing")}
-      {unpublishPhoto.isSuccess && t("photo.unpublished")}
-      {unpublishPhoto.isError && t("photo.unpublish")}
-    </button>
+    <>
+      <button
+        class="c-button"
+        data-variant="bare"
+        type="button"
+        onClick={dialog.enable}
+        disabled={unpublishPhoto.isLoading}
+      >
+        {unpublishPhoto.isIdle && t("photo.unpublish")}
+        {unpublishPhoto.isLoading && t("photo.unpublishing")}
+        {unpublishPhoto.isSuccess && t("photo.unpublished")}
+        {unpublishPhoto.isError && t("photo.unpublish")}
+      </button>
+
+      <bg.Dialog {...dialog} data-gap="24">
+        <div>Are you sure you want to unpublish this photo?</div>
+
+        <div data-display="flex" data-gap="48" data-mx="auto">
+          <button
+            type="button"
+            class="c-button"
+            data-variant="primary"
+            onClick={() => {
+              dialog.disable();
+              unpublishPhoto.mutate(props.id);
+            }}
+          >
+            Unpublish
+          </button>
+
+          <button
+            type="button"
+            class="c-button"
+            data-variant="bare"
+            onClick={dialog.disable}
+          >
+            Cancel
+          </button>
+        </div>
+      </bg.Dialog>
+    </>
   );
 }
