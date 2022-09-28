@@ -58,7 +58,10 @@ export function PhotoList() {
             data-gap="6"
           >
             {photo.status === types.PhotoStatusEnum.uploaded && (
-              <bg.OutboundLink data-display="flex" href={`/${photo.name}`}>
+              <bg.OutboundLink
+                data-display="flex"
+                href={`/${photo.originalName}`}
+              >
                 <Icons.OpenNewWindow
                   width="20"
                   height="20"
