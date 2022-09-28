@@ -1,10 +1,11 @@
 -- CreateTable
 CREATE TABLE "Photo" (
-    "createdAt" INTEGER NOT NULL,
+    "uploadedAt" INTEGER NOT NULL,
     "height" INTEGER,
     "id" TEXT NOT NULL PRIMARY KEY,
     "name" TEXT,
     "path" TEXT,
+    "publishedAt" INTEGER,
     "sizeInBytes" INTEGER,
     "status" TEXT NOT NULL,
     "title" TEXT NOT NULL,

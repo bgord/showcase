@@ -41,11 +41,12 @@ export class PhotoRepository {
   static async list() {
     const photos = await db.photo.findMany({
       where: { status: { not: VO.PhotoStatusEnum.deleted } },
-      orderBy: { createdAt: "desc" },
+      orderBy: { uploadedAt: "desc" },
     });
 
     return photos.map((photo) => ({
       ...photo,
+      uploadedAt: bg.ComplexDate.falsy(photo.uploadedAt),
       publishedAt: bg.ComplexDate.falsy(photo.publishedAt),
     }));
   }

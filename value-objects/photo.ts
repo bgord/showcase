@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-import { PhotoCreatedAt } from "./photo-created-at";
 import { PhotoHeight } from "./photo-height";
 import { PhotoId } from "./photo-id";
 import { PhotoName } from "./photo-name";
@@ -9,11 +8,11 @@ import { PhotoPath } from "./photo-path";
 import { PhotoStatus } from "./photo-status";
 import { PhotoTitle } from "./photo-title";
 import { PhotoWidth } from "./photo-width";
+import { PhotoUploadedAt } from "./photo-uploaded-at";
 import { PhotoPublishedAt } from "./photo-published-at";
 
 export const Photo = z
   .object({
-    createdAt: PhotoCreatedAt,
     height: PhotoHeight.optional(),
     id: PhotoId,
     name: PhotoName.optional(),
@@ -22,6 +21,7 @@ export const Photo = z
     sizeInBytes: PhotoSizeInBytes.optional(),
     status: PhotoStatus,
     title: PhotoTitle,
+    uploadedAt: PhotoUploadedAt,
     width: PhotoWidth.optional(),
 
     originalHeight: PhotoHeight,

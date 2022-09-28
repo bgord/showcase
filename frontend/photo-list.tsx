@@ -120,15 +120,6 @@ export function PhotoList() {
               )}
 
             <div data-display="flex" data-cross="center" data-gap="12">
-              <span
-                data-self="center"
-                data-bg="gray-100"
-                data-color="gray-800"
-                data-px="12"
-              >
-                {photo.status}
-              </span>
-
               {photo.status === types.PhotoStatusEnum.uploaded && (
                 <PhotoPrepare id={photo.id} />
               )}
@@ -144,10 +135,30 @@ export function PhotoList() {
                 <PhotoUnpublish id={photo.id} />
               )}
 
+              <span
+                data-self="center"
+                data-bg="gray-100"
+                data-color="gray-800"
+                data-px="12"
+              >
+                {photo.status}
+              </span>
+
+              {[
+                types.PhotoStatusEnum.uploaded,
+                types.PhotoStatusEnum.prepared,
+                types.PhotoStatusEnum.unpublished,
+              ].includes(photo.status as types.PhotoStatusEnum) && (
+                <span data-color="gray-500">
+                  {photo.uploadedAt?.relative} {" • "}
+                  {bg.DateFormatter.datetime(photo.uploadedAt?.raw)}
+                </span>
+              )}
+
               {photo.status === types.PhotoStatusEnum.published && (
                 <span data-color="gray-500">
-                  {bg.DateFormatter.datetime(photo.publishedAt?.raw)} {" • "}
-                  {photo.publishedAt?.relative}
+                  {photo.publishedAt?.relative} {" • "}
+                  {bg.DateFormatter.datetime(photo.publishedAt?.raw)}
                 </span>
               )}
             </div>

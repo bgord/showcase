@@ -91,7 +91,7 @@ export class Photo {
         name: Events.PHOTO_UPLOADED_EVENT,
         version: 1,
         payload: {
-          createdAt: Date.now(),
+          uploadedAt: Date.now(),
           id,
           title: payload.title,
           originalHeight: metadata.height,
