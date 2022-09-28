@@ -5,7 +5,6 @@ import * as VO from "./value-objects";
 import * as Routes from "./routes";
 import { Env } from "./env";
 import { ErrorHandler } from "./error-handler";
-import { Slower } from "./slower";
 
 const app = express();
 
@@ -66,14 +65,14 @@ app.post(
 
 app.post(
   "/photo/:id/publish",
-  Slower.build({ delayMs: 1000 }),
+  bg.Slower.build({ delayMs: 1000 }),
   AuthShield.verify,
   bg.Route(Routes.PhotoPublish)
 );
 
 app.post(
   "/photo/:id/unpublish",
-  Slower.build({ delayMs: 1000 }),
+  bg.Slower.build({ delayMs: 1000 }),
   AuthShield.verify,
   bg.Route(Routes.PhotoUnpublish)
 );
