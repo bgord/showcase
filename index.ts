@@ -57,7 +57,17 @@ app.post(
 
 app.get("/photo/list", AuthShield.verify, bg.Route(Routes.PhotoList));
 
-app.post("/photo/:id/prepare", bg.Route(Routes.PhotoPrepare));
+app.post(
+  "/photo/:id/prepare",
+  AuthShield.verify,
+  bg.Route(Routes.PhotoPrepare)
+);
+
+app.post(
+  "/photo/:id/publish",
+  AuthShield.verify,
+  bg.Route(Routes.PhotoPublish)
+);
 
 app.get("*", (_, response) => response.redirect("/"));
 app.use(ErrorHandler.handle);

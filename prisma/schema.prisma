@@ -22,6 +22,7 @@ model Photo {
   id                  String @id @default(uuid())
   name                String?
   path                String?
+  publishedAt         Int?
   sizeInBytes         Int?
   status              String
   title               String

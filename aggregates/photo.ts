@@ -21,7 +21,11 @@ export class Photo {
 
   async build() {
     const events = await Repos.EventRepository.find(
-      [Events.PhotoUploadedEvent, Events.PhotoPreparedEvent],
+      [
+        Events.PhotoUploadedEvent,
+        Events.PhotoPreparedEvent,
+        Events.PhotoPublishedEvent,
+      ],
       Photo.getStream(this.id)
     );
 
@@ -40,6 +44,12 @@ export class Photo {
           this.entity.sizeInBytes = event.payload.sizeInBytes;
           this.entity.status = VO.PhotoStatusEnum.prepared;
           this.entity.width = event.payload.width;
+          break;
+
+        case Events.PHOTO_PUBLISHED_EVENT:
+          if (!this.entity) continue;
+          this.entity.status = VO.PhotoStatusEnum.published;
+          this.entity.publishedAt = event.payload.publishedAt;
           break;
 
         default:
@@ -119,7 +129,29 @@ export class Photo {
     );
   }
 
-  static getOutput(originalName: VO.PhotoNameType) {
+  async publish() {
+    if (!this.entity) return;
+
+    await Policies.PhotoStatusTransition.perform({
+      from: this.entity.status,
+      to: VO.PhotoStatusEnum.published,
+    });
+
+    await Repos.EventRepository.save(
+      Events.PhotoPublishedEvent.parse({
+        stream: this.stream,
+        name: Events.PHOTO_PUBLISHED_EVENT,
+        version: 1,
+        payload: {
+          id: this.entity.id,
+          status: VO.PhotoStatusEnum.published,
+          publishedAt: Date.now(),
+        },
+      })
+    );
+  }
+
+  private static getOutput(originalName: VO.PhotoNameType) {
     const filename = parse(originalName);
 
     const name = VO.PhotoName.parse(`${filename.base}-prepared${filename.ext}`);
@@ -128,7 +160,7 @@ export class Photo {
     return { name, path };
   }
 
-  static getStream(id: VO.PhotoIdType) {
+  private static getStream(id: VO.PhotoIdType) {
     return `photo_${id}`;
   }
 }

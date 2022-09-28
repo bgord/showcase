@@ -9,6 +9,7 @@ import { PhotoPath } from "./photo-path";
 import { PhotoStatus } from "./photo-status";
 import { PhotoTitle } from "./photo-title";
 import { PhotoWidth } from "./photo-width";
+import { PhotoPublishedAt } from "./photo-published-at";
 
 export const Photo = z
   .object({
@@ -17,6 +18,7 @@ export const Photo = z
     id: PhotoId,
     name: PhotoName.optional(),
     path: PhotoPath.optional(),
+    publishedAt: PhotoPublishedAt.optional(),
     sizeInBytes: PhotoSizeInBytes.optional(),
     status: PhotoStatus,
     title: PhotoTitle,

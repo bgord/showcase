@@ -8,7 +8,6 @@ import * as types from "./types";
 import * as api from "./api";
 
 export function PhotoList() {
-  const t = bg.useTranslations();
   const photos = useQuery("photos", api.getPhotoList);
 
   if (photos.isLoading) return <div>Loading photos...</div>;
@@ -32,7 +31,10 @@ export function PhotoList() {
               data-bc="gray-300"
             />
           )}
-          {photo.status === types.PhotoStatusEnum.prepared && (
+          {[
+            types.PhotoStatusEnum.prepared,
+            types.PhotoStatusEnum.published,
+          ].includes(photo.status as types.PhotoStatusEnum) && (
             <img
               src={`/${photo.name}`}
               alt={photo.title}
@@ -54,7 +56,10 @@ export function PhotoList() {
               </bg.OutboundLink>
             )}
 
-            {photo.status === types.PhotoStatusEnum.prepared && (
+            {[
+              types.PhotoStatusEnum.prepared,
+              types.PhotoStatusEnum.published,
+            ].includes(photo.status as types.PhotoStatusEnum) && (
               <bg.OutboundLink data-display="flex" href={`/${photo.name}`}>
                 <Icons.OpenNewWindow
                   width="20"
@@ -75,7 +80,10 @@ export function PhotoList() {
                 {photo.originalWidth} x {photo.originalHeight}
               </span>
             )}
-            {photo.status === types.PhotoStatusEnum.prepared && (
+            {[
+              types.PhotoStatusEnum.prepared,
+              types.PhotoStatusEnum.published,
+            ].includes(photo.status as types.PhotoStatusEnum) && (
               <span>
                 {photo.width} x {photo.height}
               </span>
@@ -84,7 +92,10 @@ export function PhotoList() {
             {photo.status === types.PhotoStatusEnum.uploaded && (
               <span>{prettyBytes(photo.originalSizeInBytes)}</span>
             )}
-            {photo.status === types.PhotoStatusEnum.prepared &&
+            {[
+              types.PhotoStatusEnum.prepared,
+              types.PhotoStatusEnum.published,
+            ].includes(photo.status as types.PhotoStatusEnum) &&
               photo.sizeInBytes && (
                 <span>{prettyBytes(photo.sizeInBytes)}</span>
               )}
@@ -104,9 +115,14 @@ export function PhotoList() {
               )}
 
               {photo.status === types.PhotoStatusEnum.prepared && (
-                <button class="c-button" data-variant="bare" type="button">
-                  {t("photo.publish")}
-                </button>
+                <PhotoPublish id={photo.id} />
+              )}
+
+              {photo.status === types.PhotoStatusEnum.published && (
+                <span data-color="gray-500">
+                  {bg.DateFormatter.datetime(photo.publishedAt?.raw)} -{" "}
+                  {photo.publishedAt?.relative}
+                </span>
               )}
             </div>
           </div>
@@ -140,6 +156,34 @@ function PhotoPrepare(props: { id: types.PhotoType["id"] }) {
       {preparePhoto.isLoading && t("photo.preparing")}
       {preparePhoto.isSuccess && t("photo.prepared")}
       {preparePhoto.isError && t("photo.prepare")}
+    </button>
+  );
+}
+
+function PhotoPublish(props: { id: types.PhotoType["id"] }) {
+  const t = bg.useTranslations();
+  const notify = bg.useToastTrigger();
+  const queryClient = useQueryClient();
+
+  const publishPhoto = useMutation(api.publishPhoto, {
+    onSuccess: () => {
+      notify({ message: t("photo.publish.success") });
+      queryClient.invalidateQueries("photos");
+    },
+    onError: () => notify({ message: t("photo.publish.error") }),
+  });
+
+  return (
+    <button
+      class="c-button"
+      data-variant="bare"
+      type="button"
+      onClick={() => publishPhoto.mutate(props.id)}
+    >
+      {publishPhoto.isIdle && t("photo.publish")}
+      {publishPhoto.isLoading && t("photo.publishing")}
+      {publishPhoto.isSuccess && t("photo.published")}
+      {publishPhoto.isError && t("photo.publish")}
     </button>
   );
 }

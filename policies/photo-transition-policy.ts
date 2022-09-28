@@ -19,7 +19,8 @@ class PhotoStatusTransitionFactory extends bg.Policy<PhotoStatusTransitionConfig
 
     const transitions: Record<VO.PhotoStatusType, VO.PhotoStatusType[]> = {
       [status.uploaded]: [status.prepared],
-      [status.prepared]: [],
+      [status.prepared]: [status.published],
+      [status.published]: [],
     };
 
     return !transitions[config.from].includes(config.to);

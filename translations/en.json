@@ -12,6 +12,10 @@
   "photo.prepared": "prepared",
   "photo.preparing": "preparing",
   "photo.publish": "publish",
+  "photo.publish.error": "photo publish error",
+  "photo.publish.success": "photo published",
+  "photo.published": "published",
+  "photo.publishing": "publishing",
   "photo.title": "title",
   "photo.upload.error": "photo upload error",
   "photo.upload.success": "photo uploaded"

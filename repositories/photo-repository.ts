@@ -1,3 +1,4 @@
+import * as bg from "@bgord/node";
 import * as VO from "../value-objects";
 import * as Events from "../events";
 import { db } from "../db";
@@ -13,7 +14,18 @@ export class PhotoRepository {
     return db.photo.update({ where: { id }, data });
   }
 
+  static async publish(payload: Events.PhotoPublishedEventType["payload"]) {
+    const { id, ...data } = payload;
+
+    return db.photo.update({ where: { id }, data });
+  }
+
   static async list() {
-    return db.photo.findMany();
+    const photos = await db.photo.findMany({ orderBy: { createdAt: "desc" } });
+
+    return photos.map((photo) => ({
+      ...photo,
+      publishedAt: bg.ComplexDate.falsy(photo.publishedAt),
+    }));
   }
 }
