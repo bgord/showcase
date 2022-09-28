@@ -26,6 +26,7 @@ export class Photo {
         Events.PhotoPreparedEvent,
         Events.PhotoPublishedEvent,
         Events.PhotoUnpublishedEvent,
+        Events.PhotoDeletedEvent,
       ],
       Photo.getStream(this.id)
     );
@@ -57,6 +58,11 @@ export class Photo {
           if (!this.entity) continue;
           this.entity.status = VO.PhotoStatusEnum.unpublished;
           this.entity.publishedAt = undefined;
+          break;
+
+        case Events.PHOTO_DELETED_EVENT:
+          if (!this.entity) continue;
+          this.entity.status = VO.PhotoStatusEnum.deleted;
           break;
 
         default:
@@ -166,6 +172,24 @@ export class Photo {
       Events.PhotoUnpublishedEvent.parse({
         stream: this.stream,
         name: Events.PHOTO_UNPUBLISHED_EVENT,
+        version: 1,
+        payload: { id: this.entity.id },
+      })
+    );
+  }
+
+  async delete() {
+    if (!this.entity) return;
+
+    await Policies.PhotoStatusTransition.perform({
+      from: this.entity.status,
+      to: VO.PhotoStatusEnum.deleted,
+    });
+
+    await Repos.EventRepository.save(
+      Events.PhotoDeletedEvent.parse({
+        stream: this.stream,
+        name: Events.PHOTO_DELETED_EVENT,
         version: 1,
         payload: { id: this.entity.id },
       })

@@ -6,6 +6,7 @@ export enum PhotoStatusEnum {
   "prepared" = "prepared",
   "published" = "published",
   "unpublished" = "unpublished",
+  "deleted" = "deleted",
 }
 
 export const PhotoStatus = z

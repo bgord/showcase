@@ -46,7 +46,12 @@ export function PhotoList() {
             />
           )}
 
-          <div data-display="flex" data-direction="column" data-mt="3">
+          <div
+            data-display="flex"
+            data-direction="column"
+            data-mt="3"
+            data-gap="6"
+          >
             {photo.status === types.PhotoStatusEnum.uploaded && (
               <bg.OutboundLink data-display="flex" href={`/${photo.name}`}>
                 <Icons.OpenNewWindow
@@ -70,6 +75,8 @@ export function PhotoList() {
                 />
               </bg.OutboundLink>
             )}
+
+            <PhotoDelete id={photo.id} />
           </div>
 
           <div data-display="flex" data-direction="column" data-fs="12">
@@ -131,7 +138,7 @@ export function PhotoList() {
 
               {photo.status === types.PhotoStatusEnum.published && (
                 <span data-color="gray-500">
-                  {bg.DateFormatter.datetime(photo.publishedAt?.raw)} -{" "}
+                  {bg.DateFormatter.datetime(photo.publishedAt?.raw)} {" • "}
                   {photo.publishedAt?.relative}
                 </span>
               )}
@@ -203,8 +210,8 @@ function PhotoPublish(props: { id: types.PhotoType["id"] }) {
         {publishPhoto.isError && t("photo.publish")}
       </button>
 
-      <bg.Dialog {...dialog} data-gap="24">
-        <div>Are you sure you want to publish this photo?</div>
+      <bg.Dialog {...dialog} data-gap="24" data-fs="14">
+        <div data-transform="upper-first">{t("photo.publish.confirm")}</div>
 
         <div data-display="flex" data-gap="48" data-mx="auto">
           <button
@@ -216,7 +223,7 @@ function PhotoPublish(props: { id: types.PhotoType["id"] }) {
               publishPhoto.mutate(props.id);
             }}
           >
-            Publish
+            {t("photo.publish")}
           </button>
 
           <button
@@ -225,7 +232,7 @@ function PhotoPublish(props: { id: types.PhotoType["id"] }) {
             data-variant="bare"
             onClick={dialog.disable}
           >
-            Cancel
+            {t("app.cancel")}
           </button>
         </div>
       </bg.Dialog>
@@ -264,8 +271,8 @@ function PhotoUnpublish(props: { id: types.PhotoType["id"] }) {
         {unpublishPhoto.isError && t("photo.unpublish")}
       </button>
 
-      <bg.Dialog {...dialog} data-gap="24">
-        <div>Are you sure you want to unpublish this photo?</div>
+      <bg.Dialog {...dialog} data-gap="24" data-fs="14">
+        <div data-transform="upper-first">{t("photo.unpublish.confirm")}</div>
 
         <div data-display="flex" data-gap="48" data-mx="auto">
           <button
@@ -277,7 +284,7 @@ function PhotoUnpublish(props: { id: types.PhotoType["id"] }) {
               unpublishPhoto.mutate(props.id);
             }}
           >
-            Unpublish
+            {t("photo.unpublish")}
           </button>
 
           <button
@@ -286,7 +293,72 @@ function PhotoUnpublish(props: { id: types.PhotoType["id"] }) {
             data-variant="bare"
             onClick={dialog.disable}
           >
-            Cancel
+            {t("app.cancel")}
+          </button>
+        </div>
+      </bg.Dialog>
+    </>
+  );
+}
+
+function PhotoDelete(props: { id: types.PhotoType["id"] }) {
+  const t = bg.useTranslations();
+  const notify = bg.useToastTrigger();
+  const queryClient = useQueryClient();
+
+  const dialog = bg.useToggle();
+
+  const deletePhoto = useMutation(api.deletePhoto, {
+    onSuccess: () => {
+      dialog.disable();
+      notify({ message: t("photo.delete.success") });
+      queryClient.invalidateQueries("photos");
+    },
+    onError: () => notify({ message: t("photo.delete.error") }),
+  });
+
+  return (
+    <>
+      <button
+        type="button"
+        class="c-button"
+        data-variant="bare"
+        data-display="flex"
+        data-main="center"
+        data-cross="center"
+        onClick={dialog.enable}
+        disabled={deletePhoto.isLoading}
+      >
+        <Icons.DeleteCircledOutline
+          width="20"
+          height="20"
+          data-color="gray-700"
+        />
+      </button>
+
+      <bg.Dialog {...dialog} data-gap="24" data-fs="14">
+        <div data-transform="upper-first">{t("photo.delete.confirm")}</div>
+
+        <div data-display="flex" data-gap="48" data-mx="auto">
+          <button
+            type="button"
+            class="c-button"
+            data-variant="primary"
+            onClick={() => deletePhoto.mutate(props.id)}
+          >
+            {deletePhoto.isIdle && t("photo.delete")}
+            {deletePhoto.isLoading && t("photo.deleting")}
+            {deletePhoto.isSuccess && t("photo.deleted")}
+            {deletePhoto.isError && t("photo.delete")}
+          </button>
+
+          <button
+            type="button"
+            class="c-button"
+            data-variant="bare"
+            onClick={dialog.disable}
+          >
+            {t("app.cancel")}
           </button>
         </div>
       </bg.Dialog>

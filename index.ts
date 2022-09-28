@@ -77,6 +77,13 @@ app.post(
   bg.Route(Routes.PhotoUnpublish)
 );
 
+app.delete(
+  "/photo/:id",
+  bg.Slower.build({ delayMs: 1000 }),
+  AuthShield.verify,
+  bg.Route(Routes.PhotoDelete)
+);
+
 app.get("*", (_, response) => response.redirect("/"));
 app.use(ErrorHandler.handle);
 

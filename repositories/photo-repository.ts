@@ -31,8 +31,18 @@ export class PhotoRepository {
     });
   }
 
+  static async delete(payload: Events.PhotoDeletedEventType["payload"]) {
+    return db.photo.update({
+      where: { id: payload.id },
+      data: { status: VO.PhotoStatusEnum.deleted },
+    });
+  }
+
   static async list() {
-    const photos = await db.photo.findMany({ orderBy: { createdAt: "desc" } });
+    const photos = await db.photo.findMany({
+      where: { status: { not: VO.PhotoStatusEnum.deleted } },
+      orderBy: { createdAt: "desc" },
+    });
 
     return photos.map((photo) => ({
       ...photo,

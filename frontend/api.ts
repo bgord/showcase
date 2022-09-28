@@ -41,3 +41,7 @@ export async function publishPhoto(id: types.PhotoType["id"]) {
 export async function unpublishPhoto(id: types.PhotoType["id"]) {
   return _api(`/photo/${id}/unpublish`, { method: "POST" });
 }
+
+export async function deletePhoto(id: types.PhotoType["id"]) {
+  return _api(`/photo/${id}`, { method: "DELETE" });
+}
