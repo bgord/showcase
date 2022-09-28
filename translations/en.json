@@ -16,6 +16,11 @@
   "photo.publish.success": "photo published",
   "photo.published": "published",
   "photo.publishing": "publishing",
+  "photo.unpublish": "unpublish",
+  "photo.unpublish.error": "photo unpublish error",
+  "photo.unpublish.success": "photo unpublished",
+  "photo.unpublished": "unpublished",
+  "photo.unpublishing": "unpublishing",
   "photo.title": "title",
   "photo.upload.error": "photo upload error",
   "photo.upload.success": "photo uploaded"

@@ -69,6 +69,12 @@ app.post(
   bg.Route(Routes.PhotoPublish)
 );
 
+app.post(
+  "/photo/:id/unpublish",
+  AuthShield.verify,
+  bg.Route(Routes.PhotoUnpublish)
+);
+
 app.get("*", (_, response) => response.redirect("/"));
 app.use(ErrorHandler.handle);
 

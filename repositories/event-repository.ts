@@ -7,7 +7,8 @@ import * as Events from "../events";
 type AcceptedEvent =
   | typeof Events.PhotoUploadedEvent
   | typeof Events.PhotoPreparedEvent
-  | typeof Events.PhotoPublishedEvent;
+  | typeof Events.PhotoPublishedEvent
+  | typeof Events.PhotoUnpublishedEvent;
 type AcceptedEventType = z.infer<AcceptedEvent>;
 
 export class EventRepository {

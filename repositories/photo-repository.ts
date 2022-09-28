@@ -15,9 +15,20 @@ export class PhotoRepository {
   }
 
   static async publish(payload: Events.PhotoPublishedEventType["payload"]) {
-    const { id, ...data } = payload;
+    return db.photo.update({
+      where: { id: payload.id },
+      data: {
+        status: VO.PhotoStatusEnum.published,
+        publishedAt: payload.publishedAt,
+      },
+    });
+  }
 
-    return db.photo.update({ where: { id }, data });
+  static async unpublish(payload: Events.PhotoUnpublishedEventType["payload"]) {
+    return db.photo.update({
+      where: { id: payload.id },
+      data: { status: VO.PhotoStatusEnum.unpublished, publishedAt: undefined },
+    });
   }
 
   static async list() {
