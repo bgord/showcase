@@ -1,6 +1,7 @@
 export * from "./max-photo-size-in-bytes";
 
 export * from "./photo";
+export * from "./photo-date";
 export * from "./photo-height";
 export * from "./photo-id";
 export * from "./photo-name";

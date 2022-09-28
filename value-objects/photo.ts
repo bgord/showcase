@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { PhotoDate } from "./photo-date";
 import { PhotoHeight } from "./photo-height";
 import { PhotoId } from "./photo-id";
 import { PhotoName } from "./photo-name";
@@ -13,6 +14,7 @@ import { PhotoPublishedAt } from "./photo-published-at";
 
 export const Photo = z
   .object({
+    date: PhotoDate,
     height: PhotoHeight.optional(),
     id: PhotoId,
     name: PhotoName.optional(),

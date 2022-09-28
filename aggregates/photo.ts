@@ -76,6 +76,7 @@ export class Photo {
   static async upload(payload: {
     file: bg.Schema.UploadedFileType;
     title: VO.PhotoTitleType;
+    date: VO.PhotoDateType;
   }) {
     const id = VO.PhotoId.parse(bg.UUID.generate());
 
@@ -91,9 +92,10 @@ export class Photo {
         name: Events.PHOTO_UPLOADED_EVENT,
         version: 1,
         payload: {
-          uploadedAt: Date.now(),
+          date: payload.date,
           id,
           title: payload.title,
+          uploadedAt: Date.now(),
           originalHeight: metadata.height,
           originalName: name,
           originalPath: path,

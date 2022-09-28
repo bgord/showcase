@@ -12,6 +12,9 @@ export function PhotoUpload() {
   const queryClient = useQueryClient();
 
   const title = bg.useField<types.PhotoType["title"]>("");
+  const date = bg.useField<types.PhotoType["date"]>(
+    bg.DateFormatter.form(new Date())
+  );
   const photo = bg.useFile({ maxSize: MAX_PHOTO_SIZE_IN_BYTES });
   const resolution = bg.useImageFileResolution(photo);
 
@@ -21,11 +24,13 @@ export function PhotoUpload() {
       notify({ message: t("photo.upload.success") });
       photo.actions.clearFile();
       title.clear();
+      date.clear();
     },
     onError: () => {
       notify({ message: t("photo.upload.error") });
       photo.actions.clearFile();
       title.clear();
+      date.clear();
     },
   });
 
@@ -45,6 +50,7 @@ export function PhotoUpload() {
         if (photo.state !== bg.UseFileState.selected) return;
 
         const form = new FormData();
+        form.append("date", date.value);
         form.append("file", photo.data);
         form.append("title", title.value);
 
@@ -91,9 +97,26 @@ export function PhotoUpload() {
         />
       </div>
 
+      <div data-display="flex" data-direction="column">
+        <label class="c-label" htmlFor="photo-date">
+          {t("photo.date")}
+        </label>
+        <input
+          id="photo-date"
+          name="photo-date"
+          class="c-input"
+          type="date"
+          required
+          value={date.value}
+          onInput={(event) =>
+            date.set(bg.DateFormatter.form(event.currentTarget.valueAsDate))
+          }
+        />
+      </div>
+
       {shouldDisplayUploadForm && (
         <>
-          <div data-display="flex" data-direction="column">
+          <div data-display="flex" data-direction="column" data-fs="12">
             <span>{photo.data.name}</span>
             <span>{`${resolution.width ?? "-"} x ${
               resolution.height ?? "-"

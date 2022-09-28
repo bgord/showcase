@@ -88,9 +88,11 @@ export function PhotoList() {
           </div>
 
           <div data-display="flex" data-direction="column" data-fs="12">
-            <strong data-color="gray-600" data-fs="14">
-              {photo.title}
-            </strong>
+            <div data-display="flex" data-gap="6">
+              <strong data-color="gray-600">{photo.title}</strong>
+
+              <span data-color="gray-500">{`// ${photo.date}`}</span>
+            </div>
 
             {photo.status === types.PhotoStatusEnum.uploaded && (
               <span>

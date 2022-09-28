@@ -17,7 +17,7 @@ model Event {
 }
 
 model Photo {
-  uploadedAt          Int
+  date                String
   height              Int?
   id                  String @id @default(uuid())
   name                String?
@@ -26,6 +26,7 @@ model Photo {
   sizeInBytes         Int?
   status              String
   title               String
+  uploadedAt          Int
   width               Int?
   originalHeight      Int
   originalName        String
