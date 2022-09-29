@@ -18,4 +18,6 @@ static/*.jpg
 static/*.JPG
 static/*.png
 static/*.PNG
+static/*.br
+static/*.gz
 tmp/

@@ -15,4 +15,13 @@ export class ImageCompressor {
       config.input,
     ]);
   }
+
+  static async package(config: ImageCompressorConfigType) {
+    return execa("npx", [
+      "gzip",
+      config.input,
+      "--extension=gz",
+      "--extension=br",
+    ]);
+  }
 }
