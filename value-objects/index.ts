@@ -14,3 +14,4 @@ export * from "./photo-status";
 export * from "./photo-title";
 export * from "./photo-uploaded-at";
 export * from "./photo-width";
+export * from "./photo-mime-types";

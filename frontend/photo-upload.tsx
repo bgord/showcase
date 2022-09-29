@@ -1,6 +1,7 @@
 import { h, Fragment } from "preact";
 import { useMutation, useQueryClient } from "react-query";
 import * as bg from "@bgord/frontend";
+import { PhotoMimeTypes } from "../value-objects/photo-mime-types";
 
 import * as types from "./types";
 import * as api from "./api";
@@ -61,7 +62,7 @@ export function PhotoUpload() {
       <input
         id="photo"
         name="photo"
-        accept=".jpg"
+        accept={PhotoMimeTypes.form()}
         type="file"
         onInput={photo.actions.selectFile}
         data-overflow="hidden"
