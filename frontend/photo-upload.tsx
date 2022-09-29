@@ -81,7 +81,6 @@ export function PhotoUpload() {
           type="button"
           class="c-button"
           data-variant="secondary"
-          disabled={photo.state === bg.UseFileState.selected}
           data-pointer-events="none"
         >
           {t("app.photo_explorer")}

@@ -31,13 +31,13 @@ export function PhotoList() {
           <div
             data-display="flex"
             data-main="end"
-            style={{ minWidth: "144px" }}
+            style={{ minWidth: "151px" }}
           >
             {photo.status === types.PhotoStatusEnum.uploaded && (
               <img
                 src={`/${photo.originalName}`}
                 alt={photo.title}
-                height={108}
+                height={114}
                 data-bw="1"
                 data-bc="gray-300"
               />
@@ -51,79 +51,10 @@ export function PhotoList() {
               <img
                 src={`/${photo.name}`}
                 alt={photo.title}
-                height={108}
+                height={114}
                 data-bw="1"
                 data-bc="gray-300"
               />
-            )}
-          </div>
-
-          <div
-            data-display="flex"
-            data-direction="column"
-            data-mt="3"
-            data-gap="12"
-          >
-            {photo.status === types.PhotoStatusEnum.uploaded && (
-              <bg.OutboundLink
-                data-display="flex"
-                href={`/${photo.originalName}`}
-              >
-                <Icons.OpenNewWindow
-                  width="20"
-                  height="20"
-                  data-color="gray-700"
-                />
-              </bg.OutboundLink>
-            )}
-
-            {[
-              types.PhotoStatusEnum.prepared,
-              types.PhotoStatusEnum.published,
-              types.PhotoStatusEnum.unpublished,
-            ].includes(photo.status as types.PhotoStatusEnum) && (
-              <bg.OutboundLink data-display="flex" href={`/${photo.name}`}>
-                <Icons.OpenNewWindow
-                  width="20"
-                  height="20"
-                  data-color="gray-700"
-                />
-              </bg.OutboundLink>
-            )}
-
-            {photo.status !== types.PhotoStatusEnum.published && (
-              <PhotoDelete id={photo.id} />
-            )}
-
-            {photo.status !== types.PhotoStatusEnum.published && (
-              <PhotoEdit {...photo} />
-            )}
-
-            {photo.status === types.PhotoStatusEnum.published && (
-              <button
-                class="c-button"
-                data-variant="bare"
-                type="button"
-                onClick={() =>
-                  bg.copyToClipboard({
-                    text: `${window.location.origin}/${photo.name}`,
-                    onSuccess: () =>
-                      notify({ message: t("photo.link.copied") }),
-                  })
-                }
-                style={{ border: "none", height: "auto" }}
-              >
-                <Icons.Copy width="20" height="20" data-color="gray-700" />
-              </button>
-            )}
-
-            {photo.status === types.PhotoStatusEnum.published && (
-              <bg.OutboundLink
-                data-display="flex"
-                href={`/photo/${photo.id}/download`}
-              >
-                <Icons.Download width="20" height="20" data-color="gray-700" />
-              </bg.OutboundLink>
             )}
           </div>
 
@@ -208,6 +139,66 @@ export function PhotoList() {
                   {bg.DateFormatter.datetime(photo.publishedAt?.raw)}
                 </span>
               )}
+            </div>
+
+            <div data-display="flex" data-gap="24" data-mt="6">
+              {photo.status === types.PhotoStatusEnum.uploaded && (
+                <bg.OutboundLink
+                  data-display="flex"
+                  href={`/${photo.originalName}`}
+                >
+                  <Icons.OpenNewWindow
+                    width="20"
+                    height="20"
+                    data-color="gray-700"
+                  />
+                </bg.OutboundLink>
+              )}
+
+              {[
+                types.PhotoStatusEnum.prepared,
+                types.PhotoStatusEnum.published,
+                types.PhotoStatusEnum.unpublished,
+              ].includes(photo.status as types.PhotoStatusEnum) && (
+                <bg.OutboundLink data-display="flex" href={`/${photo.name}`}>
+                  <Icons.OpenNewWindow
+                    width="20"
+                    height="20"
+                    data-color="gray-700"
+                  />
+                </bg.OutboundLink>
+              )}
+
+              {photo.status !== types.PhotoStatusEnum.published && (
+                <PhotoDelete id={photo.id} />
+              )}
+
+              {photo.status !== types.PhotoStatusEnum.published && (
+                <PhotoEdit {...photo} />
+              )}
+
+              <button
+                class="c-button"
+                data-variant="bare"
+                type="button"
+                onClick={() =>
+                  bg.copyToClipboard({
+                    text: `${window.location.origin}/${photo.originalName}`,
+                    onSuccess: () =>
+                      notify({ message: t("photo.link.copied") }),
+                  })
+                }
+                style={{ border: "none", height: "auto" }}
+              >
+                <Icons.Copy width="20" height="20" data-color="gray-700" />
+              </button>
+
+              <bg.OutboundLink
+                data-display="flex"
+                href={`/photo/${photo.id}/download`}
+              >
+                <Icons.Download width="20" height="20" data-color="gray-700" />
+              </bg.OutboundLink>
             </div>
           </div>
         </li>
