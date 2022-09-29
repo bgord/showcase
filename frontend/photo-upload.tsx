@@ -139,9 +139,9 @@ export function PhotoUpload() {
         <>
           <div data-display="flex" data-direction="column" data-fs="12">
             <span>{photo.data.name}</span>
-            <span>{`${resolution.width ?? "-"} x ${
-              resolution.height ?? "-"
-            }`}</span>
+            <span>
+              {resolution.width} x {resolution.height}
+            </span>
           </div>
 
           <img
@@ -180,3 +180,5 @@ export function PhotoUpload() {
     </form>
   );
 }
+
+function validate() {}
