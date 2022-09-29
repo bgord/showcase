@@ -1,0 +1,43 @@
+<main data-bg="black" data-mx="auto" style="min-height: 100vh">
+  <header data-display="flex" data-main="center" data-cross="baseline" data-p="24" data-gap="12" data-bg="black">
+    <h1
+      data-transform="uppercase"
+      data-fs="20"
+      data-ls="4"
+      data-color="gray-100"
+      data-fw="500"
+    >showcase</h1>
+
+    <div data-self="end" data-fs="12" data-ls="1" data-color="gray-100">by Bartosz Gordon</div>
+  </header>
+
+  <ul
+    data-display="flex"
+    data-direction="column"
+    data-cross="center"
+    data-py="48"
+    data-gap="72"
+  >
+    {{#each photos}}
+      <li
+        data-display="flex"
+        data-direction="column"
+        data-max-width="{{../PHOTO_SHOWCASE_WIDTH}}"
+      >
+        <img src="{{this.name}}" alt="{{this.title}}" />
+
+        <div data-display="flex" data-mt="12" data-wrap="nowrap">
+          <strong data-color="gray-200">{{this.title}}</strong>
+          <span
+            data-ml="auto"
+            data-fs="14"
+            data-color="gray-500"
+            data-transform="nowrap"
+          >{{this.location}}</span>
+          <span data-mx="12" data-color="gray-500">//</span>
+          <span data-fs="14" data-color="gray-500" data-transform="nowrap">{{this.date}}</span>
+        </div>
+      </li>
+    {{/each}}
+  </ul>
+</main>

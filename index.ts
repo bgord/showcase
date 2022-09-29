@@ -24,7 +24,7 @@ const AuthShield = new bg.EnvUserAuthShield({
 });
 AuthShield.applyTo(app);
 
-app.get("/", (_request, response) => response.send("showcase homepage"));
+app.get("/", bg.Route(Routes.Showcase));
 
 app.get("/login", bg.CsrfShield.attach, bg.Route(Routes.Login));
 app.post(
