@@ -8,7 +8,7 @@ export * from "./photo-location";
 export * from "./photo-name";
 export * from "./photo-path";
 export * from "./photo-published-at";
-export * from "./photo-showcase-height";
+export * from "./photo-showcase-width";
 export * from "./photo-size-in-bytes";
 export * from "./photo-status";
 export * from "./photo-title";

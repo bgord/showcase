@@ -129,7 +129,7 @@ export class Photo {
     await Services.ImageResizer.resize({
       input: this.entity.originalPath,
       output: output.path,
-      width: VO.PHOTO_SHOWCASE_HEIGHT,
+      width: VO.PHOTO_SHOWCASE_WIDTH,
     });
 
     await Services.ImageCompressor.compress({ input: output.path });
