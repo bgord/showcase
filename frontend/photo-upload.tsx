@@ -82,6 +82,7 @@ export function PhotoUpload() {
           class="c-button"
           data-variant="secondary"
           data-pointer-events="none"
+          style={{ minWidth: "151px" }}
         >
           {t("app.photo_explorer")}
         </button>
