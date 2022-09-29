@@ -20,6 +20,7 @@ model Photo {
   date                String
   height              Int?
   id                  String @id @default(uuid())
+  location            String
   name                String?
   path                String?
   publishedAt         Int?

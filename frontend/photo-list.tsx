@@ -21,7 +21,7 @@ export function PhotoList() {
   }
 
   if (photos.isSuccess && photos.data.length === 0) {
-    return <div>{t("photo.list.empty")}</div>;
+    return <div data-transform="upper-first">{t("photo.list.empty")}</div>;
   }
 
   return (
@@ -119,15 +119,13 @@ export function PhotoList() {
           </div>
 
           <div data-display="flex" data-direction="column" data-fs="12">
-            <div
-              data-display="flex"
-              data-gap="6"
-              data-bcb="gray-200"
-              data-bwb="1"
-            >
+            <div data-display="flex" data-bcb="gray-200" data-bwb="1">
               <strong data-color="gray-600">{photo.title}</strong>
-
-              <span data-color="gray-500">{`// ${photo.date}`}</span>
+              <span data-ml="auto" data-color="gray-500">
+                {photo.date}
+              </span>
+              <span data-mx="6">//</span>
+              <span data-color="gray-500">{photo.location}</span>
             </div>
 
             {photo.status === types.PhotoStatusEnum.uploaded && (
@@ -432,6 +430,7 @@ function PhotoEdit(props: types.PhotoType) {
   const dialog = bg.useToggle();
   const title = bg.useField<types.PhotoType["title"]>(props.title);
   const date = bg.useField<types.PhotoType["date"]>(props.date);
+  const location = bg.useField<types.PhotoType["location"]>(props.location);
 
   const editPhoto = useMutation(api.editPhoto, {
     onSuccess: () => {
@@ -466,13 +465,19 @@ function PhotoEdit(props: types.PhotoType) {
           onSubmit={(event) => {
             event.preventDefault();
 
-            if (props.title === title.value && props.date === date.value)
+            if (
+              props.title === title.value &&
+              props.date === date.value &&
+              props.location === location.value
+            ) {
               return;
+            }
 
             editPhoto.mutate({
               id: props.id,
               title: title.value,
               date: date.value,
+              location: location.value,
             });
           }}
         >
@@ -484,7 +489,7 @@ function PhotoEdit(props: types.PhotoType) {
               id="photo-title"
               name="photo-title"
               class="c-input"
-              placeholder="Describe the photo..."
+              placeholder={t("photo.title.placeholder")}
               required
               value={title.value}
               onInput={(event) => title.set(event.currentTarget.value)}
@@ -509,12 +514,33 @@ function PhotoEdit(props: types.PhotoType) {
             />
           </div>
 
+          <div data-display="flex" data-direction="column">
+            <label class="c-label" htmlFor="photo-location">
+              {t("photo.location")}
+            </label>
+            <input
+              id="photo-location"
+              name="photo-location"
+              class="c-input"
+              type="text"
+              required
+              placeholder={t("photo.location.placeholder")}
+              value={location.value}
+              onInput={(event) => location.set(event.currentTarget.value)}
+            />
+          </div>
+
           <div data-display="flex" data-gap="24" data-mx="auto">
-            <button type="submit" class="c-button" data-variant="primary">
+            <button
+              type="submit"
+              class="c-button"
+              data-variant="primary"
+              disabled={editPhoto.isLoading}
+            >
               {editPhoto.isIdle && t("photo.edit")}
               {editPhoto.isLoading && t("photo.editing")}
               {editPhoto.isSuccess && t("photo.edited")}
-              {editPhoto.isError && t("photo.edite")}
+              {editPhoto.isError && t("photo.edit")}
             </button>
 
             <button

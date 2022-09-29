@@ -72,6 +72,7 @@ export const PhotoEditedEvent = bg.EventDraft.merge(
       id: VO.PhotoId,
       title: VO.PhotoTitle,
       date: VO.PhotoDate,
+      location: VO.PhotoLocation,
     }),
   })
 );

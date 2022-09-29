@@ -70,6 +70,7 @@ export class Photo {
           if (!this.entity) continue;
           this.entity.title = event.payload.title;
           this.entity.date = event.payload.date;
+          this.entity.location = event.payload.location;
           break;
 
         default:
@@ -84,6 +85,7 @@ export class Photo {
     file: bg.Schema.UploadedFileType;
     title: VO.PhotoTitleType;
     date: VO.PhotoDateType;
+    location: VO.PhotoLocationType;
   }) {
     const id = VO.PhotoId.parse(bg.UUID.generate());
 
@@ -101,6 +103,7 @@ export class Photo {
         payload: {
           date: payload.date,
           id,
+          location: payload.location,
           title: payload.title,
           uploadedAt: Date.now(),
           originalHeight: metadata.height,
@@ -205,7 +208,7 @@ export class Photo {
     );
   }
 
-  async edit(payload: { title: VO.PhotoTitleType; date: VO.PhotoDateType }) {
+  async edit(payload: Pick<VO.PhotoType, "title" | "date" | "location">) {
     if (!this.entity) return;
 
     await Policies.PhotoStatus.perform({
@@ -218,8 +221,12 @@ export class Photo {
     });
 
     await Policies.PhotoEdit.perform({
-      before: { title: this.entity.title, date: this.entity.date },
-      after: { title: payload.title, date: payload.date },
+      before: {
+        title: this.entity.title,
+        date: this.entity.date,
+        location: this.entity.location,
+      },
+      after: payload,
     });
 
     await Repos.EventRepository.save(

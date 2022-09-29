@@ -15,6 +15,8 @@ export function PhotoUpload() {
   const date = bg.useField<types.PhotoType["date"]>(
     bg.DateFormatter.form(new Date())
   );
+  const location = bg.useField<types.PhotoType["location"]>("");
+
   const photo = bg.useFile({ maxSize: MAX_PHOTO_SIZE_IN_BYTES });
   const resolution = bg.useImageFileResolution(photo);
 
@@ -25,12 +27,14 @@ export function PhotoUpload() {
       photo.actions.clearFile();
       title.clear();
       date.clear();
+      location.clear();
     },
     onError: () => {
       notify({ message: t("photo.upload.error") });
       photo.actions.clearFile();
       title.clear();
       date.clear();
+      location.clear();
     },
   });
 
@@ -53,6 +57,7 @@ export function PhotoUpload() {
         form.append("date", date.value);
         form.append("file", photo.data);
         form.append("title", title.value);
+        form.append("location", location.value);
 
         uploadPhoto.mutate(form);
       }}
@@ -89,7 +94,7 @@ export function PhotoUpload() {
           id="photo-title"
           name="photo-title"
           class="c-input"
-          placeholder="Describe the photo..."
+          placeholder={t("photo.title.placeholder")}
           required
           value={title.value}
           onInput={(event) => title.set(event.currentTarget.value)}
@@ -111,6 +116,22 @@ export function PhotoUpload() {
           onInput={(event) =>
             date.set(bg.DateFormatter.form(event.currentTarget.valueAsDate))
           }
+        />
+      </div>
+
+      <div data-display="flex" data-direction="column">
+        <label class="c-label" htmlFor="photo-location">
+          {t("photo.location")}
+        </label>
+        <input
+          id="photo-location"
+          name="photo-location"
+          class="c-input"
+          placeholder={t("photo.location.placeholder")}
+          required
+          value={location.value}
+          onInput={(event) => location.set(event.currentTarget.value)}
+          style={{ minWidth: "200px" }}
         />
       </div>
 

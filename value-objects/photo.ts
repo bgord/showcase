@@ -3,20 +3,22 @@ import { z } from "zod";
 import { PhotoDate } from "./photo-date";
 import { PhotoHeight } from "./photo-height";
 import { PhotoId } from "./photo-id";
+import { PhotoLocation } from "./photo-location";
 import { PhotoName } from "./photo-name";
-import { PhotoSizeInBytes } from "./photo-size-in-bytes";
 import { PhotoPath } from "./photo-path";
+import { PhotoPublishedAt } from "./photo-published-at";
+import { PhotoSizeInBytes } from "./photo-size-in-bytes";
 import { PhotoStatus } from "./photo-status";
 import { PhotoTitle } from "./photo-title";
-import { PhotoWidth } from "./photo-width";
 import { PhotoUploadedAt } from "./photo-uploaded-at";
-import { PhotoPublishedAt } from "./photo-published-at";
+import { PhotoWidth } from "./photo-width";
 
 export const Photo = z
   .object({
     date: PhotoDate,
     height: PhotoHeight.optional(),
     id: PhotoId,
+    location: PhotoLocation,
     name: PhotoName.optional(),
     path: PhotoPath.optional(),
     publishedAt: PhotoPublishedAt.optional(),

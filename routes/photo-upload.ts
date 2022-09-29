@@ -12,8 +12,9 @@ export async function PhotoUpload(
   const file = bg.Schema.UploadedFile.parse(request.body?.file);
   const title = VO.PhotoTitle.parse(request.body.title);
   const date = VO.PhotoDate.parse(request.body.date);
+  const location = VO.PhotoLocation.parse(request.body.location);
 
-  await Aggregates.Photo.upload({ file, title, date });
+  await Aggregates.Photo.upload({ file, title, date, location });
 
   return response.status(200).send();
 }

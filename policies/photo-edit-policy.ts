@@ -8,15 +8,16 @@ class InvalidPhotoEdit extends Error {
   }
 }
 type PhotoEditConfigType = {
-  before: { title: VO.PhotoTitleType; date: VO.PhotoDateType };
-  after: { title: VO.PhotoTitleType; date: VO.PhotoDateType };
+  before: Pick<VO.PhotoType, "title" | "date" | "location">;
+  after: Pick<VO.PhotoType, "title" | "date" | "location">;
 };
 
 class PhotoEditFactory extends bg.Policy<PhotoEditConfigType> {
   async fails(config: PhotoEditConfigType) {
     return (
       config.before.title === config.after.title &&
-      config.before.date === config.after.date
+      config.before.date === config.after.date &&
+      config.before.location === config.after.location
     );
   }
 

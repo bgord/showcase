@@ -47,7 +47,7 @@ export async function deletePhoto(id: types.PhotoType["id"]) {
 }
 
 export async function editPhoto(
-  payload: Pick<types.PhotoType, "id" | "title" | "date">
+  payload: Pick<types.PhotoType, "id" | "title" | "date" | "location">
 ) {
   const { id, ...data } = payload;
 
