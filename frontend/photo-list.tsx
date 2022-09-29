@@ -90,7 +90,9 @@ export function PhotoList() {
               </bg.OutboundLink>
             )}
 
-            <PhotoDelete id={photo.id} />
+            {photo.status !== types.PhotoStatusEnum.published && (
+              <PhotoDelete id={photo.id} />
+            )}
 
             {photo.status !== types.PhotoStatusEnum.published && (
               <PhotoEdit {...photo} />
