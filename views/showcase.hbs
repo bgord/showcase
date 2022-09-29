@@ -27,14 +27,16 @@
         data-mb="24"
         data-md-px="6"
       >
-        <img
-          src="{{this.name}}"
-          alt="{{this.title}}"
-          loading="lazy"
-          data-display="flex"
-          data-max-width="768"
-          data-width="100%"
-        />
+        <a target="_blank" rel="noreferer noopener" href="/{{this.originalName}}">
+          <img
+            src="{{this.name}}"
+            alt="{{this.title}}"
+            loading="lazy"
+            data-display="flex"
+            data-max-width="768"
+            data-width="100%"
+          />
+        </a>
 
         <div data-display="flex" data-mt="12" data-wrap="nowrap" data-md-wrap="wrap">
           <strong data-color="gray-200">{{this.title}}</strong>

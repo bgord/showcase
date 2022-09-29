@@ -65,7 +65,14 @@ export class PhotoRepository {
     return db.photo.findMany({
       where: { status: VO.PhotoStatusEnum.published },
       orderBy: { publishedAt: "desc" },
-      select: { date: true, id: true, location: true, name: true, title: true },
+      select: {
+        date: true,
+        id: true,
+        location: true,
+        name: true,
+        title: true,
+        originalName: true,
+      },
     });
   }
 }
