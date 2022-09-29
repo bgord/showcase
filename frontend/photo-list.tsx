@@ -499,6 +499,7 @@ function PhotoEdit(props: types.PhotoType) {
               name="photo-title"
               class="c-input"
               placeholder={t("photo.title.placeholder")}
+              pattern=".{1,128}"
               required
               value={title.value}
               onInput={(event) => title.set(event.currentTarget.value)}
@@ -528,14 +529,15 @@ function PhotoEdit(props: types.PhotoType) {
               {t("photo.location")}
             </label>
             <input
+              class="c-input"
               id="photo-location"
               name="photo-location"
-              class="c-input"
-              type="text"
-              required
-              placeholder={t("photo.location.placeholder")}
-              value={location.value}
               onInput={(event) => location.set(event.currentTarget.value)}
+              pattern=".{1,128}"
+              placeholder={t("photo.location.placeholder")}
+              required
+              type="text"
+              value={location.value}
             />
           </div>
 

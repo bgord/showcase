@@ -67,6 +67,7 @@ export function PhotoUpload() {
         data-overflow="hidden"
         data-position="absolute"
         data-z="-1"
+        required
         style={{ width: "0.1px", height: "0.1px", opacity: "0" }}
       />
 
@@ -91,6 +92,7 @@ export function PhotoUpload() {
           name="photo-title"
           class="c-input"
           placeholder={t("photo.title.placeholder")}
+          pattern=".{1,128}"
           required
           value={title.value}
           onInput={(event) => title.set(event.currentTarget.value)}
@@ -125,6 +127,7 @@ export function PhotoUpload() {
           class="c-input"
           placeholder={t("photo.location.placeholder")}
           required
+          pattern=".{1,128}"
           value={location.value}
           onInput={(event) => location.set(event.currentTarget.value)}
           style={{ minWidth: "200px" }}
