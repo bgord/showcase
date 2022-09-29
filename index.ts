@@ -66,31 +66,19 @@ app.post(
 
 app.post(
   "/photo/:id/publish",
-  bg.Slower.build({ delayMs: 1000 }),
   AuthShield.verify,
   bg.Route(Routes.PhotoPublish)
 );
 
 app.post(
   "/photo/:id/unpublish",
-  bg.Slower.build({ delayMs: 1000 }),
   AuthShield.verify,
   bg.Route(Routes.PhotoUnpublish)
 );
 
-app.delete(
-  "/photo/:id",
-  bg.Slower.build({ delayMs: 1000 }),
-  AuthShield.verify,
-  bg.Route(Routes.PhotoDelete)
-);
+app.delete("/photo/:id", AuthShield.verify, bg.Route(Routes.PhotoDelete));
 
-app.patch(
-  "/photo/:id/edit",
-  bg.Slower.build({ delayMs: 1000 }),
-  AuthShield.verify,
-  bg.Route(Routes.PhotoEdit)
-);
+app.patch("/photo/:id/edit", AuthShield.verify, bg.Route(Routes.PhotoEdit));
 
 app.get(
   "/photo/:id/download",
