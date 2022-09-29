@@ -6,6 +6,7 @@ import { PhotoMimeTypes } from "../value-objects/photo-mime-types";
 import * as types from "./types";
 import * as api from "./api";
 import { MAX_PHOTO_SIZE_IN_BYTES } from "../value-objects/max-photo-size-in-bytes";
+import { PHOTO_SHOWCASE_WIDTH } from "../value-objects/photo-showcase-width";
 
 export function PhotoUpload() {
   const t = bg.useTranslations();
@@ -20,6 +21,8 @@ export function PhotoUpload() {
 
   const photo = bg.useFile({ maxSize: MAX_PHOTO_SIZE_IN_BYTES });
   const resolution = bg.useImageFileResolution(photo);
+
+  const isWidthValid = (resolution?.width ?? 0) >= PHOTO_SHOWCASE_WIDTH;
 
   const uploadPhoto = useMutation(api.uploadPhoto, {
     onSuccess: () => {
@@ -49,6 +52,7 @@ export function PhotoUpload() {
 
         if (uploadPhoto.isLoading) return;
         if (photo.state !== bg.UseFileState.selected) return;
+        if (!isWidthValid) return;
 
         const form = new FormData();
         form.append("date", date.value);
@@ -175,10 +179,12 @@ export function PhotoUpload() {
           >
             {t("app.clear")}
           </button>
+
+          {!isWidthValid && (
+            <div data-fs="12">Width smaller than {PHOTO_SHOWCASE_WIDTH}</div>
+          )}
         </>
       )}
     </form>
   );
 }
-
-function validate() {}
