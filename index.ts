@@ -24,7 +24,8 @@ const AuthShield = new bg.EnvUserAuthShield({
 });
 AuthShield.applyTo(app);
 
-app.get("/", bg.Route(Routes.Showcase));
+app.get("/", (_request, response) => response.redirect("/showcase"));
+app.get("/showcase", bg.Route(Routes.Showcase));
 
 app.get("/login", bg.CsrfShield.attach, bg.Route(Routes.Login));
 app.post(
@@ -34,7 +35,7 @@ app.post(
   (_request, response) => response.redirect("/dashboard")
 );
 app.get("/logout", AuthShield.detach, (_request, response) =>
-  response.redirect("/")
+  response.redirect("/showcase")
 );
 
 app.get(

@@ -219,6 +219,15 @@ export function PhotoList() {
               >
                 <Icons.Download width="20" height="20" data-color="gray-700" />
               </bg.OutboundLink>
+
+              {photo.status === types.PhotoStatusEnum.published && (
+                <bg.OutboundLink
+                  data-display="flex"
+                  href={`/showcase#${photo.id}`}
+                >
+                  <Icons.EyeAlt width="20" height="20" data-color="gray-700" />
+                </bg.OutboundLink>
+              )}
             </div>
           </div>
         </li>

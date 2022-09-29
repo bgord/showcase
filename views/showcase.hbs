@@ -50,6 +50,7 @@
   >
     {{#each photos}}
       <li
+        id="{{this.id}}"
         data-display="flex"
         data-direction="column"
         data-max-width="{{../PHOTO_SHOWCASE_WIDTH}}"
@@ -80,3 +81,20 @@
     {{/each}}
   </ul>
 </main>
+
+<script>
+  window.addEventListener("load", async () => {
+    const hash = window.location.hash;
+
+    if (!hash) return;
+
+    const id = hash.slice(1);
+    const element = document.getElementById(id);
+
+    if (!element) return;
+
+    await new Promise(resolve => setTimeout(resolve, 100));
+
+    element.scrollIntoView({ behavior: "smooth" });
+  });
+</script>
