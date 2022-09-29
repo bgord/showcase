@@ -11,8 +11,6 @@ export class ImageCompressor {
       "Plane",
       "-quality",
       "85%",
-      "-adaptive-resize",
-      "85%",
       config.input,
       config.input,
     ]);
