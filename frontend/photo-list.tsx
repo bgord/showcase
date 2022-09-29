@@ -137,32 +137,34 @@ export function PhotoList() {
               <span data-color="gray-500">{photo.location}</span>
             </div>
 
-            {photo.status === types.PhotoStatusEnum.uploaded && (
-              <span>
-                {photo.originalWidth} x {photo.originalHeight}
-              </span>
-            )}
-            {[
-              types.PhotoStatusEnum.prepared,
-              types.PhotoStatusEnum.published,
-              types.PhotoStatusEnum.unpublished,
-            ].includes(photo.status as types.PhotoStatusEnum) && (
-              <span>
-                {photo.width} x {photo.height}
-              </span>
-            )}
-
-            {photo.status === types.PhotoStatusEnum.uploaded && (
-              <span>{prettyBytes(photo.originalSizeInBytes)}</span>
-            )}
-            {[
-              types.PhotoStatusEnum.prepared,
-              types.PhotoStatusEnum.published,
-              types.PhotoStatusEnum.unpublished,
-            ].includes(photo.status as types.PhotoStatusEnum) &&
-              photo.sizeInBytes && (
-                <span>{prettyBytes(photo.sizeInBytes)}</span>
+            <div data-display="flex" data-cross="center" data-gap="12">
+              {photo.status === types.PhotoStatusEnum.uploaded && (
+                <span>
+                  {photo.originalWidth} x {photo.originalHeight}
+                </span>
               )}
+              {[
+                types.PhotoStatusEnum.prepared,
+                types.PhotoStatusEnum.published,
+                types.PhotoStatusEnum.unpublished,
+              ].includes(photo.status as types.PhotoStatusEnum) && (
+                <span>
+                  {photo.width} x {photo.height}
+                </span>
+              )}
+
+              {photo.status === types.PhotoStatusEnum.uploaded && (
+                <span>{prettyBytes(photo.originalSizeInBytes)}</span>
+              )}
+              {[
+                types.PhotoStatusEnum.prepared,
+                types.PhotoStatusEnum.published,
+                types.PhotoStatusEnum.unpublished,
+              ].includes(photo.status as types.PhotoStatusEnum) &&
+                photo.sizeInBytes && (
+                  <span>{prettyBytes(photo.sizeInBytes)}</span>
+                )}
+            </div>
 
             <div data-display="flex" data-cross="center" data-gap="12">
               {photo.status === types.PhotoStatusEnum.uploaded && (
