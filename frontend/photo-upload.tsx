@@ -173,6 +173,7 @@ export function PhotoUpload() {
               photo.actions.clearFile();
               date.clear();
               title.clear();
+              location.clear();
             }}
             disabled={uploadPhoto.isLoading}
             data-variant="bare"
