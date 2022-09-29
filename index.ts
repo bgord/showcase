@@ -91,6 +91,12 @@ app.patch(
   bg.Route(Routes.PhotoEdit)
 );
 
+app.get(
+  "/photo/:id/download",
+  AuthShield.verify,
+  bg.Route(Routes.PhotoDownload)
+);
+
 app.get("*", (_, response) => response.redirect("/"));
 app.use(ErrorHandler.handle);
 

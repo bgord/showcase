@@ -56,4 +56,8 @@ export class PhotoRepository {
       publishedAt: bg.ComplexDate.falsy(photo.publishedAt),
     }));
   }
+
+  static async getSingle(id: VO.PhotoIdType) {
+    return db.photo.findFirst({ where: { id } });
+  }
 }

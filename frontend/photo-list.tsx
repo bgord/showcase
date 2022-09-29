@@ -116,6 +116,15 @@ export function PhotoList() {
                 <Icons.Copy width="20" height="20" data-color="gray-700" />
               </button>
             )}
+
+            {photo.status === types.PhotoStatusEnum.published && (
+              <bg.OutboundLink
+                data-display="flex"
+                href={`/photo/${photo.id}/download`}
+              >
+                <Icons.Download width="20" height="20" data-color="gray-700" />
+              </bg.OutboundLink>
+            )}
           </div>
 
           <div data-display="flex" data-direction="column" data-fs="12">
