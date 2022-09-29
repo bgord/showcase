@@ -21,9 +21,11 @@ function NavigationDesktop() {
       <OfflineIndicator />
 
       <div data-display="flex" data-gap="24">
-        <strong data-mx="12" data-color="white">
-          admin
-        </strong>
+        <NavigationLink data-transform="lowercase" href="/">
+          {t("app.showcase")}
+        </NavigationLink>
+
+        <strong data-color="white">admin</strong>
 
         <NavigationLink href="/logout">{t("app.logout")}</NavigationLink>
       </div>
@@ -98,6 +100,10 @@ function NavigationMobile() {
             data-gap="24"
             data-my="24"
           >
+            <NavigationLink data-transform="lowercase" href="/">
+              {t("app.showcase")}
+            </NavigationLink>
+
             <strong data-color="white">admin</strong>
 
             <NavigationLink onClick={navigation.disable} href="/logout">
