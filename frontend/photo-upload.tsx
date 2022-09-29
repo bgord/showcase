@@ -38,10 +38,6 @@ export function PhotoUpload() {
     },
   });
 
-  const shouldDisplayUploadForm =
-    photo.state === bg.UseFileState.selected &&
-    (uploadPhoto.isIdle || uploadPhoto.isLoading);
-
   return (
     <form
       data-display="flex"
@@ -135,7 +131,7 @@ export function PhotoUpload() {
         />
       </div>
 
-      {shouldDisplayUploadForm && (
+      {photo.state === bg.UseFileState.selected && (
         <>
           <div data-display="flex" data-direction="column" data-fs="12">
             <span>{photo.data.name}</span>
