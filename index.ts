@@ -51,6 +51,7 @@ app.post(
     autoClean: false,
     maxFilesSize: VO.MAX_PHOTO_SIZE_IN_BYTES,
     uploadDir: "static",
+    mimeTypes: VO.PhotoMimeTypes.value,
   }),
   bg.Route(Routes.PhotoUpload)
 );
