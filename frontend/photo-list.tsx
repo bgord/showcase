@@ -8,13 +8,19 @@ import * as types from "./types";
 import * as api from "./api";
 
 export function PhotoList() {
+  const t = bg.useTranslations();
   const photos = useQuery("photos", api.getPhotoList);
 
-  if (photos.isLoading) return <div>Loading photos...</div>;
-  if (photos.isError) return <div>Cannot load photos.</div>;
+  if (photos.isLoading) {
+    return <div data-transform="upper-first">{t("photo.list.loading")}</div>;
+  }
+
+  if (photos.isError) {
+    return <div data-transform="upper-first">{t("photo.list.error")}</div>;
+  }
 
   if (photos.isSuccess && photos.data.length === 0) {
-    return <div>Add a photo above.</div>;
+    return <div>{t("photo.list.empty")}</div>;
   }
 
   return (
@@ -442,7 +448,7 @@ function PhotoEdit(props: types.PhotoType) {
             if (props.title === title.value && props.date === date.value)
               return;
 
-            return editPhoto.mutate({
+            editPhoto.mutate({
               id: props.id,
               title: title.value,
               date: date.value,

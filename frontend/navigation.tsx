@@ -149,6 +149,8 @@ function NavigationLogo(props: h.JSX.HTMLAttributes) {
 }
 
 function OfflineIndicator(props: h.JSX.IntrinsicElements["div"]) {
+  const t = bg.useTranslations();
+
   return (
     <bg.OfflineIndicator>
       <div
@@ -159,7 +161,7 @@ function OfflineIndicator(props: h.JSX.IntrinsicElements["div"]) {
         data-mx="auto"
         {...props}
       >
-        No internet connection
+        {t("app.no_internet_connection")}
       </div>
     </bg.OfflineIndicator>
   );

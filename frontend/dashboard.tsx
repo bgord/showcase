@@ -9,7 +9,7 @@ export type InitialDashboardDataType = {
   photos: types.PhotoType[];
 };
 
-export function Dashboard(props: RoutableProps) {
+export function Dashboard(_props: RoutableProps) {
   return (
     <main data-display="flex" data-direction="column" data-m="48" data-gap="48">
       <PhotoUpload />

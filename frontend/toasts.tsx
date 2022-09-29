@@ -1,5 +1,4 @@
 import { h } from "preact";
-import { useQueryClient, useMutation } from "react-query";
 import * as bg from "@bgord/frontend";
 
 export function Toasts() {
