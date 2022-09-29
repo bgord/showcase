@@ -54,9 +54,17 @@ info "Built frontend"
 
 # ==========================================================
 
+mkdir -p $OUT_DIR/static
+
 if test -d static
 then
-  cp -r static $OUT_DIR
+  cp static/favicon-16x16.png $OUT_DIR/static
+  cp static/favicon.ico $OUT_DIR/static
+  cp static/index.js $OUT_DIR/static
+  cp static/main.min.css $OUT_DIR/static
+  cp static/normalize.min.css $OUT_DIR/static
+  cp static/site.webmanifest $OUT_DIR/static
+
   info "Copied static files"
 else
   info "static/ directory doesn't exist, step skipped"
