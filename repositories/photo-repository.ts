@@ -64,7 +64,7 @@ export class PhotoRepository {
   static async showcase() {
     return db.photo.findMany({
       where: { status: VO.PhotoStatusEnum.published },
-      orderBy: { publishedAt: "desc" },
+      orderBy: { date: "desc" },
       select: {
         date: true,
         id: true,
