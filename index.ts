@@ -84,6 +84,13 @@ app.delete(
   bg.Route(Routes.PhotoDelete)
 );
 
+app.patch(
+  "/photo/:id/edit",
+  bg.Slower.build({ delayMs: 1000 }),
+  AuthShield.verify,
+  bg.Route(Routes.PhotoEdit)
+);
+
 app.get("*", (_, response) => response.redirect("/"));
 app.use(ErrorHandler.handle);
 

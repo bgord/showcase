@@ -38,6 +38,12 @@ export class PhotoRepository {
     });
   }
 
+  static async edit(payload: Events.PhotoEditedEventType["payload"]) {
+    const { id, ...data } = payload;
+
+    return db.photo.update({ where: { id }, data });
+  }
+
   static async list() {
     const photos = await db.photo.findMany({
       where: { status: { not: VO.PhotoStatusEnum.deleted } },

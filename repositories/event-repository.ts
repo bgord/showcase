@@ -9,7 +9,8 @@ type AcceptedEvent =
   | typeof Events.PhotoPreparedEvent
   | typeof Events.PhotoPublishedEvent
   | typeof Events.PhotoUnpublishedEvent
-  | typeof Events.PhotoDeletedEvent;
+  | typeof Events.PhotoDeletedEvent
+  | typeof Events.PhotoEditedEvent;
 type AcceptedEventType = z.infer<AcceptedEvent>;
 
 export class EventRepository {

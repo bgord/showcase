@@ -144,7 +144,11 @@ export function PhotoUpload() {
           <button
             type="button"
             class="c-button"
-            onClick={photo.actions.clearFile}
+            onClick={() => {
+              photo.actions.clearFile();
+              date.clear();
+              title.clear();
+            }}
             disabled={uploadPhoto.isLoading}
             data-variant="bare"
           >

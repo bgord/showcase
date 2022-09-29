@@ -1,0 +1,32 @@
+import * as bg from "@bgord/node";
+import * as VO from "../value-objects";
+
+class InvalidPhotoEdit extends Error {
+  constructor(_config: PhotoEditConfigType) {
+    super();
+    Object.setPrototypeOf(this, InvalidPhotoEdit.prototype);
+  }
+}
+type PhotoEditConfigType = {
+  before: { title: VO.PhotoTitleType; date: VO.PhotoDateType };
+  after: { title: VO.PhotoTitleType; date: VO.PhotoDateType };
+};
+
+class PhotoEditFactory extends bg.Policy<PhotoEditConfigType> {
+  async fails(config: PhotoEditConfigType) {
+    return (
+      config.before.title === config.after.title &&
+      config.before.date === config.after.date
+    );
+  }
+
+  error = InvalidPhotoEdit;
+
+  async perform(config: PhotoEditConfigType) {
+    if (await this.fails(config)) {
+      throw new this.error(config);
+    }
+  }
+}
+
+export const PhotoEdit = new PhotoEditFactory();

@@ -27,6 +27,7 @@ export class Photo {
         Events.PhotoPublishedEvent,
         Events.PhotoUnpublishedEvent,
         Events.PhotoDeletedEvent,
+        Events.PhotoEditedEvent,
       ],
       Photo.getStream(this.id)
     );
@@ -63,6 +64,12 @@ export class Photo {
         case Events.PHOTO_DELETED_EVENT:
           if (!this.entity) continue;
           this.entity.status = VO.PhotoStatusEnum.deleted;
+          break;
+
+        case Events.PHOTO_EDITED_EVENT:
+          if (!this.entity) continue;
+          this.entity.title = event.payload.title;
+          this.entity.date = event.payload.date;
           break;
 
         default:
@@ -194,6 +201,33 @@ export class Photo {
         name: Events.PHOTO_DELETED_EVENT,
         version: 1,
         payload: { id: this.entity.id },
+      })
+    );
+  }
+
+  async edit(payload: { title: VO.PhotoTitleType; date: VO.PhotoDateType }) {
+    if (!this.entity) return;
+
+    await Policies.PhotoStatus.perform({
+      currentStatus: this.entity.status,
+      expected: [
+        VO.PhotoStatusEnum.uploaded,
+        VO.PhotoStatusEnum.prepared,
+        VO.PhotoStatusEnum.unpublished,
+      ],
+    });
+
+    await Policies.PhotoEdit.perform({
+      before: { title: this.entity.title, date: this.entity.date },
+      after: { title: payload.title, date: payload.date },
+    });
+
+    await Repos.EventRepository.save(
+      Events.PhotoEditedEvent.parse({
+        stream: this.stream,
+        name: Events.PHOTO_EDITED_EVENT,
+        version: 1,
+        payload: { id: this.entity.id, ...payload },
       })
     );
   }
