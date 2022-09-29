@@ -21,6 +21,7 @@
   "photo.delete.success": "photo deleted",
   "photo.deleted": "deleted",
   "photo.deleting": "deleting",
+  "photo.link.copied": "photo link copied",
   "photo.list.empty": "add a photo above.",
   "photo.list.error": "couldn't load photos",
   "photo.list.loading": "loading photos...",

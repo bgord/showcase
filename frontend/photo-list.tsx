@@ -9,6 +9,7 @@ import * as api from "./api";
 
 export function PhotoList() {
   const t = bg.useTranslations();
+  const notify = bg.useToastTrigger();
   const photos = useQuery("photos", api.getPhotoList);
 
   if (photos.isLoading) {
@@ -96,6 +97,24 @@ export function PhotoList() {
 
             {photo.status !== types.PhotoStatusEnum.published && (
               <PhotoEdit {...photo} />
+            )}
+
+            {photo.status === types.PhotoStatusEnum.published && (
+              <button
+                class="c-button"
+                data-variant="bare"
+                type="button"
+                onClick={() =>
+                  bg.copyToClipboard({
+                    text: `${window.location.origin}/${photo.name}`,
+                    onSuccess: () =>
+                      notify({ message: t("photo.link.copied") }),
+                  })
+                }
+                style={{ border: "none", height: "auto" }}
+              >
+                <Icons.Copy width="20" height="20" data-color="gray-700" />
+              </button>
             )}
           </div>
 
