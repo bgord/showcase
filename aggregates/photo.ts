@@ -95,6 +95,8 @@ export class Photo {
     const metadata = await Services.EXIF.read(path);
     await Services.EXIF.clear(path);
 
+    await Policies.PhotoResolution.perform({ width: metadata.width });
+
     await Repos.EventRepository.save(
       Events.PhotoUploadedEvent.parse({
         stream: Photo.getStream(id),
