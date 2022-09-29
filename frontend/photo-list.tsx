@@ -27,7 +27,7 @@ export function PhotoList() {
   return (
     <ul data-display="flex" data-direction="column" data-gap="48">
       {photos.data?.map((photo) => (
-        <li key={photo.id} data-display="flex" data-gap="24">
+        <li key={photo.id} data-display="flex" data-wrap="nowrap" data-gap="24">
           <div
             data-display="flex"
             data-main="end"
@@ -58,14 +58,34 @@ export function PhotoList() {
             )}
           </div>
 
-          <div data-display="flex" data-direction="column" data-fs="12">
-            <div data-display="flex" data-bcb="gray-200" data-bwb="1">
-              <strong data-color="gray-600">{photo.title}</strong>
-              <span data-ml="auto" data-color="gray-500">
-                {photo.date}
-              </span>
-              <span data-mx="6">//</span>
-              <span data-color="gray-500">{photo.location}</span>
+          <div
+            data-display="flex"
+            data-direction="column"
+            data-fs="12"
+            data-max-width="768"
+            data-width="100%"
+          >
+            <div
+              data-display="flex"
+              data-cross="baseline"
+              data-wrap="nowrap"
+              data-gap="12"
+              data-bcb="gray-200"
+              data-bwb="1"
+              data-max-width="100%"
+            >
+              <strong
+                data-lh="20"
+                data-color="gray-600"
+                data-transform="truncate"
+                title={photo.title}
+              >
+                {photo.title}
+              </strong>
+
+              <div data-transform="nowrap" data-ml="auto" data-color="gray-500">
+                {`${photo.date} // ${photo.location}`}
+              </div>
             </div>
 
             <div data-display="flex" data-cross="center" data-gap="12">
