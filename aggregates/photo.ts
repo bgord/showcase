@@ -227,7 +227,7 @@ export class Photo {
     if (!this.entity) return;
 
     await Policies.PhotoStatus.perform({
-      currentStatus: this.entity.status,
+      current: this.entity.status,
       expected: [
         VO.PhotoStatusEnum.uploaded,
         VO.PhotoStatusEnum.prepared,
@@ -258,7 +258,7 @@ export class Photo {
     if (!this.entity) return;
 
     await Policies.PhotoStatus.perform({
-      currentStatus: this.entity.status,
+      current: this.entity.status,
       expected: [VO.PhotoStatusEnum.published],
     });
 
@@ -280,7 +280,7 @@ export class Photo {
     if (!this.entity) return;
 
     await Policies.PhotoStatus.perform({
-      currentStatus: this.entity.status,
+      current: this.entity.status,
       expected: [VO.PhotoStatusEnum.published],
     });
 
