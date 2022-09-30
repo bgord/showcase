@@ -64,7 +64,7 @@ export class Html {
             }
           </style>
 
-          <title>showcase</title>
+          <title>SHOWCASE dashboard</title>
         </head>
 
         <body data-mx="auto">
