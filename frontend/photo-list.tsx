@@ -296,7 +296,13 @@ function PhotoPublish(props: { id: types.PhotoType["id"] }) {
         {publishPhoto.isError && t("photo.publish")}
       </button>
 
-      <bg.Dialog {...dialog} data-gap="24" data-fs="14">
+      <bg.Dialog
+        {...dialog}
+        data-gap="24"
+        data-fs="14"
+        data-mt="72"
+        data-top="0"
+      >
         <div data-transform="upper-first">{t("photo.publish.confirm")}</div>
 
         <div data-display="flex" data-gap="48" data-mx="auto">
@@ -357,7 +363,13 @@ function PhotoUnpublish(props: { id: types.PhotoType["id"] }) {
         {unpublishPhoto.isError && t("photo.unpublish")}
       </button>
 
-      <bg.Dialog {...dialog} data-gap="24" data-fs="14">
+      <bg.Dialog
+        {...dialog}
+        data-gap="24"
+        data-fs="14"
+        data-mt="72"
+        data-top="0"
+      >
         <div data-transform="upper-first">{t("photo.unpublish.confirm")}</div>
 
         <div data-display="flex" data-gap="48" data-mx="auto">
@@ -423,7 +435,13 @@ function PhotoDelete(props: { id: types.PhotoType["id"] }) {
         />
       </button>
 
-      <bg.Dialog {...dialog} data-gap="24" data-fs="14">
+      <bg.Dialog
+        {...dialog}
+        data-gap="24"
+        data-fs="14"
+        data-mt="72"
+        data-top="0"
+      >
         <div data-transform="upper-first">{t("photo.delete.confirm")}</div>
 
         <div data-display="flex" data-gap="48" data-mx="auto">
@@ -488,7 +506,13 @@ function PhotoEdit(props: types.PhotoType) {
         <Icons.EditPencil width="20" height="20" data-color="gray-700" />
       </button>
 
-      <bg.Dialog {...dialog} data-gap="24" data-fs="14">
+      <bg.Dialog
+        {...dialog}
+        data-fs="14"
+        data-gap="24"
+        data-mt="72"
+        data-top="0"
+      >
         <form
           data-display="flex"
           data-direction="column"
