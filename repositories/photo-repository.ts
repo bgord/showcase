@@ -44,6 +44,26 @@ export class PhotoRepository {
     return db.photo.update({ where: { id }, data });
   }
 
+  static async spotlight(payload: Events.PhotoSpotlightedEventType["payload"]) {
+    return db.photo.update({
+      where: { id: payload.id },
+      data: { spotlight: true },
+    });
+  }
+
+  static async unspotlight(
+    payload: Events.PhotoUnspotlightedEventType["payload"]
+  ) {
+    return db.photo.update({
+      where: { id: payload.id },
+      data: { spotlight: false },
+    });
+  }
+
+  static async getSpotlightCount() {
+    return db.photo.count({ where: { spotlight: true } });
+  }
+
   static async list() {
     const photos = await db.photo.findMany({
       where: { status: { not: VO.PhotoStatusEnum.deleted } },

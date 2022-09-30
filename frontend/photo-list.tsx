@@ -197,6 +197,12 @@ export function PhotoList() {
                 <PhotoEdit {...photo} />
               )}
 
+              {photo.status === types.PhotoStatusEnum.published &&
+                !photo.spotlight && <PhotoSpotlight id={photo.id} />}
+
+              {photo.status === types.PhotoStatusEnum.published &&
+                photo.spotlight && <PhotoUnspotlight id={photo.id} />}
+
               <button
                 class="c-button"
                 data-variant="bare"
@@ -610,6 +616,152 @@ function PhotoEdit(props: types.PhotoType) {
             </button>
           </div>
         </form>
+      </bg.Dialog>
+    </>
+  );
+}
+
+function PhotoSpotlight(props: { id: types.PhotoType["id"] }) {
+  const t = bg.useTranslations();
+  const notify = bg.useToastTrigger();
+  const queryClient = useQueryClient();
+
+  const dialog = bg.useToggle();
+
+  const spotlightPhoto = useMutation(api.spotlightPhoto, {
+    onSuccess: () => {
+      dialog.disable();
+      notify({ message: t("photo.spotlight.success") });
+      queryClient.invalidateQueries("photos");
+    },
+    onError: () => notify({ message: t("photo.spotlight.error") }),
+  });
+
+  return (
+    <>
+      <button
+        type="button"
+        class="c-button"
+        data-variant="bare"
+        data-display="flex"
+        data-main="center"
+        data-cross="center"
+        onClick={dialog.enable}
+        disabled={spotlightPhoto.isLoading}
+        style={{ border: "none", height: "auto" }}
+      >
+        <Icons.StarDashed
+          width="20"
+          height="20"
+          data-color="gray-700"
+          data-mb="3"
+        />
+      </button>
+
+      <bg.Dialog
+        {...dialog}
+        data-gap="24"
+        data-fs="14"
+        data-mt="72"
+        data-top="0"
+      >
+        <div data-transform="upper-first">{t("photo.spotlight.confirm")}</div>
+
+        <div data-display="flex" data-gap="48" data-mx="auto">
+          <button
+            type="button"
+            class="c-button"
+            data-variant="primary"
+            onClick={() => spotlightPhoto.mutate(props.id)}
+          >
+            {spotlightPhoto.isIdle && t("photo.spotlight")}
+            {spotlightPhoto.isLoading && t("photo.spotlighting")}
+            {spotlightPhoto.isSuccess && t("photo.spotlighted")}
+            {spotlightPhoto.isError && t("photo.spotlight")}
+          </button>
+
+          <button
+            type="button"
+            class="c-button"
+            data-variant="bare"
+            onClick={dialog.disable}
+          >
+            {t("app.cancel")}
+          </button>
+        </div>
+      </bg.Dialog>
+    </>
+  );
+}
+
+function PhotoUnspotlight(props: { id: types.PhotoType["id"] }) {
+  const t = bg.useTranslations();
+  const notify = bg.useToastTrigger();
+  const queryClient = useQueryClient();
+
+  const dialog = bg.useToggle();
+
+  const unspotlightPhoto = useMutation(api.unspotlightPhoto, {
+    onSuccess: () => {
+      dialog.disable();
+      notify({ message: t("photo.unspotlight.success") });
+      queryClient.invalidateQueries("photos");
+    },
+    onError: () => notify({ message: t("photo.unspotlight.error") }),
+  });
+
+  return (
+    <>
+      <button
+        type="button"
+        class="c-button"
+        data-variant="bare"
+        data-display="flex"
+        data-main="center"
+        data-cross="center"
+        onClick={dialog.enable}
+        disabled={unspotlightPhoto.isLoading}
+        style={{ border: "none", height: "auto" }}
+      >
+        <Icons.StarOutline
+          width="20"
+          height="20"
+          data-color="black"
+          data-mb="3"
+        />
+      </button>
+
+      <bg.Dialog
+        {...dialog}
+        data-gap="24"
+        data-fs="14"
+        data-mt="72"
+        data-top="0"
+      >
+        <div data-transform="upper-first">{t("photo.unspotlight.confirm")}</div>
+
+        <div data-display="flex" data-gap="48" data-mx="auto">
+          <button
+            type="button"
+            class="c-button"
+            data-variant="primary"
+            onClick={() => unspotlightPhoto.mutate(props.id)}
+          >
+            {unspotlightPhoto.isIdle && t("photo.unspotlight")}
+            {unspotlightPhoto.isLoading && t("photo.unspotlighting")}
+            {unspotlightPhoto.isSuccess && t("photo.unspotlighted")}
+            {unspotlightPhoto.isError && t("photo.unspotlight")}
+          </button>
+
+          <button
+            type="button"
+            class="c-button"
+            data-variant="bare"
+            onClick={dialog.disable}
+          >
+            {t("app.cancel")}
+          </button>
+        </div>
       </bg.Dialog>
     </>
   );

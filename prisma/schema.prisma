@@ -27,6 +27,7 @@ model Photo {
   sizeInBytes         Int?
   status              String
   title               String
+  spotlight           Boolean @default(false)
   uploadedAt          Int
   width               Int?
   originalHeight      Int

@@ -1,0 +1,1 @@
+export const PHOTO_SPOTLIGHT_MAX_COUNT = 3;

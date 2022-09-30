@@ -56,3 +56,11 @@ export async function editPhoto(
     body: JSON.stringify(data),
   });
 }
+
+export async function spotlightPhoto(id: types.PhotoType["id"]) {
+  return _api(`/photo/${id}/spotlight`, { method: "POST" });
+}
+
+export async function unspotlightPhoto(id: types.PhotoType["id"]) {
+  return _api(`/photo/${id}/unspotlight`, { method: "POST" });
+}

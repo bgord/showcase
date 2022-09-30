@@ -6,6 +6,8 @@ export * from "./photo-edit";
 export * from "./photo-list";
 export * from "./photo-prepare";
 export * from "./photo-publish";
+export * from "./photo-spotlight";
 export * from "./photo-unpublish";
+export * from "./photo-unspotlight";
 export * from "./photo-upload";
 export * from "./showcase";

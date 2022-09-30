@@ -78,6 +78,28 @@ export const PhotoEditedEvent = bg.EventDraft.merge(
 );
 export type PhotoEditedEventType = z.infer<typeof PhotoEditedEvent>;
 
+export const PHOTO_SPOTLIGHTED_EVENT = "PHOTO_SPOTLIGHTED_EVENT";
+export const PhotoSpotlightedEvent = bg.EventDraft.merge(
+  z.object({
+    name: z.literal(PHOTO_SPOTLIGHTED_EVENT),
+    version: z.literal(1),
+    payload: z.object({ id: VO.PhotoId }),
+  })
+);
+export type PhotoSpotlightedEventType = z.infer<typeof PhotoSpotlightedEvent>;
+
+export const PHOTO_UNSPOTLIGHTED_EVENT = "PHOTO_UNSPOTLIGHTED_EVENT";
+export const PhotoUnspotlightedEvent = bg.EventDraft.merge(
+  z.object({
+    name: z.literal(PHOTO_UNSPOTLIGHTED_EVENT),
+    version: z.literal(1),
+    payload: z.object({ id: VO.PhotoId }),
+  })
+);
+export type PhotoUnspotlightedEventType = z.infer<
+  typeof PhotoUnspotlightedEvent
+>;
+
 Emittery.isDebugEnabled = true;
 
 export const emittery = new Emittery<{
@@ -87,6 +109,8 @@ export const emittery = new Emittery<{
   PHOTO_UNPUBLISHED_EVENT: PhotoUnpublishedEventType;
   PHOTO_DELETED_EVENT: PhotoDeletedEventType;
   PHOTO_EDITED_EVENT: PhotoEditedEventType;
+  PHOTO_SPOTLIGHTED_EVENT: PhotoSpotlightedEventType;
+  PHOTO_UNSPOTLIGHTED_EVENT: PhotoUnspotlightedEventType;
 }>();
 
 emittery.on(PHOTO_UPLOADED_EVENT, async (event) => {
@@ -111,4 +135,12 @@ emittery.on(PHOTO_DELETED_EVENT, async (event) => {
 
 emittery.on(PHOTO_EDITED_EVENT, async (event) => {
   await Repos.PhotoRepository.edit(event.payload);
+});
+
+emittery.on(PHOTO_SPOTLIGHTED_EVENT, async (event) => {
+  await Repos.PhotoRepository.spotlight(event.payload);
+});
+
+emittery.on(PHOTO_UNSPOTLIGHTED_EVENT, async (event) => {
+  await Repos.PhotoRepository.unspotlight(event.payload);
 });
