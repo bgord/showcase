@@ -1,6 +1,7 @@
 import express from "express";
 import * as bg from "@bgord/node";
 
+import * as Events from "./events";
 import * as VO from "./value-objects";
 import * as Routes from "./routes";
 import { Env } from "./env";
@@ -102,8 +103,10 @@ app.post(
 app.get("*", (_, response) => response.redirect("/"));
 app.use(ErrorHandler.handle);
 
-const server = app.listen(Env.PORT, () =>
-  bg.Reporter.info(`Server running on port: ${Env.PORT}`)
-);
+const server = app.listen(Env.PORT, () => {
+  bg.Reporter.info(`Server running on port: ${Env.PORT}`);
+
+  Events.emittery.emit(Events.SERVER_STARTED_EVENT);
+});
 
 bg.GracefulShutdown.applyTo(server);

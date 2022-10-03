@@ -4,6 +4,9 @@ import Emittery from "emittery";
 
 import * as VO from "./value-objects";
 import * as Repos from "./repositories";
+import { Env } from "./env";
+
+export const SERVER_STARTED_EVENT = "SERVER_STARTED_EVENT";
 
 export const PHOTO_UPLOADED_EVENT = "PHOTO_UPLOADED_EVENT";
 export const PhotoUploadedEvent = bg.EventDraft.merge(
@@ -103,6 +106,7 @@ export type PhotoUnspotlightedEventType = z.infer<
 Emittery.isDebugEnabled = true;
 
 export const emittery = new Emittery<{
+  SERVER_STARTED_EVENT: undefined;
   PHOTO_UPLOADED_EVENT: PhotoUploadedEventType;
   PHOTO_PREPARED_EVENT: PhotoPreparedEventType;
   PHOTO_PUBLISHED_EVENT: PhotoPublishedEventType;
@@ -143,4 +147,10 @@ emittery.on(PHOTO_SPOTLIGHTED_EVENT, async (event) => {
 
 emittery.on(PHOTO_UNSPOTLIGHTED_EVENT, async (event) => {
   await Repos.PhotoRepository.unspotlight(event.payload);
+});
+
+emittery.on(SERVER_STARTED_EVENT, async () => {
+  const entries = await Repos.SitemapRepository.getEntries();
+  await bg.Sitemap.save({ BASE_URL: Env.BASE_URL, entries });
+  bg.Reporter.success("Sitemap regenerated");
 });
