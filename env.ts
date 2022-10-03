@@ -6,6 +6,7 @@ const EnvironmentSchema = z.object({
   ADMIN_USERNAME: bg.Schema.AdminUsername,
   ADMIN_PASSWORD: bg.Schema.AdminPassword,
   COOKIE_SECRET: bg.Schema.CookieSecret,
+  BASE_URL: bg.Schema.UrlWithoutTrailingSlash,
 });
 type EnvironmentSchemaType = z.infer<typeof EnvironmentSchema>;
 
