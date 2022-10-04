@@ -61,5 +61,7 @@
   "photo.unspotlighting": "unspotlighting",
   "photo.upload.error": "photo upload error",
   "photo.upload.success": "photo uploaded",
-  "photo.uploaded": "uploaded"
+  "photo.uploaded": "uploaded",
+  "og.showcase.title": "SHOWCASE by Bartosz Gordon",
+  "og.showcase.description": "A collection of photos and music, created and curated by me."
 }

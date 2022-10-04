@@ -11,13 +11,18 @@ export async function Showcase(
   response: express.Response,
   _next: express.NextFunction
 ) {
+  const t = bg.Language.useTranslations(
+    await bg.Language.getTranslations(
+      request.language,
+      request.translationsPath
+    )
+  );
+
   const photos = await Repos.PhotoRepository.showcase();
 
   const og = bg.OpenGraph.generator.toString({
-    title: new bg.OpenGraph.title("SHOWCASE by Bartosz Gordon"),
-    description: new bg.OpenGraph.description(
-      "A collection of photos and music, created and curated by me."
-    ),
+    title: new bg.OpenGraph.title(t("og.showcase.title")),
+    description: new bg.OpenGraph.description(t("og.showcase.description")),
     url: new bg.OpenGraph.url(`${Env.BASE_URL}/showcase`),
     type: new bg.OpenGraph.type("website"),
     image: await Services.OpenGraphImage.generate(
