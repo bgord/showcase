@@ -9,10 +9,10 @@ import { Toasts } from "./toasts";
 import { Navigation } from "./navigation";
 import { BuildMetaDataType } from "./build-meta";
 
-import { Dashboard, InitialDashboardDataType } from "./dashboard";
+import { Photos, InitialPhotosDataType } from "./photos";
 import { Music } from "./music";
 
-export type InitialDataType = InitialDashboardDataType &
+export type InitialDataType = InitialPhotosDataType &
   BuildMetaDataType & {
     url: string;
     language: Schema.LanguageType;
@@ -37,7 +37,7 @@ export function App(props: InitialDataType) {
           <SkipNavContent as="div" />
 
           <Router url={props.url}>
-            <Dashboard path="/dashboard" />
+            <Photos path="/photos" />
             <Music path="/music" />
           </Router>
 

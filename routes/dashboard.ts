@@ -7,7 +7,7 @@ import * as Services from "../services";
 
 import { App, InitialDataType } from "../frontend/app";
 
-export async function Dashboard(
+export async function Photos(
   request: express.Request,
   response: express.Response,
   _next: express.NextFunction

@@ -33,17 +33,17 @@ app.post(
   "/login",
   bg.CsrfShield.verify,
   AuthShield.attach,
-  (_request, response) => response.redirect("/dashboard")
+  (_request, response) => response.redirect("/photos")
 );
 app.get("/logout", AuthShield.detach, (_request, response) =>
   response.redirect("/showcase")
 );
 
 app.get(
-  "/dashboard",
+  "/photos",
   AuthShield.verify,
   bg.Cache.handle(bg.CacheStrategy.never),
-  bg.Route(Routes.Dashboard)
+  bg.Route(Routes.Photos)
 );
 app.get(
   "/music",

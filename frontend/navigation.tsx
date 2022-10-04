@@ -21,8 +21,8 @@ function NavigationDesktop() {
       <OfflineIndicator />
 
       <div data-display="flex" data-gap="24">
-        <NavigationLink data-transform="lowercase" href="/showcase">
-          {t("app.showcase")}
+        <NavigationLink data-transform="lowercase" href="/photos">
+          {t("app.photos")}
         </NavigationLink>
 
         <NavigationLink data-transform="lowercase" href="/music">
@@ -104,8 +104,8 @@ function NavigationMobile() {
             data-gap="24"
             data-my="24"
           >
-            <NavigationLink data-transform="lowercase" href="/showcase">
-              {t("app.showcase")}
+            <NavigationLink data-transform="lowercase" href="/photos">
+              {t("app.photos")}
             </NavigationLink>
 
             <NavigationLink data-transform="lowercase" href="/music">
@@ -150,7 +150,7 @@ function NavigationLogo(props: h.JSX.HTMLAttributes) {
 
   return (
     <NavigationLink
-      href="/dashboard"
+      href="/showcase"
       data-fs="20"
       data-ls="2"
       data-color="gray-100"
