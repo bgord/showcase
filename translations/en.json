@@ -3,6 +3,7 @@
   "app.clear": "clear",
   "app.error.general": "something went wrong",
   "app.logout": "logout",
+  "app.music": "music",
   "app.name": "SHOWCASE",
   "app.no_internet_connection": "no internet connection",
   "app.photo_explorer": "photo explorer",

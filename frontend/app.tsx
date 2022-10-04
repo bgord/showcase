@@ -10,6 +10,7 @@ import { Navigation } from "./navigation";
 import { BuildMetaDataType } from "./build-meta";
 
 import { Dashboard, InitialDashboardDataType } from "./dashboard";
+import { Music } from "./music";
 
 export type InitialDataType = InitialDashboardDataType &
   BuildMetaDataType & {
@@ -37,6 +38,7 @@ export function App(props: InitialDataType) {
 
           <Router url={props.url}>
             <Dashboard path="/dashboard" />
+            <Music path="/music" />
           </Router>
 
           <Toasts />

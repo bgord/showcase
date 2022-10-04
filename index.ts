@@ -45,6 +45,12 @@ app.get(
   bg.Cache.handle(bg.CacheStrategy.never),
   bg.Route(Routes.Dashboard)
 );
+app.get(
+  "/music",
+  AuthShield.verify,
+  bg.Cache.handle(bg.CacheStrategy.never),
+  bg.Route(Routes.Music)
+);
 
 app.post(
   "/photo/upload",
