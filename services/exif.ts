@@ -9,6 +9,7 @@ const ExifMetadataSchema = z.object({
   image: z.object({
     geometry: z.object({ width: VO.PhotoWidth, height: VO.PhotoHeight }),
     mimeType: z.string().min(1),
+    baseName: VO.PhotoName,
   }),
 });
 
@@ -19,6 +20,7 @@ export type EXIFOutputType = {
   height: bg.Schema.HeightType;
   sizeInBytes: bg.Schema.SizeInBytesType;
   mimeType: string;
+  name: VO.PhotoNameType;
 };
 
 export class EXIF {
@@ -33,6 +35,7 @@ export class EXIF {
       height: result[0].image.geometry.height,
       sizeInBytes: bg.Schema.SizeInBytes.parse(sizeInBytes),
       mimeType: result[0].image.mimeType,
+      name: result[0].image.baseName,
     };
   }
 

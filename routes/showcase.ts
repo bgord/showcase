@@ -3,6 +3,7 @@ import express from "express";
 
 import * as VO from "../value-objects";
 import * as Repos from "../repositories";
+import * as Services from "../services";
 import { Env } from "../env";
 
 export async function Showcase(
@@ -19,6 +20,9 @@ export async function Showcase(
     ),
     url: new bg.OpenGraph.url(`${Env.BASE_URL}/showcase`),
     type: new bg.OpenGraph.type("website"),
+    image: await Services.OpenGraphImage.generate(
+      bg.Schema.Path.parse("static/og-image.png")
+    ),
   });
 
   const vars = {
