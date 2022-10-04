@@ -8,13 +8,21 @@ import * as VO from "../value-objects";
 const ExifMetadataSchema = z.object({
   image: z.object({
     geometry: z.object({ width: VO.PhotoWidth, height: VO.PhotoHeight }),
+    mimeType: z.string().min(1),
   }),
 });
 
 const ExifOutput = z.array(ExifMetadataSchema).nonempty();
 
+export type EXIFOutputType = {
+  width: bg.Schema.WidthType;
+  height: bg.Schema.HeightType;
+  sizeInBytes: bg.Schema.SizeInBytesType;
+  mimeType: string;
+};
+
 export class EXIF {
-  static async read(path: bg.Schema.PathType) {
+  static async read(path: bg.Schema.PathType): Promise<EXIFOutputType> {
     const { stdout } = await execa("convert", [path, "json:"]);
     const result = ExifOutput.parse(JSON.parse(stdout));
 
@@ -23,7 +31,8 @@ export class EXIF {
     return {
       width: result[0].image.geometry.width,
       height: result[0].image.geometry.height,
-      sizeInBytes,
+      sizeInBytes: bg.Schema.SizeInBytes.parse(sizeInBytes),
+      mimeType: result[0].image.mimeType,
     };
   }
 
