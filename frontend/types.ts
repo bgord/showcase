@@ -9,3 +9,8 @@ export enum PhotoStatusEnum {
 }
 
 export type PhotoType = AsyncReturnType<typeof PhotoRepository["list"]>[0];
+
+export type MusicType = {
+  date: string;
+  title: string;
+};

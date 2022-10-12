@@ -64,3 +64,12 @@ export async function spotlightPhoto(id: types.PhotoType["id"]) {
 export async function unspotlightPhoto(id: types.PhotoType["id"]) {
   return _api(`/photo/${id}/unspotlight`, { method: "POST" });
 }
+
+export async function uploadMusic(form: FormData) {
+  return fetch("/music/upload", {
+    method: "POST",
+    body: form,
+  })
+    .then(ServerError.extract)
+    .catch(ServerError.handle);
+}
