@@ -72,7 +72,7 @@ export class PhotoRepository {
 
     return photos.map((photo) => ({
       ...photo,
-      uploadedAt: bg.ComplexDate.falsy(photo.uploadedAt),
+      uploadedAt: bg.ComplexDate.truthy(photo.uploadedAt),
       publishedAt: bg.ComplexDate.falsy(photo.publishedAt),
     }));
   }

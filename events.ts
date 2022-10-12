@@ -103,10 +103,21 @@ export type PhotoUnspotlightedEventType = z.infer<
   typeof PhotoUnspotlightedEvent
 >;
 
+export const MUSIC_UPLOADED_EVENT = "MUSIC_UPLOADED_EVENT";
+export const MusicUploadedEvent = bg.EventDraft.merge(
+  z.object({
+    name: z.literal(MUSIC_UPLOADED_EVENT),
+    version: z.literal(1),
+    payload: VO.Music,
+  })
+);
+export type MusicUploadedEventType = z.infer<typeof MusicUploadedEvent>;
+
 Emittery.isDebugEnabled = true;
 
 export const emittery = new Emittery<{
   SERVER_STARTED_EVENT: undefined;
+  MUSIC_UPLOADED_EVENT: MusicUploadedEventType;
   PHOTO_UPLOADED_EVENT: PhotoUploadedEventType;
   PHOTO_PREPARED_EVENT: PhotoPreparedEventType;
   PHOTO_PUBLISHED_EVENT: PhotoPublishedEventType;
@@ -116,6 +127,10 @@ export const emittery = new Emittery<{
   PHOTO_SPOTLIGHTED_EVENT: PhotoSpotlightedEventType;
   PHOTO_UNSPOTLIGHTED_EVENT: PhotoUnspotlightedEventType;
 }>();
+
+emittery.on(MUSIC_UPLOADED_EVENT, async (event) => {
+  await Repos.MusicRepository.create(event.payload);
+});
 
 emittery.on(PHOTO_UPLOADED_EVENT, async (event) => {
   await Repos.PhotoRepository.create(event.payload);

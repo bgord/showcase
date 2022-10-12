@@ -53,11 +53,23 @@ app.get(
 );
 
 app.post(
+  "/music/upload",
+  AuthShield.verify,
+  ...bg.FileUploader.handle({
+    autoClean: false,
+    maxFilesSize: VO.MUSIC_MAX_SIZE_IN_BYTES,
+    uploadDir: "static",
+    mimeTypes: VO.MusicMimeTypes.value,
+  }),
+  bg.Route(Routes.MusicUpload)
+);
+
+app.post(
   "/photo/upload",
   AuthShield.verify,
   ...bg.FileUploader.handle({
     autoClean: false,
-    maxFilesSize: VO.MAX_PHOTO_SIZE_IN_BYTES,
+    maxFilesSize: VO.PHOTO_MAX_SIZE_IN_BYTES,
     uploadDir: "static",
     mimeTypes: VO.PhotoMimeTypes.value,
   }),

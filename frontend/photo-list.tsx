@@ -148,8 +148,8 @@ export function PhotoList() {
                 types.PhotoStatusEnum.unpublished,
               ].includes(photo.status as types.PhotoStatusEnum) && (
                 <span data-color="gray-500">
-                  {t("photo.uploaded")} {photo.uploadedAt?.relative} {" • "}
-                  {bg.DateFormatter.datetime(photo.uploadedAt?.raw)}
+                  {t("photo.uploaded")} {photo.uploadedAt.relative} {" • "}
+                  {bg.DateFormatter.datetime(photo.uploadedAt.raw)}
                 </span>
               )}
 

@@ -1,5 +1,6 @@
 export * from "./dashboard";
 export * from "./login";
+export * from "./music-upload";
 export * from "./music";
 export * from "./photo-delete";
 export * from "./photo-download";

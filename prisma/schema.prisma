@@ -16,6 +16,21 @@ model Event {
   payload   String
 }
 
+model Music {
+  date                String
+  id                  String @id @default(uuid())
+  name                String?
+  path                String?
+  publishedAt         Int?
+  sizeInBytes         Int?
+  status              String
+  title               String
+  uploadedAt          Int
+  originalName        String
+  originalPath        String
+  originalSizeInBytes Int
+}
+
 model Photo {
   date                String
   height              Int?

@@ -15,10 +15,11 @@ static/main.min.css
 static/normalize.css
 static/normalize.min.css
 static/sitemap.xml
-static/*.jpg
 static/*.JPG
-static/*.png
 static/*.PNG
 static/*.br
 static/*.gz
+static/*.jpg
+static/*.png
+static/*.wav
 tmp/
