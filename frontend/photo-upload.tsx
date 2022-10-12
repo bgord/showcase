@@ -5,7 +5,7 @@ import { PhotoMimeTypes } from "../value-objects/photo-mime-types";
 
 import * as types from "./types";
 import * as api from "./api";
-import { MAX_PHOTO_SIZE_IN_BYTES } from "../value-objects/max-photo-size-in-bytes";
+import { PHOTO_MAX_SIZE_IN_BYTES } from "../value-objects/photo-max-size-in-bytes";
 import { PHOTO_SHOWCASE_WIDTH } from "../value-objects/photo-showcase-width";
 
 export function PhotoUpload() {
@@ -19,7 +19,7 @@ export function PhotoUpload() {
   );
   const location = bg.useField<types.PhotoType["location"]>("");
 
-  const photo = bg.useFile({ maxSize: MAX_PHOTO_SIZE_IN_BYTES });
+  const photo = bg.useFile({ maxSize: PHOTO_MAX_SIZE_IN_BYTES });
   const resolution = bg.useImageFileResolution(photo);
 
   const isWidthValid = (resolution?.width ?? 0) >= PHOTO_SHOWCASE_WIDTH;
