@@ -73,3 +73,9 @@ export async function uploadMusic(form: FormData) {
     .then(ServerError.extract)
     .catch(ServerError.handle);
 }
+
+export async function getMusicList(): Promise<types.MusicType[]> {
+  return _api("/music/list").then((response) =>
+    response.ok ? response.json() : []
+  );
+}

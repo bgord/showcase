@@ -64,6 +64,8 @@ app.post(
   bg.Route(Routes.MusicUpload)
 );
 
+app.get("/music/list", AuthShield.verify, bg.Route(Routes.MusicList));
+
 app.post(
   "/photo/upload",
   AuthShield.verify,

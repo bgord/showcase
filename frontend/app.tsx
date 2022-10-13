@@ -10,9 +10,10 @@ import { Navigation } from "./navigation";
 import { BuildMetaDataType } from "./build-meta";
 
 import { Photos, InitialPhotosDataType } from "./photos";
-import { Music } from "./music";
+import { Music, InitialMusicDataType } from "./music";
 
 export type InitialDataType = InitialPhotosDataType &
+  InitialMusicDataType &
   BuildMetaDataType & {
     url: string;
     language: Schema.LanguageType;
@@ -25,6 +26,7 @@ const queryClient = new QueryClient({
 
 export function App(props: InitialDataType) {
   queryClient.setQueryData("photos", props.photos);
+  queryClient.setQueryData("musics", props.musics);
 
   return (
     <QueryClientProvider client={queryClient}>

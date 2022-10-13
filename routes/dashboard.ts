@@ -23,6 +23,7 @@ export async function Photos(
     translations,
     url: request.url,
     photos: await Repos.PhotoRepository.list(),
+    musics: [],
   };
 
   const frontend = render(App(state));
