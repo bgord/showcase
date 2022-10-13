@@ -7,27 +7,27 @@ import { useQuery, useMutation, useQueryClient } from "react-query";
 import * as types from "./types";
 import * as api from "./api";
 
-export function MusicList() {
+export function AudioList() {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
-  const musics = useQuery("musics", api.getMusicList);
+  const audios = useQuery("audios", api.getAudioList);
 
-  if (musics.isLoading) {
-    return <div data-transform="upper-first">{t("music.list.loading")}</div>;
+  if (audios.isLoading) {
+    return <div data-transform="upper-first">{t("audio.list.loading")}</div>;
   }
 
-  if (musics.isError) {
-    return <div data-transform="upper-first">{t("music.list.error")}</div>;
+  if (audios.isError) {
+    return <div data-transform="upper-first">{t("audio.list.error")}</div>;
   }
 
-  if (musics.isSuccess && musics.data.length === 0) {
-    return <div data-transform="upper-first">{t("music.list.empty")}</div>;
+  if (audios.isSuccess && audios.data.length === 0) {
+    return <div data-transform="upper-first">{t("audio.list.empty")}</div>;
   }
 
   return (
     <ul data-display="flex" data-direction="column" data-gap="48">
-      {musics.data?.map((music) => (
-        <li key={music.id} data-display="flex" data-wrap="nowrap" data-gap="24">
+      {audios.data?.map((audio) => (
+        <li key={audio.id} data-display="flex" data-wrap="nowrap" data-gap="24">
           <div
             data-display="flex"
             data-direction="column"
@@ -48,19 +48,19 @@ export function MusicList() {
                 data-lh="20"
                 data-color="gray-600"
                 data-transform="truncate"
-                title={music.title}
+                title={audio.title}
               >
-                {music.title}
+                {audio.title}
               </strong>
 
               <div data-transform="nowrap" data-ml="auto" data-color="gray-500">
-                {music.date}
+                {audio.date}
               </div>
             </div>
 
             <div data-display="flex" data-cross="center" data-gap="12">
-              {music.status === types.MusicStatusEnum.uploaded && (
-                <MusicPrepare id={music.id} />
+              {audio.status === types.AudioStatusEnum.uploaded && (
+                <AudioPrepare id={audio.id} />
               )}
 
               <span
@@ -69,21 +69,21 @@ export function MusicList() {
                 data-color="gray-800"
                 data-px="12"
               >
-                {music.status}
+                {audio.status}
               </span>
 
-              {[types.MusicStatusEnum.uploaded].includes(
-                music.status as types.MusicStatusEnum
+              {[types.AudioStatusEnum.uploaded].includes(
+                audio.status as types.AudioStatusEnum
               ) && (
                 <span data-color="gray-500">
-                  {t("music.uploaded")} {music.uploadedAt.relative} {" • "}
-                  {bg.DateFormatter.datetime(music.uploadedAt.raw)}
+                  {t("audio.uploaded")} {audio.uploadedAt.relative} {" • "}
+                  {bg.DateFormatter.datetime(audio.uploadedAt.raw)}
                 </span>
               )}
 
               <div data-ml="auto">
-                {music.status === types.MusicStatusEnum.uploaded && (
-                  <span>{prettyBytes(music.originalSizeInBytes)}</span>
+                {audio.status === types.AudioStatusEnum.uploaded && (
+                  <span>{prettyBytes(audio.originalSizeInBytes)}</span>
                 )}
               </div>
             </div>
@@ -95,9 +95,9 @@ export function MusicList() {
                 type="button"
                 onClick={() =>
                   bg.copyToClipboard({
-                    text: `${window.location.origin}/${music.originalName}`,
+                    text: `${window.location.origin}/${audio.originalName}`,
                     onSuccess: () =>
-                      notify({ message: t("music.link.copied") }),
+                      notify({ message: t("audio.link.copied") }),
                   })
                 }
                 style={{ border: "none", height: "auto" }}
@@ -105,7 +105,7 @@ export function MusicList() {
                 <Icons.Copy width="20" height="20" data-color="gray-700" />
               </button>
 
-              <bg.OutboundLink data-display="flex" href={`/${music.id}`}>
+              <bg.OutboundLink data-display="flex" href={`/${audio.id}`}>
                 <Icons.Download width="20" height="20" data-color="gray-700" />
               </bg.OutboundLink>
             </div>
@@ -116,17 +116,17 @@ export function MusicList() {
   );
 }
 
-function MusicPrepare(props: { id: types.MusicType["id"] }) {
+function AudioPrepare(props: { id: types.AudioType["id"] }) {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
   const queryClient = useQueryClient();
 
-  const prepareMusic = useMutation(api.preparePhoto, {
+  const prepareAudio = useMutation(api.preparePhoto, {
     onSuccess: () => {
-      notify({ message: t("music.prepare.success") });
-      queryClient.invalidateQueries("musics");
+      notify({ message: t("audio.prepare.success") });
+      queryClient.invalidateQueries("audios");
     },
-    onError: () => notify({ message: t("music.prepare.error") }),
+    onError: () => notify({ message: t("audio.prepare.error") }),
   });
 
   return (
@@ -134,13 +134,13 @@ function MusicPrepare(props: { id: types.MusicType["id"] }) {
       class="c-button"
       data-variant="bare"
       type="button"
-      onClick={() => prepareMusic.mutate(props.id)}
-      disabled={prepareMusic.isLoading}
+      onClick={() => prepareAudio.mutate(props.id)}
+      disabled={prepareAudio.isLoading}
     >
-      {prepareMusic.isIdle && t("music.prepare")}
-      {prepareMusic.isLoading && t("music.preparing")}
-      {prepareMusic.isSuccess && t("music.prepared")}
-      {prepareMusic.isError && t("music.prepare")}
+      {prepareAudio.isIdle && t("audio.prepare")}
+      {prepareAudio.isLoading && t("audio.preparing")}
+      {prepareAudio.isSuccess && t("audio.prepared")}
+      {prepareAudio.isError && t("audio.prepare")}
     </button>
   );
 }

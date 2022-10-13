@@ -5,29 +5,29 @@ import * as Events from "../events";
 import * as VO from "../value-objects";
 import * as Repos from "../repositories";
 
-export class Music {
+export class Audio {
   stream: bg.EventType["stream"];
 
-  id: VO.MusicIdType;
+  id: VO.AudioIdType;
 
-  entity: VO.MusicType | null = null;
+  entity: VO.AudioType | null = null;
 
-  constructor(id: VO.MusicIdType) {
+  constructor(id: VO.AudioIdType) {
     this.id = id;
-    this.stream = Music.getStream(id);
+    this.stream = Audio.getStream(id);
   }
 
   async build() {
     const events = await Repos.EventRepository.find(
-      [Events.MusicUploadedEvent],
-      Music.getStream(this.id)
+      [Events.AudioUploadedEvent],
+      Audio.getStream(this.id)
     );
 
     for (const event of events) {
       switch (event.name) {
-        case Events.MUSIC_UPLOADED_EVENT:
+        case Events.AUDIO_UPLOADED_EVENT:
           this.entity = event.payload;
-          this.entity.status = VO.MusicStatusEnum.uploaded;
+          this.entity.status = VO.AudioStatusEnum.uploaded;
           break;
 
         default:
@@ -40,18 +40,18 @@ export class Music {
 
   static async upload(payload: {
     file: bg.Schema.UploadedFileType;
-    title: VO.MusicTitleType;
-    date: VO.MusicDateType;
+    title: VO.AudioTitleType;
+    date: VO.AudioDateType;
   }) {
-    const id = VO.MusicId.parse(bg.UUID.generate());
+    const id = VO.AudioId.parse(bg.UUID.generate());
 
     const path = payload.file.path;
     const name = parse(payload.file.path).base;
 
     await Repos.EventRepository.save(
-      Events.MusicUploadedEvent.parse({
-        stream: Music.getStream(id),
-        name: Events.MUSIC_UPLOADED_EVENT,
+      Events.AudioUploadedEvent.parse({
+        stream: Audio.getStream(id),
+        name: Events.AUDIO_UPLOADED_EVENT,
         version: 1,
         payload: {
           date: payload.date,
@@ -66,7 +66,7 @@ export class Music {
     );
   }
 
-  private static getStream(id: VO.MusicIdType) {
-    return `music_${id}`;
+  private static getStream(id: VO.AudioIdType) {
+    return `audio_${id}`;
   }
 }

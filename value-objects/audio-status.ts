@@ -1,7 +1,7 @@
 /* eslint-ignore */
 import { z } from "zod";
 
-export enum MusicStatusEnum {
+export enum AudioStatusEnum {
   "uploaded" = "uploaded",
   "prepared" = "prepared",
   "published" = "published",
@@ -9,8 +9,8 @@ export enum MusicStatusEnum {
   "deleted" = "deleted",
 }
 
-export const MusicStatus = z
-  .nativeEnum(MusicStatusEnum)
-  .default(MusicStatusEnum.uploaded);
+export const AudioStatus = z
+  .nativeEnum(AudioStatusEnum)
+  .default(AudioStatusEnum.uploaded);
 
-export type MusicStatusType = z.infer<typeof MusicStatus>;
+export type AudioStatusType = z.infer<typeof AudioStatus>;

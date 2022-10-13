@@ -103,21 +103,21 @@ export type PhotoUnspotlightedEventType = z.infer<
   typeof PhotoUnspotlightedEvent
 >;
 
-export const MUSIC_UPLOADED_EVENT = "MUSIC_UPLOADED_EVENT";
-export const MusicUploadedEvent = bg.EventDraft.merge(
+export const AUDIO_UPLOADED_EVENT = "AUDIO_UPLOADED_EVENT";
+export const AudioUploadedEvent = bg.EventDraft.merge(
   z.object({
-    name: z.literal(MUSIC_UPLOADED_EVENT),
+    name: z.literal(AUDIO_UPLOADED_EVENT),
     version: z.literal(1),
-    payload: VO.Music,
+    payload: VO.Audio,
   })
 );
-export type MusicUploadedEventType = z.infer<typeof MusicUploadedEvent>;
+export type AudioUploadedEventType = z.infer<typeof AudioUploadedEvent>;
 
 Emittery.isDebugEnabled = true;
 
 export const emittery = new Emittery<{
   SERVER_STARTED_EVENT: undefined;
-  MUSIC_UPLOADED_EVENT: MusicUploadedEventType;
+  AUDIO_UPLOADED_EVENT: AudioUploadedEventType;
   PHOTO_UPLOADED_EVENT: PhotoUploadedEventType;
   PHOTO_PREPARED_EVENT: PhotoPreparedEventType;
   PHOTO_PUBLISHED_EVENT: PhotoPublishedEventType;
@@ -128,8 +128,8 @@ export const emittery = new Emittery<{
   PHOTO_UNSPOTLIGHTED_EVENT: PhotoUnspotlightedEventType;
 }>();
 
-emittery.on(MUSIC_UPLOADED_EVENT, async (event) => {
-  await Repos.MusicRepository.create(event.payload);
+emittery.on(AUDIO_UPLOADED_EVENT, async (event) => {
+  await Repos.AudioRepository.create(event.payload);
 });
 
 emittery.on(PHOTO_UPLOADED_EVENT, async (event) => {

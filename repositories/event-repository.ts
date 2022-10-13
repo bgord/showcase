@@ -5,7 +5,7 @@ import { db } from "../db";
 import * as Events from "../events";
 
 type AcceptedEvent =
-  | typeof Events.MusicUploadedEvent
+  | typeof Events.AudioUploadedEvent
   | typeof Events.PhotoUploadedEvent
   | typeof Events.PhotoPreparedEvent
   | typeof Events.PhotoPublishedEvent

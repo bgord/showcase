@@ -16,7 +16,7 @@ model Event {
   payload   String
 }
 
-model Music {
+model Audio {
   date                String
   id                  String @id @default(uuid())
   name                String?

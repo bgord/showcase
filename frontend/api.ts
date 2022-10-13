@@ -65,8 +65,8 @@ export async function unspotlightPhoto(id: types.PhotoType["id"]) {
   return _api(`/photo/${id}/unspotlight`, { method: "POST" });
 }
 
-export async function uploadMusic(form: FormData) {
-  return fetch("/music/upload", {
+export async function uploadAudio(form: FormData) {
+  return fetch("/audio/upload", {
     method: "POST",
     body: form,
   })
@@ -74,8 +74,8 @@ export async function uploadMusic(form: FormData) {
     .catch(ServerError.handle);
 }
 
-export async function getMusicList(): Promise<types.MusicType[]> {
-  return _api("/music/list").then((response) =>
+export async function getAudioList(): Promise<types.AudioType[]> {
+  return _api("/audio/list").then((response) =>
     response.ok ? response.json() : []
   );
 }

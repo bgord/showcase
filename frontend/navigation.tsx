@@ -25,8 +25,8 @@ function NavigationDesktop() {
           {t("app.photos")}
         </NavigationLink>
 
-        <NavigationLink data-transform="lowercase" href="/music">
-          {t("app.music")}
+        <NavigationLink data-transform="lowercase" href="/audios">
+          {t("app.audios")}
         </NavigationLink>
 
         <strong data-color="white">admin</strong>
@@ -108,8 +108,8 @@ function NavigationMobile() {
               {t("app.photos")}
             </NavigationLink>
 
-            <NavigationLink data-transform="lowercase" href="/music">
-              {t("app.music")}
+            <NavigationLink data-transform="lowercase" href="/audios">
+              {t("app.audios")}
             </NavigationLink>
 
             <strong data-color="white">admin</strong>

@@ -1,6 +1,6 @@
 import type { AsyncReturnType } from "@bgord/node";
 import type { PhotoRepository } from "../repositories/photo-repository";
-import type { MusicRepository } from "../repositories/music-repository";
+import type { AudioRepository } from "../repositories/audio-repository";
 
 export enum PhotoStatusEnum {
   "uploaded" = "uploaded",
@@ -11,9 +11,9 @@ export enum PhotoStatusEnum {
 
 export type PhotoType = AsyncReturnType<typeof PhotoRepository["list"]>[0];
 
-export type MusicType = AsyncReturnType<typeof MusicRepository["list"]>[0];
+export type AudioType = AsyncReturnType<typeof AudioRepository["list"]>[0];
 
-export enum MusicStatusEnum {
+export enum AudioStatusEnum {
   "uploaded" = "uploaded",
   "prepared" = "prepared",
   "published" = "published",

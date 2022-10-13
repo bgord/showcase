@@ -2,12 +2,12 @@ import express from "express";
 
 import * as Repos from "../repositories";
 
-export async function MusicList(
+export async function AudioList(
   _request: express.Request,
   response: express.Response,
   _next: express.NextFunction
 ) {
-  const musics = await Repos.MusicRepository.list();
+  const audios = await Repos.AudioRepository.list();
 
-  return response.send(musics);
+  return response.send(audios);
 }

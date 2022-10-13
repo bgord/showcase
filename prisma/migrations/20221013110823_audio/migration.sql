@@ -1,5 +1,5 @@
 -- CreateTable
-CREATE TABLE "Music" (
+CREATE TABLE "Audio" (
     "date" TEXT NOT NULL,
     "id" TEXT NOT NULL PRIMARY KEY,
     "name" TEXT,

@@ -1,35 +1,35 @@
 import { h, Fragment } from "preact";
 import { useMutation, useQueryClient } from "react-query";
 import * as bg from "@bgord/frontend";
-import { MusicMimeTypes } from "../value-objects/music-mime-types";
+import { AudioMimeTypes } from "../value-objects/audio-mime-types";
 
 import * as types from "./types";
 import * as api from "./api";
-import { MUSIC_MAX_SIZE_IN_BYTES } from "../value-objects/music-max-size-in-bytes";
+import { AUDIO_MAX_SIZE_IN_BYTES } from "../value-objects/audio-max-size-in-bytes";
 
-export function MusicUpload() {
+export function AudioUpload() {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
   const queryClient = useQueryClient();
 
-  const title = bg.useField<types.MusicType["title"]>("");
-  const date = bg.useField<types.MusicType["date"]>(
+  const title = bg.useField<types.AudioType["title"]>("");
+  const date = bg.useField<types.AudioType["date"]>(
     bg.DateFormatter.form(new Date())
   );
 
-  const music = bg.useFile({ maxSize: MUSIC_MAX_SIZE_IN_BYTES });
+  const audio = bg.useFile({ maxSize: AUDIO_MAX_SIZE_IN_BYTES });
 
-  const uploadMusic = useMutation(api.uploadMusic, {
+  const uploadAudio = useMutation(api.uploadAudio, {
     onSuccess: () => {
-      queryClient.invalidateQueries("music");
-      notify({ message: t("music.upload.success") });
-      music.actions.clearFile();
+      queryClient.invalidateQueries("audios");
+      notify({ message: t("audio.upload.success") });
+      audio.actions.clearFile();
       title.clear();
       date.clear();
     },
     onError: () => {
-      notify({ message: t("music.upload.error") });
-      music.actions.clearFile();
+      notify({ message: t("audio.upload.error") });
+      audio.actions.clearFile();
       title.clear();
       date.clear();
     },
@@ -43,23 +43,23 @@ export function MusicUpload() {
       onSubmit={(event) => {
         event.preventDefault();
 
-        if (uploadMusic.isLoading) return;
-        if (music.state !== bg.UseFileState.selected) return;
+        if (uploadAudio.isLoading) return;
+        if (audio.state !== bg.UseFileState.selected) return;
 
         const form = new FormData();
         form.append("date", date.value);
-        form.append("file", music.data);
+        form.append("file", audio.data);
         form.append("title", title.value);
 
-        uploadMusic.mutate(form);
+        uploadAudio.mutate(form);
       }}
     >
       <input
-        id="music"
-        name="music"
-        accept={MusicMimeTypes.form()}
+        id="audio"
+        name="audio"
+        accept={AudioMimeTypes.form()}
         type="file"
-        onInput={music.actions.selectFile}
+        onInput={audio.actions.selectFile}
         data-overflow="hidden"
         data-position="absolute"
         data-z="-1"
@@ -67,7 +67,7 @@ export function MusicUpload() {
         style={{ width: "0.1px", height: "0.1px", opacity: "0" }}
       />
 
-      <label htmlFor="music" data-cursor="pointer">
+      <label htmlFor="audio" data-cursor="pointer">
         <button
           type="button"
           class="c-button"
@@ -75,19 +75,19 @@ export function MusicUpload() {
           data-pointer-events="none"
           style={{ minWidth: "151px" }}
         >
-          {t("app.music_explorer")}
+          {t("app.audio_explorer")}
         </button>
       </label>
 
       <div data-display="flex" data-direction="column">
-        <label class="c-label" htmlFor="music-title">
-          {t("music.title")}
+        <label class="c-label" htmlFor="audio-title">
+          {t("audio.title")}
         </label>
         <input
-          id="music-title"
-          name="music-title"
+          id="audio-title"
+          name="audio-title"
           class="c-input"
-          placeholder={t("music.title.placeholder")}
+          placeholder={t("audio.title.placeholder")}
           pattern=".{1,128}"
           required
           value={title.value}
@@ -97,12 +97,12 @@ export function MusicUpload() {
       </div>
 
       <div data-display="flex" data-direction="column">
-        <label class="c-label" htmlFor="music-date">
-          {t("music.date")}
+        <label class="c-label" htmlFor="audio-date">
+          {t("audio.date")}
         </label>
         <input
-          id="music-date"
-          name="music-date"
+          id="audio-date"
+          name="audio-date"
           class="c-input"
           type="date"
           required
@@ -113,17 +113,17 @@ export function MusicUpload() {
         />
       </div>
 
-      {music.state === bg.UseFileState.selected && (
+      {audio.state === bg.UseFileState.selected && (
         <>
           <div data-display="flex" data-direction="column" data-fs="12">
-            {music.data.name}
+            {audio.data.name}
           </div>
 
           <button
             type="submit"
             class="c-button"
             data-variant="primary"
-            disabled={uploadMusic.isLoading}
+            disabled={uploadAudio.isLoading}
           >
             {t("app.upload")}
           </button>
@@ -132,11 +132,11 @@ export function MusicUpload() {
             type="button"
             class="c-button"
             onClick={() => {
-              music.actions.clearFile();
+              audio.actions.clearFile();
               date.clear();
               title.clear();
             }}
-            disabled={uploadMusic.isLoading}
+            disabled={uploadAudio.isLoading}
             data-variant="bare"
           >
             {t("app.clear")}

@@ -46,25 +46,25 @@ app.get(
   bg.Route(Routes.Photos)
 );
 app.get(
-  "/music",
+  "/audios",
   AuthShield.verify,
   bg.Cache.handle(bg.CacheStrategy.never),
-  bg.Route(Routes.Music)
+  bg.Route(Routes.Audio)
 );
 
 app.post(
-  "/music/upload",
+  "/audio/upload",
   AuthShield.verify,
   ...bg.FileUploader.handle({
     autoClean: false,
-    maxFilesSize: VO.MUSIC_MAX_SIZE_IN_BYTES,
+    maxFilesSize: VO.AUDIO_MAX_SIZE_IN_BYTES,
     uploadDir: "static",
-    mimeTypes: VO.MusicMimeTypes.value,
+    mimeTypes: VO.AudioMimeTypes.value,
   }),
-  bg.Route(Routes.MusicUpload)
+  bg.Route(Routes.AudioUpload)
 );
 
-app.get("/music/list", AuthShield.verify, bg.Route(Routes.MusicList));
+app.get("/audio/list", AuthShield.verify, bg.Route(Routes.AudioList));
 
 app.post(
   "/photo/upload",

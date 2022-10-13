@@ -7,7 +7,7 @@ import * as Services from "../services";
 
 import { App, InitialDataType } from "../frontend/app";
 
-export async function Music(
+export async function Audio(
   request: express.Request,
   response: express.Response,
   _next: express.NextFunction
@@ -23,7 +23,7 @@ export async function Music(
     translations,
     url: request.url,
     photos: await Repos.PhotoRepository.list(),
-    musics: await Repos.MusicRepository.list(),
+    audios: await Repos.AudioRepository.list(),
   };
 
   const frontend = render(App(state));
