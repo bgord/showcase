@@ -59,7 +59,9 @@ export function AudioList() {
               </div>
             </div>
 
-            <AudioPlayer originalName={audio.originalName} data-my="12" />
+            {bg.getSafeWindow() && (
+              <AudioPlayer originalName={audio.originalName} data-my="12" />
+            )}
 
             <div data-display="flex" data-cross="center" data-gap="12">
               {audio.status === types.AudioStatusEnum.uploaded && (
