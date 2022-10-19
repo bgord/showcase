@@ -15,7 +15,6 @@ export type AudioType = AsyncReturnType<typeof AudioRepository["list"]>[0];
 
 export enum AudioStatusEnum {
   "uploaded" = "uploaded",
-  "prepared" = "prepared",
   "published" = "published",
   "unpublished" = "unpublished",
   "deleted" = "deleted",

@@ -24,6 +24,7 @@ export class Audio {
         Events.AudioUploadedEvent,
         Events.AudioPublishedEvent,
         Events.AudioUnpublishedEvent,
+        Events.AudioDeletedEvent,
       ],
       Audio.getStream(this.id)
     );
@@ -45,6 +46,11 @@ export class Audio {
           if (!this.entity) continue;
           this.entity.status = VO.AudioStatusEnum.unpublished;
           this.entity.publishedAt = undefined;
+          break;
+
+        case Events.AUDIO_DELETED_EVENT:
+          if (!this.entity) continue;
+          this.entity.status = VO.AudioStatusEnum.deleted;
           break;
 
         default:
@@ -113,6 +119,24 @@ export class Audio {
       Events.AudioUnpublishedEvent.parse({
         stream: this.stream,
         name: Events.AUDIO_UNPUBLISHED_EVENT,
+        version: 1,
+        payload: { id: this.entity.id },
+      })
+    );
+  }
+
+  async delete() {
+    if (!this.entity) return;
+
+    await Policies.AudioStatusTransition.perform({
+      from: this.entity.status,
+      to: VO.AudioStatusEnum.deleted,
+    });
+
+    await Repos.EventRepository.save(
+      Events.AudioDeletedEvent.parse({
+        stream: this.stream,
+        name: Events.AUDIO_DELETED_EVENT,
         version: 1,
         payload: { id: this.entity.id },
       })

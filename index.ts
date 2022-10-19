@@ -66,6 +66,7 @@ app.post(
   AuthShield.verify,
   bg.Route(Routes.AudioUnpublish)
 );
+app.delete("/audio/:id", AuthShield.verify, bg.Route(Routes.AudioDelete));
 app.get("/audio/list", AuthShield.verify, bg.Route(Routes.AudioList));
 
 app.get(

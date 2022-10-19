@@ -8,6 +8,7 @@ type AcceptedEvent =
   | typeof Events.AudioUploadedEvent
   | typeof Events.AudioPublishedEvent
   | typeof Events.AudioUnpublishedEvent
+  | typeof Events.AudioDeletedEvent
   | typeof Events.PhotoUploadedEvent
   | typeof Events.PhotoPreparedEvent
   | typeof Events.PhotoPublishedEvent
