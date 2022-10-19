@@ -19,16 +19,13 @@ model Event {
 model Audio {
   date                String
   id                  String @id @default(uuid())
-  name                String?
-  path                String?
+  name                String
+  path                String
   publishedAt         Int?
-  sizeInBytes         Int?
+  sizeInBytes         Int
   status              String
   title               String
   uploadedAt          Int
-  originalName        String
-  originalPath        String
-  originalSizeInBytes Int
 }
 
 model Photo {

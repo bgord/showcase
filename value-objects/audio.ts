@@ -14,17 +14,13 @@ export const Audio = z
   .object({
     date: AudioDate,
     id: AudioId,
-    name: AudioName.optional(),
-    path: AudioPath.optional(),
+    name: AudioName,
+    path: AudioPath,
     publishedAt: AudioPublishedAt.optional(),
-    sizeInBytes: AudioSizeInBytes.optional(),
+    sizeInBytes: AudioSizeInBytes,
     status: AudioStatus,
     title: AudioTitle,
     uploadedAt: AudioUploadedAt,
-
-    originalName: AudioName,
-    originalPath: AudioPath,
-    originalSizeInBytes: AudioSizeInBytes,
   })
   .brand<"audio">();
 

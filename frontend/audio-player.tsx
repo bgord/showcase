@@ -5,11 +5,9 @@ import * as types from "./types";
 import * as Icons from "iconoir-react";
 
 export function AudioPlayer(
-  props: {
-    originalName: types.AudioType["originalName"];
-  } & h.JSX.IntrinsicElements["audio"]
+  props: { url: types.AudioType["name"] } & h.JSX.IntrinsicElements["audio"]
 ) {
-  const audio = bg.useAudio(props.originalName);
+  const audio = bg.useAudio(props.url);
 
   return (
     <>

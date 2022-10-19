@@ -60,7 +60,7 @@ export function AudioList() {
             </div>
 
             {bg.getSafeWindow() && (
-              <AudioPlayer originalName={audio.originalName} data-my="12" />
+              <AudioPlayer url={audio.name} data-my="12" />
             )}
 
             <div data-display="flex" data-cross="center" data-gap="12">
@@ -103,7 +103,7 @@ export function AudioList() {
 
               <div data-ml="auto">
                 {audio.status === types.AudioStatusEnum.uploaded && (
-                  <span>{prettyBytes(audio.originalSizeInBytes)}</span>
+                  <span>{prettyBytes(audio.sizeInBytes)}</span>
                 )}
               </div>
             </div>
@@ -119,7 +119,7 @@ export function AudioList() {
                 type="button"
                 onClick={() =>
                   bg.copyToClipboard({
-                    text: `${window.location.origin}/${audio.originalName}`,
+                    text: `${window.location.origin}/${audio.name}`,
                     onSuccess: () => {
                       notify({ message: t("audio.link.copied") });
                     },
@@ -164,7 +164,7 @@ function AudioPublish(props: { id: types.AudioType["id"] }) {
     >
       {publishAudio.isIdle && t("audio.publish")}
       {publishAudio.isLoading && t("audio.publishing")}
-      {publishAudio.isSuccess && t("audio.published")}
+      {publishAudio.isSuccess && t("audio.publishing")}
       {publishAudio.isError && t("audio.publish")}
     </button>
   );
@@ -193,7 +193,7 @@ function AudioUnpublish(props: { id: types.AudioType["id"] }) {
     >
       {unpublishAudio.isIdle && t("audio.unpublish")}
       {unpublishAudio.isLoading && t("audio.unpublishing")}
-      {unpublishAudio.isSuccess && t("audio.unpublished")}
+      {unpublishAudio.isSuccess && t("audio.unpublishing")}
       {unpublishAudio.isError && t("audio.unpublish")}
     </button>
   );
