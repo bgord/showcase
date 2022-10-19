@@ -20,9 +20,9 @@ export function AudioPlayer(
           <div>{`${audio.meta.currentTime.formatted} / ${audio.meta.duration.formatted}`}</div>
 
           <div data-display="flex" data-cross="center" data-gap="12">
-            <input type="range" step={0.01} {...audio.props.volume} />
-
             <div>{audio.meta.volume.formatted}%</div>
+
+            <input type="range" step={0.01} {...audio.props.volume} />
 
             {!audio.meta.muted && (
               <button

@@ -84,17 +84,17 @@ export function AudioList() {
                 {audio.status}
               </span>
 
-              {types.AudioStatusEnum.uploaded === audio.status && (
+              {[
+                types.AudioStatusEnum.uploaded,
+                types.AudioStatusEnum.unpublished,
+              ].includes(audio.status as types.AudioStatusEnum) && (
                 <span data-color="gray-500">
                   {t("audio.uploaded")} {audio.uploadedAt.relative} {" • "}
                   {bg.DateFormatter.datetime(audio.uploadedAt.raw)}
                 </span>
               )}
 
-              {[
-                types.AudioStatusEnum.uploaded,
-                types.AudioStatusEnum.published,
-              ].includes(audio.status as types.AudioStatusEnum) && (
+              {types.AudioStatusEnum.published === audio.status && (
                 <span data-color="gray-500">
                   {t("audio.published")} {audio.publishedAt?.relative} {" • "}
                   {bg.DateFormatter.datetime(audio.publishedAt?.raw)}
