@@ -3,7 +3,6 @@ import { z } from "zod";
 
 export enum AudioStatusEnum {
   "uploaded" = "uploaded",
-  "prepared" = "prepared",
   "published" = "published",
   "unpublished" = "unpublished",
   "deleted" = "deleted",

@@ -26,6 +26,7 @@ export function AudioPlayer(
 
             {!audio.meta.muted && (
               <button
+                type="button"
                 class="c-button"
                 data-variant="bare"
                 onClick={audio.actions.mute}
@@ -36,6 +37,7 @@ export function AudioPlayer(
 
             {audio.meta.muted && (
               <button
+                type="button"
                 class="c-button"
                 data-variant="bare"
                 onClick={audio.actions.unmute}
@@ -49,6 +51,7 @@ export function AudioPlayer(
         <div data-display="flex" data-wrap="nowrap" data-gap="12">
           {["ready", "paused"].includes(audio.meta.state) && (
             <button
+              type="button"
               class="c-button"
               data-variant="bare"
               onClick={audio.actions.play}
@@ -59,6 +62,7 @@ export function AudioPlayer(
 
           {audio.meta.state === "playing" && (
             <button
+              type="button"
               class="c-button"
               data-variant="bare"
               onClick={audio.actions.pause}
