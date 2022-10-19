@@ -1,10 +1,22 @@
 import * as bg from "@bgord/node";
+
+import * as Events from "../events";
 import * as VO from "../value-objects";
 import { db } from "../db";
 
 export class AudioRepository {
   static async create(audio: VO.AudioType) {
     return db.audio.create({ data: audio });
+  }
+
+  static async publish(payload: Events.AudioPublishedEventType["payload"]) {
+    return db.audio.update({
+      where: { id: payload.id },
+      data: {
+        status: VO.AudioStatusEnum.published,
+        publishedAt: payload.publishedAt,
+      },
+    });
   }
 
   static async list() {

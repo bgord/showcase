@@ -65,7 +65,7 @@ export function AudioList() {
 
             <div data-display="flex" data-cross="center" data-gap="12">
               {audio.status === types.AudioStatusEnum.uploaded && (
-                <AudioPrepare id={audio.id} />
+                <AudioPublish id={audio.id} />
               )}
 
               <span
@@ -121,17 +121,17 @@ export function AudioList() {
   );
 }
 
-function AudioPrepare(props: { id: types.AudioType["id"] }) {
+function AudioPublish(props: { id: types.AudioType["id"] }) {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
   const queryClient = useQueryClient();
 
-  const prepareAudio = useMutation(api.preparePhoto, {
+  const publishAudio = useMutation(api.publishAudio, {
     onSuccess: () => {
-      notify({ message: t("audio.prepare.success") });
+      notify({ message: t("audio.publish.success") });
       queryClient.invalidateQueries("audios");
     },
-    onError: () => notify({ message: t("audio.prepare.error") }),
+    onError: () => notify({ message: t("audio.publish.error") }),
   });
 
   return (
@@ -139,13 +139,13 @@ function AudioPrepare(props: { id: types.AudioType["id"] }) {
       class="c-button"
       data-variant="bare"
       type="button"
-      onClick={() => prepareAudio.mutate(props.id)}
-      disabled={prepareAudio.isLoading}
+      onClick={() => publishAudio.mutate(props.id)}
+      disabled={publishAudio.isLoading}
     >
-      {prepareAudio.isIdle && t("audio.prepare")}
-      {prepareAudio.isLoading && t("audio.preparing")}
-      {prepareAudio.isSuccess && t("audio.prepared")}
-      {prepareAudio.isError && t("audio.prepare")}
+      {publishAudio.isIdle && t("audio.publish")}
+      {publishAudio.isLoading && t("audio.publishing")}
+      {publishAudio.isSuccess && t("audio.published")}
+      {publishAudio.isError && t("audio.publish")}
     </button>
   );
 }

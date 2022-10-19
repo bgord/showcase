@@ -40,18 +40,11 @@ app.get("/logout", AuthShield.detach, (_request, response) =>
 );
 
 app.get(
-  "/photos",
-  AuthShield.verify,
-  bg.Cache.handle(bg.CacheStrategy.never),
-  bg.Route(Routes.Photos)
-);
-app.get(
   "/audios",
   AuthShield.verify,
   bg.Cache.handle(bg.CacheStrategy.never),
   bg.Route(Routes.Audio)
 );
-
 app.post(
   "/audio/upload",
   AuthShield.verify,
@@ -63,9 +56,19 @@ app.post(
   }),
   bg.Route(Routes.AudioUpload)
 );
-
+app.post(
+  "/audio/:id/publish",
+  AuthShield.verify,
+  bg.Route(Routes.AudioPublish)
+);
 app.get("/audio/list", AuthShield.verify, bg.Route(Routes.AudioList));
 
+app.get(
+  "/photos",
+  AuthShield.verify,
+  bg.Cache.handle(bg.CacheStrategy.never),
+  bg.Route(Routes.Photos)
+);
 app.post(
   "/photo/upload",
   AuthShield.verify,
@@ -77,9 +80,7 @@ app.post(
   }),
   bg.Route(Routes.PhotoUpload)
 );
-
 app.get("/photo/list", AuthShield.verify, bg.Route(Routes.PhotoList));
-
 app.post(
   "/photo/:id/prepare",
   AuthShield.verify,

@@ -6,6 +6,7 @@ import * as Events from "../events";
 
 type AcceptedEvent =
   | typeof Events.AudioUploadedEvent
+  | typeof Events.AudioPublishedEvent
   | typeof Events.PhotoUploadedEvent
   | typeof Events.PhotoPreparedEvent
   | typeof Events.PhotoPublishedEvent

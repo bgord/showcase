@@ -1,6 +1,7 @@
 import * as bg from "@bgord/node";
 import { parse } from "path";
 
+import * as Policies from "../policies";
 import * as Events from "../events";
 import * as VO from "../value-objects";
 import * as Repos from "../repositories";
@@ -19,7 +20,7 @@ export class Audio {
 
   async build() {
     const events = await Repos.EventRepository.find(
-      [Events.AudioUploadedEvent],
+      [Events.AudioUploadedEvent, Events.AudioPublishedEvent],
       Audio.getStream(this.id)
     );
 
@@ -28,6 +29,12 @@ export class Audio {
         case Events.AUDIO_UPLOADED_EVENT:
           this.entity = event.payload;
           this.entity.status = VO.AudioStatusEnum.uploaded;
+          break;
+
+        case Events.AUDIO_PUBLISHED_EVENT:
+          if (!this.entity) continue;
+          this.entity.status = VO.AudioStatusEnum.published;
+          this.entity.publishedAt = event.payload.publishedAt;
           break;
 
         default:
@@ -62,6 +69,24 @@ export class Audio {
           originalPath: path,
           originalSizeInBytes: payload.file.size,
         },
+      })
+    );
+  }
+
+  async publish() {
+    if (!this.entity) return;
+
+    await Policies.AudioStatusTransition.perform({
+      from: this.entity.status,
+      to: VO.AudioStatusEnum.published,
+    });
+
+    await Repos.EventRepository.save(
+      Events.AudioPublishedEvent.parse({
+        stream: this.stream,
+        name: Events.AUDIO_PUBLISHED_EVENT,
+        version: 1,
+        payload: { id: this.entity.id, publishedAt: Date.now() },
       })
     );
   }
