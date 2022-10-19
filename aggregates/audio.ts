@@ -20,7 +20,11 @@ export class Audio {
 
   async build() {
     const events = await Repos.EventRepository.find(
-      [Events.AudioUploadedEvent, Events.AudioPublishedEvent],
+      [
+        Events.AudioUploadedEvent,
+        Events.AudioPublishedEvent,
+        Events.AudioUnpublishedEvent,
+      ],
       Audio.getStream(this.id)
     );
 
@@ -35,6 +39,12 @@ export class Audio {
           if (!this.entity) continue;
           this.entity.status = VO.AudioStatusEnum.published;
           this.entity.publishedAt = event.payload.publishedAt;
+          break;
+
+        case Events.AUDIO_UNPUBLISHED_EVENT:
+          if (!this.entity) continue;
+          this.entity.status = VO.AudioStatusEnum.unpublished;
+          this.entity.publishedAt = undefined;
           break;
 
         default:
@@ -87,6 +97,24 @@ export class Audio {
         name: Events.AUDIO_PUBLISHED_EVENT,
         version: 1,
         payload: { id: this.entity.id, publishedAt: Date.now() },
+      })
+    );
+  }
+
+  async unpublish() {
+    if (!this.entity) return;
+
+    await Policies.AudioStatusTransition.perform({
+      from: this.entity.status,
+      to: VO.AudioStatusEnum.unpublished,
+    });
+
+    await Repos.EventRepository.save(
+      Events.AudioUnpublishedEvent.parse({
+        stream: this.stream,
+        name: Events.AUDIO_UNPUBLISHED_EVENT,
+        version: 1,
+        payload: { id: this.entity.id },
       })
     );
   }

@@ -78,6 +78,10 @@ export async function publishAudio(id: types.AudioType["id"]) {
   return _api(`/audio/${id}/publish`, { method: "POST" });
 }
 
+export async function unpublishAudio(id: types.AudioType["id"]) {
+  return _api(`/audio/${id}/unpublish`, { method: "POST" });
+}
+
 export async function getAudioList(): Promise<types.AudioType[]> {
   return _api("/audio/list").then((response) =>
     response.ok ? response.json() : []

@@ -1,6 +1,7 @@
 export * from "./audio";
 export * from "./audio-list";
 export * from "./audio-publish";
+export * from "./audio-unpublish";
 export * from "./audio-upload";
 export * from "./dashboard";
 export * from "./login";

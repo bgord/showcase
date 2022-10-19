@@ -64,8 +64,15 @@ export function AudioList() {
             )}
 
             <div data-display="flex" data-cross="center" data-gap="12">
-              {audio.status === types.AudioStatusEnum.uploaded && (
+              {[
+                types.AudioStatusEnum.uploaded,
+                types.AudioStatusEnum.unpublished,
+              ].includes(audio.status as types.AudioStatusEnum) && (
                 <AudioPublish id={audio.id} />
+              )}
+
+              {audio.status === types.AudioStatusEnum.published && (
+                <AudioUnpublish id={audio.id} />
               )}
 
               <span
@@ -77,12 +84,20 @@ export function AudioList() {
                 {audio.status}
               </span>
 
-              {[types.AudioStatusEnum.uploaded].includes(
-                audio.status as types.AudioStatusEnum
-              ) && (
+              {types.AudioStatusEnum.uploaded === audio.status && (
                 <span data-color="gray-500">
                   {t("audio.uploaded")} {audio.uploadedAt.relative} {" • "}
                   {bg.DateFormatter.datetime(audio.uploadedAt.raw)}
+                </span>
+              )}
+
+              {[
+                types.AudioStatusEnum.uploaded,
+                types.AudioStatusEnum.published,
+              ].includes(audio.status as types.AudioStatusEnum) && (
+                <span data-color="gray-500">
+                  {t("photo.published")} {audio.publishedAt?.relative} {" • "}
+                  {bg.DateFormatter.datetime(audio.publishedAt?.raw)}
                 </span>
               )}
 
@@ -146,6 +161,35 @@ function AudioPublish(props: { id: types.AudioType["id"] }) {
       {publishAudio.isLoading && t("audio.publishing")}
       {publishAudio.isSuccess && t("audio.published")}
       {publishAudio.isError && t("audio.publish")}
+    </button>
+  );
+}
+
+function AudioUnpublish(props: { id: types.AudioType["id"] }) {
+  const t = bg.useTranslations();
+  const notify = bg.useToastTrigger();
+  const queryClient = useQueryClient();
+
+  const unpublishAudio = useMutation(api.unpublishAudio, {
+    onSuccess: () => {
+      notify({ message: t("audio.unpublish.success") });
+      queryClient.invalidateQueries("audios");
+    },
+    onError: () => notify({ message: t("audio.unpublish.error") }),
+  });
+
+  return (
+    <button
+      class="c-button"
+      data-variant="bare"
+      type="button"
+      onClick={() => unpublishAudio.mutate(props.id)}
+      disabled={unpublishAudio.isLoading}
+    >
+      {unpublishAudio.isIdle && t("audio.unpublish")}
+      {unpublishAudio.isLoading && t("audio.unpublishing")}
+      {unpublishAudio.isSuccess && t("audio.unpublished")}
+      {unpublishAudio.isError && t("audio.unpublish")}
     </button>
   );
 }

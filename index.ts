@@ -61,6 +61,11 @@ app.post(
   AuthShield.verify,
   bg.Route(Routes.AudioPublish)
 );
+app.post(
+  "/audio/:id/unpublish",
+  AuthShield.verify,
+  bg.Route(Routes.AudioUnpublish)
+);
 app.get("/audio/list", AuthShield.verify, bg.Route(Routes.AudioList));
 
 app.get(

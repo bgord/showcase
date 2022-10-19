@@ -19,6 +19,13 @@ export class AudioRepository {
     });
   }
 
+  static async unpublish(payload: Events.AudioUnpublishedEventType["payload"]) {
+    return db.audio.update({
+      where: { id: payload.id },
+      data: { status: VO.AudioStatusEnum.unpublished, publishedAt: undefined },
+    });
+  }
+
   static async list() {
     const audios = await db.audio.findMany({
       where: { status: { not: VO.AudioStatusEnum.deleted } },
