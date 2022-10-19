@@ -115,7 +115,12 @@ export function AudioUpload() {
 
       {audio.state === bg.UseFileState.selected && (
         <>
-          <div data-display="flex" data-direction="column" data-fs="12">
+          <div
+            data-display="flex"
+            data-direction="column"
+            data-fs="12"
+            data-mb="6"
+          >
             {audio.data.name}
           </div>
 
