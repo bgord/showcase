@@ -101,11 +101,7 @@ export function AudioList() {
                 </span>
               )}
 
-              <div data-ml="auto">
-                {audio.status === types.AudioStatusEnum.uploaded && (
-                  <span>{prettyBytes(audio.sizeInBytes)}</span>
-                )}
-              </div>
+              <div data-ml="auto">{prettyBytes(audio.sizeInBytes)}</div>
             </div>
 
             <div data-display="flex" data-gap="24" data-mt="6">

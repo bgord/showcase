@@ -20,13 +20,21 @@ export function AudioPlayer(
           <div data-display="flex" data-cross="center" data-gap="12">
             <div>{audio.meta.volume.formatted}%</div>
 
-            <input type="range" step={0.01} {...audio.props.volume} />
+            <input
+              class="c-range"
+              type="range"
+              step={0.01}
+              style={{
+                background: `linear-gradient(to right, #4b5563 ${audio.meta.volume.formatted}%, #e5e7eb ${audio.meta.volume.formatted}%)`,
+              }}
+              {...audio.props.volume}
+            />
 
             {!audio.meta.muted && (
               <button
                 type="button"
                 class="c-button"
-                data-variant="bare"
+                data-variant="with-icon"
                 onClick={audio.actions.mute}
               >
                 <Icons.SoundHigh />
@@ -37,7 +45,7 @@ export function AudioPlayer(
               <button
                 type="button"
                 class="c-button"
-                data-variant="bare"
+                data-variant="with-icon"
                 onClick={audio.actions.unmute}
               >
                 <Icons.SoundOff />
@@ -46,12 +54,17 @@ export function AudioPlayer(
           </div>
         </div>
 
-        <div data-display="flex" data-wrap="nowrap" data-gap="12">
+        <div
+          data-display="flex"
+          data-cross="center"
+          data-wrap="nowrap"
+          data-gap="12"
+        >
           {["ready", "paused"].includes(audio.meta.state) && (
             <button
               type="button"
               class="c-button"
-              data-variant="bare"
+              data-variant="with-icon"
               onClick={audio.actions.play}
             >
               <Icons.PlayOutline />
@@ -62,14 +75,22 @@ export function AudioPlayer(
             <button
               type="button"
               class="c-button"
-              data-variant="bare"
+              data-variant="with-icon"
               onClick={audio.actions.pause}
             >
               <Icons.PauseOutline />
             </button>
           )}
 
-          <input type="range" data-width="100%" {...audio.props.player} />
+          <input
+            class="c-range"
+            type="range"
+            data-width="100%"
+            style={{
+              background: `linear-gradient(to right, #4b5563 ${audio.meta.percentage}%, #e5e7eb ${audio.meta.percentage}%)`,
+            }}
+            {...audio.props.player}
+          />
         </div>
       </div>
     </>

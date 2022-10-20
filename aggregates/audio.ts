@@ -81,8 +81,8 @@ export class Audio {
           id,
           title: payload.title,
           uploadedAt: Date.now(),
-          name: name,
-          path: path,
+          name,
+          path,
           sizeInBytes: payload.file.size,
         },
       })
