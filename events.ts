@@ -24,17 +24,18 @@ export const PhotoPreparedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(PHOTO_PREPARED_EVENT),
     version: z.literal(1),
-    payload: z.object({
-      height: VO.PhotoHeight,
-      id: VO.PhotoId,
-      name: VO.PhotoName,
-      path: VO.PhotoPath,
-      sizeInBytes: VO.PhotoSizeInBytes,
-      status: VO.PhotoStatus,
-      width: VO.PhotoWidth,
+    payload: VO.Photo._def.type.pick({
+      height: true,
+      id: true,
+      name: true,
+      path: true,
+      sizeInBytes: true,
+      status: true,
+      width: true,
     }),
   })
 );
+
 export type PhotoPreparedEventType = z.infer<typeof PhotoPreparedEvent>;
 
 export const PHOTO_PUBLISHED_EVENT = "PHOTO_PUBLISHED_EVENT";
@@ -42,7 +43,7 @@ export const PhotoPublishedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(PHOTO_PUBLISHED_EVENT),
     version: z.literal(1),
-    payload: z.object({ id: VO.PhotoId, publishedAt: VO.PhotoPublishedAt }),
+    payload: VO.Photo._def.type.pick({ id: true, publishedAt: true }),
   })
 );
 export type PhotoPublishedEventType = z.infer<typeof PhotoPublishedEvent>;
@@ -52,7 +53,7 @@ export const PhotoUnpublishedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(PHOTO_UNPUBLISHED_EVENT),
     version: z.literal(1),
-    payload: z.object({ id: VO.PhotoId }),
+    payload: VO.Photo._def.type.pick({ id: true }),
   })
 );
 export type PhotoUnpublishedEventType = z.infer<typeof PhotoUnpublishedEvent>;
@@ -62,10 +63,10 @@ export const PhotoDeletedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(PHOTO_DELETED_EVENT),
     version: z.literal(1),
-    payload: z.object({
-      id: VO.PhotoId,
-      originalPath: VO.PhotoPath,
-      path: VO.PhotoPath,
+    payload: VO.Photo._def.type.pick({
+      id: true,
+      originalPath: true,
+      path: true,
     }),
   })
 );
@@ -76,11 +77,11 @@ export const PhotoEditedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(PHOTO_EDITED_EVENT),
     version: z.literal(1),
-    payload: z.object({
-      id: VO.PhotoId,
-      title: VO.PhotoTitle,
-      date: VO.PhotoDate,
-      location: VO.PhotoLocation,
+    payload: VO.Photo._def.type.pick({
+      id: true,
+      title: true,
+      date: true,
+      location: true,
     }),
   })
 );
@@ -91,7 +92,7 @@ export const PhotoSpotlightedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(PHOTO_SPOTLIGHTED_EVENT),
     version: z.literal(1),
-    payload: z.object({ id: VO.PhotoId }),
+    payload: VO.Photo._def.type.pick({ id: true }),
   })
 );
 export type PhotoSpotlightedEventType = z.infer<typeof PhotoSpotlightedEvent>;
@@ -101,7 +102,7 @@ export const PhotoUnspotlightedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(PHOTO_UNSPOTLIGHTED_EVENT),
     version: z.literal(1),
-    payload: z.object({ id: VO.PhotoId }),
+    payload: VO.Photo._def.type.pick({ id: true }),
   })
 );
 export type PhotoUnspotlightedEventType = z.infer<
@@ -123,7 +124,7 @@ export const AudioPublishedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(AUDIO_PUBLISHED_EVENT),
     version: z.literal(1),
-    payload: z.object({ id: VO.AudioId, publishedAt: VO.AudioPublishedAt }),
+    payload: VO.Audio._def.type.pick({ id: true, publishedAt: true }),
   })
 );
 export type AudioPublishedEventType = z.infer<typeof AudioPublishedEvent>;
@@ -133,7 +134,7 @@ export const AudioUnpublishedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(AUDIO_UNPUBLISHED_EVENT),
     version: z.literal(1),
-    payload: z.object({ id: VO.AudioId }),
+    payload: VO.Audio._def.type.pick({ id: true }),
   })
 );
 export type AudioUnpublishedEventType = z.infer<typeof AudioUnpublishedEvent>;
@@ -143,7 +144,7 @@ export const AudioDeletedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(AUDIO_DELETED_EVENT),
     version: z.literal(1),
-    payload: z.object({ id: VO.AudioId, path: VO.AudioPath }),
+    payload: VO.Audio._def.type.pick({ id: true, path: true }),
   })
 );
 export type AudioDeletedEventType = z.infer<typeof AudioDeletedEvent>;
@@ -153,11 +154,7 @@ export const AudioEditedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(AUDIO_EDITED_EVENT),
     version: z.literal(1),
-    payload: z.object({
-      id: VO.AudioId,
-      title: VO.AudioTitle,
-      date: VO.AudioDate,
-    }),
+    payload: VO.Audio._def.type.pick({ id: true, title: true, date: true }),
   })
 );
 export type AudioEditedEventType = z.infer<typeof AudioEditedEvent>;
