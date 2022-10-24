@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://showcase.bgord.me/sitemap.xml
