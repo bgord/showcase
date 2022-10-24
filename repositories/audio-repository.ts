@@ -33,6 +33,12 @@ export class AudioRepository {
     });
   }
 
+  static async edit(payload: Events.AudioEditedEventType["payload"]) {
+    const { id, ...data } = payload;
+
+    return db.audio.update({ where: { id }, data });
+  }
+
   static async list() {
     const audios = await db.audio.findMany({
       where: { status: { not: VO.AudioStatusEnum.deleted } },

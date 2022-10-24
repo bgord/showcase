@@ -109,6 +109,10 @@ export function AudioList() {
                 <AudioDelete id={audio.id} />
               )}
 
+              {audio.status !== types.AudioStatusEnum.published && (
+                <AudioEdit {...audio} />
+              )}
+
               <button
                 class="c-button"
                 data-variant="bare"
@@ -262,6 +266,127 @@ function AudioDelete(props: { id: types.AudioType["id"] }) {
             {t("app.cancel")}
           </button>
         </div>
+      </bg.Dialog>
+    </>
+  );
+}
+
+function AudioEdit(props: types.AudioType) {
+  const t = bg.useTranslations();
+  const notify = bg.useToastTrigger();
+  const queryClient = useQueryClient();
+
+  const dialog = bg.useToggle();
+  const title = bg.useField<types.AudioType["title"]>(props.title);
+  const date = bg.useField<types.AudioType["date"]>(props.date);
+
+  const editAudio = useMutation(api.editAudio, {
+    onSuccess: () => {
+      dialog.disable();
+      notify({ message: t("audio.edit.success") });
+      queryClient.invalidateQueries("audios");
+    },
+    onError: () => notify({ message: t("audio.edit.error") }),
+  });
+
+  return (
+    <>
+      <button
+        type="button"
+        class="c-button"
+        data-variant="bare"
+        data-display="flex"
+        data-main="center"
+        data-cross="center"
+        onClick={dialog.enable}
+        disabled={editAudio.isLoading}
+        style={{ border: "none", height: "auto" }}
+      >
+        <Icons.EditPencil width="20" height="20" data-color="gray-700" />
+      </button>
+
+      <bg.Dialog
+        {...dialog}
+        data-fs="14"
+        data-gap="24"
+        data-mt="72"
+        data-top="0"
+      >
+        <form
+          data-display="flex"
+          data-direction="column"
+          data-gap="24"
+          onSubmit={(event) => {
+            event.preventDefault();
+
+            if (props.title === title.value && props.date === date.value) {
+              return;
+            }
+
+            editAudio.mutate({
+              id: props.id,
+              title: title.value,
+              date: date.value,
+            });
+          }}
+        >
+          <div data-display="flex" data-direction="column">
+            <label class="c-label" htmlFor="audio-title">
+              {t("audio.title")}
+            </label>
+            <input
+              id="audio-title"
+              name="audio-title"
+              class="c-input"
+              placeholder={t("audio.title.placeholder")}
+              pattern=".{1,128}"
+              required
+              value={title.value}
+              onInput={(event) => title.set(event.currentTarget.value)}
+              style={{ minWidth: "300px" }}
+            />
+          </div>
+
+          <div data-display="flex" data-direction="column">
+            <label class="c-label" htmlFor="audio-date">
+              {t("audio.date")}
+            </label>
+            <input
+              id="audio-date"
+              name="audio-date"
+              class="c-input"
+              type="date"
+              required
+              value={date.value}
+              onInput={(event) =>
+                date.set(bg.DateFormatter.form(event.currentTarget.valueAsDate))
+              }
+            />
+          </div>
+
+          <div data-display="flex" data-gap="24" data-mx="auto">
+            <button
+              type="submit"
+              class="c-button"
+              data-variant="primary"
+              disabled={editAudio.isLoading}
+            >
+              {editAudio.isIdle && t("audio.edit")}
+              {editAudio.isLoading && t("audio.editing")}
+              {editAudio.isSuccess && t("audio.edited")}
+              {editAudio.isError && t("audio.edit")}
+            </button>
+
+            <button
+              type="button"
+              class="c-button"
+              data-variant="bare"
+              onClick={dialog.disable}
+            >
+              {t("app.cancel")}
+            </button>
+          </div>
+        </form>
       </bg.Dialog>
     </>
   );

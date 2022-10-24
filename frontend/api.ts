@@ -86,6 +86,17 @@ export async function deleteAudio(id: types.AudioType["id"]) {
   return _api(`/audio/${id}`, { method: "DELETE" });
 }
 
+export async function editAudio(
+  payload: Pick<types.AudioType, "id" | "title" | "date">
+) {
+  const { id, ...data } = payload;
+
+  return _api(`/audio/${id}/edit`, {
+    method: "PATCH",
+    body: JSON.stringify(data),
+  });
+}
+
 export async function getAudioList(): Promise<types.AudioType[]> {
   return _api("/audio/list").then((response) =>
     response.ok ? response.json() : []

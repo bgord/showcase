@@ -143,6 +143,20 @@ export const AudioDeletedEvent = bg.EventDraft.merge(
 );
 export type AudioDeletedEventType = z.infer<typeof AudioDeletedEvent>;
 
+export const AUDIO_EDITED_EVENT = "AUDIO_EDITED_EVENT";
+export const AudioEditedEvent = bg.EventDraft.merge(
+  z.object({
+    name: z.literal(AUDIO_EDITED_EVENT),
+    version: z.literal(1),
+    payload: z.object({
+      id: VO.AudioId,
+      title: VO.AudioTitle,
+      date: VO.AudioDate,
+    }),
+  })
+);
+export type AudioEditedEventType = z.infer<typeof AudioEditedEvent>;
+
 Emittery.isDebugEnabled = true;
 
 export const emittery = new Emittery<{
@@ -151,6 +165,7 @@ export const emittery = new Emittery<{
   AUDIO_PUBLISHED_EVENT: AudioPublishedEventType;
   AUDIO_UNPUBLISHED_EVENT: AudioUnpublishedEventType;
   AUDIO_DELETED_EVENT: AudioDeletedEventType;
+  AUDIO_EDITED_EVENT: AudioEditedEventType;
   PHOTO_UPLOADED_EVENT: PhotoUploadedEventType;
   PHOTO_PREPARED_EVENT: PhotoPreparedEventType;
   PHOTO_PUBLISHED_EVENT: PhotoPublishedEventType;
@@ -175,6 +190,10 @@ emittery.on(AUDIO_UNPUBLISHED_EVENT, async (event) => {
 
 emittery.on(AUDIO_DELETED_EVENT, async (event) => {
   await Repos.AudioRepository.delete(event.payload);
+});
+
+emittery.on(AUDIO_EDITED_EVENT, async (event) => {
+  await Repos.AudioRepository.edit(event.payload);
 });
 
 emittery.on(PHOTO_UPLOADED_EVENT, async (event) => {
