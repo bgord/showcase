@@ -62,7 +62,11 @@ export const PhotoDeletedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(PHOTO_DELETED_EVENT),
     version: z.literal(1),
-    payload: z.object({ id: VO.PhotoId }),
+    payload: z.object({
+      id: VO.PhotoId,
+      originalPath: VO.PhotoPath,
+      path: VO.PhotoPath,
+    }),
   })
 );
 export type PhotoDeletedEventType = z.infer<typeof PhotoDeletedEvent>;
@@ -223,6 +227,18 @@ emittery.on(PHOTO_UNPUBLISHED_EVENT, async (event) => {
 
 emittery.on(PHOTO_DELETED_EVENT, async (event) => {
   await Repos.PhotoRepository.delete(event.payload);
+
+  try {
+    await fs.unlink(event.payload.originalPath);
+    await fs.unlink(event.payload.path);
+    await fs.unlink(`${event.payload.path}.br`);
+    await fs.unlink(`${event.payload.path}.gz`);
+  } catch (error) {
+    console.error(error);
+    bg.Reporter.error(
+      `Error while deleting a photo file [id=${event.payload.id}]`
+    );
+  }
 });
 
 emittery.on(PHOTO_EDITED_EVENT, async (event) => {

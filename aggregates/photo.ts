@@ -218,7 +218,11 @@ export class Photo {
         stream: this.stream,
         name: Events.PHOTO_DELETED_EVENT,
         version: 1,
-        payload: { id: this.entity.id },
+        payload: {
+          id: this.entity.id,
+          path: this.entity.path,
+          originalPath: this.entity.originalPath,
+        },
       })
     );
   }
