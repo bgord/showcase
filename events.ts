@@ -227,9 +227,12 @@ emittery.on(PHOTO_DELETED_EVENT, async (event) => {
 
   try {
     await fs.unlink(event.payload.originalPath);
-    await fs.unlink(event.payload.path);
-    await fs.unlink(`${event.payload.path}.br`);
-    await fs.unlink(`${event.payload.path}.gz`);
+
+    if (event.payload.path) {
+      await fs.unlink(event.payload.path);
+      await fs.unlink(`${event.payload.path}.br`);
+      await fs.unlink(`${event.payload.path}.gz`);
+    }
   } catch (error) {
     console.error(error);
     bg.Reporter.error(
