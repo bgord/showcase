@@ -13,87 +13,92 @@ export function AudioPlayer(
     <>
       <audio {...audio.props.audio} {...props} />
 
-      <div data-mt="6">
+      <div
+        data-display="flex"
+        data-cross="center"
+        data-wrap="nowrap"
+        data-my="12"
+        data-gap="12"
+      >
+        <Spacer />
+
+        {["ready", "paused"].includes(audio.meta.state) && (
+          <button
+            type="button"
+            class="c-button"
+            data-variant="with-icon"
+            onClick={audio.actions.play}
+          >
+            <Icons.PlayOutline />
+          </button>
+        )}
+
+        {audio.meta.state === "playing" && (
+          <button
+            type="button"
+            class="c-button"
+            data-variant="with-icon"
+            onClick={audio.actions.pause}
+          >
+            <Icons.PauseOutline />
+          </button>
+        )}
+
+        <div data-transform="nowrap">{`${audio.meta.currentTime.formatted} / ${audio.meta.duration.formatted}`}</div>
+
+        <input
+          class="c-range"
+          data-variant="primary"
+          data-width="100%"
+          type="range"
+          {...audio.props.player}
+        />
+
+        <Spacer />
+
         <div
           data-display="flex"
-          data-cross="center"
           data-wrap="nowrap"
+          data-cross="center"
           data-gap="12"
         >
-          {["ready", "paused"].includes(audio.meta.state) && (
-            <button
-              type="button"
-              class="c-button"
-              data-variant="with-icon"
-              onClick={audio.actions.play}
-            >
-              <Icons.PlayOutline />
-            </button>
-          )}
-
-          {audio.meta.state === "playing" && (
-            <button
-              type="button"
-              class="c-button"
-              data-variant="with-icon"
-              onClick={audio.actions.pause}
-            >
-              <Icons.PauseOutline />
-            </button>
-          )}
-
-          <div data-transform="nowrap">{`${audio.meta.currentTime.formatted} / ${audio.meta.duration.formatted}`}</div>
-
           <input
             class="c-range"
+            data-variant="primary"
             type="range"
-            data-width="100%"
-            style={{
-              background: `linear-gradient(to right, #4b5563 ${audio.meta.percentage}%, #e5e7eb ${audio.meta.percentage}%)`,
-            }}
-            {...audio.props.player}
+            step={0.01}
+            {...audio.props.volume}
           />
 
-          <div
-            data-display="flex"
-            data-wrap="nowrap"
-            data-cross="center"
-            data-gap="12"
-          >
-            <input
-              class="c-range"
-              type="range"
-              step={0.01}
-              style={{
-                background: `linear-gradient(to right, #4b5563 ${audio.meta.volume.formatted}%, #e5e7eb ${audio.meta.volume.formatted}%)`,
-              }}
-              {...audio.props.volume}
-            />
+          {!audio.meta.muted && (
+            <button
+              type="button"
+              class="c-button"
+              data-variant="with-icon"
+              onClick={audio.actions.mute}
+            >
+              <Icons.SoundHigh />
+            </button>
+          )}
 
-            {!audio.meta.muted && (
-              <button
-                type="button"
-                class="c-button"
-                data-variant="with-icon"
-                onClick={audio.actions.mute}
-              >
-                <Icons.SoundHigh />
-              </button>
-            )}
-
-            {audio.meta.muted && (
-              <button
-                type="button"
-                class="c-button"
-                data-variant="with-icon"
-                onClick={audio.actions.unmute}
-              >
-                <Icons.SoundOff />
-              </button>
-            )}
-          </div>
+          {audio.meta.muted && (
+            <button
+              type="button"
+              class="c-button"
+              data-variant="with-icon"
+              onClick={audio.actions.unmute}
+            >
+              <Icons.SoundOff />
+            </button>
+          )}
         </div>
+
+        <Spacer />
       </div>
     </>
   );
+}
+
+function Spacer() {
+  return <div data-height="100%" data-bg="gray-300" style={{ width: "4px" }} />;
 }

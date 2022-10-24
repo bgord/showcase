@@ -20,7 +20,6 @@ export class Html {
 
           <link as="style" rel="stylesheet preload" href="/normalize.min.css" />
           <link as="style" rel="stylesheet preload" href="/main.min.css" />
-          <link as="style" rel="stylesheet preload" href="/custom.css" />
 
           <link
             as="image"

@@ -41,8 +41,6 @@ export function AudioList() {
               data-cross="baseline"
               data-wrap="nowrap"
               data-gap="12"
-              data-bcb="gray-200"
-              data-bwb="1"
               data-max-width="100%"
             >
               <strong
