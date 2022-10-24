@@ -1,4 +1,5 @@
 import * as bg from "@bgord/node";
+import _ from "lodash";
 import { parse } from "path";
 
 import * as Events from "../events";
@@ -218,11 +219,7 @@ export class Photo {
         stream: this.stream,
         name: Events.PHOTO_DELETED_EVENT,
         version: 1,
-        payload: {
-          id: this.entity.id,
-          path: this.entity.path,
-          originalPath: this.entity.originalPath,
-        },
+        payload: _.pick(this.entity, "id", "path", "originalPath"),
       })
     );
   }
@@ -240,11 +237,7 @@ export class Photo {
     });
 
     await Policies.PhotoEdit.perform({
-      before: {
-        title: this.entity.title,
-        date: this.entity.date,
-        location: this.entity.location,
-      },
+      before: _.pick(this.entity, "title", "date", "location"),
       after: payload,
     });
 

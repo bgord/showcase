@@ -1,4 +1,5 @@
 import * as bg from "@bgord/node";
+import _ from "lodash";
 import { parse } from "path";
 
 import * as Policies from "../policies";
@@ -146,7 +147,7 @@ export class Audio {
         stream: this.stream,
         name: Events.AUDIO_DELETED_EVENT,
         version: 1,
-        payload: { id: this.entity.id, path: this.entity.path },
+        payload: _.pick(this.entity, "id", "path"),
       })
     );
   }
@@ -164,7 +165,7 @@ export class Audio {
     });
 
     await Policies.AudioEdit.perform({
-      before: { title: this.entity.title, date: this.entity.date },
+      before: _.pick(this.entity, "title", "date"),
       after: payload,
     });
 
