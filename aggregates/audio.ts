@@ -146,7 +146,7 @@ export class Audio {
         stream: this.stream,
         name: Events.AUDIO_DELETED_EVENT,
         version: 1,
-        payload: { id: this.entity.id },
+        payload: { id: this.entity.id, path: this.entity.path },
       })
     );
   }

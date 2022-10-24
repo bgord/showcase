@@ -1,6 +1,7 @@
 import * as bg from "@bgord/node";
 import { z } from "zod";
 import Emittery from "emittery";
+import fs from "fs/promises";
 
 import * as VO from "./value-objects";
 import * as Repos from "./repositories";
@@ -138,7 +139,7 @@ export const AudioDeletedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(AUDIO_DELETED_EVENT),
     version: z.literal(1),
-    payload: z.object({ id: VO.AudioId }),
+    payload: z.object({ id: VO.AudioId, path: VO.AudioPath }),
   })
 );
 export type AudioDeletedEventType = z.infer<typeof AudioDeletedEvent>;
@@ -190,6 +191,14 @@ emittery.on(AUDIO_UNPUBLISHED_EVENT, async (event) => {
 
 emittery.on(AUDIO_DELETED_EVENT, async (event) => {
   await Repos.AudioRepository.delete(event.payload);
+  try {
+    await fs.unlink(event.payload.path);
+  } catch (error) {
+    console.error(error);
+    bg.Reporter.error(
+      `Error while deleting an audio file [id=${event.payload.id}]`
+    );
+  }
 });
 
 emittery.on(AUDIO_EDITED_EVENT, async (event) => {
