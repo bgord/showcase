@@ -14,12 +14,52 @@ export function AudioPlayer(
       <audio {...audio.props.audio} {...props} />
 
       <div data-mt="6">
-        <div data-display="flex" data-main="between">
-          <div>{`${audio.meta.currentTime.formatted} / ${audio.meta.duration.formatted}`}</div>
+        <div
+          data-display="flex"
+          data-cross="center"
+          data-wrap="nowrap"
+          data-gap="12"
+        >
+          {["ready", "paused"].includes(audio.meta.state) && (
+            <button
+              type="button"
+              class="c-button"
+              data-variant="with-icon"
+              onClick={audio.actions.play}
+            >
+              <Icons.PlayOutline />
+            </button>
+          )}
 
-          <div data-display="flex" data-cross="center" data-gap="12">
-            <div>{audio.meta.volume.formatted}%</div>
+          {audio.meta.state === "playing" && (
+            <button
+              type="button"
+              class="c-button"
+              data-variant="with-icon"
+              onClick={audio.actions.pause}
+            >
+              <Icons.PauseOutline />
+            </button>
+          )}
 
+          <div data-transform="nowrap">{`${audio.meta.currentTime.formatted} / ${audio.meta.duration.formatted}`}</div>
+
+          <input
+            class="c-range"
+            type="range"
+            data-width="100%"
+            style={{
+              background: `linear-gradient(to right, #4b5563 ${audio.meta.percentage}%, #e5e7eb ${audio.meta.percentage}%)`,
+            }}
+            {...audio.props.player}
+          />
+
+          <div
+            data-display="flex"
+            data-wrap="nowrap"
+            data-cross="center"
+            data-gap="12"
+          >
             <input
               class="c-range"
               type="range"
@@ -52,45 +92,6 @@ export function AudioPlayer(
               </button>
             )}
           </div>
-        </div>
-
-        <div
-          data-display="flex"
-          data-cross="center"
-          data-wrap="nowrap"
-          data-gap="12"
-        >
-          {["ready", "paused"].includes(audio.meta.state) && (
-            <button
-              type="button"
-              class="c-button"
-              data-variant="with-icon"
-              onClick={audio.actions.play}
-            >
-              <Icons.PlayOutline />
-            </button>
-          )}
-
-          {audio.meta.state === "playing" && (
-            <button
-              type="button"
-              class="c-button"
-              data-variant="with-icon"
-              onClick={audio.actions.pause}
-            >
-              <Icons.PauseOutline />
-            </button>
-          )}
-
-          <input
-            class="c-range"
-            type="range"
-            data-width="100%"
-            style={{
-              background: `linear-gradient(to right, #4b5563 ${audio.meta.percentage}%, #e5e7eb ${audio.meta.percentage}%)`,
-            }}
-            {...audio.props.player}
-          />
         </div>
       </div>
     </>
