@@ -57,14 +57,6 @@ export async function editPhoto(
   });
 }
 
-export async function spotlightPhoto(id: types.PhotoType["id"]) {
-  return _api(`/photo/${id}/spotlight`, { method: "POST" });
-}
-
-export async function unspotlightPhoto(id: types.PhotoType["id"]) {
-  return _api(`/photo/${id}/unspotlight`, { method: "POST" });
-}
-
 export async function uploadAudio(form: FormData) {
   return fetch("/audio/upload", {
     method: "POST",

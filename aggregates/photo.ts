@@ -29,8 +29,6 @@ export class Photo {
         Events.PhotoUnpublishedEvent,
         Events.PhotoDeletedEvent,
         Events.PhotoEditedEvent,
-        Events.PhotoSpotlightedEvent,
-        Events.PhotoUnspotlightedEvent,
       ],
       Photo.getStream(this.id)
     );
@@ -74,16 +72,6 @@ export class Photo {
           this.entity.title = event.payload.title;
           this.entity.date = event.payload.date;
           this.entity.location = event.payload.location;
-          break;
-
-        case Events.PHOTO_SPOTLIGHTED_EVENT:
-          if (!this.entity) continue;
-          this.entity.spotlight = VO.PhotoSpotlight.parse(true);
-          break;
-
-        case Events.PHOTO_UNSPOTLIGHTED_EVENT:
-          if (!this.entity) continue;
-          this.entity.spotlight = VO.PhotoSpotlight.parse(false);
           break;
 
         default:
@@ -247,46 +235,6 @@ export class Photo {
         name: Events.PHOTO_EDITED_EVENT,
         version: 1,
         payload: { id: this.entity.id, ...payload },
-      })
-    );
-  }
-
-  async spotlight() {
-    if (!this.entity) return;
-
-    await Policies.PhotoStatus.perform({
-      current: this.entity.status,
-      expected: [VO.PhotoStatusEnum.published],
-    });
-
-    await Policies.ShouldSpotlight.perform({
-      spotlight: this.entity.spotlight,
-    });
-
-    await Repos.EventRepository.save(
-      Events.PhotoSpotlightedEvent.parse({
-        stream: this.stream,
-        name: Events.PHOTO_SPOTLIGHTED_EVENT,
-        version: 1,
-        payload: { id: this.entity.id },
-      })
-    );
-  }
-
-  async unspotlight() {
-    if (!this.entity) return;
-
-    await Policies.PhotoStatus.perform({
-      current: this.entity.status,
-      expected: [VO.PhotoStatusEnum.published],
-    });
-
-    await Repos.EventRepository.save(
-      Events.PhotoUnspotlightedEvent.parse({
-        stream: this.stream,
-        name: Events.PHOTO_UNSPOTLIGHTED_EVENT,
-        version: 1,
-        payload: { id: this.entity.id },
       })
     );
   }

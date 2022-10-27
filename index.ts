@@ -116,18 +116,6 @@ app.get(
   bg.Route(Routes.PhotoDownload)
 );
 
-app.post(
-  "/photo/:id/spotlight",
-  AuthShield.verify,
-  bg.Route(Routes.PhotoSpotlight)
-);
-
-app.post(
-  "/photo/:id/unspotlight",
-  AuthShield.verify,
-  bg.Route(Routes.PhotoUnspotlight)
-);
-
 app.get("*", (_, response) => response.redirect("/"));
 app.use(ErrorHandler.handle);
 

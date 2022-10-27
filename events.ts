@@ -87,28 +87,6 @@ export const PhotoEditedEvent = bg.EventDraft.merge(
 );
 export type PhotoEditedEventType = z.infer<typeof PhotoEditedEvent>;
 
-export const PHOTO_SPOTLIGHTED_EVENT = "PHOTO_SPOTLIGHTED_EVENT";
-export const PhotoSpotlightedEvent = bg.EventDraft.merge(
-  z.object({
-    name: z.literal(PHOTO_SPOTLIGHTED_EVENT),
-    version: z.literal(1),
-    payload: VO.Photo._def.type.pick({ id: true }),
-  })
-);
-export type PhotoSpotlightedEventType = z.infer<typeof PhotoSpotlightedEvent>;
-
-export const PHOTO_UNSPOTLIGHTED_EVENT = "PHOTO_UNSPOTLIGHTED_EVENT";
-export const PhotoUnspotlightedEvent = bg.EventDraft.merge(
-  z.object({
-    name: z.literal(PHOTO_UNSPOTLIGHTED_EVENT),
-    version: z.literal(1),
-    payload: VO.Photo._def.type.pick({ id: true }),
-  })
-);
-export type PhotoUnspotlightedEventType = z.infer<
-  typeof PhotoUnspotlightedEvent
->;
-
 export const AUDIO_UPLOADED_EVENT = "AUDIO_UPLOADED_EVENT";
 export const AudioUploadedEvent = bg.EventDraft.merge(
   z.object({
@@ -174,8 +152,6 @@ export const emittery = new Emittery<{
   PHOTO_UNPUBLISHED_EVENT: PhotoUnpublishedEventType;
   PHOTO_DELETED_EVENT: PhotoDeletedEventType;
   PHOTO_EDITED_EVENT: PhotoEditedEventType;
-  PHOTO_SPOTLIGHTED_EVENT: PhotoSpotlightedEventType;
-  PHOTO_UNSPOTLIGHTED_EVENT: PhotoUnspotlightedEventType;
 }>();
 
 emittery.on(AUDIO_UPLOADED_EVENT, async (event) => {
@@ -195,7 +171,6 @@ emittery.on(AUDIO_DELETED_EVENT, async (event) => {
   try {
     await fs.unlink(event.payload.path);
   } catch (error) {
-    console.error(error);
     bg.Reporter.error(
       `Error while deleting an audio file [id=${event.payload.id}]`
     );
@@ -234,7 +209,6 @@ emittery.on(PHOTO_DELETED_EVENT, async (event) => {
       await fs.unlink(`${event.payload.path}.gz`);
     }
   } catch (error) {
-    console.error(error);
     bg.Reporter.error(
       `Error while deleting a photo file [id=${event.payload.id}]`
     );
@@ -243,14 +217,6 @@ emittery.on(PHOTO_DELETED_EVENT, async (event) => {
 
 emittery.on(PHOTO_EDITED_EVENT, async (event) => {
   await Repos.PhotoRepository.edit(event.payload);
-});
-
-emittery.on(PHOTO_SPOTLIGHTED_EVENT, async (event) => {
-  await Repos.PhotoRepository.spotlight(event.payload);
-});
-
-emittery.on(PHOTO_UNSPOTLIGHTED_EVENT, async (event) => {
-  await Repos.PhotoRepository.unspotlight(event.payload);
 });
 
 emittery.on(SERVER_STARTED_EVENT, async () => {

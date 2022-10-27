@@ -22,8 +22,6 @@ export * from "./photo-path";
 export * from "./photo-published-at";
 export * from "./photo-showcase-width";
 export * from "./photo-size-in-bytes";
-export * from "./photo-spotlight";
-export * from "./photo-spotlight-max-count";
 export * from "./photo-status";
 export * from "./photo-title";
 export * from "./photo-uploaded-at";

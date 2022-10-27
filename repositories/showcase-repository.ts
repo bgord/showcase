@@ -6,7 +6,7 @@ export class ShowcaseRepository {
   static async get() {
     const photos = await db.photo.findMany({
       where: { status: VO.PhotoStatusEnum.published },
-      orderBy: [{ spotlight: "desc" }, { date: "desc" }],
+      orderBy: { date: "desc" },
       select: {
         date: true,
         id: true,

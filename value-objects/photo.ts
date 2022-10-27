@@ -12,7 +12,6 @@ import { PhotoStatus } from "./photo-status";
 import { PhotoTitle } from "./photo-title";
 import { PhotoUploadedAt } from "./photo-uploaded-at";
 import { PhotoWidth } from "./photo-width";
-import { PhotoSpotlight } from "./photo-spotlight";
 
 export const Photo = z
   .object({
@@ -24,7 +23,6 @@ export const Photo = z
     path: PhotoPath.optional(),
     publishedAt: PhotoPublishedAt.optional(),
     sizeInBytes: PhotoSizeInBytes.optional(),
-    spotlight: PhotoSpotlight,
     status: PhotoStatus,
     title: PhotoTitle,
     uploadedAt: PhotoUploadedAt,
