@@ -48,36 +48,38 @@
     data-md-py="12"
     data-gap="72"
   >
-    {{#each photos}}
-      <li
-        id="{{this.id}}"
-        data-display="flex"
-        data-direction="column"
-        data-max-width="{{../PHOTO_SHOWCASE_WIDTH}}"
-        data-mb="24"
-        data-md-px="6"
-      >
-        <a target="_blank" rel="noreferer noopener" href="/{{this.originalName}}">
-          <img
-            src="{{this.name}}"
-            alt="{{this.title}}"
-            loading="lazy"
-            data-display="flex"
-            data-max-width="768"
-            data-width="100%"
-          />
-        </a>
+    {{#each showcase}}
+      {{#if this.isPhoto}}
+        <li
+          id="{{this.id}}"
+          data-display="flex"
+          data-direction="column"
+          data-max-width="{{../PHOTO_SHOWCASE_WIDTH}}"
+          data-mb="24"
+          data-md-px="6"
+        >
+          <a target="_blank" rel="noreferer noopener" href="/{{this.originalName}}">
+            <img
+              src="{{this.name}}"
+              alt="{{this.title}}"
+              loading="lazy"
+              data-display="flex"
+              data-max-width="768"
+              data-width="100%"
+            />
+          </a>
 
-        <div data-display="flex" data-mt="12" data-wrap="nowrap" data-md-wrap="wrap">
-          <strong data-color="gray-200">{{this.title}}</strong>
+          <div data-display="flex" data-mt="12" data-wrap="nowrap" data-md-wrap="wrap">
+            <strong data-color="gray-200">{{this.title}}</strong>
 
-          <div data-ml="auto" data-fs="14" data-color="gray-500" data-transform="nowrap">
-            <span>{{this.location}}</span>
-            <span data-mx="6">//</span>
-            <span>{{this.date}}</span>
+            <div data-ml="auto" data-fs="14" data-color="gray-500" data-transform="nowrap">
+              <span>{{this.location}}</span>
+              <span data-mx="6">//</span>
+              <span>{{this.date}}</span>
+            </div>
           </div>
-        </div>
-      </li>
+        </li>
+      {{/if}}
     {{/each}}
   </ul>
 </main>

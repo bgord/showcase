@@ -18,7 +18,7 @@ export async function Showcase(
     )
   );
 
-  const photos = await Repos.PhotoRepository.showcase();
+  const showcase = await Repos.ShowcaseRepository.get();
 
   const og = bg.OpenGraph.generator.toString({
     title: new bg.OpenGraph.title(t("og.showcase.title")),
@@ -31,7 +31,7 @@ export async function Showcase(
   });
 
   const vars = {
-    photos,
+    showcase,
     PHOTO_SHOWCASE_WIDTH: VO.PHOTO_SHOWCASE_WIDTH,
     isAuthenticated: request.isAuthenticated(),
     og,

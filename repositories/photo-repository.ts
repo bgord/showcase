@@ -80,19 +80,4 @@ export class PhotoRepository {
   static async getSingle(id: VO.PhotoIdType) {
     return db.photo.findFirst({ where: { id } });
   }
-
-  static async showcase() {
-    return db.photo.findMany({
-      where: { status: VO.PhotoStatusEnum.published },
-      orderBy: [{ spotlight: "desc" }, { date: "desc" }],
-      select: {
-        date: true,
-        id: true,
-        location: true,
-        name: true,
-        title: true,
-        originalName: true,
-      },
-    });
-  }
 }
