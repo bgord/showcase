@@ -4,9 +4,9 @@ import type { AudioRepository } from "../repositories/audio-repository";
 
 export enum PhotoStatusEnum {
   "uploaded" = "uploaded",
-  "prepared" = "prepared",
   "published" = "published",
   "unpublished" = "unpublished",
+  "deleted" = "deleted",
 }
 
 export type PhotoType = AsyncReturnType<typeof PhotoRepository["list"]>[0];

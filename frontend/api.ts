@@ -30,10 +30,6 @@ export async function getPhotoList(): Promise<types.PhotoType[]> {
   );
 }
 
-export async function preparePhoto(id: types.PhotoType["id"]) {
-  return _api(`/photo/${id}/prepare`, { method: "POST" });
-}
-
 export async function publishPhoto(id: types.PhotoType["id"]) {
   return _api(`/photo/${id}/publish`, { method: "POST" });
 }

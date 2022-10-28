@@ -16,17 +16,17 @@ import { PhotoWidth } from "./photo-width";
 export const Photo = z
   .object({
     date: PhotoDate,
-    height: PhotoHeight.optional(),
+    height: PhotoHeight,
     id: PhotoId,
     location: PhotoLocation,
-    name: PhotoName.optional(),
-    path: PhotoPath.optional(),
+    name: PhotoName,
+    path: PhotoPath,
     publishedAt: PhotoPublishedAt.optional(),
-    sizeInBytes: PhotoSizeInBytes.optional(),
+    sizeInBytes: PhotoSizeInBytes,
     status: PhotoStatus,
     title: PhotoTitle,
     uploadedAt: PhotoUploadedAt,
-    width: PhotoWidth.optional(),
+    width: PhotoWidth,
 
     originalHeight: PhotoHeight,
     originalName: PhotoName,

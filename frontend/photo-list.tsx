@@ -33,29 +33,13 @@ export function PhotoList() {
             data-main="end"
             style={{ minWidth: "151px" }}
           >
-            {photo.status === types.PhotoStatusEnum.uploaded && (
-              <img
-                src={`/${photo.originalName}`}
-                alt={photo.title}
-                height={114}
-                data-bw="1"
-                data-bc="gray-300"
-              />
-            )}
-
-            {[
-              types.PhotoStatusEnum.prepared,
-              types.PhotoStatusEnum.published,
-              types.PhotoStatusEnum.unpublished,
-            ].includes(photo.status as types.PhotoStatusEnum) && (
-              <img
-                src={`/${photo.name}`}
-                alt={photo.title}
-                height={114}
-                data-bw="1"
-                data-bc="gray-300"
-              />
-            )}
+            <img
+              src={`/${photo.name}`}
+              alt={photo.title}
+              height={114}
+              data-bw="1"
+              data-bc="gray-300"
+            />
           </div>
 
           <div
@@ -89,41 +73,16 @@ export function PhotoList() {
             </div>
 
             <div data-display="flex" data-cross="center" data-gap="12">
-              {photo.status === types.PhotoStatusEnum.uploaded && (
-                <span>
-                  {photo.originalWidth} x {photo.originalHeight}
-                </span>
-              )}
-              {[
-                types.PhotoStatusEnum.prepared,
-                types.PhotoStatusEnum.published,
-                types.PhotoStatusEnum.unpublished,
-              ].includes(photo.status as types.PhotoStatusEnum) && (
-                <span>
-                  {photo.width} x {photo.height}
-                </span>
-              )}
+              <span>
+                {photo.width} x {photo.height}
+              </span>
 
-              {photo.status === types.PhotoStatusEnum.uploaded && (
-                <span>{prettyBytes(photo.originalSizeInBytes)}</span>
-              )}
-              {[
-                types.PhotoStatusEnum.prepared,
-                types.PhotoStatusEnum.published,
-                types.PhotoStatusEnum.unpublished,
-              ].includes(photo.status as types.PhotoStatusEnum) &&
-                photo.sizeInBytes && (
-                  <span>{prettyBytes(photo.sizeInBytes)}</span>
-                )}
+              <span>{prettyBytes(photo.sizeInBytes)}</span>
             </div>
 
             <div data-display="flex" data-cross="center" data-gap="12">
-              {photo.status === types.PhotoStatusEnum.uploaded && (
-                <PhotoPrepare id={photo.id} />
-              )}
-
               {[
-                types.PhotoStatusEnum.prepared,
+                types.PhotoStatusEnum.uploaded,
                 types.PhotoStatusEnum.unpublished,
               ].includes(photo.status as types.PhotoStatusEnum) && (
                 <PhotoPublish id={photo.id} />
@@ -144,7 +103,6 @@ export function PhotoList() {
 
               {[
                 types.PhotoStatusEnum.uploaded,
-                types.PhotoStatusEnum.prepared,
                 types.PhotoStatusEnum.unpublished,
               ].includes(photo.status as types.PhotoStatusEnum) && (
                 <span data-color="gray-500">
@@ -162,32 +120,13 @@ export function PhotoList() {
             </div>
 
             <div data-display="flex" data-gap="24" data-mt="6">
-              {photo.status === types.PhotoStatusEnum.uploaded && (
-                <bg.OutboundLink
-                  data-display="flex"
-                  href={`/${photo.originalName}`}
-                >
-                  <Icons.OpenNewWindow
-                    width="20"
-                    height="20"
-                    data-color="gray-700"
-                  />
-                </bg.OutboundLink>
-              )}
-
-              {[
-                types.PhotoStatusEnum.prepared,
-                types.PhotoStatusEnum.published,
-                types.PhotoStatusEnum.unpublished,
-              ].includes(photo.status as types.PhotoStatusEnum) && (
-                <bg.OutboundLink data-display="flex" href={`/${photo.name}`}>
-                  <Icons.OpenNewWindow
-                    width="20"
-                    height="20"
-                    data-color="gray-700"
-                  />
-                </bg.OutboundLink>
-              )}
+              <bg.OutboundLink data-display="flex" href={`/${photo.name}`}>
+                <Icons.OpenNewWindow
+                  width="20"
+                  height="20"
+                  data-color="gray-700"
+                />
+              </bg.OutboundLink>
 
               {photo.status !== types.PhotoStatusEnum.published && (
                 <PhotoDelete id={photo.id} />
@@ -233,35 +172,6 @@ export function PhotoList() {
         </li>
       ))}
     </ul>
-  );
-}
-
-function PhotoPrepare(props: { id: types.PhotoType["id"] }) {
-  const t = bg.useTranslations();
-  const notify = bg.useToastTrigger();
-  const queryClient = useQueryClient();
-
-  const preparePhoto = useMutation(api.preparePhoto, {
-    onSuccess: () => {
-      notify({ message: t("photo.prepare.success") });
-      queryClient.invalidateQueries("photos");
-    },
-    onError: () => notify({ message: t("photo.prepare.error") }),
-  });
-
-  return (
-    <button
-      class="c-button"
-      data-variant="bare"
-      type="button"
-      onClick={() => preparePhoto.mutate(props.id)}
-      disabled={preparePhoto.isLoading}
-    >
-      {preparePhoto.isIdle && t("photo.prepare")}
-      {preparePhoto.isLoading && t("photo.preparing")}
-      {preparePhoto.isSuccess && t("photo.prepared")}
-      {preparePhoto.isError && t("photo.prepare")}
-    </button>
   );
 }
 

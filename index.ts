@@ -87,11 +87,6 @@ app.post(
   bg.Route(Routes.PhotoUpload)
 );
 app.get("/photo/list", AuthShield.verify, bg.Route(Routes.PhotoList));
-app.post(
-  "/photo/:id/prepare",
-  AuthShield.verify,
-  bg.Route(Routes.PhotoPrepare)
-);
 
 app.post(
   "/photo/:id/publish",

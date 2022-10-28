@@ -24,7 +24,6 @@ export class Photo {
     const events = await Repos.EventRepository.find(
       [
         Events.PhotoUploadedEvent,
-        Events.PhotoPreparedEvent,
         Events.PhotoPublishedEvent,
         Events.PhotoUnpublishedEvent,
         Events.PhotoDeletedEvent,
@@ -38,16 +37,6 @@ export class Photo {
         case Events.PHOTO_UPLOADED_EVENT:
           this.entity = event.payload;
           this.entity.status = VO.PhotoStatusEnum.uploaded;
-          break;
-
-        case Events.PHOTO_PREPARED_EVENT:
-          if (!this.entity) continue;
-          this.entity.height = event.payload.height;
-          this.entity.name = event.payload.name;
-          this.entity.path = event.payload.path;
-          this.entity.sizeInBytes = event.payload.sizeInBytes;
-          this.entity.status = VO.PhotoStatusEnum.prepared;
-          this.entity.width = event.payload.width;
           break;
 
         case Events.PHOTO_PUBLISHED_EVENT:
@@ -91,46 +80,17 @@ export class Photo {
     const id = VO.PhotoId.parse(bg.UUID.generate());
 
     const path = payload.file.path;
-    const name = parse(payload.file.path).base;
+    const name = VO.PhotoName.parse(parse(payload.file.path).base);
 
-    const metadata = await Services.EXIF.read(path);
+    const original = await Services.EXIF.read(path);
+
+    await Policies.PhotoResolution.perform({ width: original.width });
     await Services.EXIF.clear(path);
 
-    await Policies.PhotoResolution.perform({ width: metadata.width });
-
-    await Repos.EventRepository.save(
-      Events.PhotoUploadedEvent.parse({
-        stream: Photo.getStream(id),
-        name: Events.PHOTO_UPLOADED_EVENT,
-        version: 1,
-        payload: {
-          date: payload.date,
-          id,
-          location: payload.location,
-          title: payload.title,
-          uploadedAt: Date.now(),
-          originalHeight: metadata.height,
-          originalName: name,
-          originalPath: path,
-          originalSizeInBytes: metadata.sizeInBytes,
-          originalWidth: metadata.width,
-        },
-      })
-    );
-  }
-
-  async prepare() {
-    if (!this.entity) return;
-
-    await Policies.PhotoStatusTransition.perform({
-      from: this.entity.status,
-      to: VO.PhotoStatusEnum.prepared,
-    });
-
-    const output = Photo.getOutput(this.entity.originalName);
+    const output = Photo.getOutput(name);
 
     await bg.ImageResizer.resizeToWidth({
-      input: this.entity.originalPath,
+      input: path,
       output: output.path,
       width: VO.PHOTO_SHOWCASE_WIDTH,
     });
@@ -141,18 +101,27 @@ export class Photo {
     const metadata = await Services.EXIF.read(output.path);
 
     await Repos.EventRepository.save(
-      Events.PhotoPreparedEvent.parse({
-        stream: this.stream,
-        name: Events.PHOTO_PREPARED_EVENT,
+      Events.PhotoUploadedEvent.parse({
+        stream: Photo.getStream(id),
+        name: Events.PHOTO_UPLOADED_EVENT,
         version: 1,
         payload: {
-          id: this.entity.id,
+          date: payload.date,
           height: metadata.height,
+          id,
+          location: payload.location,
           name: output.name,
           path: output.path,
           sizeInBytes: metadata.sizeInBytes,
-          status: VO.PhotoStatusEnum.prepared,
+          title: payload.title,
           width: metadata.width,
+
+          originalHeight: original.height,
+          originalName: name,
+          originalPath: path,
+          originalSizeInBytes: original.sizeInBytes,
+          originalWidth: original.width,
+          uploadedAt: Date.now(),
         },
       })
     );
@@ -217,11 +186,7 @@ export class Photo {
 
     await Policies.PhotoStatus.perform({
       current: this.entity.status,
-      expected: [
-        VO.PhotoStatusEnum.uploaded,
-        VO.PhotoStatusEnum.prepared,
-        VO.PhotoStatusEnum.unpublished,
-      ],
+      expected: [VO.PhotoStatusEnum.uploaded, VO.PhotoStatusEnum.unpublished],
     });
 
     await Policies.PhotoEdit.perform({

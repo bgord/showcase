@@ -8,12 +8,6 @@ export class PhotoRepository {
     return db.photo.create({ data: photo });
   }
 
-  static async prepare(payload: Events.PhotoPreparedEventType["payload"]) {
-    const { id, ...data } = payload;
-
-    return db.photo.update({ where: { id }, data });
-  }
-
   static async publish(payload: Events.PhotoPublishedEventType["payload"]) {
     return db.photo.update({
       where: { id: payload.id },

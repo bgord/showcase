@@ -18,8 +18,7 @@ class PhotoStatusTransitionFactory extends bg.Policy<PhotoStatusTransitionConfig
     const status = VO.PhotoStatusEnum;
 
     const transitions: Record<VO.PhotoStatusType, VO.PhotoStatusType[]> = {
-      [status.uploaded]: [status.prepared, status.deleted],
-      [status.prepared]: [status.published, status.deleted],
+      [status.uploaded]: [status.published, status.deleted],
       [status.published]: [status.unpublished],
       [status.unpublished]: [status.published, status.deleted],
       [status.deleted]: [],
