@@ -128,7 +128,7 @@ export function AudioList() {
                 <Icons.Copy width="20" height="20" data-color="gray-700" />
               </button>
 
-              <bg.OutboundLink data-display="flex" href={`/${audio.id}`}>
+              <bg.OutboundLink data-display="flex" href={`/${audio.name}`}>
                 <Icons.Download width="20" height="20" data-color="gray-700" />
               </bg.OutboundLink>
 
