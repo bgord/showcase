@@ -131,6 +131,15 @@ export function AudioList() {
               <bg.OutboundLink data-display="flex" href={`/${audio.id}`}>
                 <Icons.Download width="20" height="20" data-color="gray-700" />
               </bg.OutboundLink>
+
+              {audio.status === types.AudioStatusEnum.published && (
+                <bg.OutboundLink
+                  data-display="flex"
+                  href={`/showcase#${audio.id}`}
+                >
+                  <Icons.EyeAlt width="20" height="20" data-color="gray-700" />
+                </bg.OutboundLink>
+              )}
             </div>
           </div>
         </li>
