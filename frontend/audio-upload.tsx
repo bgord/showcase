@@ -2,6 +2,7 @@ import { h, Fragment } from "preact";
 import { useMutation, useQueryClient } from "react-query";
 import * as bg from "@bgord/frontend";
 import { AudioMimeTypes } from "../value-objects/audio-mime-types";
+import prettyBytes from "pretty-bytes-es5";
 
 import * as types from "./types";
 import * as api from "./api";
@@ -147,6 +148,12 @@ export function AudioUpload() {
             {t("app.clear")}
           </button>
         </>
+      )}
+
+      {audio.state === "error" && (
+        <div data-self="end" data-mb="6" data-fs="14">
+          Select a file up to {prettyBytes(AUDIO_MAX_SIZE_IN_BYTES)}
+        </div>
       )}
     </form>
   );
