@@ -26,6 +26,6 @@ export class ShowcaseRepository {
     return [
       ...photos.map((photo) => ({ isPhoto: true, ...photo })),
       ...audios.map((audio) => ({ isAudio: true, ...audio })),
-    ].sort((a, b) => a.date.localeCompare(b.date));
+    ].sort((a, b) => b.date.localeCompare(a.date));
   }
 }
