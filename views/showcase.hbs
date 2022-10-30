@@ -1,5 +1,5 @@
-<main data-bg="black" data-mx="auto" style="min-height: 100vh">
-  <header data-display="flex" data-main="center" data-cross="baseline" data-p="24" data-gap="12" data-bg="black">
+<main data-mx="auto" style="min-height: 100vh; background: black;">
+  <header data-display="flex" data-main="center" data-cross="baseline" data-p="36" data-gap="12">
     <h1
       data-transform="uppercase"
       data-fs="20"
@@ -44,8 +44,7 @@
     data-display="flex"
     data-direction="column"
     data-cross="center"
-    data-py="48"
-    data-md-py="12"
+    data-py="72"
     data-gap="72"
   >
     {{#each showcase}}
@@ -70,10 +69,10 @@
             />
           </a>
 
-          <div data-display="flex" data-wrap="nowrap" data-md-wrap="wrap">
-            <strong data-color="gray-200">{{this.title}}</strong>
+          <div data-display="flex" data-wrap="nowrap" data-md-wrap="wrap" data-fs="14">
+            <strong data-color="gray-300" data-mr="6">{{this.title}}</strong>
 
-            <div data-ml="auto" data-fs="14" data-color="gray-500" data-transform="nowrap">
+            <div data-ml="auto" data-color="gray-500" data-transform="nowrap">
               <span>{{this.location}}</span>
               <span data-mx="6">//</span>
               <span>{{this.date}}</span>
@@ -94,8 +93,8 @@
         >
           <audio src="{{this.name}}" url="{{this.name}}" controls="true" data-width="100%"></audio>
 
-          <div data-display="flex" data-main="between">
-            <strong data-color="gray-200">{{this.title}}</strong>
+          <div data-display="flex" data-main="between" data-fs="14">
+            <strong data-color="gray-300">{{this.title}}</strong>
 
             <div data-fs="14" data-color="gray-500" data-transform="nowrap" data-ml="auto">
               {{this.date}}
