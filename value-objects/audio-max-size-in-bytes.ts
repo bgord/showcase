@@ -1,1 +1,1 @@
-export const AUDIO_MAX_SIZE_IN_BYTES = 25_000_000; // 25 MB
+export const AUDIO_MAX_SIZE_IN_BYTES = 50_000_000; // 50 MB
