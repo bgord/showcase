@@ -207,7 +207,7 @@ export class Photo {
   private static getOutput(originalName: VO.PhotoNameType) {
     const filename = parse(originalName);
 
-    const name = VO.PhotoName.parse(`${filename.base}-prepared${filename.ext}`);
+    const name = VO.PhotoName.parse(`${filename.name}-prepared${filename.ext}`);
     const path = VO.PhotoPath.parse(`static/${name}`);
 
     return { name, path };
