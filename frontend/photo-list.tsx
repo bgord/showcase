@@ -68,7 +68,7 @@ export function PhotoList() {
               </strong>
 
               <div data-transform="nowrap" data-ml="auto" data-color="gray-500">
-                {`${photo.date} // ${photo.location}`}
+                {`${photo.location} // ${photo.date}`}
               </div>
             </div>
 
