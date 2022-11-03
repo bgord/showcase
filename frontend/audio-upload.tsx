@@ -55,6 +55,31 @@ export function AudioUpload() {
         uploadAudio.mutate(form);
       }}
     >
+      <input
+        id="audio"
+        name="audio"
+        accept={AudioMimeTypes.form()}
+        type="file"
+        onInput={audio.actions.selectFile}
+        data-overflow="hidden"
+        data-position="absolute"
+        data-z="-1"
+        required
+        style={{ width: "0.1px", height: "0.1px", opacity: "0" }}
+      />
+
+      <label htmlFor="audio" data-cursor="pointer">
+        <button
+          type="button"
+          class="c-button"
+          data-variant="secondary"
+          data-pointer-events="none"
+          style={{ minWidth: "151px" }}
+        >
+          {t("app.audio_explorer")}
+        </button>
+      </label>
+
       <div data-display="flex" data-direction="column">
         <label class="c-label" htmlFor="audio-title">
           {t("audio.title")}
@@ -88,31 +113,6 @@ export function AudioUpload() {
           }
         />
       </div>
-
-      <input
-        id="audio"
-        name="audio"
-        accept={AudioMimeTypes.form()}
-        type="file"
-        onInput={audio.actions.selectFile}
-        data-overflow="hidden"
-        data-position="absolute"
-        data-z="-1"
-        required
-        style={{ width: "0.1px", height: "0.1px", opacity: "0" }}
-      />
-
-      <label htmlFor="audio" data-cursor="pointer">
-        <button
-          type="button"
-          class="c-button"
-          data-variant="secondary"
-          data-pointer-events="none"
-          style={{ minWidth: "151px" }}
-        >
-          {t("app.audio_explorer")}
-        </button>
-      </label>
 
       {audio.state === bg.UseFileState.selected && (
         <>
