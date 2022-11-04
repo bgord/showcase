@@ -66,7 +66,6 @@ then
   cp static/og-image.png $OUT_DIR/static
   cp static/robots.txt $OUT_DIR/static
   cp static/site.webmanifest $OUT_DIR/static
-  cp static/sitemap.xml $OUT_DIR/static
 
   info "Copied static files"
 else
