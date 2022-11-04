@@ -8,11 +8,7 @@ info "Starting project..."
 
 # ==========================================================
 
-check_if_binary_exists convert "convert"
-
-# ==========================================================
-
-check_if_binary_exists mogrify "mogrify"
+check_if_binary_exists convert "magick"
 
 # ==========================================================
 

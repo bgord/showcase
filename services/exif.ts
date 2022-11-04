@@ -25,7 +25,7 @@ export type EXIFOutputType = {
 
 export class EXIF {
   static async read(path: bg.Schema.PathType): Promise<EXIFOutputType> {
-    const { stdout } = await execa("convert", [path, "json:"]);
+    const { stdout } = await execa("magick", ["convert", path, "json:"]);
     const result = ExifOutput.parse(JSON.parse(stdout));
 
     const sizeInBytes = (await fs.stat(path)).size;
@@ -40,6 +40,6 @@ export class EXIF {
   }
 
   static async clear(path: string) {
-    return execa("mogrify", ["-strip", path]);
+    return execa("magick", ["mogrify", "-strip", path]);
   }
 }
