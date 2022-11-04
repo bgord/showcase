@@ -95,8 +95,8 @@ export class Photo {
       width: VO.PHOTO_SHOWCASE_WIDTH,
     });
 
-    await Services.ImageCompressor.compress({ input: output.path });
-    await Services.ImageCompressor.package({ input: output.path });
+    await bg.ImageCompressor.compress({ input: output.path });
+    await bg.ImageCompressor.package({ input: output.path });
 
     const metadata = await Services.EXIF.read(output.path);
 
