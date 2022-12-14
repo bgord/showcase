@@ -8,10 +8,6 @@ info "Starting project..."
 
 # ==========================================================
 
-check_if_binary_exists convert "magick"
-
-# ==========================================================
-
 cp node_modules/@bgord/design/dist/main.min.css static/
 cp node_modules/@bgord/design/dist/normalize.min.css static/
 info "Copied CSS from @bgord/design"

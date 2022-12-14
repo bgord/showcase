@@ -113,7 +113,15 @@ app.get(
 app.get("*", (_, response) => response.redirect("/"));
 app.use(ErrorHandler.handle);
 
-const server = app.listen(Env.PORT, () => {
+const server = app.listen(Env.PORT, async () => {
+  await bg.Prerequisites.check([
+    new bg.Prerequisite({
+      label: "image-magick",
+      binary: "convert",
+      strategy: bg.PrerequisitetrategyEnum.exists,
+    }),
+  ]);
+
   bg.Reporter.info(`Server running on port: ${Env.PORT}`);
 
   Events.emittery.emit(Events.SERVER_STARTED_EVENT);
