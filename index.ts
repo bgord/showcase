@@ -4,6 +4,7 @@ import * as bg from "@bgord/node";
 import * as Events from "./events";
 import * as VO from "./value-objects";
 import * as Routes from "./routes";
+import * as Prerequisites from "./prerequisites";
 import { Env } from "./env";
 import { ErrorHandler } from "./error-handler";
 
@@ -119,13 +120,7 @@ app.get("*", (_, response) => response.redirect("/"));
 app.use(ErrorHandler.handle);
 
 const server = app.listen(Env.PORT, async () => {
-  await bg.Prerequisites.check([
-    new bg.Prerequisite({
-      label: "image-magick",
-      binary: "convert",
-      strategy: bg.PrerequisiteStrategyEnum.exists,
-    }),
-  ]);
+  await bg.Prerequisites.check([Prerequisites.ImageMagickPrerequisite]);
 
   bg.Reporter.info(`Server running on port: ${Env.PORT}`);
 
