@@ -27,7 +27,10 @@ AuthShield.applyTo(app);
 
 app.get(
   "/healthcheck",
-  bg.Healthcheck.verify([new bg.HealthcheckAutoresponder()])
+  bg.Healthcheck.verify([
+    new bg.HealthcheckAutoresponder(),
+    new bg.HealthcheckPrerequisite(Prerequisites.ImageMagickPrerequisite),
+  ])
 );
 
 app.get("/", (_request, response) => response.redirect("/showcase"));
