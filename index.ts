@@ -24,6 +24,11 @@ const AuthShield = new bg.EnvUserAuthShield({
 });
 AuthShield.applyTo(app);
 
+app.get(
+  "/healthcheck",
+  bg.Healthcheck.verify([new bg.HealthcheckAutoresponder()])
+);
+
 app.get("/", (_request, response) => response.redirect("/showcase"));
 app.get("/showcase", bg.Route(Routes.Showcase));
 
@@ -118,7 +123,7 @@ const server = app.listen(Env.PORT, async () => {
     new bg.Prerequisite({
       label: "image-magick",
       binary: "convert",
-      strategy: bg.PrerequisitetrategyEnum.exists,
+      strategy: bg.PrerequisiteStrategyEnum.exists,
     }),
   ]);
 
