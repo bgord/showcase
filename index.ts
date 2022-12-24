@@ -5,6 +5,7 @@ import * as Events from "./events";
 import * as VO from "./value-objects";
 import * as Routes from "./routes";
 import * as Prerequisites from "./prerequisites";
+import { db } from "./db";
 import { Env } from "./env";
 import { ErrorHandler } from "./error-handler";
 
@@ -30,6 +31,7 @@ app.get(
   bg.Healthcheck.verify([
     new bg.HealthcheckAutoresponder(),
     new bg.HealthcheckPrerequisite(Prerequisites.ImageMagickPrerequisite),
+    new bg.HealthcheckPrisma(db),
   ])
 );
 
