@@ -16,9 +16,12 @@ bg.HttpLogger.applyTo(app, infra.logger);
 infra.Session.applyTo(app);
 infra.AuthShield.applyTo(app);
 
+// Showcase ====================
 app.get("/", (_request, response) => response.redirect("/showcase"));
 app.get("/showcase", bg.Route(Routes.Showcase));
+// Showcase ====================
 
+// Auth ========================
 app.get("/login", bg.CsrfShield.attach, bg.Route(Routes.Login));
 app.post(
   "/login",
@@ -29,13 +32,16 @@ app.post(
 app.get("/logout", infra.AuthShield.detach, (_request, response) =>
   response.redirect("/showcase")
 );
+// =============================
 
+// Audios ======================
 app.get(
   "/audios",
   infra.AuthShield.verify,
   bg.CacheStaticFiles.handle(bg.CacheStaticFilesStrategy.never),
   bg.Route(Routes.Audio)
 );
+
 app.post(
   "/audio/upload",
   infra.AuthShield.verify,
@@ -47,30 +53,38 @@ app.post(
   }),
   bg.Route(Routes.AudioUpload)
 );
+
 app.post(
   "/audio/:id/publish",
   infra.AuthShield.verify,
   bg.Route(Routes.AudioPublish)
 );
+
 app.post(
   "/audio/:id/unpublish",
   infra.AuthShield.verify,
   bg.Route(Routes.AudioUnpublish)
 );
+
 app.delete("/audio/:id", infra.AuthShield.verify, bg.Route(Routes.AudioDelete));
+
 app.patch(
   "/audio/:id/edit",
   infra.AuthShield.verify,
   bg.Route(Routes.AudioEdit)
 );
-app.get("/audio/list", infra.AuthShield.verify, bg.Route(Routes.AudioList));
 
+app.get("/audio/list", infra.AuthShield.verify, bg.Route(Routes.AudioList));
+// =============================
+
+// Photos ======================
 app.get(
   "/photos",
   infra.AuthShield.verify,
   bg.CacheStaticFiles.handle(bg.CacheStaticFilesStrategy.never),
   bg.Route(Routes.Photos)
 );
+
 app.post(
   "/photo/upload",
   infra.AuthShield.verify,
@@ -82,6 +96,7 @@ app.post(
   }),
   bg.Route(Routes.PhotoUpload)
 );
+
 app.get("/photo/list", infra.AuthShield.verify, bg.Route(Routes.PhotoList));
 
 app.post(
@@ -109,8 +124,9 @@ app.get(
   infra.AuthShield.verify,
   bg.Route(Routes.PhotoDownload)
 );
+// =============================
 
-// healthcheck =================
+// Healthcheck =================
 app.get(
   "/healthcheck",
   bg.RateLimitShield.build({ limitMs: bg.Time.Minutes(1).toMs() }),
