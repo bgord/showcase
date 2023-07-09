@@ -1,0 +1,138 @@
+import * as bg from "@bgord/frontend";
+import * as Icons from "iconoir-react";
+import prettyBytes from "pretty-bytes-es5";
+import { h } from "preact";
+
+import * as types from "./types";
+
+import { AudioEdit } from "./audio-edit";
+import { AudioDelete } from "./audio-delete";
+import { AudioUnpublish } from "./audio-unpublish";
+import { AudioPublish } from "./audio-publish";
+
+import { AudioPlayer } from "./audio-player";
+
+export function Audio(props: types.AudioType) {
+  const t = bg.useTranslations();
+  const notify = bg.useToastTrigger();
+
+  return (
+    <li data-display="flex" data-wrap="nowrap" data-gap="24">
+      <div
+        data-display="flex"
+        data-direction="column"
+        data-fs="12"
+        data-max-width="768"
+        data-width="100%"
+      >
+        <div
+          data-display="flex"
+          data-cross="baseline"
+          data-wrap="nowrap"
+          data-gap="12"
+          data-max-width="100%"
+        >
+          <strong
+            data-lh="20"
+            data-color="gray-600"
+            data-transform="truncate"
+            title={props.title}
+          >
+            {props.title}
+          </strong>
+
+          <div data-transform="nowrap" data-ml="auto" data-color="gray-500">
+            {props.date}
+          </div>
+        </div>
+
+        {bg.getSafeWindow() && <AudioPlayer url={props.name} data-my="12" />}
+
+        <div data-display="flex" data-cross="center" data-gap="12">
+          {[
+            types.AudioStatusEnum.uploaded,
+            types.AudioStatusEnum.unpublished,
+          ].includes(props.status as types.AudioStatusEnum) && (
+            <AudioPublish id={props.id} />
+          )}
+
+          {props.status === types.AudioStatusEnum.published && (
+            <AudioUnpublish id={props.id} />
+          )}
+
+          <span
+            data-self="center"
+            data-bg="gray-100"
+            data-color="gray-800"
+            data-px="12"
+          >
+            {props.status}
+          </span>
+
+          {[
+            types.AudioStatusEnum.uploaded,
+            types.AudioStatusEnum.unpublished,
+          ].includes(props.status as types.AudioStatusEnum) && (
+            <span
+              data-color="gray-500"
+              title={bg.DateFormatter.datetime(props.uploadedAt.raw)}
+            >
+              {t("audio.uploaded")} {props.uploadedAt.relative}
+            </span>
+          )}
+
+          {types.AudioStatusEnum.published === props.status && (
+            <span
+              data-color="gray-500"
+              title={bg.DateFormatter.datetime(props.publishedAt?.raw)}
+            >
+              {t("audio.published")} {props.publishedAt?.relative}
+            </span>
+          )}
+
+          <div data-ml="auto">{prettyBytes(props.sizeInBytes)}</div>
+        </div>
+
+        <div data-display="flex" data-gap="6" data-mt="6">
+          {props.status !== types.AudioStatusEnum.published && (
+            <AudioDelete id={props.id} />
+          )}
+
+          {props.status !== types.AudioStatusEnum.published && (
+            <AudioEdit {...props} />
+          )}
+
+          <button
+            class="c-button"
+            data-variant="with-icon"
+            type="button"
+            onClick={() =>
+              bg.copyToClipboard({
+                text: `${window.location.origin}/${props.name}`,
+                onSuccess: () => {
+                  notify({ message: "audio.link.copied" });
+                },
+              })
+            }
+          >
+            <Icons.Copy width="20" height="20" data-color="gray-700" />
+          </button>
+
+          <bg.OutboundLink data-display="flex" href={`/${props.name}`}>
+            <button class="c-button" data-variant="with-icon">
+              <Icons.Download width="20" height="20" data-color="gray-700" />
+            </button>
+          </bg.OutboundLink>
+
+          {props.status === types.AudioStatusEnum.published && (
+            <bg.OutboundLink data-display="flex" href={`/showcase#${props.id}`}>
+              <button class="c-button" data-variant="with-icon">
+                <Icons.EyeAlt width="20" height="20" data-color="gray-700" />
+              </button>
+            </bg.OutboundLink>
+          )}
+        </div>
+      </div>
+    </li>
+  );
+}
