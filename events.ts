@@ -152,9 +152,10 @@ emittery.on(AUDIO_DELETED_EVENT, async (event) => {
   try {
     await fs.unlink(event.payload.path);
   } catch (error) {
-    bg.Reporter.error(
-      `Error while deleting an audio file [id=${event.payload.id}]`
-    );
+    infra.logger.error({
+      message: `Error while deleting an audio file [id=${event.payload.id}]`,
+      operation: "audio_file_delete",
+    });
   }
 });
 
@@ -186,9 +187,10 @@ emittery.on(PHOTO_DELETED_EVENT, async (event) => {
       await fs.unlink(`${event.payload.path}.gz`);
     }
   } catch (error) {
-    bg.Reporter.error(
-      `Error while deleting a photo file [id=${event.payload.id}]`
-    );
+    infra.logger.error({
+      message: `Error while deleting a photo file [id=${event.payload.id}]`,
+      operation: "photo_file_delete",
+    });
   }
 });
 
@@ -199,5 +201,9 @@ emittery.on(PHOTO_EDITED_EVENT, async (event) => {
 emittery.on(SERVER_STARTED_EVENT, async () => {
   const entries = await Repos.SitemapRepository.getEntries();
   await bg.Sitemap.save({ BASE_URL: infra.Env.BASE_URL, entries });
-  bg.Reporter.success("Sitemap regenerated");
+
+  infra.logger.info({
+    message: "Sitemap regenerated",
+    operation: "sitemap_generate_success",
+  });
 });

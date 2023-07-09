@@ -1,4 +1,5 @@
-export { Env } from "./env";
+export * from "./env";
+export * from "./logger";
 
 import * as bg from "@bgord/node";
 

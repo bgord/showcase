@@ -9,6 +9,7 @@ const EnvironmentSchema = z.object({
   BASE_URL: bg.Schema.UrlWithoutTrailingSlash,
   BASIC_AUTH_USERNAME: bg.Schema.BasicAuthUsername,
   BASIC_AUTH_PASSWORD: bg.Schema.BasicAuthPassword,
+  LOGS_LEVEL: bg.Schema.LogLevel,
   TZ: bg.Schema.TimezoneUTC,
 });
 type EnvironmentSchemaType = z.infer<typeof EnvironmentSchema>;

@@ -15,6 +15,7 @@ bg.Handlebars.applyTo(app);
 bg.I18n.applyTo(app, {
   translationsPath: bg.Schema.Path.parse("translations"),
 });
+bg.HttpLogger.applyTo(app, infra.logger);
 infra.Session.applyTo(app);
 infra.AuthShield.applyTo(app);
 
@@ -128,14 +129,28 @@ app.use(ErrorHandler.handle);
 (async function main() {
   await bg.GracefulStartup.check({
     port: infra.Env.PORT,
-    callback: () => process.exit(1),
+    callback: () => {
+      infra.logger.error({
+        message: "Busy port",
+        operation: "server_startup_error",
+        metadata: { port: infra.Env.PORT },
+      });
+
+      process.exit(1);
+    },
   });
 
   await bg.Prerequisites.check(infra.prerequisites);
 
-  const server = app.listen(infra.Env.PORT, async () =>
-    Events.emittery.emit(Events.SERVER_STARTED_EVENT)
-  );
+  const server = app.listen(infra.Env.PORT, async () => {
+    infra.logger.info({
+      message: "Server has started",
+      operation: "server_startup",
+      metadata: { port: infra.Env.PORT },
+    });
+
+    Events.emittery.emit(Events.SERVER_STARTED_EVENT);
+  });
 
   bg.GracefulShutdown.applyTo(server);
 })();
