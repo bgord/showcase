@@ -45,7 +45,7 @@ app.get("/logout", AuthShield.detach, (_request, response) =>
 app.get(
   "/audios",
   AuthShield.verify,
-  bg.Cache.handle(bg.CacheStrategy.never),
+  bg.CacheStaticFiles.handle(bg.CacheStaticFilesStrategy.never),
   bg.Route(Routes.Audio)
 );
 app.post(
@@ -76,7 +76,7 @@ app.get("/audio/list", AuthShield.verify, bg.Route(Routes.AudioList));
 app.get(
   "/photos",
   AuthShield.verify,
-  bg.Cache.handle(bg.CacheStrategy.never),
+  bg.CacheStaticFiles.handle(bg.CacheStaticFilesStrategy.never),
   bg.Route(Routes.Photos)
 );
 app.post(
