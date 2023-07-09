@@ -19,7 +19,7 @@ export function AudioList() {
     return <div data-transform="upper-first">{t("audio.list.error")}</div>;
   }
 
-  if (audios.isSuccess && audios.data.length === 0) {
+  if (audios.isSuccess && !audios.data.length) {
     return <div data-transform="upper-first">{t("audio.list.empty")}</div>;
   }
 
