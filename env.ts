@@ -7,6 +7,7 @@ const EnvironmentSchema = z.object({
   ADMIN_PASSWORD: bg.Schema.AdminPassword,
   COOKIE_SECRET: bg.Schema.CookieSecret,
   BASE_URL: bg.Schema.UrlWithoutTrailingSlash,
+  TZ: bg.Schema.TimezoneUTC,
 });
 type EnvironmentSchemaType = z.infer<typeof EnvironmentSchema>;
 

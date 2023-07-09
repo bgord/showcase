@@ -4,10 +4,10 @@ import * as bg from "@bgord/node";
 import * as Events from "./events";
 import * as VO from "./value-objects";
 import * as Routes from "./routes";
-import * as Prerequisites from "./prerequisites";
-import { db } from "./db";
 import { Env } from "./env";
 import { ErrorHandler } from "./error-handler";
+
+import * as infra from "./infra";
 
 const app = express();
 
@@ -27,15 +27,6 @@ const AuthShield = new bg.EnvUserAuthShield({
   ADMIN_PASSWORD: Env.ADMIN_PASSWORD,
 });
 AuthShield.applyTo(app);
-
-app.get(
-  "/healthcheck",
-  bg.Healthcheck.verify([
-    new bg.HealthcheckAutoresponder(),
-    new bg.HealthcheckPrerequisite(Prerequisites.ImageMagickPrerequisite),
-    new bg.HealthcheckPrisma(db),
-  ])
-);
 
 app.get("/", (_request, response) => response.redirect("/showcase"));
 app.get("/showcase", bg.Route(Routes.Showcase));
@@ -126,12 +117,17 @@ app.get(
 app.get("*", (_, response) => response.redirect("/"));
 app.use(ErrorHandler.handle);
 
-const server = app.listen(Env.PORT, async () => {
-  await bg.Prerequisites.check([Prerequisites.ImageMagickPrerequisite]);
+(async function main() {
+  await bg.GracefulStartup.check({
+    port: Env.PORT,
+    callback: () => process.exit(1),
+  });
 
-  bg.Reporter.info(`Server running on port: ${Env.PORT}`);
+  await bg.Prerequisites.check(infra.prerequisites);
 
-  Events.emittery.emit(Events.SERVER_STARTED_EVENT);
-});
+  const server = app.listen(Env.PORT, async () =>
+    Events.emittery.emit(Events.SERVER_STARTED_EVENT)
+  );
 
-bg.GracefulShutdown.applyTo(server);
+  bg.GracefulShutdown.applyTo(server);
+})();
