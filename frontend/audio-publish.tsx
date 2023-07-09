@@ -15,10 +15,10 @@ export function AudioPublish(props: { id: types.AudioType["id"] }) {
   const publishAudio = useMutation(api.publishAudio, {
     onSuccess: () => {
       dialog.disable();
-      notify({ message: t("audio.publish.success") });
+      notify({ message: "audio.publish.success" });
       queryClient.invalidateQueries("audios");
     },
-    onError: () => notify({ message: t("audio.publish.error") }),
+    onError: () => notify({ message: "audio.publish.error" }),
   });
 
   return (
