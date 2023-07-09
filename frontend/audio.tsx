@@ -34,8 +34,9 @@ export function Audio(props: types.AudioType) {
         >
           <strong
             data-lh="20"
-            data-color="gray-600"
+            data-color="gray-700"
             data-transform="truncate"
+            data-fs="14"
             title={props.title}
           >
             {props.title}
