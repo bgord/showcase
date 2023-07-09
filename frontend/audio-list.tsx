@@ -364,8 +364,15 @@ function AudioEdit(props: types.AudioType) {
   const queryClient = useQueryClient();
 
   const dialog = bg.useToggle();
-  const title = bg.useField<types.AudioType["title"]>(props.title);
-  const date = bg.useField<types.AudioType["date"]>(props.date);
+
+  const audioTitle = bg.useField<types.AudioType["title"]>(
+    "audio-title",
+    props.title
+  );
+  const audioDate = bg.useField<types.AudioType["date"]>(
+    "audio-date",
+    props.date
+  );
 
   const editAudio = useMutation(api.editAudio, {
     onSuccess: () => {
@@ -406,48 +413,51 @@ function AudioEdit(props: types.AudioType) {
           onSubmit={(event) => {
             event.preventDefault();
 
-            if (props.title === title.value && props.date === date.value) {
+            if (
+              props.title === audioTitle.value &&
+              props.date === audioDate.value
+            ) {
               return;
             }
 
             editAudio.mutate({
               id: props.id,
-              title: title.value,
-              date: date.value,
+              title: audioTitle.value,
+              date: audioDate.value,
             });
           }}
         >
           <div data-display="flex" data-direction="column">
-            <label class="c-label" htmlFor="audio-title">
+            <label class="c-label" {...audioTitle.label.props}>
               {t("audio.title")}
             </label>
             <input
-              id="audio-title"
-              name="audio-title"
               class="c-input"
               placeholder={t("audio.title.placeholder")}
               pattern=".{1,128}"
               required
-              value={title.value}
-              onInput={(event) => title.set(event.currentTarget.value)}
+              value={audioTitle.value}
+              onInput={(event) => audioTitle.set(event.currentTarget.value)}
               style={{ minWidth: "300px" }}
+              {...audioTitle.input.props}
             />
           </div>
 
           <div data-display="flex" data-direction="column">
-            <label class="c-label" htmlFor="audio-date">
+            <label class="c-label" {...audioDate.label.props}>
               {t("audio.date")}
             </label>
             <input
-              id="audio-date"
-              name="audio-date"
               class="c-input"
               type="date"
               required
-              value={date.value}
+              value={audioDate.value}
               onInput={(event) =>
-                date.set(bg.DateFormatter.form(event.currentTarget.valueAsDate))
+                audioDate.set(
+                  bg.DateFormatter.form(event.currentTarget.valueAsDate)
+                )
               }
+              {...audioDate.input.props}
             />
           </div>
 

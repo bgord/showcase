@@ -13,8 +13,9 @@ export function AudioUpload() {
   const notify = bg.useToastTrigger();
   const queryClient = useQueryClient();
 
-  const title = bg.useField<types.AudioType["title"]>("");
-  const date = bg.useField<types.AudioType["date"]>(
+  const audioTitle = bg.useField<types.AudioType["title"]>("audio-title", "");
+  const audioDate = bg.useField<types.AudioType["date"]>(
+    "audio-date",
     bg.DateFormatter.form(new Date())
   );
 
@@ -25,14 +26,14 @@ export function AudioUpload() {
       queryClient.invalidateQueries("audios");
       notify({ message: t("audio.upload.success") });
       audio.actions.clearFile();
-      title.clear();
-      date.clear();
+      audioTitle.clear();
+      audioDate.clear();
     },
     onError: () => {
       notify({ message: t("audio.upload.error") });
       audio.actions.clearFile();
-      title.clear();
-      date.clear();
+      audioTitle.clear();
+      audioDate.clear();
     },
   });
 
@@ -48,9 +49,9 @@ export function AudioUpload() {
         if (audio.state !== bg.UseFileState.selected) return;
 
         const form = new FormData();
-        form.append("date", date.value);
+        form.append("date", audioDate.value);
         form.append("file", audio.data);
-        form.append("title", title.value);
+        form.append("title", audioTitle.value);
 
         uploadAudio.mutate(form);
       }}
@@ -81,36 +82,36 @@ export function AudioUpload() {
       </label>
 
       <div data-display="flex" data-direction="column">
-        <label class="c-label" htmlFor="audio-title">
+        <label class="c-label" {...audioTitle.label.props}>
           {t("audio.title")}
         </label>
         <input
-          id="audio-title"
-          name="audio-title"
           class="c-input"
           placeholder={t("audio.title.placeholder")}
           pattern=".{1,128}"
           required
-          value={title.value}
-          onInput={(event) => title.set(event.currentTarget.value)}
+          value={audioTitle.value}
+          onInput={(event) => audioTitle.set(event.currentTarget.value)}
           style={{ minWidth: "300px" }}
+          {...audioTitle.input.props}
         />
       </div>
 
       <div data-display="flex" data-direction="column">
-        <label class="c-label" htmlFor="audio-date">
+        <label class="c-label" {...audioDate.label.props}>
           {t("audio.date")}
         </label>
         <input
-          id="audio-date"
-          name="audio-date"
           class="c-input"
           type="date"
           required
-          value={date.value}
+          value={audioDate.value}
           onInput={(event) =>
-            date.set(bg.DateFormatter.form(event.currentTarget.valueAsDate))
+            audioDate.set(
+              bg.DateFormatter.form(event.currentTarget.valueAsDate)
+            )
           }
+          {...audioDate.input.props}
         />
       </div>
 
@@ -139,8 +140,8 @@ export function AudioUpload() {
             class="c-button"
             onClick={() => {
               audio.actions.clearFile();
-              date.clear();
-              title.clear();
+              audioDate.clear();
+              audioTitle.clear();
             }}
             disabled={uploadAudio.isLoading}
             data-variant="bare"

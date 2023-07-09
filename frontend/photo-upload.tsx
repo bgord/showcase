@@ -13,11 +13,15 @@ export function PhotoUpload() {
   const notify = bg.useToastTrigger();
   const queryClient = useQueryClient();
 
-  const title = bg.useField<types.PhotoType["title"]>("");
+  const title = bg.useField<types.PhotoType["title"]>("photo-title", "");
   const date = bg.useField<types.PhotoType["date"]>(
+    "photo-date",
     bg.DateFormatter.form(new Date())
   );
-  const location = bg.useField<types.PhotoType["location"]>("");
+  const location = bg.useField<types.PhotoType["location"]>(
+    "photo-location",
+    ""
+  );
 
   const photo = bg.useFile({ maxSize: PHOTO_MAX_SIZE_IN_BYTES });
   const resolution = bg.useImageFileResolution(photo);
@@ -89,12 +93,10 @@ export function PhotoUpload() {
       </label>
 
       <div data-display="flex" data-direction="column">
-        <label class="c-label" htmlFor="photo-title">
+        <label class="c-label" {...title.label.props}>
           {t("photo.title")}
         </label>
         <input
-          id="photo-title"
-          name="photo-title"
           class="c-input"
           placeholder={t("photo.title.placeholder")}
           pattern=".{1,128}"
@@ -102,16 +104,15 @@ export function PhotoUpload() {
           value={title.value}
           onInput={(event) => title.set(event.currentTarget.value)}
           style={{ minWidth: "300px" }}
+          {...title.input.props}
         />
       </div>
 
       <div data-display="flex" data-direction="column">
-        <label class="c-label" htmlFor="photo-date">
+        <label class="c-label" {...date.label.props}>
           {t("photo.date")}
         </label>
         <input
-          id="photo-date"
-          name="photo-date"
           class="c-input"
           type="date"
           required
@@ -119,16 +120,15 @@ export function PhotoUpload() {
           onInput={(event) =>
             date.set(bg.DateFormatter.form(event.currentTarget.valueAsDate))
           }
+          {...date.input.props}
         />
       </div>
 
       <div data-display="flex" data-direction="column">
-        <label class="c-label" htmlFor="photo-location">
+        <label class="c-label" {...location.label.props}>
           {t("photo.location")}
         </label>
         <input
-          id="photo-location"
-          name="photo-location"
           class="c-input"
           placeholder={t("photo.location.placeholder")}
           required
@@ -136,6 +136,7 @@ export function PhotoUpload() {
           value={location.value}
           onInput={(event) => location.set(event.currentTarget.value)}
           style={{ minWidth: "200px" }}
+          {...location.input.props}
         />
       </div>
 

@@ -391,9 +391,19 @@ function PhotoEdit(props: types.PhotoType) {
   const queryClient = useQueryClient();
 
   const dialog = bg.useToggle();
-  const title = bg.useField<types.PhotoType["title"]>(props.title);
-  const date = bg.useField<types.PhotoType["date"]>(props.date);
-  const location = bg.useField<types.PhotoType["location"]>(props.location);
+
+  const photoTitle = bg.useField<types.PhotoType["title"]>(
+    "photo-title",
+    props.title
+  );
+  const photoDate = bg.useField<types.PhotoType["date"]>(
+    "photo-date",
+    props.date
+  );
+  const photoLocation = bg.useField<types.PhotoType["location"]>(
+    "photo-location",
+    props.location
+  );
 
   const editPhoto = useMutation(api.editPhoto, {
     onSuccess: () => {
@@ -435,69 +445,68 @@ function PhotoEdit(props: types.PhotoType) {
             event.preventDefault();
 
             if (
-              props.title === title.value &&
-              props.date === date.value &&
-              props.location === location.value
+              props.title === photoTitle.value &&
+              props.date === photoDate.value &&
+              props.location === photoLocation.value
             ) {
               return;
             }
 
             editPhoto.mutate({
               id: props.id,
-              title: title.value,
-              date: date.value,
-              location: location.value,
+              title: photoTitle.value,
+              date: photoDate.value,
+              location: photoLocation.value,
             });
           }}
         >
           <div data-display="flex" data-direction="column">
-            <label class="c-label" htmlFor="photo-title">
+            <label class="c-label" {...photoTitle.label.props}>
               {t("photo.title")}
             </label>
             <input
-              id="photo-title"
-              name="photo-title"
               class="c-input"
               placeholder={t("photo.title.placeholder")}
               pattern=".{1,128}"
               required
-              value={title.value}
-              onInput={(event) => title.set(event.currentTarget.value)}
+              value={photoTitle.value}
+              onInput={(event) => photoTitle.set(event.currentTarget.value)}
               style={{ minWidth: "300px" }}
+              {...photoTitle.input.props}
             />
           </div>
 
           <div data-display="flex" data-direction="column">
-            <label class="c-label" htmlFor="photo-date">
+            <label class="c-label" {...photoDate.label.props}>
               {t("photo.date")}
             </label>
             <input
-              id="photo-date"
-              name="photo-date"
               class="c-input"
               type="date"
               required
-              value={date.value}
+              value={photoDate.value}
               onInput={(event) =>
-                date.set(bg.DateFormatter.form(event.currentTarget.valueAsDate))
+                photoDate.set(
+                  bg.DateFormatter.form(event.currentTarget.valueAsDate)
+                )
               }
+              {...photoDate.input.props}
             />
           </div>
 
           <div data-display="flex" data-direction="column">
-            <label class="c-label" htmlFor="photo-location">
+            <label class="c-label" {...photoLocation.label.props}>
               {t("photo.location")}
             </label>
             <input
               class="c-input"
-              id="photo-location"
-              name="photo-location"
-              onInput={(event) => location.set(event.currentTarget.value)}
+              onInput={(event) => photoLocation.set(event.currentTarget.value)}
               pattern=".{1,128}"
               placeholder={t("photo.location.placeholder")}
               required
               type="text"
-              value={location.value}
+              value={photoLocation.value}
+              {...photoLocation.input.props}
             />
           </div>
 
