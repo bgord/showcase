@@ -30,6 +30,7 @@ export function AudioDelete(props: { id: types.AudioType["id"] }) {
         data-variant="with-icon"
         onClick={dialog.enable}
         disabled={deleteAudio.isLoading}
+        title={t("audio.delete")}
       >
         <Icons.DeleteCircledOutline
           width="20"

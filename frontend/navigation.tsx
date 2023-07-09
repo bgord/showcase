@@ -21,15 +21,13 @@ function NavigationDesktop() {
       <OfflineIndicator />
 
       <div data-display="flex" data-gap="24">
-        <NavigationLink data-transform="lowercase" href="/photos">
-          {t("app.photos")}
-        </NavigationLink>
+        <NavigationLink href="/photos">{t("app.photos")}</NavigationLink>
 
-        <NavigationLink data-transform="lowercase" href="/audios">
-          {t("app.audios")}
-        </NavigationLink>
+        <NavigationLink href="/audios">{t("app.audios")}</NavigationLink>
 
-        <strong data-color="white">admin</strong>
+        <strong data-mx="12" data-color="white">
+          admin
+        </strong>
 
         <NavigationLink href="/logout">{t("app.logout")}</NavigationLink>
       </div>
@@ -62,6 +60,7 @@ function NavigationMobile() {
           class="c-button"
           data-variant="bare"
           onClick={navigation.enable}
+          title={t("app.menu.show")}
         >
           <Icons.Menu data-color="white" height="24" width="24" />
         </button>
@@ -92,6 +91,7 @@ function NavigationMobile() {
               class="c-button"
               data-variant="bare"
               onClick={navigation.disable}
+              title={t("app.menu.close")}
             >
               <Icons.Cancel data-color="white" height="30" width="30" />
             </button>
@@ -104,13 +104,9 @@ function NavigationMobile() {
             data-gap="24"
             data-my="24"
           >
-            <NavigationLink data-transform="lowercase" href="/photos">
-              {t("app.photos")}
-            </NavigationLink>
+            <NavigationLink href="/photos">{t("app.photos")}</NavigationLink>
 
-            <NavigationLink data-transform="lowercase" href="/audios">
-              {t("app.audios")}
-            </NavigationLink>
+            <NavigationLink href="/audios">{t("app.audios")}</NavigationLink>
 
             <strong data-color="white">admin</strong>
 
@@ -154,11 +150,12 @@ function NavigationLogo(props: h.JSX.HTMLAttributes) {
 
   return (
     <NavigationLink
-      href="/showcase"
+      href="/photos"
       data-fs="20"
       data-ls="2"
       data-color="gray-100"
       data-fw="500"
+      data-transform="uppercase"
       {...props}
     >
       {t("app.name")}

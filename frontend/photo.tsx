@@ -128,7 +128,12 @@ export function Photo(props: types.PhotoType) {
 
         <div data-display="flex" data-gap="6" data-mt="6">
           <bg.OutboundLink data-display="flex" href={`/${props.name}`}>
-            <button type="button" class="c-button" data-variant="with-icon">
+            <button
+              type="button"
+              class="c-button"
+              data-variant="with-icon"
+              title={t("photo.preview")}
+            >
               <Icons.OpenNewWindow
                 width="20"
                 height="20"
@@ -149,6 +154,7 @@ export function Photo(props: types.PhotoType) {
             class="c-button"
             data-variant="with-icon"
             type="button"
+            title={t("photo.link.copy")}
             onClick={() =>
               bg.copyToClipboard({
                 text: `${window.location.origin}/${props.originalName}`,
@@ -163,14 +169,24 @@ export function Photo(props: types.PhotoType) {
             data-display="flex"
             href={`/photo/${props.id}/download`}
           >
-            <button type="button" class="c-button" data-variant="with-icon">
+            <button
+              type="button"
+              class="c-button"
+              data-variant="with-icon"
+              title={t("photo.download")}
+            >
               <Icons.Download width="20" height="20" data-color="gray-700" />
             </button>
           </bg.OutboundLink>
 
           {props.status === types.PhotoStatusEnum.published && (
             <bg.OutboundLink data-display="flex" href={`/showcase#${props.id}`}>
-              <button type="button" class="c-button" data-variant="with-icon">
+              <button
+                type="button"
+                class="c-button"
+                data-variant="with-icon"
+                title={t("photo.preview")}
+              >
                 <Icons.EyeAlt width="20" height="20" data-color="gray-700" />
               </button>
             </bg.OutboundLink>

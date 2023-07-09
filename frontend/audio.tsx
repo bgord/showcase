@@ -114,19 +114,30 @@ export function Audio(props: types.AudioType) {
                 },
               })
             }
+            title={t("audio.link.copy")}
           >
             <Icons.Copy width="20" height="20" data-color="gray-700" />
           </button>
 
           <bg.OutboundLink data-display="flex" href={`/${props.name}`}>
-            <button type="button" class="c-button" data-variant="with-icon">
+            <button
+              type="button"
+              class="c-button"
+              data-variant="with-icon"
+              title={t("audio.download")}
+            >
               <Icons.Download width="20" height="20" data-color="gray-700" />
             </button>
           </bg.OutboundLink>
 
           {props.status === types.AudioStatusEnum.published && (
             <bg.OutboundLink data-display="flex" href={`/showcase#${props.id}`}>
-              <button type="button" class="c-button" data-variant="with-icon">
+              <button
+                type="button"
+                class="c-button"
+                data-variant="with-icon"
+                title={t("audio.preview")}
+              >
                 <Icons.EyeAlt width="20" height="20" data-color="gray-700" />
               </button>
             </bg.OutboundLink>

@@ -39,6 +39,7 @@ export function AudioEdit(props: types.AudioType) {
         data-variant="with-icon"
         onClick={dialog.enable}
         disabled={editAudio.isLoading}
+        title={t("audio.edit")}
       >
         <Icons.EditPencil width="20" height="20" data-color="gray-700" />
       </button>

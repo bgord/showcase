@@ -30,6 +30,7 @@ export function PhotoDelete(props: { id: types.PhotoType["id"] }) {
         data-variant="with-icon"
         onClick={dialog.enable}
         disabled={deletePhoto.isLoading}
+        title={t("photo.delete")}
       >
         <Icons.DeleteCircledOutline
           width="20"

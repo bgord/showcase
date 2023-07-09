@@ -7,6 +7,7 @@ import * as Icons from "iconoir-react";
 export function AudioPlayer(
   props: { url: types.AudioType["name"] } & h.JSX.IntrinsicElements["audio"]
 ) {
+  const t = bg.useTranslations();
   const audio = bg.useAudio(props.url);
 
   return (
@@ -28,6 +29,7 @@ export function AudioPlayer(
             class="c-button"
             data-variant="with-icon"
             onClick={audio.actions.play}
+            title={t("audio.player.play")}
           >
             <Icons.PlayOutline />
           </button>
@@ -39,6 +41,7 @@ export function AudioPlayer(
             class="c-button"
             data-variant="with-icon"
             onClick={audio.actions.pause}
+            title={t("audio.player.pause")}
           >
             <Icons.PauseOutline />
           </button>
@@ -76,6 +79,7 @@ export function AudioPlayer(
               class="c-button"
               data-variant="with-icon"
               onClick={audio.actions.mute}
+              title={t("audio.player.mute")}
             >
               <Icons.SoundHigh />
             </button>
@@ -86,6 +90,7 @@ export function AudioPlayer(
               type="button"
               class="c-button"
               data-variant="with-icon"
+              title={t("audio.player.unmute")}
               onClick={audio.actions.unmute}
             >
               <Icons.SoundOff />
