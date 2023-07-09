@@ -16,10 +16,10 @@ export function AudioDelete(props: { id: types.AudioType["id"] }) {
   const deleteAudio = useMutation(api.deleteAudio, {
     onSuccess: () => {
       dialog.disable();
-      notify({ message: t("audio.delete.success") });
+      notify({ message: "audio.delete.success" });
       queryClient.invalidateQueries("audios");
     },
-    onError: () => notify({ message: t("audio.delete.error") }),
+    onError: () => notify({ message: "audio.delete.error" }),
   });
 
   return (
@@ -27,13 +27,12 @@ export function AudioDelete(props: { id: types.AudioType["id"] }) {
       <button
         type="button"
         class="c-button"
-        data-variant="bare"
+        data-variant="with-icon"
         data-display="flex"
         data-main="center"
         data-cross="center"
         onClick={dialog.enable}
         disabled={deleteAudio.isLoading}
-        style={{ border: "none", height: "auto" }}
       >
         <Icons.DeleteCircledOutline
           width="20"
