@@ -2,7 +2,6 @@
 
 # Preload base bash configuration and functions
 source bgord-scripts/base.sh
-set -e
 
 OUT_DIR="build"
 
@@ -13,6 +12,8 @@ check_if_file_exists .env.staging
 check_if_directory_exists node_modules
 check_if_file_exists scripts/staging-server-start.sh
 validate_environment_file
+
+./bgord-scripts/build-prechecks.sh
 
 # ==========================================================
 
@@ -31,7 +32,7 @@ info "Copied CSS"
 
 # ==========================================================
 
-./bgord-scripts/css:purge.sh
+./bgord-scripts/css-purge.sh
 
 # ==========================================================
 
@@ -49,7 +50,7 @@ info "Installed packages"
 
 # ==========================================================
 
-./bgord-scripts/frontend:build.sh
+./bgord-scripts/frontend-build.sh
 info "Built frontend"
 
 # ==========================================================
@@ -88,6 +89,8 @@ else
   info "prisma/ directory doesn't exist, step skipped"
 fi
 
+# ==========================================================
+
 cp scripts/staging-server-start.sh $OUT_DIR
 info "Copied staging-server-start script"
 
@@ -103,13 +106,14 @@ fi
 
 # ==========================================================
 
-if test -d translations
+if test -d infra/translations
 then
-  cp -r translations $OUT_DIR
-  info "Copied translations"
+  cp -r infra/translations $OUT_DIR/infra
+  info "Copied infra/translations"
 else
-  info "translations/ directory doesn't exist, step skipped"
+  info "infra/translations/ directory doesn't exist, step skipped"
 fi
+
 # ==========================================================
 
 mkdir $OUT_DIR/photos
