@@ -1,45 +1,31 @@
+import * as bg from "@bgord/frontend";
 import * as types from "./types";
-import { ServerError } from "./server-error";
-
-export const _api: typeof fetch = (input, init) =>
-  fetch(input, {
-    mode: "same-origin",
-    headers: {
-      "Content-Type": "application/json",
-
-      "time-zone-offset": new Date().getTimezoneOffset().toString(),
-    },
-    redirect: "follow",
-    ...init,
-  })
-    .then(ServerError.extract)
-    .catch(ServerError.handle);
 
 export async function uploadPhoto(form: FormData) {
   return fetch("/photo/upload", {
     method: "POST",
     body: form,
   })
-    .then(ServerError.extract)
-    .catch(ServerError.handle);
+    .then(bg.ServerError.extract)
+    .catch(bg.ServerError.handle);
 }
 
 export async function getPhotoList(): Promise<types.PhotoType[]> {
-  return _api("/photo/list").then((response) =>
-    response.ok ? response.json() : []
-  );
+  return bg
+    .API("/photo/list")
+    .then((response) => (response.ok ? response.json() : []));
 }
 
 export async function publishPhoto(id: types.PhotoType["id"]) {
-  return _api(`/photo/${id}/publish`, { method: "POST" });
+  return bg.API(`/photo/${id}/publish`, { method: "POST" });
 }
 
 export async function unpublishPhoto(id: types.PhotoType["id"]) {
-  return _api(`/photo/${id}/unpublish`, { method: "POST" });
+  return bg.API(`/photo/${id}/unpublish`, { method: "POST" });
 }
 
 export async function deletePhoto(id: types.PhotoType["id"]) {
-  return _api(`/photo/${id}`, { method: "DELETE" });
+  return bg.API(`/photo/${id}`, { method: "DELETE" });
 }
 
 export async function editPhoto(
@@ -47,7 +33,7 @@ export async function editPhoto(
 ) {
   const { id, ...data } = payload;
 
-  return _api(`/photo/${id}/edit`, {
+  return bg.API(`/photo/${id}/edit`, {
     method: "PATCH",
     body: JSON.stringify(data),
   });
@@ -58,20 +44,20 @@ export async function uploadAudio(form: FormData) {
     method: "POST",
     body: form,
   })
-    .then(ServerError.extract)
-    .catch(ServerError.handle);
+    .then(bg.ServerError.extract)
+    .catch(bg.ServerError.handle);
 }
 
 export async function publishAudio(id: types.AudioType["id"]) {
-  return _api(`/audio/${id}/publish`, { method: "POST" });
+  return bg.API(`/audio/${id}/publish`, { method: "POST" });
 }
 
 export async function unpublishAudio(id: types.AudioType["id"]) {
-  return _api(`/audio/${id}/unpublish`, { method: "POST" });
+  return bg.API(`/audio/${id}/unpublish`, { method: "POST" });
 }
 
 export async function deleteAudio(id: types.AudioType["id"]) {
-  return _api(`/audio/${id}`, { method: "DELETE" });
+  return bg.API(`/audio/${id}`, { method: "DELETE" });
 }
 
 export async function editAudio(
@@ -79,14 +65,14 @@ export async function editAudio(
 ) {
   const { id, ...data } = payload;
 
-  return _api(`/audio/${id}/edit`, {
+  return bg.API(`/audio/${id}/edit`, {
     method: "PATCH",
     body: JSON.stringify(data),
   });
 }
 
 export async function getAudioList(): Promise<types.AudioType[]> {
-  return _api("/audio/list").then((response) =>
-    response.ok ? response.json() : []
-  );
+  return bg
+    .API("/audio/list")
+    .then((response) => (response.ok ? response.json() : []));
 }
