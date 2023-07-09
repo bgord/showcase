@@ -47,8 +47,8 @@ export class AudioRepository {
 
     return audios.map((audio) => ({
       ...audio,
-      uploadedAt: bg.ComplexDate.truthy(audio.uploadedAt),
-      publishedAt: bg.ComplexDate.falsy(audio.publishedAt),
+      uploadedAt: bg.RelativeDate.to.now.truthy(audio.uploadedAt),
+      publishedAt: bg.RelativeDate.to.now.falsy(audio.publishedAt),
     }));
   }
 }

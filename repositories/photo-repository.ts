@@ -46,8 +46,8 @@ export class PhotoRepository {
 
     return photos.map((photo) => ({
       ...photo,
-      uploadedAt: bg.ComplexDate.truthy(photo.uploadedAt),
-      publishedAt: bg.ComplexDate.falsy(photo.publishedAt),
+      uploadedAt: bg.RelativeDate.to.now.truthy(photo.uploadedAt),
+      publishedAt: bg.RelativeDate.to.now.falsy(photo.publishedAt),
     }));
   }
 
