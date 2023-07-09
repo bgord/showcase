@@ -36,7 +36,7 @@ export function PhotoList() {
           <div
             data-display="flex"
             data-main="end"
-            style={{ minWidth: "151px" }}
+            style={bg.Rhythm.base().times(13).minWidth}
           >
             <img
               src={`/${photo.name}`}
@@ -147,16 +147,14 @@ export function PhotoList() {
 
               <button
                 class="c-button"
-                data-variant="bare"
+                data-variant="with-icon"
                 type="button"
                 onClick={() =>
                   bg.copyToClipboard({
                     text: `${window.location.origin}/${photo.originalName}`,
-                    onSuccess: () =>
-                      notify({ message: t("photo.link.copied") }),
+                    onSuccess: () => notify({ message: "photo.link.copied" }),
                   })
                 }
-                style={{ border: "none", height: "auto" }}
               >
                 <Icons.Copy width="20" height="20" data-color="gray-700" />
               </button>
