@@ -119,14 +119,14 @@ export function Audio(props: types.AudioType) {
           </button>
 
           <bg.OutboundLink data-display="flex" href={`/${props.name}`}>
-            <button class="c-button" data-variant="with-icon">
+            <button type="button" class="c-button" data-variant="with-icon">
               <Icons.Download width="20" height="20" data-color="gray-700" />
             </button>
           </bg.OutboundLink>
 
           {props.status === types.AudioStatusEnum.published && (
             <bg.OutboundLink data-display="flex" href={`/showcase#${props.id}`}>
-              <button class="c-button" data-variant="with-icon">
+              <button type="button" class="c-button" data-variant="with-icon">
                 <Icons.EyeAlt width="20" height="20" data-color="gray-700" />
               </button>
             </bg.OutboundLink>

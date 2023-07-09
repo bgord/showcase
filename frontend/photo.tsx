@@ -128,7 +128,7 @@ export function Photo(props: types.PhotoType) {
 
         <div data-display="flex" data-gap="6" data-mt="6">
           <bg.OutboundLink data-display="flex" href={`/${props.name}`}>
-            <button class="c-button" data-variant="with-icon">
+            <button type="button" class="c-button" data-variant="with-icon">
               <Icons.OpenNewWindow
                 width="20"
                 height="20"
@@ -163,14 +163,14 @@ export function Photo(props: types.PhotoType) {
             data-display="flex"
             href={`/photo/${props.id}/download`}
           >
-            <button class="c-button" data-variant="with-icon">
+            <button type="button" class="c-button" data-variant="with-icon">
               <Icons.Download width="20" height="20" data-color="gray-700" />
             </button>
           </bg.OutboundLink>
 
           {props.status === types.PhotoStatusEnum.published && (
             <bg.OutboundLink data-display="flex" href={`/showcase#${props.id}`}>
-              <button class="c-button" data-variant="with-icon">
+              <button type="button" class="c-button" data-variant="with-icon">
                 <Icons.EyeAlt width="20" height="20" data-color="gray-700" />
               </button>
             </bg.OutboundLink>
