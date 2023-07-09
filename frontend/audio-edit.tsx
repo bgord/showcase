@@ -25,10 +25,10 @@ export function AudioEdit(props: types.AudioType) {
   const editAudio = useMutation(api.editAudio, {
     onSuccess: () => {
       dialog.disable();
-      notify({ message: t("audio.edit.success") });
+      notify({ message: "audio.edit.success" });
       queryClient.invalidateQueries("audios");
     },
-    onError: () => notify({ message: t("audio.edit.error") }),
+    onError: () => notify({ message: "audio.edit.error" }),
   });
 
   return (
@@ -36,13 +36,12 @@ export function AudioEdit(props: types.AudioType) {
       <button
         type="button"
         class="c-button"
-        data-variant="bare"
+        data-variant="with-icon"
         data-display="flex"
         data-main="center"
         data-cross="center"
         onClick={dialog.enable}
         disabled={editAudio.isLoading}
-        style={{ border: "none", height: "auto" }}
       >
         <Icons.EditPencil width="20" height="20" data-color="gray-700" />
       </button>
@@ -86,7 +85,7 @@ export function AudioEdit(props: types.AudioType) {
               required
               value={audioTitle.value}
               onInput={(event) => audioTitle.set(event.currentTarget.value)}
-              style={{ minWidth: "300px" }}
+              style={bg.Rhythm.base().times(25).minWidth}
               {...audioTitle.input.props}
             />
           </div>
