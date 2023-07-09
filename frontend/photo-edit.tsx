@@ -32,7 +32,7 @@ export function PhotoEdit(props: types.PhotoType) {
       notify({ message: t("photo.edit.success") });
       queryClient.invalidateQueries("photos");
     },
-    onError: () => notify({ message: t("photo.edit.error") }),
+    onError: () => notify({ message: "photo.edit.error" }),
   });
 
   return (
@@ -40,13 +40,12 @@ export function PhotoEdit(props: types.PhotoType) {
       <button
         type="button"
         class="c-button"
-        data-variant="bare"
+        data-variant="with-icon"
         data-display="flex"
         data-main="center"
         data-cross="center"
         onClick={dialog.enable}
         disabled={editPhoto.isLoading}
-        style={{ border: "none", height: "auto" }}
       >
         <Icons.EditPencil width="20" height="20" data-color="gray-700" />
       </button>
