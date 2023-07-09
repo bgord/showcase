@@ -15,3 +15,5 @@ export * from "./photo-publish";
 export * from "./photo-unpublish";
 export * from "./photo-upload";
 export * from "./showcase";
+
+export * from "./error-handler";

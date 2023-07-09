@@ -4,7 +4,6 @@ import * as bg from "@bgord/node";
 import * as Events from "./events";
 import * as VO from "./value-objects";
 import * as Routes from "./routes";
-import { ErrorHandler } from "./error-handler";
 
 import * as infra from "./infra";
 
@@ -124,7 +123,7 @@ app.get(
 // =============================
 
 app.get("*", (_, response) => response.redirect("/"));
-app.use(ErrorHandler.handle);
+app.use(Routes.ErrorHandler.handle);
 
 (async function main() {
   await bg.GracefulStartup.check({
