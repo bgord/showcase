@@ -60,14 +60,9 @@ export function Audio(props: types.AudioType) {
             <AudioUnpublish id={props.id} />
           )}
 
-          <span
-            data-self="center"
-            data-bg="gray-100"
-            data-color="gray-800"
-            data-px="12"
-          >
+          <div class="c-badge" data-self="center" data-px="12">
             {props.status}
-          </span>
+          </div>
 
           {[
             types.AudioStatusEnum.uploaded,
