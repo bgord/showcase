@@ -5,11 +5,11 @@ import * as types from "./types";
 import { AudioUpload } from "./audio-upload";
 import { AudioList } from "./audio-list";
 
-export type InitialAudioDataType = {
+export type InitialAudiosDataType = {
   audios: types.AudioType[];
 };
 
-export function Audio(_props: RoutableProps) {
+export function Audios(_props: RoutableProps) {
   return (
     <main data-display="flex" data-direction="column" data-m="48" data-gap="72">
       <AudioUpload />
