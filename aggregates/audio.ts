@@ -75,7 +75,7 @@ export class Audio {
     title: VO.AudioTitleType;
     date: VO.AudioDateType;
   }) {
-    const id = VO.AudioId.parse(bg.UUID.generate());
+    const id = VO.AudioId.parse(bg.NewUUID.generate());
 
     const path = payload.file.path;
     const name = parse(payload.file.path).base;

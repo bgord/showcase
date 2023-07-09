@@ -4,7 +4,8 @@ import express from "express";
 import * as VO from "../value-objects";
 import * as Repos from "../repositories";
 import * as Services from "../services";
-import { Env } from "../env";
+
+import * as infra from "../infra";
 
 export async function Showcase(
   request: express.Request,
@@ -20,7 +21,7 @@ export async function Showcase(
   const og = bg.OpenGraph.generator.toString({
     title: new bg.OpenGraph.title(t("og.showcase.title")),
     description: new bg.OpenGraph.description(t("og.showcase.description")),
-    url: new bg.OpenGraph.url(`${Env.BASE_URL}/showcase`),
+    url: new bg.OpenGraph.url(`${infra.Env.BASE_URL}/showcase`),
     type: new bg.OpenGraph.type("website"),
     image: await Services.OpenGraphImage.generate(
       bg.Schema.Path.parse("static/og-image.png")

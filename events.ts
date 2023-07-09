@@ -5,7 +5,8 @@ import fs from "fs/promises";
 
 import * as VO from "./value-objects";
 import * as Repos from "./repositories";
-import { Env } from "./env";
+
+import * as infra from "./infra";
 
 export const SERVER_STARTED_EVENT = "SERVER_STARTED_EVENT";
 
@@ -197,6 +198,6 @@ emittery.on(PHOTO_EDITED_EVENT, async (event) => {
 
 emittery.on(SERVER_STARTED_EVENT, async () => {
   const entries = await Repos.SitemapRepository.getEntries();
-  await bg.Sitemap.save({ BASE_URL: Env.BASE_URL, entries });
+  await bg.Sitemap.save({ BASE_URL: infra.Env.BASE_URL, entries });
   bg.Reporter.success("Sitemap regenerated");
 });

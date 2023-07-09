@@ -1,7 +1,9 @@
+export { Env } from "./env";
+
 import * as bg from "@bgord/node";
 
 import { db } from "../db";
-import { Env } from "../env";
+import { Env } from "./env";
 
 export const AuthShield = new bg.EnvUserAuthShield({
   ADMIN_USERNAME: Env.ADMIN_USERNAME,

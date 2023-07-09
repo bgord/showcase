@@ -77,7 +77,7 @@ export class Photo {
     date: VO.PhotoDateType;
     location: VO.PhotoLocationType;
   }) {
-    const id = VO.PhotoId.parse(bg.UUID.generate());
+    const id = VO.PhotoId.parse(bg.NewUUID.generate());
 
     const path = payload.file.path;
     const name = VO.PhotoName.parse(parse(payload.file.path).base);

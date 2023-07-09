@@ -4,7 +4,6 @@ import * as bg from "@bgord/node";
 import * as Events from "./events";
 import * as VO from "./value-objects";
 import * as Routes from "./routes";
-import { Env } from "./env";
 import { ErrorHandler } from "./error-handler";
 
 import * as infra from "./infra";
@@ -128,13 +127,13 @@ app.use(ErrorHandler.handle);
 
 (async function main() {
   await bg.GracefulStartup.check({
-    port: Env.PORT,
+    port: infra.Env.PORT,
     callback: () => process.exit(1),
   });
 
   await bg.Prerequisites.check(infra.prerequisites);
 
-  const server = app.listen(Env.PORT, async () =>
+  const server = app.listen(infra.Env.PORT, async () =>
     Events.emittery.emit(Events.SERVER_STARTED_EVENT)
   );
 
