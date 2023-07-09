@@ -42,6 +42,13 @@ export const prerequisites = [
     binary: "convert",
     strategy: bg.PrerequisiteStrategyEnum.exists,
   }),
+
+  new bg.Prerequisite({
+    label: "static directory",
+    strategy: bg.PrerequisiteStrategyEnum.path,
+    path: "static",
+    access: { write: true },
+  }),
 ];
 
 export const healthcheck = [
