@@ -19,7 +19,7 @@ export function PhotoDelete(props: { id: types.PhotoType["id"] }) {
       notify({ message: t("photo.delete.success") });
       queryClient.invalidateQueries("photos");
     },
-    onError: () => notify({ message: t("photo.delete.error") }),
+    onError: () => notify({ message: "photo.delete.error" }),
   });
 
   return (
@@ -27,13 +27,12 @@ export function PhotoDelete(props: { id: types.PhotoType["id"] }) {
       <button
         type="button"
         class="c-button"
-        data-variant="bare"
+        data-variant="with-icon"
         data-display="flex"
         data-main="center"
         data-cross="center"
         onClick={dialog.enable}
         disabled={deletePhoto.isLoading}
-        style={{ border: "none", height: "auto" }}
       >
         <Icons.DeleteCircledOutline
           width="20"
