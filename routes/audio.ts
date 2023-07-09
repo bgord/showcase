@@ -19,7 +19,7 @@ export async function Audio(
   );
 
   const state: InitialDataType = {
-    ...Repos.BuildRepository.getAll(),
+    ...(await bg.BuildInfoRepository.extract()),
     language: request.language,
     translations,
     url: request.url,

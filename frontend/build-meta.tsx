@@ -3,7 +3,7 @@ import * as bg from "@bgord/frontend";
 
 export type BuildMetaDataType = {
   BUILD_DATE: number;
-  BUILD_VERSION: string;
+  BUILD_VERSION?: string;
 };
 
 export function BuildMeta(props: BuildMetaDataType) {
