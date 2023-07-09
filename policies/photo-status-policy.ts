@@ -25,6 +25,7 @@ class PhotoStatusFactory extends bg.Policy<PhotoStatusConfigType> {
       throw new this.error(config);
     }
   }
+
   message = "photo.status.error";
 }
 

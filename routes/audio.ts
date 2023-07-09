@@ -3,7 +3,8 @@ import render from "preact-render-to-string";
 import * as bg from "@bgord/node";
 
 import * as Repos from "../repositories";
-import * as Services from "../services";
+
+import * as infra from "../infra";
 
 import { App, InitialDataType } from "../frontend/app";
 
@@ -27,7 +28,7 @@ export async function Audio(
   };
 
   const frontend = render(App(state));
-  const html = Services.Html.process({
+  const html = infra.Html.process({
     frontend,
     state,
     language: request.language,
