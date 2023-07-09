@@ -34,6 +34,8 @@ class PhotoStatusTransitionFactory extends bg.Policy<PhotoStatusTransitionConfig
       throw new this.error(config);
     }
   }
+
+  message = "photo.transition.error";
 }
 
 export const PhotoStatusTransition = new PhotoStatusTransitionFactory();

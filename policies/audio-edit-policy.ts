@@ -27,6 +27,8 @@ class AudioEditFactory extends bg.Policy<AudioEditConfigType> {
       throw new this.error(config);
     }
   }
+
+  message = "audio.edit.error";
 }
 
 export const AudioEdit = new AudioEditFactory();

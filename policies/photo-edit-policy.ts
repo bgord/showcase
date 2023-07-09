@@ -28,6 +28,8 @@ class PhotoEditFactory extends bg.Policy<PhotoEditConfigType> {
       throw new this.error(config);
     }
   }
+
+  message = "photo.edit.error";
 }
 
 export const PhotoEdit = new PhotoEditFactory();

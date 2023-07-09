@@ -34,6 +34,8 @@ class AudioStatusTransitionFactory extends bg.Policy<AudioStatusTransitionConfig
       throw new this.error(config);
     }
   }
+
+  message = "audio.transition.error";
 }
 
 export const AudioStatusTransition = new AudioStatusTransitionFactory();

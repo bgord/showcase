@@ -25,6 +25,8 @@ class AudioStatusFactory extends bg.Policy<AudioStatusConfigType> {
       throw new this.error(config);
     }
   }
+
+  message = "audio.status.error";
 }
 
 export const AudioStatus = new AudioStatusFactory();

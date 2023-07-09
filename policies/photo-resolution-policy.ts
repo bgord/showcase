@@ -21,6 +21,8 @@ class PhotoResolutionFactory extends bg.Policy<PhotoResolutionConfigType> {
       throw new this.error();
     }
   }
+
+  message = "photo.resolution.error";
 }
 
 export const PhotoResolution = new PhotoResolutionFactory();
