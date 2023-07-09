@@ -119,7 +119,7 @@ export const AudioEditedEvent = bg.EventDraft.merge(
 );
 export type AudioEditedEventType = z.infer<typeof AudioEditedEvent>;
 
-Emittery.isDebugEnabled = true;
+const EventLogger = new bg.EventLogger(infra.logger);
 
 export const emittery = new Emittery<{
   SERVER_STARTED_EVENT: undefined;
@@ -133,7 +133,9 @@ export const emittery = new Emittery<{
   PHOTO_UNPUBLISHED_EVENT: PhotoUnpublishedEventType;
   PHOTO_DELETED_EVENT: PhotoDeletedEventType;
   PHOTO_EDITED_EVENT: PhotoEditedEventType;
-}>();
+}>({
+  debug: { enabled: true, name: "infra/logger", logger: EventLogger.handle },
+});
 
 emittery.on(AUDIO_UPLOADED_EVENT, async (event) => {
   await Repos.AudioRepository.create(event.payload);
