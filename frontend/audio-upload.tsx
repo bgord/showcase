@@ -14,6 +14,7 @@ export function AudioUpload() {
   const queryClient = useQueryClient();
 
   const audioTitle = bg.useField<types.AudioType["title"]>("audio-title", "");
+
   const audioDate = bg.useField<types.AudioType["date"]>(
     "audio-date",
     bg.DateFormatter.form(new Date())
@@ -92,7 +93,7 @@ export function AudioUpload() {
           required
           value={audioTitle.value}
           onInput={(event) => audioTitle.set(event.currentTarget.value)}
-          style={{ minWidth: "300px" }}
+          style={bg.Rhythm.base().times(25).minWidth}
           {...audioTitle.input.props}
         />
       </div>
@@ -138,11 +139,13 @@ export function AudioUpload() {
           <button
             type="button"
             class="c-button"
-            onClick={() => {
-              audio.actions.clearFile();
-              audioDate.clear();
-              audioTitle.clear();
-            }}
+            onClick={() =>
+              bg.exec([
+                audio.actions.clearFile,
+                audioDate.clear,
+                audioTitle.clear,
+              ])
+            }
             disabled={uploadAudio.isLoading}
             data-variant="bare"
           >
