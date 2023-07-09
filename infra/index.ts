@@ -1,6 +1,7 @@
 export * from "./env";
 export * from "./logger";
 export * from "./db";
+export * from "./event-store";
 
 import * as bg from "@bgord/node";
 

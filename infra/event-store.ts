@@ -17,7 +17,7 @@ type AcceptedEvent =
   | typeof Events.PhotoEditedEvent;
 type AcceptedEventType = z.infer<AcceptedEvent>;
 
-export class EventRepository {
+export class EventStore {
   static async find<T extends AcceptedEvent[]>(
     acceptedEvents: T,
     stream?: EventType["stream"]

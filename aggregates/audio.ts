@@ -5,7 +5,8 @@ import { parse } from "path";
 import * as Policies from "../policies";
 import * as Events from "../events";
 import * as VO from "../value-objects";
-import * as Repos from "../repositories";
+
+import * as infra from "../infra";
 
 export class Audio {
   stream: bg.EventType["stream"];
@@ -20,7 +21,7 @@ export class Audio {
   }
 
   async build() {
-    const events = await Repos.EventRepository.find(
+    const events = await infra.EventStore.find(
       [
         Events.AudioUploadedEvent,
         Events.AudioPublishedEvent,
@@ -80,7 +81,7 @@ export class Audio {
     const path = payload.file.path;
     const name = parse(payload.file.path).base;
 
-    await Repos.EventRepository.save(
+    await infra.EventStore.save(
       Events.AudioUploadedEvent.parse({
         stream: Audio.getStream(id),
         name: Events.AUDIO_UPLOADED_EVENT,
@@ -106,7 +107,7 @@ export class Audio {
       to: VO.AudioStatusEnum.published,
     });
 
-    await Repos.EventRepository.save(
+    await infra.EventStore.save(
       Events.AudioPublishedEvent.parse({
         stream: this.stream,
         name: Events.AUDIO_PUBLISHED_EVENT,
@@ -124,7 +125,7 @@ export class Audio {
       to: VO.AudioStatusEnum.unpublished,
     });
 
-    await Repos.EventRepository.save(
+    await infra.EventStore.save(
       Events.AudioUnpublishedEvent.parse({
         stream: this.stream,
         name: Events.AUDIO_UNPUBLISHED_EVENT,
@@ -142,7 +143,7 @@ export class Audio {
       to: VO.AudioStatusEnum.deleted,
     });
 
-    await Repos.EventRepository.save(
+    await infra.EventStore.save(
       Events.AudioDeletedEvent.parse({
         stream: this.stream,
         name: Events.AUDIO_DELETED_EVENT,
@@ -169,7 +170,7 @@ export class Audio {
       after: payload,
     });
 
-    await Repos.EventRepository.save(
+    await infra.EventStore.save(
       Events.AudioEditedEvent.parse({
         stream: this.stream,
         name: Events.AUDIO_EDITED_EVENT,

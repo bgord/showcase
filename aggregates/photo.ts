@@ -5,8 +5,9 @@ import { parse } from "path";
 import * as Events from "../events";
 import * as VO from "../value-objects";
 import * as Policies from "../policies";
-import * as Repos from "../repositories";
 import * as Services from "../services";
+
+import * as infra from "../infra";
 
 export class Photo {
   stream: bg.EventType["stream"];
@@ -21,7 +22,7 @@ export class Photo {
   }
 
   async build() {
-    const events = await Repos.EventRepository.find(
+    const events = await infra.EventStore.find(
       [
         Events.PhotoUploadedEvent,
         Events.PhotoPublishedEvent,
@@ -100,7 +101,7 @@ export class Photo {
 
     const metadata = await Services.EXIF.read(output.path);
 
-    await Repos.EventRepository.save(
+    await infra.EventStore.save(
       Events.PhotoUploadedEvent.parse({
         stream: Photo.getStream(id),
         name: Events.PHOTO_UPLOADED_EVENT,
@@ -135,7 +136,7 @@ export class Photo {
       to: VO.PhotoStatusEnum.published,
     });
 
-    await Repos.EventRepository.save(
+    await infra.EventStore.save(
       Events.PhotoPublishedEvent.parse({
         stream: this.stream,
         name: Events.PHOTO_PUBLISHED_EVENT,
@@ -153,7 +154,7 @@ export class Photo {
       to: VO.PhotoStatusEnum.unpublished,
     });
 
-    await Repos.EventRepository.save(
+    await infra.EventStore.save(
       Events.PhotoUnpublishedEvent.parse({
         stream: this.stream,
         name: Events.PHOTO_UNPUBLISHED_EVENT,
@@ -171,7 +172,7 @@ export class Photo {
       to: VO.PhotoStatusEnum.deleted,
     });
 
-    await Repos.EventRepository.save(
+    await infra.EventStore.save(
       Events.PhotoDeletedEvent.parse({
         stream: this.stream,
         name: Events.PHOTO_DELETED_EVENT,
@@ -194,7 +195,7 @@ export class Photo {
       after: payload,
     });
 
-    await Repos.EventRepository.save(
+    await infra.EventStore.save(
       Events.PhotoEditedEvent.parse({
         stream: this.stream,
         name: Events.PHOTO_EDITED_EVENT,
