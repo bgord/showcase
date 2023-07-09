@@ -61,14 +61,6 @@ export function PhotoEdit(props: types.PhotoType) {
           onSubmit={(event) => {
             event.preventDefault();
 
-            if (
-              props.title === photoTitle.value &&
-              props.date === photoDate.value &&
-              props.location === photoLocation.value
-            ) {
-              return;
-            }
-
             editPhoto.mutate({
               id: props.id,
               title: photoTitle.value,
@@ -132,7 +124,12 @@ export function PhotoEdit(props: types.PhotoType) {
               type="submit"
               class="c-button"
               data-variant="primary"
-              disabled={editPhoto.isLoading}
+              disabled={
+                editPhoto.isLoading ||
+                (photoLocation.unchanged &&
+                  photoDate.unchanged &&
+                  photoTitle.unchanged)
+              }
             >
               {editPhoto.isIdle && t("photo.edit")}
               {editPhoto.isLoading && t("photo.editing")}
