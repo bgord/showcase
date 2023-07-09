@@ -150,7 +150,7 @@ function NavigationLogo(props: h.JSX.HTMLAttributes) {
 
   return (
     <NavigationLink
-      href="/photos"
+      href="/"
       data-fs="20"
       data-ls="2"
       data-color="gray-100"
