@@ -112,7 +112,7 @@ export function AudioList() {
               <div data-ml="auto">{prettyBytes(audio.sizeInBytes)}</div>
             </div>
 
-            <div data-display="flex" data-gap="24" data-mt="6">
+            <div data-display="flex" data-gap="6" data-mt="6">
               {audio.status !== types.AudioStatusEnum.published && (
                 <AudioDelete id={audio.id} />
               )}
@@ -138,7 +138,13 @@ export function AudioList() {
               </button>
 
               <bg.OutboundLink data-display="flex" href={`/${audio.name}`}>
-                <Icons.Download width="20" height="20" data-color="gray-700" />
+                <button class="c-button" data-variant="with-icon">
+                  <Icons.Download
+                    width="20"
+                    height="20"
+                    data-color="gray-700"
+                  />
+                </button>
               </bg.OutboundLink>
 
               {audio.status === types.AudioStatusEnum.published && (
@@ -146,7 +152,13 @@ export function AudioList() {
                   data-display="flex"
                   href={`/showcase#${audio.id}`}
                 >
-                  <Icons.EyeAlt width="20" height="20" data-color="gray-700" />
+                  <button class="c-button" data-variant="with-icon">
+                    <Icons.EyeAlt
+                      width="20"
+                      height="20"
+                      data-color="gray-700"
+                    />
+                  </button>
                 </bg.OutboundLink>
               )}
             </div>

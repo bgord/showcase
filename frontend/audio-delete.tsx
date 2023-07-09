@@ -28,9 +28,6 @@ export function AudioDelete(props: { id: types.AudioType["id"] }) {
         type="button"
         class="c-button"
         data-variant="with-icon"
-        data-display="flex"
-        data-main="center"
-        data-cross="center"
         onClick={dialog.enable}
         disabled={deleteAudio.isLoading}
       >

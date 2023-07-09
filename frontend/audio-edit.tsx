@@ -37,9 +37,6 @@ export function AudioEdit(props: types.AudioType) {
         type="button"
         class="c-button"
         data-variant="with-icon"
-        data-display="flex"
-        data-main="center"
-        data-cross="center"
         onClick={dialog.enable}
         disabled={editAudio.isLoading}
       >

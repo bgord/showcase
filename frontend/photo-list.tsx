@@ -128,13 +128,15 @@ export function PhotoList() {
               )}
             </div>
 
-            <div data-display="flex" data-gap="24" data-mt="6">
+            <div data-display="flex" data-gap="6" data-mt="6">
               <bg.OutboundLink data-display="flex" href={`/${photo.name}`}>
-                <Icons.OpenNewWindow
-                  width="20"
-                  height="20"
-                  data-color="gray-700"
-                />
+                <button class="c-button" data-variant="with-icon">
+                  <Icons.OpenNewWindow
+                    width="20"
+                    height="20"
+                    data-color="gray-700"
+                  />
+                </button>
               </bg.OutboundLink>
 
               {photo.status !== types.PhotoStatusEnum.published && (
@@ -163,7 +165,13 @@ export function PhotoList() {
                 data-display="flex"
                 href={`/photo/${photo.id}/download`}
               >
-                <Icons.Download width="20" height="20" data-color="gray-700" />
+                <button class="c-button" data-variant="with-icon">
+                  <Icons.Download
+                    width="20"
+                    height="20"
+                    data-color="gray-700"
+                  />
+                </button>
               </bg.OutboundLink>
 
               {photo.status === types.PhotoStatusEnum.published && (
@@ -171,7 +179,13 @@ export function PhotoList() {
                   data-display="flex"
                   href={`/showcase#${photo.id}`}
                 >
-                  <Icons.EyeAlt width="20" height="20" data-color="gray-700" />
+                  <button class="c-button" data-variant="with-icon">
+                    <Icons.EyeAlt
+                      width="20"
+                      height="20"
+                      data-color="gray-700"
+                    />
+                  </button>
                 </bg.OutboundLink>
               )}
             </div>

@@ -41,9 +41,6 @@ export function PhotoEdit(props: types.PhotoType) {
         type="button"
         class="c-button"
         data-variant="with-icon"
-        data-display="flex"
-        data-main="center"
-        data-cross="center"
         onClick={dialog.enable}
         disabled={editPhoto.isLoading}
       >
