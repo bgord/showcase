@@ -13,36 +13,36 @@ export function PhotoUpload() {
   const notify = bg.useToastTrigger();
   const queryClient = useQueryClient();
 
-  const title = bg.useField<types.PhotoType["title"]>("photo-title", "");
-  const date = bg.useField<types.PhotoType["date"]>(
+  const photoTitle = bg.useField<types.PhotoType["title"]>("photo-title", "");
+  const photoDate = bg.useField<types.PhotoType["date"]>(
     "photo-date",
     bg.DateFormatter.form(new Date())
   );
-  const location = bg.useField<types.PhotoType["location"]>(
+  const photoLocation = bg.useField<types.PhotoType["location"]>(
     "photo-location",
     ""
   );
 
   const photo = bg.useFile({ maxSize: PHOTO_MAX_SIZE_IN_BYTES });
-  const resolution = bg.useImageFileResolution(photo);
+  const photoResolution = bg.useImageFileResolution(photo);
 
-  const isWidthValid = (resolution?.width ?? 0) >= PHOTO_SHOWCASE_WIDTH;
+  const isWidthValid = (photoResolution?.width ?? 0) >= PHOTO_SHOWCASE_WIDTH;
 
   const uploadPhoto = useMutation(api.uploadPhoto, {
     onSuccess: () => {
       queryClient.invalidateQueries("photos");
       notify({ message: t("photo.upload.success") });
       photo.actions.clearFile();
-      title.clear();
-      date.clear();
-      location.clear();
+      photoTitle.clear();
+      photoDate.clear();
+      photoLocation.clear();
     },
     onError: () => {
       notify({ message: t("photo.upload.error") });
       photo.actions.clearFile();
-      title.clear();
-      date.clear();
-      location.clear();
+      photoTitle.clear();
+      photoDate.clear();
+      photoLocation.clear();
     },
   });
 
@@ -59,10 +59,10 @@ export function PhotoUpload() {
         if (!isWidthValid) return;
 
         const form = new FormData();
-        form.append("date", date.value);
+        form.append("date", photoDate.value);
         form.append("file", photo.data);
-        form.append("title", title.value);
-        form.append("location", location.value);
+        form.append("title", photoTitle.value);
+        form.append("location", photoLocation.value);
 
         uploadPhoto.mutate(form);
       }}
@@ -86,14 +86,14 @@ export function PhotoUpload() {
           class="c-button"
           data-variant="secondary"
           data-pointer-events="none"
-          style={{ minWidth: "151px" }}
+          style={bg.Rhythm.base().times(13).minWidth}
         >
           {t("app.photo_explorer")}
         </button>
       </label>
 
       <div data-display="flex" data-direction="column">
-        <label class="c-label" {...title.label.props}>
+        <label class="c-label" {...photoTitle.label.props}>
           {t("photo.title")}
         </label>
         <input
@@ -101,31 +101,33 @@ export function PhotoUpload() {
           placeholder={t("photo.title.placeholder")}
           pattern=".{1,128}"
           required
-          value={title.value}
-          onInput={(event) => title.set(event.currentTarget.value)}
-          style={{ minWidth: "300px" }}
-          {...title.input.props}
+          value={photoTitle.value}
+          onInput={(event) => photoTitle.set(event.currentTarget.value)}
+          style={bg.Rhythm.base().times(25).minWidth}
+          {...photoTitle.input.props}
         />
       </div>
 
       <div data-display="flex" data-direction="column">
-        <label class="c-label" {...date.label.props}>
+        <label class="c-label" {...photoDate.label.props}>
           {t("photo.date")}
         </label>
         <input
           class="c-input"
           type="date"
           required
-          value={date.value}
+          value={photoDate.value}
           onInput={(event) =>
-            date.set(bg.DateFormatter.form(event.currentTarget.valueAsDate))
+            photoDate.set(
+              bg.DateFormatter.form(event.currentTarget.valueAsDate)
+            )
           }
-          {...date.input.props}
+          {...photoDate.input.props}
         />
       </div>
 
       <div data-display="flex" data-direction="column">
-        <label class="c-label" {...location.label.props}>
+        <label class="c-label" {...photoLocation.label.props}>
           {t("photo.location")}
         </label>
         <input
@@ -133,10 +135,10 @@ export function PhotoUpload() {
           placeholder={t("photo.location.placeholder")}
           required
           pattern=".{1,128}"
-          value={location.value}
-          onInput={(event) => location.set(event.currentTarget.value)}
-          style={{ minWidth: "200px" }}
-          {...location.input.props}
+          value={photoLocation.value}
+          onInput={(event) => photoLocation.set(event.currentTarget.value)}
+          style={bg.Rhythm.base().times(17).minWidth}
+          {...photoLocation.input.props}
         />
       </div>
 
@@ -145,7 +147,7 @@ export function PhotoUpload() {
           <div data-display="flex" data-direction="column" data-fs="12">
             <span>{photo.data.name}</span>
             <span>
-              {resolution.width} x {resolution.height}
+              {photoResolution.width} x {photoResolution.height}
             </span>
           </div>
 
@@ -170,12 +172,14 @@ export function PhotoUpload() {
           <button
             type="button"
             class="c-button"
-            onClick={() => {
-              photo.actions.clearFile();
-              date.clear();
-              title.clear();
-              location.clear();
-            }}
+            onClick={() =>
+              bg.exec([
+                photo.actions.clearFile,
+                photoDate.clear,
+                photoTitle.clear,
+                photoLocation.clear,
+              ])
+            }
             disabled={uploadPhoto.isLoading}
             data-variant="bare"
           >
