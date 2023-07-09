@@ -11,11 +11,8 @@ export async function Showcase(
   response: express.Response,
   _next: express.NextFunction
 ) {
-  const t = bg.Language.useTranslations(
-    await bg.Language.getTranslations(
-      request.language,
-      request.translationsPath
-    )
+  const t = bg.I18n.useTranslations(
+    await bg.I18n.getTranslations(request.language, request.translationsPath)
   );
 
   const showcase = await Repos.ShowcaseRepository.get();

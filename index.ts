@@ -13,7 +13,9 @@ const app = express();
 
 bg.addExpressEssentials(app);
 bg.Handlebars.applyTo(app);
-bg.Language.applyTo(app, bg.Schema.Path.parse("translations"));
+bg.I18n.applyTo(app, {
+  translationsPath: bg.Schema.Path.parse("translations"),
+});
 
 new bg.Session({
   secret: Env.COOKIE_SECRET,
