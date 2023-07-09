@@ -1,15 +1,16 @@
 import * as bg from "@bgord/node";
 import * as VO from "../value-objects";
 import * as Events from "../events";
-import { db } from "../db";
+
+import * as infra from "../infra";
 
 export class PhotoRepository {
   static async create(photo: VO.PhotoType) {
-    return db.photo.create({ data: photo });
+    return infra.db.photo.create({ data: photo });
   }
 
   static async publish(payload: Events.PhotoPublishedEventType["payload"]) {
-    return db.photo.update({
+    return infra.db.photo.update({
       where: { id: payload.id },
       data: {
         status: VO.PhotoStatusEnum.published,
@@ -19,14 +20,14 @@ export class PhotoRepository {
   }
 
   static async unpublish(payload: Events.PhotoUnpublishedEventType["payload"]) {
-    return db.photo.update({
+    return infra.db.photo.update({
       where: { id: payload.id },
       data: { status: VO.PhotoStatusEnum.unpublished, publishedAt: undefined },
     });
   }
 
   static async delete(payload: Events.PhotoDeletedEventType["payload"]) {
-    return db.photo.update({
+    return infra.db.photo.update({
       where: { id: payload.id },
       data: { status: VO.PhotoStatusEnum.deleted },
     });
@@ -35,11 +36,11 @@ export class PhotoRepository {
   static async edit(payload: Events.PhotoEditedEventType["payload"]) {
     const { id, ...data } = payload;
 
-    return db.photo.update({ where: { id }, data });
+    return infra.db.photo.update({ where: { id }, data });
   }
 
   static async list() {
-    const photos = await db.photo.findMany({
+    const photos = await infra.db.photo.findMany({
       where: { status: { not: VO.PhotoStatusEnum.deleted } },
       orderBy: { uploadedAt: "desc" },
     });
@@ -52,6 +53,6 @@ export class PhotoRepository {
   }
 
   static async getSingle(id: VO.PhotoIdType) {
-    return db.photo.findFirst({ where: { id } });
+    return infra.db.photo.findFirst({ where: { id } });
   }
 }

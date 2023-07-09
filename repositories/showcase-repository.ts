@@ -1,10 +1,11 @@
 import _ from "lodash";
 import * as VO from "../value-objects";
-import { db } from "../db";
+
+import * as infra from "../infra";
 
 export class ShowcaseRepository {
   static async get() {
-    const photos = await db.photo.findMany({
+    const photos = await infra.db.photo.findMany({
       where: { status: VO.PhotoStatusEnum.published },
       orderBy: { date: "desc" },
       select: {
@@ -17,7 +18,7 @@ export class ShowcaseRepository {
       },
     });
 
-    const audios = await db.audio.findMany({
+    const audios = await infra.db.audio.findMany({
       where: { status: VO.AudioStatusEnum.published },
       orderBy: { date: "desc" },
       select: { id: true, name: true, date: true, title: true },

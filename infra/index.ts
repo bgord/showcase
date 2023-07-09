@@ -1,9 +1,10 @@
 export * from "./env";
 export * from "./logger";
+export * from "./db";
 
 import * as bg from "@bgord/node";
 
-import { db } from "../db";
+import { db } from "./db";
 import { Env } from "./env";
 
 export const AuthShield = new bg.EnvUserAuthShield({
