@@ -80,7 +80,7 @@ export function PhotoEdit(props: types.PhotoType) {
               required
               value={photoTitle.value}
               onInput={(event) => photoTitle.set(event.currentTarget.value)}
-              style={{ minWidth: "300px" }}
+              style={bg.Rhythm.base().times(25).minWidth}
               {...photoTitle.input.props}
             />
           </div>

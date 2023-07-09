@@ -100,5 +100,11 @@ export function AudioPlayer(
 }
 
 function Spacer() {
-  return <div data-height="100%" data-bg="gray-300" style={{ width: "4px" }} />;
+  return (
+    <div
+      data-height="100%"
+      data-bg="gray-300"
+      style={bg.Rhythm.base().times(0.3).width}
+    />
+  );
 }

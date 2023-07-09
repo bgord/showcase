@@ -76,7 +76,7 @@ export function AudioUpload() {
           class="c-button"
           data-variant="secondary"
           data-pointer-events="none"
-          style={{ minWidth: "151px" }}
+          style={bg.Rhythm.base().times(13).minWidth}
         >
           {t("app.audio_explorer")}
         </button>
