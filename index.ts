@@ -114,6 +114,16 @@ app.get(
   bg.Route(Routes.PhotoDownload)
 );
 
+// healthcheck =================
+app.get(
+  "/healthcheck",
+  bg.RateLimitShield.build({ limitMs: bg.Time.Minutes(1).toMs() }),
+  bg.Timeout.build({ timeoutMs: bg.Time.Seconds(5).toMs() }),
+  infra.BasicAuthShield.verify,
+  bg.Healthcheck.build(infra.healthcheck)
+);
+// =============================
+
 app.get("*", (_, response) => response.redirect("/"));
 app.use(ErrorHandler.handle);
 

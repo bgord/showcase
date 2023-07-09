@@ -3,6 +3,11 @@ import * as bg from "@bgord/node";
 import { db } from "../db";
 import { Env } from "../env";
 
+export const BasicAuthShield = new bg.BasicAuthShield({
+  username: Env.BASIC_AUTH_USERNAME,
+  password: Env.BASIC_AUTH_PASSWORD,
+});
+
 export const prerequisites = [
   new bg.Prerequisite({
     label: "timezone",
