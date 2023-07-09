@@ -15,10 +15,10 @@ export function PhotoPublish(props: { id: types.PhotoType["id"] }) {
   const publishPhoto = useMutation(api.publishPhoto, {
     onSuccess: () => {
       dialog.disable();
-      notify({ message: t("photo.publish.success") });
+      notify({ message: "photo.publish.success" });
       queryClient.invalidateQueries("photos");
     },
-    onError: () => notify({ message: t("photo.publish.error") }),
+    onError: () => notify({ message: "photo.publish.error" }),
   });
 
   return (
