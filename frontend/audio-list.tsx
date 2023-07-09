@@ -123,17 +123,16 @@ export function AudioList() {
 
               <button
                 class="c-button"
-                data-variant="bare"
+                data-variant="with-icon"
                 type="button"
                 onClick={() =>
                   bg.copyToClipboard({
                     text: `${window.location.origin}/${audio.name}`,
                     onSuccess: () => {
-                      notify({ message: t("audio.link.copied") });
+                      notify({ message: "audio.link.copied" });
                     },
                   })
                 }
-                style={{ border: "none", height: "auto" }}
               >
                 <Icons.Copy width="20" height="20" data-color="gray-700" />
               </button>
