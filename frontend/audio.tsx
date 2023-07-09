@@ -72,18 +72,19 @@ export function Audio(props: types.AudioType) {
               data-color="gray-500"
               title={bg.DateFormatter.datetime(props.uploadedAt.raw)}
             >
-              {t("audio.uploaded")} {props.uploadedAt.relative}
+              {t("audio.uploaded", { when: props.uploadedAt.relative })}
             </span>
           )}
 
-          {types.AudioStatusEnum.published === props.status && (
-            <span
-              data-color="gray-500"
-              title={bg.DateFormatter.datetime(props.publishedAt?.raw)}
-            >
-              {t("audio.published")} {props.publishedAt?.relative}
-            </span>
-          )}
+          {types.AudioStatusEnum.published === props.status &&
+            props.publishedAt && (
+              <span
+                data-color="gray-500"
+                title={bg.DateFormatter.datetime(props.publishedAt.raw)}
+              >
+                {t("audio.published", { when: props.publishedAt.relative })}
+              </span>
+            )}
 
           <div data-ml="auto">{prettyBytes(props.sizeInBytes)}</div>
         </div>

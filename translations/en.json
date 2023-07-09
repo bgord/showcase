@@ -40,7 +40,7 @@
   "audio.publish": "publish",
   "audio.publish.confirm": "are you sure you want to publish this audio?",
   "audio.publish.error": "audio publish error",
-  "audio.publish.success": "audio published",
+  "audio.publish.success": "audio published {{when}}",
   "audio.published": "audio published",
   "audio.publishing": "publishing",
   "audio.title": "title",
@@ -53,7 +53,7 @@
   "audio.unpublishing": "unpublishing",
   "audio.upload.error": "audio upload error",
   "audio.upload.success": "audio uploaded",
-  "audio.uploaded": "uploaded",
+  "audio.uploaded": "uploaded {{when}}",
 
   "og.showcase.description": "A collection of photos and audio, created and curated by me.",
   "og.showcase.title": "SHOWCASE by Bartosz Gordon",
@@ -84,7 +84,7 @@
   "photo.publish.confirm": "are you sure you want to publish this photo?",
   "photo.publish.error": "photo publish error",
   "photo.publish.success": "photo published",
-  "photo.published": "published",
+  "photo.published": "published {{when}}",
   "photo.publishing": "publishing",
   "photo.title": "title",
   "photo.title.placeholder": "Describe the photo...",
@@ -96,5 +96,5 @@
   "photo.unpublishing": "unpublishing",
   "photo.upload.error": "photo upload error",
   "photo.upload.success": "photo uploaded",
-  "photo.uploaded": "uploaded"
+  "photo.uploaded": "uploaded {{when}}"
 }
