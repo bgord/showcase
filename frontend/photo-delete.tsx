@@ -13,7 +13,7 @@ export function PhotoDelete(props: { id: types.PhotoType["id"] }) {
 
   const dialog = bg.useToggle();
 
-  const deletePhoto = useMutation(api.deletePhoto, {
+  const deletePhoto = useMutation(api.Photo.delete, {
     onSuccess: () => {
       dialog.disable();
       notify({ message: t("photo.delete.success") });

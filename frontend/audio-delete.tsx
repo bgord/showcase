@@ -13,7 +13,7 @@ export function AudioDelete(props: { id: types.AudioType["id"] }) {
 
   const dialog = bg.useToggle();
 
-  const deleteAudio = useMutation(api.deleteAudio, {
+  const deleteAudio = useMutation(api.Audio.delete, {
     onSuccess: () => {
       dialog.disable();
       notify({ message: "audio.delete.success" });

@@ -22,7 +22,7 @@ export function AudioUpload() {
 
   const audio = bg.useFile({ maxSize: AUDIO_MAX_SIZE_IN_BYTES });
 
-  const uploadAudio = useMutation(api.uploadAudio, {
+  const uploadAudio = useMutation(api.Audio.upload, {
     onSuccess: () => {
       queryClient.invalidateQueries("audios");
       notify({ message: t("audio.upload.success") });

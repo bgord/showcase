@@ -15,7 +15,7 @@ import { PhotoPublish } from "./photo-publish";
 export function Photo(props: types.PhotoType) {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
-  const photos = useQuery("photos", api.getPhotoList);
+  const photos = useQuery("photos", api.Photo.list);
 
   if (photos.isLoading) {
     return <div data-transform="upper-first">{t("photo.list.loading")}</div>;

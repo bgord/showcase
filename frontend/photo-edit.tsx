@@ -26,7 +26,7 @@ export function PhotoEdit(props: types.PhotoType) {
     props.location
   );
 
-  const editPhoto = useMutation(api.editPhoto, {
+  const editPhoto = useMutation(api.Photo.edit, {
     onSuccess: () => {
       dialog.disable();
       notify({ message: t("photo.edit.success") });

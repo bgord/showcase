@@ -9,7 +9,7 @@ import { Audio } from "./audio";
 export function AudioList() {
   const t = bg.useTranslations();
 
-  const audios = useQuery("audios", api.getAudioList);
+  const audios = useQuery("audios", api.Audio.list);
 
   if (audios.isLoading) {
     return <div data-transform="upper-first">{t("audio.list.loading")}</div>;

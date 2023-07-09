@@ -9,7 +9,7 @@ import { Photo } from "./photo";
 export function PhotoList() {
   const t = bg.useTranslations();
 
-  const photos = useQuery("photos", api.getPhotoList);
+  const photos = useQuery("photos", api.Photo.list);
 
   if (photos.isLoading) {
     return <div data-transform="upper-first">{t("photo.list.loading")}</div>;

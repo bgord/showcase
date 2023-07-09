@@ -22,7 +22,7 @@ export function AudioEdit(props: types.AudioType) {
     props.date
   );
 
-  const editAudio = useMutation(api.editAudio, {
+  const editAudio = useMutation(api.Audio.edit, {
     onSuccess: () => {
       dialog.disable();
       notify({ message: "audio.edit.success" });

@@ -12,7 +12,7 @@ export function AudioPublish(props: { id: types.AudioType["id"] }) {
 
   const dialog = bg.useToggle();
 
-  const publishAudio = useMutation(api.publishAudio, {
+  const publishAudio = useMutation(api.Audio.publish, {
     onSuccess: () => {
       dialog.disable();
       notify({ message: "audio.publish.success" });

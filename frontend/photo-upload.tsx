@@ -28,7 +28,7 @@ export function PhotoUpload() {
 
   const isWidthValid = (photoResolution?.width ?? 0) >= PHOTO_SHOWCASE_WIDTH;
 
-  const uploadPhoto = useMutation(api.uploadPhoto, {
+  const uploadPhoto = useMutation(api.Photo.upload, {
     onSuccess: () => {
       queryClient.invalidateQueries("photos");
       notify({ message: t("photo.upload.success") });

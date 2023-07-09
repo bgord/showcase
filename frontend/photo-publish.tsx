@@ -12,7 +12,7 @@ export function PhotoPublish(props: { id: types.PhotoType["id"] }) {
 
   const dialog = bg.useToggle();
 
-  const publishPhoto = useMutation(api.publishPhoto, {
+  const publishPhoto = useMutation(api.Photo.publish, {
     onSuccess: () => {
       dialog.disable();
       notify({ message: "photo.publish.success" });

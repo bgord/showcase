@@ -1,78 +1,80 @@
 import * as bg from "@bgord/frontend";
 import * as types from "./types";
 
-export async function uploadPhoto(form: FormData) {
-  return fetch("/photo/upload", {
-    method: "POST",
-    body: form,
-  })
-    .then(bg.ServerError.extract)
-    .catch(bg.ServerError.handle);
+export class Photo {
+  static async upload(form: FormData) {
+    return fetch("/photo/upload", {
+      method: "POST",
+      body: form,
+    })
+      .then(bg.ServerError.extract)
+      .catch(bg.ServerError.handle);
+  }
+
+  static async list(): Promise<types.PhotoType[]> {
+    return bg
+      .API("/photo/list")
+      .then((response) => (response.ok ? response.json() : []));
+  }
+
+  static async publish(id: types.PhotoType["id"]) {
+    return bg.API(`/photo/${id}/publish`, { method: "POST" });
+  }
+
+  static async unpublish(id: types.PhotoType["id"]) {
+    return bg.API(`/photo/${id}/unpublish`, { method: "POST" });
+  }
+
+  static async delete(id: types.PhotoType["id"]) {
+    return bg.API(`/photo/${id}`, { method: "DELETE" });
+  }
+
+  static async edit(
+    payload: Pick<types.PhotoType, "id" | "title" | "date" | "location">
+  ) {
+    const { id, ...data } = payload;
+
+    return bg.API(`/photo/${id}/edit`, {
+      method: "PATCH",
+      body: JSON.stringify(data),
+    });
+  }
 }
 
-export async function getPhotoList(): Promise<types.PhotoType[]> {
-  return bg
-    .API("/photo/list")
-    .then((response) => (response.ok ? response.json() : []));
-}
+export class Audio {
+  static async list(): Promise<types.AudioType[]> {
+    return bg
+      .API("/audio/list")
+      .then((response) => (response.ok ? response.json() : []));
+  }
 
-export async function publishPhoto(id: types.PhotoType["id"]) {
-  return bg.API(`/photo/${id}/publish`, { method: "POST" });
-}
+  static async edit(payload: Pick<types.AudioType, "id" | "title" | "date">) {
+    const { id, ...data } = payload;
 
-export async function unpublishPhoto(id: types.PhotoType["id"]) {
-  return bg.API(`/photo/${id}/unpublish`, { method: "POST" });
-}
+    return bg.API(`/audio/${id}/edit`, {
+      method: "PATCH",
+      body: JSON.stringify(data),
+    });
+  }
 
-export async function deletePhoto(id: types.PhotoType["id"]) {
-  return bg.API(`/photo/${id}`, { method: "DELETE" });
-}
+  static async delete(id: types.AudioType["id"]) {
+    return bg.API(`/audio/${id}`, { method: "DELETE" });
+  }
 
-export async function editPhoto(
-  payload: Pick<types.PhotoType, "id" | "title" | "date" | "location">
-) {
-  const { id, ...data } = payload;
+  static async upload(form: FormData) {
+    return fetch("/audio/upload", {
+      method: "POST",
+      body: form,
+    })
+      .then(bg.ServerError.extract)
+      .catch(bg.ServerError.handle);
+  }
 
-  return bg.API(`/photo/${id}/edit`, {
-    method: "PATCH",
-    body: JSON.stringify(data),
-  });
-}
+  static async publish(id: types.AudioType["id"]) {
+    return bg.API(`/audio/${id}/publish`, { method: "POST" });
+  }
 
-export async function uploadAudio(form: FormData) {
-  return fetch("/audio/upload", {
-    method: "POST",
-    body: form,
-  })
-    .then(bg.ServerError.extract)
-    .catch(bg.ServerError.handle);
-}
-
-export async function publishAudio(id: types.AudioType["id"]) {
-  return bg.API(`/audio/${id}/publish`, { method: "POST" });
-}
-
-export async function unpublishAudio(id: types.AudioType["id"]) {
-  return bg.API(`/audio/${id}/unpublish`, { method: "POST" });
-}
-
-export async function deleteAudio(id: types.AudioType["id"]) {
-  return bg.API(`/audio/${id}`, { method: "DELETE" });
-}
-
-export async function editAudio(
-  payload: Pick<types.AudioType, "id" | "title" | "date">
-) {
-  const { id, ...data } = payload;
-
-  return bg.API(`/audio/${id}/edit`, {
-    method: "PATCH",
-    body: JSON.stringify(data),
-  });
-}
-
-export async function getAudioList(): Promise<types.AudioType[]> {
-  return bg
-    .API("/audio/list")
-    .then((response) => (response.ok ? response.json() : []));
+  static async unpublish(id: types.AudioType["id"]) {
+    return bg.API(`/audio/${id}/unpublish`, { method: "POST" });
+  }
 }
