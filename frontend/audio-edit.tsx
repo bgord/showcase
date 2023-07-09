@@ -57,13 +57,6 @@ export function AudioEdit(props: types.AudioType) {
           onSubmit={(event) => {
             event.preventDefault();
 
-            if (
-              props.title === audioTitle.value &&
-              props.date === audioDate.value
-            ) {
-              return;
-            }
-
             editAudio.mutate({
               id: props.id,
               title: audioTitle.value,
@@ -110,7 +103,10 @@ export function AudioEdit(props: types.AudioType) {
               type="submit"
               class="c-button"
               data-variant="primary"
-              disabled={editAudio.isLoading}
+              disabled={
+                editAudio.isLoading ||
+                (audioTitle.unchanged && audioDate.unchanged)
+              }
             >
               {editAudio.isIdle && t("audio.edit")}
               {editAudio.isLoading && t("audio.editing")}
