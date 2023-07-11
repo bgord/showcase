@@ -38,8 +38,14 @@ export const prerequisites = [
   }),
 
   new bg.Prerequisite({
-    label: "image-magick",
+    label: "image-magick - convert",
     binary: "convert",
+    strategy: bg.PrerequisiteStrategyEnum.exists,
+  }),
+
+  new bg.Prerequisite({
+    label: "image-magick - mogrify",
+    binary: "mogrify",
     strategy: bg.PrerequisiteStrategyEnum.exists,
   }),
 
