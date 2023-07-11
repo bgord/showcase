@@ -139,13 +139,11 @@ export function AudioUpload() {
           <button
             type="button"
             class="c-button"
-            onClick={() =>
-              bg.exec([
-                audio.actions.clearFile,
-                audioDate.clear,
-                audioTitle.clear,
-              ])
-            }
+            onClick={bg.exec([
+              audio.actions.clearFile,
+              audioDate.clear,
+              audioTitle.clear,
+            ])}
             disabled={uploadAudio.isLoading}
             data-variant="bare"
           >

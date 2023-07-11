@@ -172,14 +172,12 @@ export function PhotoUpload() {
           <button
             type="button"
             class="c-button"
-            onClick={() =>
-              bg.exec([
-                photo.actions.clearFile,
-                photoDate.clear,
-                photoTitle.clear,
-                photoLocation.clear,
-              ])
-            }
+            onClick={bg.exec([
+              photo.actions.clearFile,
+              photoDate.clear,
+              photoTitle.clear,
+              photoLocation.clear,
+            ])}
             disabled={uploadPhoto.isLoading}
             data-variant="bare"
           >
