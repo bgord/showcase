@@ -34,14 +34,14 @@ export function Photo(props: types.PhotoType) {
       <div
         data-display="flex"
         data-main="end"
-        style={bg.Rhythm.base().times(13).minWidth}
+        style={bg.Rhythm.base().times(13).maxWidth}
       >
         <img
           src={`/${props.name}`}
           alt={props.title}
-          height={114}
-          data-bw="1"
-          data-bc="gray-300"
+          data-width="100%"
+          data-height="100%"
+          style={{ objectFit: "contain" }}
         />
       </div>
 
