@@ -31,14 +31,14 @@ export function PhotoUpload() {
   const uploadPhoto = useMutation(api.Photo.upload, {
     onSuccess: () => {
       queryClient.invalidateQueries("photos");
-      notify({ message: t("photo.upload.success") });
+      notify({ message: "photo.upload.success" });
       photo.actions.clearFile();
       photoTitle.clear();
       photoDate.clear();
       photoLocation.clear();
     },
     onError: () => {
-      notify({ message: t("photo.upload.error") });
+      notify({ message: "photo.upload.error" });
       photo.actions.clearFile();
       photoTitle.clear();
       photoDate.clear();

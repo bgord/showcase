@@ -25,13 +25,13 @@ export function AudioUpload() {
   const uploadAudio = useMutation(api.Audio.upload, {
     onSuccess: () => {
       queryClient.invalidateQueries("audios");
-      notify({ message: t("audio.upload.success") });
+      notify({ message: "audio.upload.success" });
       audio.actions.clearFile();
       audioTitle.clear();
       audioDate.clear();
     },
     onError: () => {
-      notify({ message: t("audio.upload.error") });
+      notify({ message: "audio.upload.error" });
       audio.actions.clearFile();
       audioTitle.clear();
       audioDate.clear();

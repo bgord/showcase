@@ -29,7 +29,7 @@ export function PhotoEdit(props: types.PhotoType) {
   const editPhoto = useMutation(api.Photo.edit, {
     onSuccess: () => {
       dialog.disable();
-      notify({ message: t("photo.edit.success") });
+      notify({ message: "photo.edit.success" });
       queryClient.invalidateQueries("photos");
     },
     onError: () => notify({ message: "photo.edit.error" }),

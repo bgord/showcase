@@ -16,7 +16,7 @@ export function PhotoDelete(props: { id: types.PhotoType["id"] }) {
   const deletePhoto = useMutation(api.Photo.delete, {
     onSuccess: () => {
       dialog.disable();
-      notify({ message: t("photo.delete.success") });
+      notify({ message: "photo.delete.success" });
       queryClient.invalidateQueries("photos");
     },
     onError: () => notify({ message: "photo.delete.error" }),
