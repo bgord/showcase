@@ -70,14 +70,11 @@ export function PhotoUpload() {
       <input
         id="photo"
         name="photo"
+        class="c-file-explorer"
         accept={PhotoMimeTypes.form()}
         type="file"
         onInput={photo.actions.selectFile}
-        data-overflow="hidden"
-        data-position="absolute"
-        data-z="-1"
         required
-        style={{ width: "0.1px", height: "0.1px", opacity: "0" }}
       />
 
       <label htmlFor="photo" data-cursor="pointer">
