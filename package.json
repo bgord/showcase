@@ -19,7 +19,7 @@
   },
   "homepage": "https://github.com/bgord/showcase#readme",
   "dependencies": {
-    "@bgord/design": "^0.27.57",
+    "@bgord/design": "^0.27.58",
     "@bgord/frontend": "github:bgord/bgord-frontend",
     "@bgord/node": "^0.58.155",
     "@prisma/client": "^3.7.0",
