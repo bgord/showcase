@@ -47,3 +47,9 @@ model Photo {
   originalSizeInBytes Int
   originalWidth       Int
 }
+
+model Resource {
+  createdAt           Int
+  id                  String @id @default(uuid())
+  status              String
+}
