@@ -71,10 +71,8 @@ export class Resource {
   }
 
   async publish() {
-    if (!this.entity) return;
-
-    if (this.entity.status === Publishing.VO.ResourceStatusEnum.published)
-      return;
+    await Publishing.Policies.ResourceShouldExist.perform({ resource: this });
+    await Publishing.Policies.ResourceShouldBeDraft.perform({ resource: this });
 
     await infra.EventStore.save(
       Publishing.Events.ResourcePublishedEvent.parse({
@@ -87,9 +85,10 @@ export class Resource {
   }
 
   async unpublish() {
-    if (!this.entity) return;
-
-    if (this.entity.status === Publishing.VO.ResourceStatusEnum.draft) return;
+    await Publishing.Policies.ResourceShouldExist.perform({ resource: this });
+    await Publishing.Policies.ResourceShouldBePublished.perform({
+      resource: this,
+    });
 
     await infra.EventStore.save(
       Publishing.Events.ResourceUnpublishedEvent.parse({
@@ -102,9 +101,10 @@ export class Resource {
   }
 
   async delete() {
-    if (!this.entity) return;
+    await Publishing.Policies.ResourceShouldExist.perform({ resource: this });
+    await Publishing.Policies.ResourceShouldBeDraft.perform({ resource: this });
 
-    if (this.entity.status === Publishing.VO.ResourceStatusEnum.published)
+    if (this.entity!.status === Publishing.VO.ResourceStatusEnum.published)
       return;
 
     await infra.EventStore.save(

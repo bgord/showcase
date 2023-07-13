@@ -1,0 +1,3 @@
+export * from "./resource-should-exist";
+export * from "./resource-should-be-published";
+export * from "./resource-should-be-draft";
