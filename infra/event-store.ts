@@ -4,6 +4,8 @@ import { EventType } from "@bgord/node";
 import * as Events from "../events";
 import * as infra from "../infra";
 
+import * as Publishing from "../modules/publishing";
+
 type AcceptedEvent =
   | typeof Events.AudioUploadedEvent
   | typeof Events.AudioPublishedEvent
@@ -14,7 +16,11 @@ type AcceptedEvent =
   | typeof Events.PhotoPublishedEvent
   | typeof Events.PhotoUnpublishedEvent
   | typeof Events.PhotoDeletedEvent
-  | typeof Events.PhotoEditedEvent;
+  | typeof Events.PhotoEditedEvent
+  | typeof Publishing.Events.ResourceCreatedEvent
+  | typeof Publishing.Events.ResourcePublishedEvent
+  | typeof Publishing.Events.ResourceUnpublishedEvent
+  | typeof Publishing.Events.ResourceDeletedEvent;
 type AcceptedEventType = z.infer<AcceptedEvent>;
 
 export class EventStore {

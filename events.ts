@@ -3,6 +3,8 @@ import { z } from "zod";
 import Emittery from "emittery";
 import fs from "fs/promises";
 
+import * as Publishing from "./modules/publishing";
+
 import * as VO from "./value-objects";
 import * as Repos from "./repositories";
 
@@ -133,6 +135,8 @@ export const emittery = new Emittery<{
   PHOTO_UNPUBLISHED_EVENT: PhotoUnpublishedEventType;
   PHOTO_DELETED_EVENT: PhotoDeletedEventType;
   PHOTO_EDITED_EVENT: PhotoEditedEventType;
+
+  RESOURCE_CREATED_EVENT: Publishing.Events.ResourceCreatedEventType;
 }>({
   debug: { enabled: true, name: "infra/logger", logger: EventLogger.handle },
 });
@@ -209,3 +213,10 @@ emittery.on(SERVER_STARTED_EVENT, async () => {
     operation: "sitemap_generate_success",
   });
 });
+
+// Publishing ==================
+emittery.on(
+  Publishing.Events.RESOURCE_CREATED_EVENT,
+  Publishing.Handlers.onResourceCreatedEventHandler
+);
+// =============================
