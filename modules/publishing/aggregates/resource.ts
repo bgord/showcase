@@ -2,6 +2,8 @@ import * as bg from "@bgord/node";
 
 import * as Publishing from "../";
 
+import * as infra from "../../../infra";
+
 export class Resource {
   id: Publishing.VO.ResourceType["id"];
 
@@ -15,7 +17,104 @@ export class Resource {
   }
 
   async build() {
+    const events = await infra.EventStore.find(
+      [
+        Publishing.Events.ResourceCreatedEvent,
+        Publishing.Events.ResourcePublishedEvent,
+        Publishing.Events.ResourceUnpublishedEvent,
+        Publishing.Events.ResourceDeletedEvent,
+      ],
+      Resource.getStream(this.id)
+    );
+
+    for (const event of events) {
+      switch (event.name) {
+        case Publishing.Events.RESOURCE_CREATED_EVENT:
+          this.entity = event.payload;
+          break;
+
+        case Publishing.Events.RESOURCE_PUBLISHED_EVENT:
+          if (!this.entity) continue;
+          this.entity.status = Publishing.VO.ResourceStatusEnum.published;
+          this.entity.updatedAt = event.payload.updatedAt;
+          break;
+
+        case Publishing.Events.RESOURCE_UNPUBLISHED_EVENT:
+          if (!this.entity) continue;
+          this.entity.status = Publishing.VO.ResourceStatusEnum.draft;
+          this.entity.updatedAt = event.payload.updatedAt;
+          break;
+
+        case Publishing.Events.RESOURCE_DELETED_EVENT:
+          this.entity = null;
+          break;
+
+        default:
+          continue;
+      }
+    }
+
     return this;
+  }
+
+  static async create() {
+    const id = Publishing.VO.ResourceId.parse(bg.NewUUID.generate());
+
+    await infra.EventStore.save(
+      Publishing.Events.ResourceCreatedEvent.parse({
+        name: Publishing.Events.RESOURCE_CREATED_EVENT,
+        stream: Resource.getStream(id),
+        version: 1,
+        payload: { id },
+      })
+    );
+  }
+
+  async publish() {
+    if (!this.entity) return;
+
+    if (this.entity.status === Publishing.VO.ResourceStatusEnum.published)
+      return;
+
+    await infra.EventStore.save(
+      Publishing.Events.ResourcePublishedEvent.parse({
+        name: Publishing.Events.RESOURCE_PUBLISHED_EVENT,
+        stream: Resource.getStream(this.id),
+        version: 1,
+        payload: { id: this.id },
+      })
+    );
+  }
+
+  async unpublish() {
+    if (!this.entity) return;
+
+    if (this.entity.status === Publishing.VO.ResourceStatusEnum.draft) return;
+
+    await infra.EventStore.save(
+      Publishing.Events.ResourceUnpublishedEvent.parse({
+        name: Publishing.Events.RESOURCE_UNPUBLISHED_EVENT,
+        stream: Resource.getStream(this.id),
+        version: 1,
+        payload: { id: this.id },
+      })
+    );
+  }
+
+  async delete() {
+    if (!this.entity) return;
+
+    if (this.entity.status === Publishing.VO.ResourceStatusEnum.published)
+      return;
+
+    await infra.EventStore.save(
+      Publishing.Events.ResourceDeletedEvent.parse({
+        name: Publishing.Events.RESOURCE_DELETED_EVENT,
+        stream: Resource.getStream(this.id),
+        version: 1,
+        payload: { id: this.id },
+      })
+    );
   }
 
   static getStream(id: Publishing.VO.ResourceType["id"]) {
