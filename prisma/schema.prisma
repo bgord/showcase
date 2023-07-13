@@ -52,4 +52,5 @@ model Resource {
   createdAt           Int
   id                  String @id @default(uuid())
   status              String
+  updatedAt           Int
 }
