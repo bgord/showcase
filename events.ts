@@ -137,6 +137,9 @@ export const emittery = new Emittery<{
   PHOTO_EDITED_EVENT: PhotoEditedEventType;
 
   RESOURCE_CREATED_EVENT: Publishing.Events.ResourceCreatedEventType;
+  RESOURCE_PUBLISHED_EVENT: Publishing.Events.ResourcePublishedEventType;
+  RESOURCE_UNPUBLISHED_EVENT: Publishing.Events.ResourceUnpublishedEventType;
+  RESOURCE_DELETED_EVENT: Publishing.Events.ResourceDeletedEventType;
 }>({
   debug: { enabled: true, name: "infra/logger", logger: EventLogger.handle },
 });
@@ -218,5 +221,17 @@ emittery.on(SERVER_STARTED_EVENT, async () => {
 emittery.on(
   Publishing.Events.RESOURCE_CREATED_EVENT,
   Publishing.Handlers.onResourceCreatedEventHandler
+);
+emittery.on(
+  Publishing.Events.RESOURCE_PUBLISHED_EVENT,
+  Publishing.Handlers.onResourcePublishedEventHandler
+);
+emittery.on(
+  Publishing.Events.RESOURCE_UNPUBLISHED_EVENT,
+  Publishing.Handlers.onResourceUnpublishedEventHandler
+);
+emittery.on(
+  Publishing.Events.RESOURCE_DELETED_EVENT,
+  Publishing.Handlers.onResourceDeletedEventHandler
 );
 // =============================
