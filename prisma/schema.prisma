@@ -51,6 +51,7 @@ model Photo {
 model Resource {
   createdAt           Int
   id                  String @id @default(uuid())
+  kind                String
   status              String
   updatedAt           Int
 }

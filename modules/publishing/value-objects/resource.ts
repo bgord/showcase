@@ -1,13 +1,15 @@
 import { z } from "zod";
 
-import { ResourceId } from "./resource-id";
 import { ResourceCreatedAt } from "./resource-created-at";
+import { ResourceId } from "./resource-id";
+import { ResourceKind } from "./resource-kind";
 import { ResourceStatus } from "./resource-status";
 import { ResourceUpdatedAt } from "./resource-updated-at";
 
 export const Resource = z.object({
   createdAt: ResourceCreatedAt,
   id: ResourceId,
+  kind: ResourceKind,
   status: ResourceStatus,
   updatedAt: ResourceUpdatedAt,
 });

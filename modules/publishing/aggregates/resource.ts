@@ -57,7 +57,7 @@ export class Resource {
     return this;
   }
 
-  static async create() {
+  static async create(kind: Publishing.VO.ResourceKindEnum) {
     const id = Publishing.VO.ResourceId.parse(bg.NewUUID.generate());
 
     await infra.EventStore.save(
@@ -65,7 +65,7 @@ export class Resource {
         name: Publishing.Events.RESOURCE_CREATED_EVENT,
         stream: Resource.getStream(id),
         version: 1,
-        payload: { id },
+        payload: { id, kind },
       })
     );
   }
