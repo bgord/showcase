@@ -8,20 +8,28 @@ const EventHandler = new bg.EventHandler(infra.logger);
 
 export const onResourceCreatedEventHandler =
   EventHandler.handle<Publishing.Events.ResourceCreatedEventType>(
-    async () => {}
+    async (event) => {
+      await Publishing.Repos.ResourceRepository.create(event.payload);
+    }
   );
 
 export const onResourcePublishedEventHandler =
   EventHandler.handle<Publishing.Events.ResourcePublishedEventType>(
-    async () => {}
+    async (event) => {
+      await Publishing.Repos.ResourceRepository.publish(event.payload);
+    }
   );
 
 export const onResourceUnpublishedEventHandler =
   EventHandler.handle<Publishing.Events.ResourceUnpublishedEventType>(
-    async () => {}
+    async (event) => {
+      await Publishing.Repos.ResourceRepository.unpublish(event.payload);
+    }
   );
 
 export const onResourceDeletedEventHandler =
   EventHandler.handle<Publishing.Events.ResourceDeletedEventType>(
-    async () => {}
+    async (event) => {
+      await Publishing.Repos.ResourceRepository.delete(event.payload);
+    }
   );
