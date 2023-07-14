@@ -57,7 +57,9 @@ export class Resource {
     return this;
   }
 
-  static async create(kind: Publishing.VO.ResourceKindEnum) {
+  static async create(
+    kind: Publishing.VO.ResourceKindEnum
+  ): Promise<Publishing.VO.ResourceIdType> {
     const id = Publishing.VO.ResourceId.parse(bg.NewUUID.generate());
 
     await infra.EventStore.save(
@@ -68,6 +70,8 @@ export class Resource {
         payload: { id, kind },
       })
     );
+
+    return id;
   }
 
   async publish() {

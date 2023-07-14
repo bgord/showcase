@@ -1,14 +1,14 @@
 import * as bg from "@bgord/node";
 import { z } from "zod";
 
-import * as Publishing from "./";
+import * as VO from "./value-objects";
 
 export const RESOURCE_CREATED_EVENT = "RESOURCE_CREATED_EVENT";
 export const ResourceCreatedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(RESOURCE_CREATED_EVENT),
     version: z.literal(1),
-    payload: Publishing.VO.Resource,
+    payload: VO.Resource,
   })
 );
 export type ResourceCreatedEventType = z.infer<typeof ResourceCreatedEvent>;
@@ -18,7 +18,7 @@ export const ResourcePublishedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(RESOURCE_PUBLISHED_EVENT),
     version: z.literal(1),
-    payload: Publishing.VO.Resource.pick({ id: true, updatedAt: true }),
+    payload: VO.Resource.pick({ id: true, updatedAt: true }),
   })
 );
 export type ResourcePublishedEventType = z.infer<typeof ResourcePublishedEvent>;
@@ -28,7 +28,7 @@ export const ResourceUnpublishedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(RESOURCE_UNPUBLISHED_EVENT),
     version: z.literal(1),
-    payload: Publishing.VO.Resource.pick({ id: true, updatedAt: true }),
+    payload: VO.Resource.pick({ id: true, updatedAt: true }),
   })
 );
 export type ResourceUnpublishedEventType = z.infer<
@@ -40,7 +40,7 @@ export const ResourceDeletedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(RESOURCE_DELETED_EVENT),
     version: z.literal(1),
-    payload: Publishing.VO.Resource.pick({ id: true }),
+    payload: VO.Resource.pick({ id: true }),
   })
 );
 export type ResourceDeletedEventType = z.infer<typeof ResourceDeletedEvent>;
