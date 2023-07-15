@@ -1,24 +1,28 @@
 import * as bg from "@bgord/frontend";
 import { h, Fragment } from "preact";
-import { useMutation, useQueryClient } from "react-query";
+import { useMutation } from "react-query";
 
 import * as types from "./types";
 import * as api from "./api";
 
-export function AudioPublish(props: { id: types.AudioType["id"] }) {
+type ResourcePublishPropsType = {
+  id: types.ResourceType["id"];
+  callback: VoidFunction;
+};
+
+export function ResourcePublish(props: ResourcePublishPropsType) {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
-  const queryClient = useQueryClient();
 
   const dialog = bg.useToggle();
 
-  const publishAudio = useMutation(api.Audio.publish, {
+  const publishResource = useMutation(api.Resource.publish, {
     onSuccess: () => {
       dialog.disable();
-      notify({ message: "audio.publish.success" });
-      queryClient.invalidateQueries("audios");
+      notify({ message: "resource.publish.success" });
+      props.callback();
     },
-    onError: () => notify({ message: "audio.publish.error" }),
+    onError: () => notify({ message: "resource.publish.error" }),
   });
 
   return (
@@ -28,12 +32,12 @@ export function AudioPublish(props: { id: types.AudioType["id"] }) {
         data-variant="bare"
         type="button"
         onClick={dialog.enable}
-        disabled={publishAudio.isLoading}
+        disabled={publishResource.isLoading}
       >
-        {publishAudio.isIdle && t("audio.publish")}
-        {publishAudio.isLoading && t("audio.publishing")}
-        {publishAudio.isSuccess && t("audio.published")}
-        {publishAudio.isError && t("audio.publish")}
+        {publishResource.isIdle && t("app.publish")}
+        {publishResource.isLoading && t("app.publishing")}
+        {publishResource.isSuccess && t("app.published")}
+        {publishResource.isError && t("app.publish")}
       </button>
 
       <bg.Dialog
@@ -43,7 +47,7 @@ export function AudioPublish(props: { id: types.AudioType["id"] }) {
         data-mt="72"
         data-top="0"
       >
-        <div data-transform="upper-first">{t("audio.publish.confirm")}</div>
+        <div data-transform="upper-first">{t("app.publish.confirm")}</div>
 
         <div data-display="flex" data-gap="48" data-mx="auto">
           <button
@@ -52,10 +56,10 @@ export function AudioPublish(props: { id: types.AudioType["id"] }) {
             data-variant="primary"
             onClick={() => {
               dialog.disable();
-              publishAudio.mutate(props.id);
+              publishResource.mutate(props.id as types.ResourceType["id"]);
             }}
           >
-            {t("audio.publish")}
+            {t("app.publish")}
           </button>
 
           <button

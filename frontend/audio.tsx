@@ -2,19 +2,23 @@ import * as bg from "@bgord/frontend";
 import * as Icons from "iconoir-react";
 import prettyBytes from "pretty-bytes-es5";
 import { h } from "preact";
+import { useQueryClient } from "react-query";
 
 import * as types from "./types";
 
 import { AudioEdit } from "./audio-edit";
 import { AudioDelete } from "./audio-delete";
 import { AudioUnpublish } from "./audio-unpublish";
-import { AudioPublish } from "./audio-publish";
+
+import { ResourcePublish } from "./resource-publish";
 
 import { AudioPlayer } from "./audio-player";
 
 export function Audio(props: types.AudioType) {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
+
+  const queryClient = useQueryClient();
 
   return (
     <li data-display="flex" data-wrap="nowrap" data-gap="24">
@@ -50,14 +54,14 @@ export function Audio(props: types.AudioType) {
         {bg.getSafeWindow() && <AudioPlayer url={props.name} data-my="12" />}
 
         <div data-display="flex" data-cross="center" data-gap="12">
-          {[
-            types.AudioStatusEnum.uploaded,
-            types.AudioStatusEnum.unpublished,
-          ].includes(props.status as types.AudioStatusEnum) && (
-            <AudioPublish id={props.id} />
+          {props.Resource.status === types.ResourceStatusEnum.draft && (
+            <ResourcePublish
+              id={props.id as types.ResourceType["id"]}
+              callback={() => queryClient.invalidateQueries("audios")}
+            />
           )}
 
-          {props.status === types.AudioStatusEnum.published && (
+          {props.Resource.status === types.ResourceStatusEnum.published && (
             <AudioUnpublish id={props.id} />
           )}
 

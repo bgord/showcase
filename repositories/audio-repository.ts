@@ -10,16 +10,6 @@ export class AudioRepository {
     return infra.db.audio.create({ data: audio });
   }
 
-  static async publish(payload: Events.AudioPublishedEventType["payload"]) {
-    return infra.db.audio.update({
-      where: { id: payload.id },
-      data: {
-        status: VO.AudioStatusEnum.published,
-        publishedAt: payload.publishedAt,
-      },
-    });
-  }
-
   static async unpublish(payload: Events.AudioUnpublishedEventType["payload"]) {
     return infra.db.audio.update({
       where: { id: payload.id },

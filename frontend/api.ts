@@ -1,4 +1,5 @@
 import * as bg from "@bgord/frontend";
+
 import * as types from "./types";
 
 export class Photo {
@@ -76,5 +77,11 @@ export class Audio {
 
   static async unpublish(id: types.AudioType["id"]) {
     return bg.API(`/audio/${id}/unpublish`, { method: "POST" });
+  }
+}
+
+export class Resource {
+  static async publish(id: types.ResourceType["id"]) {
+    return bg.API(`/resource/${id}/publish`, { method: "POST" });
   }
 }

@@ -81,16 +81,6 @@ export const AudioUploadedEvent = bg.EventDraft.merge(
 );
 export type AudioUploadedEventType = z.infer<typeof AudioUploadedEvent>;
 
-export const AUDIO_PUBLISHED_EVENT = "AUDIO_PUBLISHED_EVENT";
-export const AudioPublishedEvent = bg.EventDraft.merge(
-  z.object({
-    name: z.literal(AUDIO_PUBLISHED_EVENT),
-    version: z.literal(1),
-    payload: VO.Audio._def.type.pick({ id: true, publishedAt: true }),
-  })
-);
-export type AudioPublishedEventType = z.infer<typeof AudioPublishedEvent>;
-
 export const AUDIO_UNPUBLISHED_EVENT = "AUDIO_UNPUBLISHED_EVENT";
 export const AudioUnpublishedEvent = bg.EventDraft.merge(
   z.object({
@@ -126,7 +116,6 @@ const EventLogger = new bg.EventLogger(infra.logger);
 export const emittery = new Emittery<{
   SERVER_STARTED_EVENT: undefined;
   AUDIO_UPLOADED_EVENT: AudioUploadedEventType;
-  AUDIO_PUBLISHED_EVENT: AudioPublishedEventType;
   AUDIO_UNPUBLISHED_EVENT: AudioUnpublishedEventType;
   AUDIO_DELETED_EVENT: AudioDeletedEventType;
   AUDIO_EDITED_EVENT: AudioEditedEventType;
@@ -146,10 +135,6 @@ export const emittery = new Emittery<{
 
 emittery.on(AUDIO_UPLOADED_EVENT, async (event) => {
   await Repos.AudioRepository.create(event.payload);
-});
-
-emittery.on(AUDIO_PUBLISHED_EVENT, async (event) => {
-  await Repos.AudioRepository.publish(event.payload);
 });
 
 emittery.on(AUDIO_UNPUBLISHED_EVENT, async (event) => {

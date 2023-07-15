@@ -19,3 +19,10 @@ export enum AudioStatusEnum {
   "unpublished" = "unpublished",
   "deleted" = "deleted",
 }
+
+export type { ResourceType } from "../modules/publishing/value-objects";
+
+export enum ResourceStatusEnum {
+  draft = "draft",
+  published = "published",
+}

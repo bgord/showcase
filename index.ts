@@ -5,6 +5,8 @@ import * as Events from "./events";
 import * as VO from "./value-objects";
 import * as Routes from "./routes";
 
+import * as Publishing from "./modules/publishing";
+
 import * as infra from "./infra";
 
 const app = express();
@@ -52,12 +54,6 @@ app.post(
     mimeTypes: VO.AudioMimeTypes.value,
   }),
   bg.Route(Routes.AudioUpload)
-);
-
-app.post(
-  "/audio/:id/publish",
-  infra.AuthShield.verify,
-  bg.Route(Routes.AudioPublish)
 );
 
 app.post(
@@ -123,6 +119,14 @@ app.get(
   "/photo/:id/download",
   infra.AuthShield.verify,
   bg.Route(Routes.PhotoDownload)
+);
+// =============================
+
+// Resources ===================
+app.post(
+  "/resource/:id/publish",
+  infra.AuthShield.verify,
+  bg.Route(Publishing.Routes.ResourcePublish)
 );
 // =============================
 
