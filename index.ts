@@ -113,6 +113,11 @@ app.post(
   infra.AuthShield.verify,
   bg.Route(Publishing.Routes.ResourceUnpublish)
 );
+app.delete(
+  "/resource/:id",
+  infra.AuthShield.verify,
+  bg.Route(Publishing.Routes.ResourceDelete)
+);
 // =============================
 
 // Healthcheck =================

@@ -24,7 +24,7 @@ model Audio {
   sizeInBytes         Int
   title               String
   resourceId          String
-  Resource            Resource @relation(fields: [resourceId], references: [id])
+  Resource            Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
 }
 
 model Photo {

@@ -183,12 +183,9 @@ emittery.on(
   Publishing.Events.RESOURCE_DELETED_EVENT,
   EventHandler.handle<Publishing.Events.ResourceDeletedEventType>(
     async (event) => {
-      if (event.payload.kind === Publishing.VO.ResourceKindEnum.audio) {
-        infra.logger.info({
-          message: "Delete an audio file here",
-          operation: "audio_resource_deleted",
-        });
-      }
+      if (event.payload.kind !== Publishing.VO.ResourceKindEnum.audio) return;
+
+      await fs.unlink(`static/${event.payload.id}.wav`);
     }
   )
 );
