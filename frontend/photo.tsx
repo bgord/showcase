@@ -109,18 +109,20 @@ export function Photo(props: types.PhotoType) {
           {props.Resource.status === types.ResourceStatusEnum.draft && (
             <span
               data-color="gray-500"
-              title={bg.DateFormatter.datetime(props.Resource.createdAt)}
+              title={bg.DateFormatter.datetime(props.Resource.createdAt.raw)}
             >
-              {t("photo.uploaded", { when: props.Resource.createdAt })}
+              {t("photo.uploaded", { when: props.Resource.createdAt.relative })}
             </span>
           )}
 
           {props.Resource.status === types.ResourceStatusEnum.published && (
             <span
               data-color="gray-500"
-              title={bg.DateFormatter.datetime(props.Resource.updatedAt)}
+              title={bg.DateFormatter.datetime(props.Resource.updatedAt.raw)}
             >
-              {t("photo.published", { when: props.Resource.updatedAt })}
+              {t("photo.published", {
+                when: props.Resource.updatedAt.relative,
+              })}
             </span>
           )}
         </div>

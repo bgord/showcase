@@ -20,5 +20,4 @@ export * from "./photo-path";
 export * from "./photo-showcase-width";
 export * from "./photo-size-in-bytes";
 export * from "./photo-title";
-export * from "./photo-uploaded-at";
 export * from "./photo-width";

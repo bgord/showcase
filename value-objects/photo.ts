@@ -8,7 +8,6 @@ import { PhotoName } from "./photo-name";
 import { PhotoPath } from "./photo-path";
 import { PhotoSizeInBytes } from "./photo-size-in-bytes";
 import { PhotoTitle } from "./photo-title";
-import { PhotoUploadedAt } from "./photo-uploaded-at";
 import { PhotoWidth } from "./photo-width";
 import { PhotoResourceId } from "./photo-resource-id";
 
@@ -22,7 +21,6 @@ export const Photo = z
     path: PhotoPath,
     sizeInBytes: PhotoSizeInBytes,
     title: PhotoTitle,
-    uploadedAt: PhotoUploadedAt,
     width: PhotoWidth,
 
     originalHeight: PhotoHeight,

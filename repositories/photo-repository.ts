@@ -21,13 +21,17 @@ export class PhotoRepository {
 
   static async list() {
     const photos = await infra.db.photo.findMany({
-      orderBy: { uploadedAt: "desc" },
+      orderBy: { Resource: { createdAt: "desc" } },
       include: { Resource: true },
     });
 
     return photos.map((photo) => ({
       ...photo,
-      uploadedAt: bg.RelativeDate.to.now.truthy(photo.uploadedAt),
+      Resource: {
+        ...photo.Resource,
+        createdAt: bg.RelativeDate.to.now.truthy(photo.Resource.createdAt),
+        updatedAt: bg.RelativeDate.to.now.truthy(photo.Resource.updatedAt),
+      },
     }));
   }
 

@@ -36,7 +36,6 @@ model Photo {
   path                String
   sizeInBytes         Int
   title               String
-  uploadedAt          Int
   width               Int
   originalHeight      Int
   originalName        String
