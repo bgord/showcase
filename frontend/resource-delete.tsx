@@ -1,25 +1,29 @@
 import * as bg from "@bgord/frontend";
 import * as Icons from "iconoir-react";
 import { h, Fragment } from "preact";
-import { useMutation, useQueryClient } from "react-query";
+import { useMutation } from "react-query";
 
 import * as types from "./types";
 import * as api from "./api";
 
-export function AudioDelete(props: { id: types.AudioType["id"] }) {
+type ResourceDeletePropsType = {
+  id: types.ResourceType["id"];
+  callback: VoidFunction;
+};
+
+export function ResourceDelete(props: ResourceDeletePropsType) {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
-  const queryClient = useQueryClient();
 
   const dialog = bg.useToggle();
 
-  const deleteAudio = useMutation(api.Audio.delete, {
+  const deleteResource = useMutation(api.Resource.delete, {
     onSuccess: () => {
       dialog.disable();
-      notify({ message: "audio.delete.success" });
-      queryClient.invalidateQueries("audios");
+      notify({ message: "resource.delete.success" });
+      props.callback();
     },
-    onError: () => notify({ message: "audio.delete.error" }),
+    onError: () => notify({ message: "resource.delete.error" }),
   });
 
   return (
@@ -29,8 +33,8 @@ export function AudioDelete(props: { id: types.AudioType["id"] }) {
         class="c-button"
         data-variant="with-icon"
         onClick={dialog.enable}
-        disabled={deleteAudio.isLoading}
-        title={t("audio.delete")}
+        disabled={deleteResource.isLoading}
+        title={t("resource.delete")}
       >
         <Icons.DeleteCircledOutline
           width="20"
@@ -46,19 +50,21 @@ export function AudioDelete(props: { id: types.AudioType["id"] }) {
         data-mt="72"
         data-top="0"
       >
-        <div data-transform="upper-first">{t("audio.delete.confirm")}</div>
+        <div data-transform="upper-first">{t("resource.delete.confirm")}</div>
 
         <div data-display="flex" data-gap="48" data-mx="auto">
           <button
             type="button"
             class="c-button"
             data-variant="primary"
-            onClick={() => deleteAudio.mutate(props.id)}
+            onClick={() =>
+              deleteResource.mutate(props.id as types.ResourceType["id"])
+            }
           >
-            {deleteAudio.isIdle && t("audio.delete")}
-            {deleteAudio.isLoading && t("audio.deleting")}
-            {deleteAudio.isSuccess && t("audio.deleted")}
-            {deleteAudio.isError && t("audio.delete")}
+            {deleteResource.isIdle && t("resource.delete")}
+            {deleteResource.isLoading && t("resource.deleting")}
+            {deleteResource.isSuccess && t("resource.deleted")}
+            {deleteResource.isError && t("resource.delete")}
           </button>
 
           <button

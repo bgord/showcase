@@ -1,5 +1,4 @@
 export * from "./audio";
-export * from "./audio-delete";
 export * from "./audio-edit";
 export * from "./audio-list";
 export * from "./audio-upload";

@@ -56,8 +56,6 @@ app.post(
   bg.Route(Routes.AudioUpload)
 );
 
-app.delete("/audio/:id", infra.AuthShield.verify, bg.Route(Routes.AudioDelete));
-
 app.patch(
   "/audio/:id/edit",
   infra.AuthShield.verify,

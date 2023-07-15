@@ -7,10 +7,10 @@ import { useQueryClient } from "react-query";
 import * as types from "./types";
 
 import { AudioEdit } from "./audio-edit";
-import { AudioDelete } from "./audio-delete";
 
 import { ResourcePublish } from "./resource-publish";
 import { ResourceUnpublish } from "./resource-unpublish";
+import { ResourceDelete } from "./resource-delete";
 
 import { AudioPlayer } from "./audio-player";
 
@@ -97,7 +97,10 @@ export function Audio(props: types.AudioType) {
 
         <div data-display="flex" data-gap="6" data-mt="6">
           {props.Resource.status === types.ResourceStatusEnum.draft && (
-            <AudioDelete id={props.id} />
+            <ResourceDelete
+              id={props.id as types.ResourceType["id"]}
+              callback={() => queryClient.invalidateQueries("audios")}
+            />
           )}
 
           {props.Resource.status === types.ResourceStatusEnum.draft && (
