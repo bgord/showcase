@@ -108,15 +108,12 @@ export class Resource {
     await Publishing.Policies.ResourceShouldExist.perform({ resource: this });
     await Publishing.Policies.ResourceShouldBeDraft.perform({ resource: this });
 
-    if (this.entity!.status === Publishing.VO.ResourceStatusEnum.published)
-      return;
-
     await infra.EventStore.save(
       Publishing.Events.ResourceDeletedEvent.parse({
         name: Publishing.Events.RESOURCE_DELETED_EVENT,
         stream: Resource.getStream(this.id),
         version: 1,
-        payload: { id: this.id },
+        payload: { id: this.id, kind: this.entity?.kind },
       })
     );
   }

@@ -40,7 +40,7 @@ export const ResourceDeletedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(RESOURCE_DELETED_EVENT),
     version: z.literal(1),
-    payload: VO.Resource.pick({ id: true }),
+    payload: VO.Resource.pick({ id: true, kind: true }),
   })
 );
 export type ResourceDeletedEventType = z.infer<typeof ResourceDeletedEvent>;
