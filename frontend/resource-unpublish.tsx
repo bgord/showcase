@@ -61,7 +61,7 @@ export function ResourceUnpublish(props: ResourceUnpublishPropsType) {
               unpublishResource.mutate(props.id);
             }}
           >
-            {t("resourcresource.unpublish")}
+            {t("resource.unpublish")}
           </button>
 
           <button

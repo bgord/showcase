@@ -77,7 +77,9 @@ export function Audio(props: types.AudioType) {
               data-color="gray-500"
               title={bg.DateFormatter.datetime(props.Resource.createdAt.raw)}
             >
-              {t("audio.uploaded", { when: props.Resource.createdAt.relative })}
+              {t("resource.uploaded_at", {
+                when: props.Resource.createdAt.relative,
+              })}
             </span>
           )}
 
@@ -86,7 +88,7 @@ export function Audio(props: types.AudioType) {
               data-color="gray-500"
               title={bg.DateFormatter.datetime(props.Resource.updatedAt.raw)}
             >
-              {t("audio.published", {
+              {t("resource.published_at", {
                 when: props.Resource.updatedAt.relative,
               })}
             </span>

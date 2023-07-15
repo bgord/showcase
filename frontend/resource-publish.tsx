@@ -34,10 +34,10 @@ export function ResourcePublish(props: ResourcePublishPropsType) {
         onClick={dialog.enable}
         disabled={publishResource.isLoading}
       >
-        {publishResource.isIdle && t("app.publish")}
-        {publishResource.isLoading && t("app.publishing")}
-        {publishResource.isSuccess && t("app.published")}
-        {publishResource.isError && t("app.publish")}
+        {publishResource.isIdle && t("resource.publish")}
+        {publishResource.isLoading && t("resource.publishing")}
+        {publishResource.isSuccess && t("resource.published")}
+        {publishResource.isError && t("resource.publish")}
       </button>
 
       <bg.Dialog
@@ -47,7 +47,7 @@ export function ResourcePublish(props: ResourcePublishPropsType) {
         data-mt="72"
         data-top="0"
       >
-        <div data-transform="upper-first">{t("app.publish.confirm")}</div>
+        <div data-transform="upper-first">{t("resource.publish.confirm")}</div>
 
         <div data-display="flex" data-gap="48" data-mx="auto">
           <button
@@ -59,7 +59,7 @@ export function ResourcePublish(props: ResourcePublishPropsType) {
               publishResource.mutate(props.id as types.ResourceType["id"]);
             }}
           >
-            {t("app.publish")}
+            {t("resource.publish")}
           </button>
 
           <button
