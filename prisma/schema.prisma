@@ -48,6 +48,8 @@ model Photo {
   originalPath        String
   originalSizeInBytes Int
   originalWidth       Int
+  resourceId          String
+  Resource            Resource @relation(fields: [resourceId], references: [id])
 }
 
 model Resource {
@@ -57,4 +59,5 @@ model Resource {
   status              String
   updatedAt           Int
   audio               Audio?
+  photo               Photo?
 }
