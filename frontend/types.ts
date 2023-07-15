@@ -13,13 +13,6 @@ export type PhotoType = AsyncReturnType<typeof PhotoRepository["list"]>[0];
 
 export type AudioType = AsyncReturnType<typeof AudioRepository["list"]>[0];
 
-export enum AudioStatusEnum {
-  "uploaded" = "uploaded",
-  "published" = "published",
-  "unpublished" = "unpublished",
-  "deleted" = "deleted",
-}
-
 export type { ResourceType } from "../modules/publishing/value-objects";
 
 export enum ResourceStatusEnum {

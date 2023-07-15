@@ -34,12 +34,11 @@ export class Audio {
       switch (event.name) {
         case Events.AUDIO_UPLOADED_EVENT:
           this.entity = event.payload;
-          this.entity.status = VO.AudioStatusEnum.uploaded;
           break;
 
         case Events.AUDIO_DELETED_EVENT:
           if (!this.entity) continue;
-          this.entity.status = VO.AudioStatusEnum.deleted;
+          this.entity = null;
           break;
 
         case Events.AUDIO_EDITED_EVENT:
@@ -90,11 +89,6 @@ export class Audio {
   async delete() {
     if (!this.entity) return;
 
-    await Policies.AudioStatusTransition.perform({
-      from: this.entity.status,
-      to: VO.AudioStatusEnum.deleted,
-    });
-
     await infra.EventStore.save(
       Events.AudioDeletedEvent.parse({
         stream: this.stream,
@@ -107,15 +101,6 @@ export class Audio {
 
   async edit(payload: Pick<VO.AudioType, "title" | "date">) {
     if (!this.entity) return;
-
-    await Policies.AudioStatus.perform({
-      current: this.entity.status,
-      expected: [
-        VO.AudioStatusEnum.deleted,
-        VO.AudioStatusEnum.unpublished,
-        VO.AudioStatusEnum.uploaded,
-      ],
-    });
 
     await Policies.AudioEdit.perform({
       before: _.pick(this.entity, "title", "date"),

@@ -1,4 +1,7 @@
 import _ from "lodash";
+
+import * as Publishing from "../modules/publishing";
+
 import * as VO from "../value-objects";
 
 import * as infra from "../infra";
@@ -19,7 +22,9 @@ export class ShowcaseRepository {
     });
 
     const audios = await infra.db.audio.findMany({
-      where: { status: VO.AudioStatusEnum.published },
+      where: {
+        Resource: { status: Publishing.VO.ResourceStatusEnum.published },
+      },
       orderBy: { date: "desc" },
       select: { id: true, name: true, date: true, title: true },
     });

@@ -11,10 +11,7 @@ export class AudioRepository {
   }
 
   static async delete(payload: Events.AudioDeletedEventType["payload"]) {
-    return infra.db.audio.update({
-      where: { id: payload.id },
-      data: { status: VO.AudioStatusEnum.deleted },
-    });
+    return infra.db.audio.delete({ where: { id: payload.id } });
   }
 
   static async edit(payload: Events.AudioEditedEventType["payload"]) {
@@ -25,7 +22,6 @@ export class AudioRepository {
 
   static async list() {
     const audios = await infra.db.audio.findMany({
-      where: { status: { not: VO.AudioStatusEnum.deleted } },
       orderBy: { uploadedAt: "desc" },
       include: { Resource: true },
     });
@@ -33,7 +29,6 @@ export class AudioRepository {
     return audios.map((audio) => ({
       ...audio,
       uploadedAt: bg.RelativeDate.to.now.truthy(audio.uploadedAt),
-      publishedAt: bg.RelativeDate.to.now.falsy(audio.publishedAt),
     }));
   }
 }

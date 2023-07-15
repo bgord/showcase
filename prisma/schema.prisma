@@ -21,9 +21,7 @@ model Audio {
   id                  String @id @default(uuid())
   name                String
   path                String
-  publishedAt         Int?
   sizeInBytes         Int
-  status              String
   title               String
   resourceId          String
   Resource            Resource @relation(fields: [resourceId], references: [id])
