@@ -24,7 +24,6 @@ export class Audio {
     const events = await infra.EventStore.find(
       [
         Events.AudioUploadedEvent,
-        Events.AudioUnpublishedEvent,
         Events.AudioDeletedEvent,
         Events.AudioEditedEvent,
       ],
@@ -36,12 +35,6 @@ export class Audio {
         case Events.AUDIO_UPLOADED_EVENT:
           this.entity = event.payload;
           this.entity.status = VO.AudioStatusEnum.uploaded;
-          break;
-
-        case Events.AUDIO_UNPUBLISHED_EVENT:
-          if (!this.entity) continue;
-          this.entity.status = VO.AudioStatusEnum.unpublished;
-          this.entity.publishedAt = undefined;
           break;
 
         case Events.AUDIO_DELETED_EVENT:
@@ -90,24 +83,6 @@ export class Audio {
           path,
           sizeInBytes: payload.file.size,
         },
-      })
-    );
-  }
-
-  async unpublish() {
-    if (!this.entity) return;
-
-    await Policies.AudioStatusTransition.perform({
-      from: this.entity.status,
-      to: VO.AudioStatusEnum.unpublished,
-    });
-
-    await infra.EventStore.save(
-      Events.AudioUnpublishedEvent.parse({
-        stream: this.stream,
-        name: Events.AUDIO_UNPUBLISHED_EVENT,
-        version: 1,
-        payload: { id: this.entity.id },
       })
     );
   }

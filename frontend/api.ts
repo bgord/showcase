@@ -84,4 +84,8 @@ export class Resource {
   static async publish(id: types.ResourceType["id"]) {
     return bg.API(`/resource/${id}/publish`, { method: "POST" });
   }
+
+  static async unpublish(id: types.ResourceType["id"]) {
+    return bg.API(`/resource/${id}/unpublish`, { method: "POST" });
+  }
 }

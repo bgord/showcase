@@ -8,9 +8,9 @@ import * as types from "./types";
 
 import { AudioEdit } from "./audio-edit";
 import { AudioDelete } from "./audio-delete";
-import { AudioUnpublish } from "./audio-unpublish";
 
 import { ResourcePublish } from "./resource-publish";
+import { ResourceUnpublish } from "./resource-unpublish";
 
 import { AudioPlayer } from "./audio-player";
 
@@ -62,7 +62,10 @@ export function Audio(props: types.AudioType) {
           )}
 
           {props.Resource.status === types.ResourceStatusEnum.published && (
-            <AudioUnpublish id={props.id} />
+            <ResourceUnpublish
+              id={props.id as types.ResourceType["id"]}
+              callback={() => queryClient.invalidateQueries("audios")}
+            />
           )}
 
           <div class="c-badge" data-self="center" data-px="12">

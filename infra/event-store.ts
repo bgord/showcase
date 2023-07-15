@@ -8,7 +8,6 @@ import * as Publishing from "../modules/publishing";
 
 type AcceptedEvent =
   | typeof Events.AudioUploadedEvent
-  | typeof Events.AudioUnpublishedEvent
   | typeof Events.AudioDeletedEvent
   | typeof Events.AudioEditedEvent
   | typeof Events.PhotoUploadedEvent

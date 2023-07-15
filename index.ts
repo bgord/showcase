@@ -56,12 +56,6 @@ app.post(
   bg.Route(Routes.AudioUpload)
 );
 
-app.post(
-  "/audio/:id/unpublish",
-  infra.AuthShield.verify,
-  bg.Route(Routes.AudioUnpublish)
-);
-
 app.delete("/audio/:id", infra.AuthShield.verify, bg.Route(Routes.AudioDelete));
 
 app.patch(
@@ -127,6 +121,11 @@ app.post(
   "/resource/:id/publish",
   infra.AuthShield.verify,
   bg.Route(Publishing.Routes.ResourcePublish)
+);
+app.post(
+  "/resource/:id/unpublish",
+  infra.AuthShield.verify,
+  bg.Route(Publishing.Routes.ResourceUnpublish)
 );
 // =============================
 

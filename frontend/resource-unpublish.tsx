@@ -1,24 +1,28 @@
 import * as bg from "@bgord/frontend";
 import { h, Fragment } from "preact";
-import { useMutation, useQueryClient } from "react-query";
+import { useMutation } from "react-query";
 
 import * as types from "./types";
 import * as api from "./api";
 
-export function AudioUnpublish(props: { id: types.AudioType["id"] }) {
+type ResourceUnpublishPropsType = {
+  id: types.ResourceType["id"];
+  callback: VoidFunction;
+};
+
+export function ResourceUnpublish(props: ResourceUnpublishPropsType) {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
-  const queryClient = useQueryClient();
 
   const dialog = bg.useToggle();
 
-  const unpublishAudio = useMutation(api.Audio.unpublish, {
+  const unpublishResource = useMutation(api.Resource.unpublish, {
     onSuccess: () => {
       dialog.disable();
-      notify({ message: "audio.unpublish.success" });
-      queryClient.invalidateQueries("audios");
+      notify({ message: "resource.unpublish.success" });
+      props.callback();
     },
-    onError: () => notify({ message: "audio.unpublish.error" }),
+    onError: () => notify({ message: "resource.unpublish.error" }),
   });
 
   return (
@@ -28,12 +32,12 @@ export function AudioUnpublish(props: { id: types.AudioType["id"] }) {
         data-variant="bare"
         type="button"
         onClick={dialog.enable}
-        disabled={unpublishAudio.isLoading}
+        disabled={unpublishResource.isLoading}
       >
-        {unpublishAudio.isIdle && t("audio.unpublish")}
-        {unpublishAudio.isLoading && t("audio.unpublishing")}
-        {unpublishAudio.isSuccess && t("audio.unpublished")}
-        {unpublishAudio.isError && t("audio.unpublish")}
+        {unpublishResource.isIdle && t("resource.unpublish")}
+        {unpublishResource.isLoading && t("resource.unpublishing")}
+        {unpublishResource.isSuccess && t("resource.unpublished")}
+        {unpublishResource.isError && t("resource.unpublish")}
       </button>
 
       <bg.Dialog
@@ -43,7 +47,9 @@ export function AudioUnpublish(props: { id: types.AudioType["id"] }) {
         data-mt="72"
         data-top="0"
       >
-        <div data-transform="upper-first">{t("audio.unpublish.confirm")}</div>
+        <div data-transform="upper-first">
+          {t("resource.unpublish.confirm")}
+        </div>
 
         <div data-display="flex" data-gap="48" data-mx="auto">
           <button
@@ -52,10 +58,10 @@ export function AudioUnpublish(props: { id: types.AudioType["id"] }) {
             data-variant="primary"
             onClick={() => {
               dialog.disable();
-              unpublishAudio.mutate(props.id);
+              unpublishResource.mutate(props.id);
             }}
           >
-            {t("audio.unpublish")}
+            {t("resourcresource.unpublish")}
           </button>
 
           <button
