@@ -9,13 +9,6 @@ export class PhotoRepository {
     return infra.db.photo.create({ data: photo });
   }
 
-  static async unpublish(payload: Events.PhotoUnpublishedEventType["payload"]) {
-    return infra.db.photo.update({
-      where: { id: payload.id },
-      data: { status: VO.PhotoStatusEnum.unpublished, publishedAt: undefined },
-    });
-  }
-
   static async delete(payload: Events.PhotoDeletedEventType["payload"]) {
     return infra.db.photo.update({
       where: { id: payload.id },

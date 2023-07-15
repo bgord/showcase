@@ -89,12 +89,6 @@ app.post(
 
 app.get("/photo/list", infra.AuthShield.verify, bg.Route(Routes.PhotoList));
 
-app.post(
-  "/photo/:id/unpublish",
-  infra.AuthShield.verify,
-  bg.Route(Routes.PhotoUnpublish)
-);
-
 app.delete("/photo/:id", infra.AuthShield.verify, bg.Route(Routes.PhotoDelete));
 
 app.patch(

@@ -9,9 +9,9 @@ import * as api from "./api";
 
 import { PhotoEdit } from "./photo-edit";
 import { PhotoDelete } from "./photo-delete";
-import { PhotoUnpublish } from "./photo-unpublish";
 
 import { ResourcePublish } from "./resource-publish";
+import { ResourceUnpublish } from "./resource-unpublish";
 
 export function Photo(props: types.PhotoType) {
   const t = bg.useTranslations();
@@ -95,8 +95,11 @@ export function Photo(props: types.PhotoType) {
             />
           )}
 
-          {props.status === types.PhotoStatusEnum.published && (
-            <PhotoUnpublish id={props.id} />
+          {props.Resource.status === types.ResourceStatusEnum.published && (
+            <ResourceUnpublish
+              id={props.id as types.ResourceType["id"]}
+              callback={() => queryClient.invalidateQueries("photos")}
+            />
           )}
 
           <div class="c-badge" data-self="center" data-px="12">
