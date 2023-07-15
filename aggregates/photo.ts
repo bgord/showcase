@@ -108,7 +108,6 @@ export class Photo {
           originalPath: path,
           originalSizeInBytes: original.sizeInBytes,
           originalWidth: original.width,
-          uploadedAt: Date.now(),
 
           resourceId: payload.resourceId,
         },
