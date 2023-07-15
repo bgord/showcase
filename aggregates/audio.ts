@@ -75,7 +75,7 @@ export class Audio {
         version: 1,
         payload: {
           date: payload.date,
-          id: payload.resourceId,
+          id,
           resourceId: payload.resourceId,
           title: payload.title,
           uploadedAt: Date.now(),

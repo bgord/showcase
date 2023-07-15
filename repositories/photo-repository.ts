@@ -43,6 +43,7 @@ export class PhotoRepository {
     const photos = await infra.db.photo.findMany({
       where: { status: { not: VO.PhotoStatusEnum.deleted } },
       orderBy: { uploadedAt: "desc" },
+      include: { Resource: true },
     });
 
     return photos.map((photo) => ({

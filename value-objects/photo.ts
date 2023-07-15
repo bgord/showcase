@@ -12,6 +12,7 @@ import { PhotoStatus } from "./photo-status";
 import { PhotoTitle } from "./photo-title";
 import { PhotoUploadedAt } from "./photo-uploaded-at";
 import { PhotoWidth } from "./photo-width";
+import { PhotoResourceId } from "./photo-resource-id";
 
 export const Photo = z
   .object({
@@ -33,6 +34,8 @@ export const Photo = z
     originalPath: PhotoPath,
     originalSizeInBytes: PhotoSizeInBytes,
     originalWidth: PhotoWidth,
+
+    resourceId: PhotoResourceId,
   })
   .brand<"photo">();
 

@@ -77,8 +77,9 @@ export class Photo {
     title: VO.PhotoTitleType;
     date: VO.PhotoDateType;
     location: VO.PhotoLocationType;
+    resourceId: VO.AudioResourceIdType;
   }) {
-    const id = VO.PhotoId.parse(bg.NewUUID.generate());
+    const id = VO.PhotoId.parse(payload.resourceId);
 
     const path = payload.file.path;
     const name = VO.PhotoName.parse(parse(payload.file.path).base);
@@ -123,6 +124,8 @@ export class Photo {
           originalSizeInBytes: original.sizeInBytes,
           originalWidth: original.width,
           uploadedAt: Date.now(),
+
+          resourceId: payload.resourceId,
         },
       })
     );

@@ -1,6 +1,8 @@
 import * as bg from "@bgord/node";
 import express from "express";
 
+import * as Publishing from "../modules/publishing";
+
 import * as Aggregates from "../aggregates";
 import * as VO from "../value-objects";
 
@@ -14,7 +16,17 @@ export async function PhotoUpload(
   const date = VO.PhotoDate.parse(request.body.date);
   const location = VO.PhotoLocation.parse(request.body.location);
 
-  await Aggregates.Photo.upload({ file, title, date, location });
+  const resourceId = await Publishing.Aggregates.Resource.create(
+    Publishing.VO.ResourceKindEnum.photo
+  );
+
+  await Aggregates.Photo.upload({
+    resourceId,
+    file,
+    title,
+    date,
+    location,
+  });
 
   return response.status(200).send();
 }
