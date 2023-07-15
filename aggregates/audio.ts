@@ -1,6 +1,7 @@
 import * as bg from "@bgord/node";
 import _ from "lodash";
-import { parse } from "path";
+import { parse, join } from "path";
+import fs from "fs/promises";
 
 import * as Policies from "../policies";
 import * as Events from "../events";
@@ -64,8 +65,13 @@ export class Audio {
   }) {
     const id = VO.AudioId.parse(payload.resourceId);
 
-    const path = payload.file.path;
-    const name = parse(payload.file.path).base;
+    const currentPath = payload.file.path;
+
+    const extension = parse(currentPath);
+
+    const name = `${id}${extension.ext}`;
+    const path = join("static", name);
+    await fs.rename(currentPath, path);
 
     await infra.EventStore.save(
       Events.AudioUploadedEvent.parse({
