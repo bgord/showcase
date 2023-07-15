@@ -25,7 +25,6 @@ model Audio {
   title               String
   resourceId          String
   Resource            Resource @relation(fields: [resourceId], references: [id])
-  uploadedAt          Int
 }
 
 model Photo {

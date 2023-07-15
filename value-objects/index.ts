@@ -7,7 +7,6 @@ export * from "./audio-name";
 export * from "./audio-path";
 export * from "./audio-size-in-bytes";
 export * from "./audio-title";
-export * from "./audio-uploaded-at";
 export * from "./audio-resource-id";
 export * from "./photo";
 export * from "./photo-date";

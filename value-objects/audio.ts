@@ -6,7 +6,6 @@ import { AudioName } from "./audio-name";
 import { AudioPath } from "./audio-path";
 import { AudioSizeInBytes } from "./audio-size-in-bytes";
 import { AudioTitle } from "./audio-title";
-import { AudioUploadedAt } from "./audio-uploaded-at";
 import { AudioResourceId } from "./audio-resource-id";
 
 export const Audio = z
@@ -17,7 +16,6 @@ export const Audio = z
     path: AudioPath,
     sizeInBytes: AudioSizeInBytes,
     title: AudioTitle,
-    uploadedAt: AudioUploadedAt,
     resourceId: AudioResourceId,
   })
   .brand<"audio">();

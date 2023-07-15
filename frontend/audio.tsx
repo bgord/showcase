@@ -75,19 +75,19 @@ export function Audio(props: types.AudioType) {
           {props.Resource.status === types.ResourceStatusEnum.draft && (
             <span
               data-color="gray-500"
-              title={bg.DateFormatter.datetime(props.Resource.createdAt)}
+              title={bg.DateFormatter.datetime(props.Resource.createdAt.raw)}
             >
-              {t("audio.uploaded", { when: props.Resource.createdAt })}
+              {t("audio.uploaded", { when: props.Resource.createdAt.relative })}
             </span>
           )}
 
           {props.Resource.status === types.ResourceStatusEnum.published && (
             <span
               data-color="gray-500"
-              title={bg.DateFormatter.datetime(props.Resource.updatedAt)}
+              title={bg.DateFormatter.datetime(props.Resource.updatedAt.raw)}
             >
               {t("audio.published", {
-                when: bg.DateFormatter.datetime(props.Resource.updatedAt),
+                when: props.Resource.updatedAt.relative,
               })}
             </span>
           )}
