@@ -11,6 +11,7 @@ import { AudioEdit } from "./audio-edit";
 import { ResourcePublish } from "./resource-publish";
 import { ResourceUnpublish } from "./resource-unpublish";
 import { ResourceDelete } from "./resource-delete";
+import { ResourcePreview } from "./resource-preview";
 
 import { AudioPlayer } from "./audio-player";
 
@@ -138,16 +139,7 @@ export function Audio(props: types.AudioType) {
           </bg.OutboundLink>
 
           {props.Resource.status === types.ResourceStatusEnum.published && (
-            <bg.OutboundLink data-display="flex" href={`/showcase#${props.id}`}>
-              <button
-                type="button"
-                class="c-button"
-                data-variant="with-icon"
-                title={t("audio.preview")}
-              >
-                <Icons.EyeAlt width="20" height="20" data-color="gray-700" />
-              </button>
-            </bg.OutboundLink>
+            <ResourcePreview {...props.Resource} />
           )}
         </div>
       </div>

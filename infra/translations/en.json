@@ -67,6 +67,7 @@
   "resource.delete.success": "Deleted",
   "resource.deleted": "Deleted",
   "resource.deleting": "Deleting",
+  "resource.preview": "Preview",
   "resource.publish": "Publish",
   "resource.publish.confirm": "Are you sure you want to publish?",
   "resource.publish.success": "Published",
