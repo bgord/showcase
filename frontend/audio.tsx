@@ -14,6 +14,7 @@ import { ResourceDelete } from "./resource-delete";
 import { ResourcePreview } from "./resource-preview";
 import { ResourcePublishedAt } from "./resource-published-at";
 import { ResourceUploadedAt } from "./resource-uplaoded-at";
+import { ResourceStatus } from "./resource-status";
 
 import { AudioPlayer } from "./audio-player";
 
@@ -71,9 +72,7 @@ export function Audio(props: types.AudioType) {
             />
           )}
 
-          <div class="c-badge" data-self="center" data-px="12">
-            {props.Resource.status}
-          </div>
+          <ResourceStatus {...props.Resource} />
 
           {props.Resource.status === types.ResourceStatusEnum.draft && (
             <ResourceUploadedAt {...props.Resource} />
