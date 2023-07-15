@@ -12,6 +12,10 @@ import { PhotoDelete } from "./photo-delete";
 
 import { ResourcePublish } from "./resource-publish";
 import { ResourceUnpublish } from "./resource-unpublish";
+import { ResourcePreview } from "./resource-preview";
+import { ResourcePublishedAt } from "./resource-published-at";
+import { ResourceUploadedAt } from "./resource-uplaoded-at";
+import { ResourceStatus } from "./resource-status";
 
 export function Photo(props: types.PhotoType) {
   const t = bg.useTranslations();
@@ -102,28 +106,14 @@ export function Photo(props: types.PhotoType) {
             />
           )}
 
-          <div class="c-badge" data-self="center" data-px="12">
-            {props.Resource.status}
-          </div>
+          <ResourceStatus {...props.Resource} />
 
           {props.Resource.status === types.ResourceStatusEnum.draft && (
-            <span
-              data-color="gray-500"
-              title={bg.DateFormatter.datetime(props.Resource.createdAt.raw)}
-            >
-              {t("photo.uploaded", { when: props.Resource.createdAt.relative })}
-            </span>
+            <ResourceUploadedAt {...props.Resource} />
           )}
 
           {props.Resource.status === types.ResourceStatusEnum.published && (
-            <span
-              data-color="gray-500"
-              title={bg.DateFormatter.datetime(props.Resource.updatedAt.raw)}
-            >
-              {t("photo.published", {
-                when: props.Resource.updatedAt.relative,
-              })}
-            </span>
+            <ResourcePublishedAt {...props.Resource} />
           )}
         </div>
 
@@ -181,16 +171,7 @@ export function Photo(props: types.PhotoType) {
           </bg.OutboundLink>
 
           {props.Resource.status === types.ResourceStatusEnum.published && (
-            <bg.OutboundLink data-display="flex" href={`/showcase#${props.id}`}>
-              <button
-                type="button"
-                class="c-button"
-                data-variant="with-icon"
-                title={t("photo.preview")}
-              >
-                <Icons.EyeAlt width="20" height="20" data-color="gray-700" />
-              </button>
-            </bg.OutboundLink>
+            <ResourcePreview {...props.Resource} />
           )}
         </div>
       </div>

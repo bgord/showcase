@@ -26,15 +26,11 @@ export function AudioUpload() {
     onSuccess: () => {
       queryClient.invalidateQueries("audios");
       notify({ message: "audio.upload.success" });
-      audio.actions.clearFile();
-      audioTitle.clear();
-      audioDate.clear();
+      bg.exec([audio.actions.clearFile, audioTitle.clear, audioDate.clear])();
     },
     onError: () => {
       notify({ message: "audio.upload.error" });
-      audio.actions.clearFile();
-      audioTitle.clear();
-      audioDate.clear();
+      bg.exec([audio.actions.clearFile, audioTitle.clear, audioDate.clear])();
     },
   });
 
