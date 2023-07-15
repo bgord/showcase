@@ -9,6 +9,7 @@ import { AudioSizeInBytes } from "./audio-size-in-bytes";
 import { AudioStatus } from "./audio-status";
 import { AudioTitle } from "./audio-title";
 import { AudioUploadedAt } from "./audio-uploaded-at";
+import { AudioResourceId } from "./audio-resource-id";
 
 export const Audio = z
   .object({
@@ -21,6 +22,7 @@ export const Audio = z
     status: AudioStatus,
     title: AudioTitle,
     uploadedAt: AudioUploadedAt,
+    resourceId: AudioResourceId,
   })
   .brand<"audio">();
 

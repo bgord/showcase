@@ -44,6 +44,7 @@ export class AudioRepository {
     const audios = await infra.db.audio.findMany({
       where: { status: { not: VO.AudioStatusEnum.deleted } },
       orderBy: { uploadedAt: "desc" },
+      include: { Resource: true },
     });
 
     return audios.map((audio) => ({

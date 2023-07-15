@@ -25,6 +25,8 @@ model Audio {
   sizeInBytes         Int
   status              String
   title               String
+  resourceId          String
+  Resource            Resource @relation(fields: [resourceId], references: [id])
   uploadedAt          Int
 }
 
@@ -54,4 +56,5 @@ model Resource {
   kind                String
   status              String
   updatedAt           Int
+  audio               Audio?
 }

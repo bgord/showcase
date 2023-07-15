@@ -15,11 +15,11 @@ export async function AudioUpload(
   const title = VO.AudioTitle.parse(request.body.title);
   const date = VO.AudioDate.parse(request.body.date);
 
-  await Publishing.Aggregates.Resource.create(
+  const resourceId = await Publishing.Aggregates.Resource.create(
     Publishing.VO.ResourceKindEnum.audio
   );
 
-  await Aggregates.Audio.upload({ file, title, date });
+  await Aggregates.Audio.upload({ file, title, date, resourceId });
 
   return response.status(200).send();
 }

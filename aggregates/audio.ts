@@ -75,8 +75,9 @@ export class Audio {
     file: bg.Schema.UploadedFileType;
     title: VO.AudioTitleType;
     date: VO.AudioDateType;
+    resourceId: VO.AudioResourceIdType;
   }) {
-    const id = VO.AudioId.parse(bg.NewUUID.generate());
+    const id = VO.AudioId.parse(payload.resourceId);
 
     const path = payload.file.path;
     const name = parse(payload.file.path).base;
@@ -88,7 +89,8 @@ export class Audio {
         version: 1,
         payload: {
           date: payload.date,
-          id,
+          id: payload.resourceId,
+          resourceId: payload.resourceId,
           title: payload.title,
           uploadedAt: Date.now(),
           name,

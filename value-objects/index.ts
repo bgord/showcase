@@ -10,6 +10,7 @@ export * from "./audio-size-in-bytes";
 export * from "./audio-status";
 export * from "./audio-title";
 export * from "./audio-uploaded-at";
+export * from "./audio-resource-id";
 export * from "./photo";
 export * from "./photo-date";
 export * from "./photo-height";
