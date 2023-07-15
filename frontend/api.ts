@@ -18,10 +18,6 @@ export class Photo {
       .then((response) => (response.ok ? response.json() : []));
   }
 
-  static async publish(id: types.PhotoType["id"]) {
-    return bg.API(`/photo/${id}/publish`, { method: "POST" });
-  }
-
   static async unpublish(id: types.PhotoType["id"]) {
     return bg.API(`/photo/${id}/unpublish`, { method: "POST" });
   }
@@ -69,14 +65,6 @@ export class Audio {
     })
       .then(bg.ServerError.extract)
       .catch(bg.ServerError.handle);
-  }
-
-  static async publish(id: types.AudioType["id"]) {
-    return bg.API(`/audio/${id}/publish`, { method: "POST" });
-  }
-
-  static async unpublish(id: types.AudioType["id"]) {
-    return bg.API(`/audio/${id}/unpublish`, { method: "POST" });
   }
 }
 

@@ -2,7 +2,7 @@ import * as bg from "@bgord/frontend";
 import * as Icons from "iconoir-react";
 import prettyBytes from "pretty-bytes-es5";
 import { h } from "preact";
-import { useQuery } from "react-query";
+import { useQuery, useQueryClient } from "react-query";
 
 import * as types from "./types";
 import * as api from "./api";
@@ -10,11 +10,14 @@ import * as api from "./api";
 import { PhotoEdit } from "./photo-edit";
 import { PhotoDelete } from "./photo-delete";
 import { PhotoUnpublish } from "./photo-unpublish";
-import { PhotoPublish } from "./photo-publish";
+
+import { ResourcePublish } from "./resource-publish";
 
 export function Photo(props: types.PhotoType) {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
+  const queryClient = useQueryClient();
+
   const photos = useQuery("photos", api.Photo.list);
 
   if (photos.isLoading) {
@@ -85,11 +88,11 @@ export function Photo(props: types.PhotoType) {
         </div>
 
         <div data-display="flex" data-cross="center" data-gap="12">
-          {[
-            types.PhotoStatusEnum.uploaded,
-            types.PhotoStatusEnum.unpublished,
-          ].includes(props.status as types.PhotoStatusEnum) && (
-            <PhotoPublish id={props.id} />
+          {props.Resource.status === types.ResourceStatusEnum.draft && (
+            <ResourcePublish
+              id={props.id as types.ResourceType["id"]}
+              callback={() => queryClient.invalidateQueries("photos")}
+            />
           )}
 
           {props.status === types.PhotoStatusEnum.published && (

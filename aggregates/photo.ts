@@ -25,7 +25,6 @@ export class Photo {
     const events = await infra.EventStore.find(
       [
         Events.PhotoUploadedEvent,
-        Events.PhotoPublishedEvent,
         Events.PhotoUnpublishedEvent,
         Events.PhotoDeletedEvent,
         Events.PhotoEditedEvent,
@@ -38,12 +37,6 @@ export class Photo {
         case Events.PHOTO_UPLOADED_EVENT:
           this.entity = event.payload;
           this.entity.status = VO.PhotoStatusEnum.uploaded;
-          break;
-
-        case Events.PHOTO_PUBLISHED_EVENT:
-          if (!this.entity) continue;
-          this.entity.status = VO.PhotoStatusEnum.published;
-          this.entity.publishedAt = event.payload.publishedAt;
           break;
 
         case Events.PHOTO_UNPUBLISHED_EVENT:
@@ -127,24 +120,6 @@ export class Photo {
 
           resourceId: payload.resourceId,
         },
-      })
-    );
-  }
-
-  async publish() {
-    if (!this.entity) return;
-
-    await Policies.PhotoStatusTransition.perform({
-      from: this.entity.status,
-      to: VO.PhotoStatusEnum.published,
-    });
-
-    await infra.EventStore.save(
-      Events.PhotoPublishedEvent.parse({
-        stream: this.stream,
-        name: Events.PHOTO_PUBLISHED_EVENT,
-        version: 1,
-        payload: { id: this.entity.id, publishedAt: Date.now() },
       })
     );
   }

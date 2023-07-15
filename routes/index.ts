@@ -9,7 +9,6 @@ export * from "./photo-delete";
 export * from "./photo-download";
 export * from "./photo-edit";
 export * from "./photo-list";
-export * from "./photo-publish";
 export * from "./photo-unpublish";
 export * from "./photo-upload";
 export * from "./showcase";

@@ -90,12 +90,6 @@ app.post(
 app.get("/photo/list", infra.AuthShield.verify, bg.Route(Routes.PhotoList));
 
 app.post(
-  "/photo/:id/publish",
-  infra.AuthShield.verify,
-  bg.Route(Routes.PhotoPublish)
-);
-
-app.post(
   "/photo/:id/unpublish",
   infra.AuthShield.verify,
   bg.Route(Routes.PhotoUnpublish)

@@ -11,7 +11,6 @@ type AcceptedEvent =
   | typeof Events.AudioDeletedEvent
   | typeof Events.AudioEditedEvent
   | typeof Events.PhotoUploadedEvent
-  | typeof Events.PhotoPublishedEvent
   | typeof Events.PhotoUnpublishedEvent
   | typeof Events.PhotoDeletedEvent
   | typeof Events.PhotoEditedEvent
