@@ -12,6 +12,7 @@ import { ResourcePublish } from "./resource-publish";
 import { ResourceUnpublish } from "./resource-unpublish";
 import { ResourceDelete } from "./resource-delete";
 import { ResourcePreview } from "./resource-preview";
+import { ResourcePublishedAt } from "./resource-published-at";
 
 import { AudioPlayer } from "./audio-player";
 
@@ -85,14 +86,7 @@ export function Audio(props: types.AudioType) {
           )}
 
           {props.Resource.status === types.ResourceStatusEnum.published && (
-            <span
-              data-color="gray-500"
-              title={bg.DateFormatter.datetime(props.Resource.updatedAt.raw)}
-            >
-              {t("resource.published_at", {
-                when: props.Resource.updatedAt.relative,
-              })}
-            </span>
+            <ResourcePublishedAt {...props.Resource} />
           )}
 
           <div data-ml="auto">{prettyBytes(props.sizeInBytes)}</div>
