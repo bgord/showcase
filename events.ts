@@ -10,6 +10,8 @@ import * as Repos from "./repositories";
 
 import * as infra from "./infra";
 
+const EventHandler = new bg.EventHandler(infra.logger);
+
 export const SERVER_STARTED_EVENT = "SERVER_STARTED_EVENT";
 
 export const PHOTO_UPLOADED_EVENT = "PHOTO_UPLOADED_EVENT";
@@ -173,5 +175,21 @@ emittery.on(
 emittery.on(
   Publishing.Events.RESOURCE_DELETED_EVENT,
   Publishing.Handlers.onResourceDeletedEventHandler
+);
+// =============================
+
+// Audios ======================
+emittery.on(
+  Publishing.Events.RESOURCE_DELETED_EVENT,
+  EventHandler.handle<Publishing.Events.ResourceDeletedEventType>(
+    async (event) => {
+      if (event.payload.kind === Publishing.VO.ResourceKindEnum.audio) {
+        infra.logger.info({
+          message: "Delete an audio file here",
+          operation: "audio_resource_deleted",
+        });
+      }
+    }
+  )
 );
 // =============================
