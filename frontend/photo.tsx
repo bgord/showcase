@@ -103,30 +103,26 @@ export function Photo(props: types.PhotoType) {
           )}
 
           <div class="c-badge" data-self="center" data-px="12">
-            {props.status}
+            {props.Resource.status}
           </div>
 
-          {[
-            types.PhotoStatusEnum.uploaded,
-            types.PhotoStatusEnum.unpublished,
-          ].includes(props.status as types.PhotoStatusEnum) && (
+          {props.Resource.status === types.ResourceStatusEnum.draft && (
             <span
               data-color="gray-500"
-              title={bg.DateFormatter.datetime(props.uploadedAt.raw)}
+              title={bg.DateFormatter.datetime(props.Resource.createdAt)}
             >
-              {t("photo.uploaded", { when: props.uploadedAt.relative })}
+              {t("photo.uploaded", { when: props.Resource.createdAt })}
             </span>
           )}
 
-          {props.status === types.PhotoStatusEnum.published &&
-            props.publishedAt && (
-              <span
-                data-color="gray-500"
-                title={bg.DateFormatter.datetime(props.publishedAt.raw)}
-              >
-                {t("photo.published", { when: props.publishedAt.relative })}
-              </span>
-            )}
+          {props.Resource.status === types.ResourceStatusEnum.published && (
+            <span
+              data-color="gray-500"
+              title={bg.DateFormatter.datetime(props.Resource.updatedAt)}
+            >
+              {t("photo.published", { when: props.Resource.updatedAt })}
+            </span>
+          )}
         </div>
 
         <div data-display="flex" data-gap="6" data-mt="6">
@@ -145,11 +141,11 @@ export function Photo(props: types.PhotoType) {
             </button>
           </bg.OutboundLink>
 
-          {props.status !== types.PhotoStatusEnum.published && (
+          {props.Resource.status === types.ResourceStatusEnum.draft && (
             <PhotoDelete id={props.id} />
           )}
 
-          {props.status !== types.PhotoStatusEnum.published && (
+          {props.Resource.status === types.ResourceStatusEnum.draft && (
             <PhotoEdit {...props} />
           )}
 
@@ -182,7 +178,7 @@ export function Photo(props: types.PhotoType) {
             </button>
           </bg.OutboundLink>
 
-          {props.status === types.PhotoStatusEnum.published && (
+          {props.Resource.status === types.ResourceStatusEnum.published && (
             <bg.OutboundLink data-display="flex" href={`/showcase#${props.id}`}>
               <button
                 type="button"

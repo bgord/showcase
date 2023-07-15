@@ -6,9 +6,7 @@ import { PhotoId } from "./photo-id";
 import { PhotoLocation } from "./photo-location";
 import { PhotoName } from "./photo-name";
 import { PhotoPath } from "./photo-path";
-import { PhotoPublishedAt } from "./photo-published-at";
 import { PhotoSizeInBytes } from "./photo-size-in-bytes";
-import { PhotoStatus } from "./photo-status";
 import { PhotoTitle } from "./photo-title";
 import { PhotoUploadedAt } from "./photo-uploaded-at";
 import { PhotoWidth } from "./photo-width";
@@ -22,9 +20,7 @@ export const Photo = z
     location: PhotoLocation,
     name: PhotoName,
     path: PhotoPath,
-    publishedAt: PhotoPublishedAt.optional(),
     sizeInBytes: PhotoSizeInBytes,
-    status: PhotoStatus,
     title: PhotoTitle,
     uploadedAt: PhotoUploadedAt,
     width: PhotoWidth,

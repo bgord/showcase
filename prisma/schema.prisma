@@ -35,9 +35,7 @@ model Photo {
   location            String
   name                String
   path                String
-  publishedAt         Int?
   sizeInBytes         Int
-  status              String
   title               String
   uploadedAt          Int
   width               Int

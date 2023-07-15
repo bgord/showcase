@@ -2,14 +2,14 @@ import _ from "lodash";
 
 import * as Publishing from "../modules/publishing";
 
-import * as VO from "../value-objects";
-
 import * as infra from "../infra";
 
 export class ShowcaseRepository {
   static async get() {
     const photos = await infra.db.photo.findMany({
-      where: { status: VO.PhotoStatusEnum.published },
+      where: {
+        Resource: { status: Publishing.VO.ResourceStatusEnum.published },
+      },
       orderBy: { date: "desc" },
       select: {
         date: true,

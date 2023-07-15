@@ -10,10 +10,7 @@ export class PhotoRepository {
   }
 
   static async delete(payload: Events.PhotoDeletedEventType["payload"]) {
-    return infra.db.photo.update({
-      where: { id: payload.id },
-      data: { status: VO.PhotoStatusEnum.deleted },
-    });
+    return infra.db.photo.delete({ where: { id: payload.id } });
   }
 
   static async edit(payload: Events.PhotoEditedEventType["payload"]) {
@@ -24,7 +21,6 @@ export class PhotoRepository {
 
   static async list() {
     const photos = await infra.db.photo.findMany({
-      where: { status: { not: VO.PhotoStatusEnum.deleted } },
       orderBy: { uploadedAt: "desc" },
       include: { Resource: true },
     });
@@ -32,7 +28,6 @@ export class PhotoRepository {
     return photos.map((photo) => ({
       ...photo,
       uploadedAt: bg.RelativeDate.to.now.truthy(photo.uploadedAt),
-      publishedAt: bg.RelativeDate.to.now.falsy(photo.publishedAt),
     }));
   }
 

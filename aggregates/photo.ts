@@ -35,12 +35,11 @@ export class Photo {
       switch (event.name) {
         case Events.PHOTO_UPLOADED_EVENT:
           this.entity = event.payload;
-          this.entity.status = VO.PhotoStatusEnum.uploaded;
           break;
 
         case Events.PHOTO_DELETED_EVENT:
           if (!this.entity) continue;
-          this.entity.status = VO.PhotoStatusEnum.deleted;
+          this.entity = null;
           break;
 
         case Events.PHOTO_EDITED_EVENT:
@@ -120,11 +119,6 @@ export class Photo {
   async delete() {
     if (!this.entity) return;
 
-    await Policies.PhotoStatusTransition.perform({
-      from: this.entity.status,
-      to: VO.PhotoStatusEnum.deleted,
-    });
-
     await infra.EventStore.save(
       Events.PhotoDeletedEvent.parse({
         stream: this.stream,
@@ -137,11 +131,6 @@ export class Photo {
 
   async edit(payload: Pick<VO.PhotoType, "title" | "date" | "location">) {
     if (!this.entity) return;
-
-    await Policies.PhotoStatus.perform({
-      current: this.entity.status,
-      expected: [VO.PhotoStatusEnum.uploaded, VO.PhotoStatusEnum.unpublished],
-    });
 
     await Policies.PhotoEdit.perform({
       before: _.pick(this.entity, "title", "date", "location"),
