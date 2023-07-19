@@ -11,10 +11,6 @@ export class AudioRepository {
     return infra.db.audio.create({ data: audio });
   }
 
-  static async delete(payload: Events.AudioDeletedEventType["payload"]) {
-    return infra.db.audio.delete({ where: { id: payload.id } });
-  }
-
   static async edit(payload: Events.AudioEditedEventType["payload"]) {
     const { id, ...data } = payload;
 

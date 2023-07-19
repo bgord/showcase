@@ -21,11 +21,7 @@ export class Audio {
 
   async build() {
     const events = await infra.EventStore.find(
-      [
-        Events.AudioUploadedEvent,
-        Events.AudioDeletedEvent,
-        Events.AudioEditedEvent,
-      ],
+      [Events.AudioUploadedEvent, Events.AudioEditedEvent],
       Audio.getStream(this.id)
     );
 
@@ -33,11 +29,6 @@ export class Audio {
       switch (event.name) {
         case Events.AUDIO_UPLOADED_EVENT:
           this.entity = event.payload;
-          break;
-
-        case Events.AUDIO_DELETED_EVENT:
-          if (!this.entity) continue;
-          this.entity = null;
           break;
 
         case Events.AUDIO_EDITED_EVENT:
@@ -64,19 +55,6 @@ export class Audio {
         name: Events.AUDIO_UPLOADED_EVENT,
         version: 1,
         payload: { id, ...payload },
-      })
-    );
-  }
-
-  async delete() {
-    if (!this.entity) return;
-
-    await infra.EventStore.save(
-      Events.AudioDeletedEvent.parse({
-        stream: this.stream,
-        name: Events.AUDIO_DELETED_EVENT,
-        version: 1,
-        payload: _.pick(this.entity, "id", "path"),
       })
     );
   }

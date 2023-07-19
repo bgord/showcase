@@ -63,16 +63,6 @@ export const AudioUploadedEvent = bg.EventDraft.merge(
 );
 export type AudioUploadedEventType = z.infer<typeof AudioUploadedEvent>;
 
-export const AUDIO_DELETED_EVENT = "AUDIO_DELETED_EVENT";
-export const AudioDeletedEvent = bg.EventDraft.merge(
-  z.object({
-    name: z.literal(AUDIO_DELETED_EVENT),
-    version: z.literal(1),
-    payload: VO.Audio.pick({ id: true, path: true }),
-  })
-);
-export type AudioDeletedEventType = z.infer<typeof AudioDeletedEvent>;
-
 export const AUDIO_EDITED_EVENT = "AUDIO_EDITED_EVENT";
 export const AudioEditedEvent = bg.EventDraft.merge(
   z.object({
@@ -88,7 +78,6 @@ const EventLogger = new bg.EventLogger(infra.logger);
 export const emittery = new Emittery<{
   SERVER_STARTED_EVENT: undefined;
   AUDIO_UPLOADED_EVENT: AudioUploadedEventType;
-  AUDIO_DELETED_EVENT: AudioDeletedEventType;
   AUDIO_EDITED_EVENT: AudioEditedEventType;
   PHOTO_UPLOADED_EVENT: PhotoUploadedEventType;
   PHOTO_DELETED_EVENT: PhotoDeletedEventType;
@@ -104,18 +93,6 @@ export const emittery = new Emittery<{
 
 emittery.on(AUDIO_UPLOADED_EVENT, async (event) => {
   await Repos.AudioRepository.create(event.payload);
-});
-
-emittery.on(AUDIO_DELETED_EVENT, async (event) => {
-  await Repos.AudioRepository.delete(event.payload);
-  try {
-    await fs.unlink(event.payload.path);
-  } catch (error) {
-    infra.logger.error({
-      message: `Error while deleting an audio file [id=${event.payload.id}]`,
-      operation: "audio_file_delete",
-    });
-  }
 });
 
 emittery.on(AUDIO_EDITED_EVENT, async (event) => {
