@@ -1,7 +1,5 @@
 import * as bg from "@bgord/node";
 import _ from "lodash";
-import { parse, join } from "path";
-import fs from "fs/promises";
 
 import * as Policies from "../policies";
 import * as Events from "../events";
@@ -57,36 +55,15 @@ export class Audio {
     return this;
   }
 
-  static async upload(payload: {
-    file: bg.Schema.UploadedFileType;
-    title: VO.AudioTitleType;
-    date: VO.AudioDateType;
-    resourceId: VO.AudioResourceIdType;
-  }) {
+  static async upload(payload: Omit<VO.AudioType, "id">) {
     const id = VO.AudioId.parse(payload.resourceId);
-
-    const currentPath = payload.file.path;
-
-    const extension = parse(currentPath);
-
-    const name = `${id}${extension.ext}`;
-    const path = join("static", name);
-    await fs.rename(currentPath, path);
 
     await infra.EventStore.save(
       Events.AudioUploadedEvent.parse({
         stream: Audio.getStream(id),
         name: Events.AUDIO_UPLOADED_EVENT,
         version: 1,
-        payload: {
-          date: payload.date,
-          id,
-          resourceId: payload.resourceId,
-          title: payload.title,
-          name,
-          path,
-          sizeInBytes: payload.file.size,
-        },
+        payload: { id, ...payload },
       })
     );
   }
