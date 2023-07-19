@@ -1,6 +1,7 @@
 import * as bg from "@bgord/node";
 
 import * as Showcase from "./";
+import * as Publishing from "../publishing";
 
 import * as infra from "../../infra";
 
@@ -15,3 +16,12 @@ export const onAudioEditedEventHandler =
   EventHandler.handle<Showcase.Events.AudioEditedEventType>(async (event) => {
     await Showcase.Repos.AudioRepository.edit(event.payload);
   });
+
+export const onAudioDeletedEventHandler =
+  EventHandler.handle<Publishing.Events.ResourceDeletedEventType>(
+    async (event) => {
+      if (event.payload.kind === Publishing.VO.ResourceKindEnum.audio) {
+        await Showcase.Services.AudioFile.delete(event.payload.id);
+      }
+    }
+  );

@@ -51,7 +51,7 @@ app.post(
   ...bg.FileUploader.handle({
     autoClean: false,
     maxFilesSize: Showcase.Services.AUDIO_MAX_SIZE_IN_BYTES,
-    uploadDir: "static",
+    uploadDir: Showcase.Services.AUDIO_FILE_UPLOAD_DIRECTORY,
     mimeTypes: Showcase.Services.AudioMimeTypes.value,
   }),
   bg.Route(Showcase.Routes.AudioUpload)

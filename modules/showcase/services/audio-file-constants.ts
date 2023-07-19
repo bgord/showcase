@@ -7,3 +7,5 @@ export class AudioMimeTypes {
     return AudioMimeTypes.value.join(", ");
   }
 }
+
+export const AUDIO_FILE_UPLOAD_DIRECTORY = "static";
