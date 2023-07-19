@@ -1,8 +1,8 @@
 import _ from "lodash";
 
-import * as Publishing from "../modules/publishing";
+import * as Publishing from "../../publishing";
 
-import * as infra from "../infra";
+import * as infra from "../../../infra";
 
 export class ShowcaseRepository {
   static async get() {

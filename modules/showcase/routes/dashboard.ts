@@ -2,13 +2,11 @@ import express from "express";
 import render from "preact-render-to-string";
 import * as bg from "@bgord/node";
 
-import * as Showcase from "../modules/showcase";
+import * as Showcase from "../";
 
-import * as Repos from "../repositories";
+import * as infra from "../../../infra";
 
-import * as infra from "../infra";
-
-import { App, InitialDataType } from "../frontend/app";
+import { App, InitialDataType } from "../../../frontend/app";
 
 export async function Photos(
   request: express.Request,
@@ -25,7 +23,7 @@ export async function Photos(
     language: request.language,
     translations,
     url: request.url,
-    photos: await Repos.PhotoRepository.list(),
+    photos: await Showcase.Repos.PhotoRepository.list(),
     audios: await Showcase.Repos.AudioRepository.list(),
   };
 

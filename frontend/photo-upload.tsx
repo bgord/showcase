@@ -1,12 +1,9 @@
 import { h, Fragment } from "preact";
 import { useMutation, useQueryClient } from "react-query";
 import * as bg from "@bgord/frontend";
-import { PhotoMimeTypes } from "../value-objects/photo-mime-types";
 
 import * as types from "./types";
 import * as api from "./api";
-import { PHOTO_MAX_SIZE_IN_BYTES } from "../value-objects/photo-max-size-in-bytes";
-import { PHOTO_SHOWCASE_WIDTH } from "../value-objects/photo-showcase-width";
 
 export function PhotoUpload() {
   const t = bg.useTranslations();
@@ -23,10 +20,11 @@ export function PhotoUpload() {
     ""
   );
 
-  const photo = bg.useFile({ maxSize: PHOTO_MAX_SIZE_IN_BYTES });
+  const photo = bg.useFile({ maxSize: types.PHOTO_MAX_SIZE_IN_BYTES });
   const photoResolution = bg.useImageFileResolution(photo);
 
-  const isWidthValid = (photoResolution?.width ?? 0) >= PHOTO_SHOWCASE_WIDTH;
+  const isWidthValid =
+    (photoResolution?.width ?? 0) >= types.PHOTO_SHOWCASE_WIDTH;
 
   const uploadPhoto = useMutation(api.Photo.upload, {
     onSuccess: () => {
@@ -71,7 +69,7 @@ export function PhotoUpload() {
         id="photo"
         name="photo"
         class="c-file-explorer"
-        accept={PhotoMimeTypes.form()}
+        accept={types.PhotoMimeTypes.form()}
         type="file"
         onInput={photo.actions.selectFile}
         required
@@ -182,7 +180,9 @@ export function PhotoUpload() {
           </button>
 
           {!isWidthValid && (
-            <div data-fs="12">Width smaller than {PHOTO_SHOWCASE_WIDTH}</div>
+            <div data-fs="12">
+              Width smaller than {types.PHOTO_SHOWCASE_WIDTH}
+            </div>
           )}
         </>
       )}

@@ -1,8 +1,9 @@
 import * as bg from "@bgord/node";
-import * as VO from "../value-objects";
-import * as Events from "../events";
 
-import * as infra from "../infra";
+import * as VO from "../value-objects";
+import * as Events from "../../../events";
+
+import * as infra from "../../../infra";
 
 export class PhotoRepository {
   static async create(photo: VO.PhotoType) {

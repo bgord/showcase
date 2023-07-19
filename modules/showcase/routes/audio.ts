@@ -2,7 +2,6 @@ import express from "express";
 import render from "preact-render-to-string";
 import * as bg from "@bgord/node";
 
-import * as Repos from "../../../repositories";
 import * as Showcase from "../";
 
 import { App, InitialDataType } from "../../../frontend/app";
@@ -24,7 +23,7 @@ export async function Audio(
     language: request.language,
     translations,
     url: request.url,
-    photos: await Repos.PhotoRepository.list(),
+    photos: await Showcase.Repos.PhotoRepository.list(),
     audios: await Showcase.Repos.AudioRepository.list(),
   };
 

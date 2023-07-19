@@ -1,5 +1,6 @@
 import * as bg from "@bgord/node";
-import * as VO from "../value-objects";
+
+import * as Showcase from "../";
 
 class InvalidPhotoResolution extends Error {
   constructor() {
@@ -11,7 +12,7 @@ type PhotoResolutionConfigType = { width: bg.Schema.WidthType };
 
 class PhotoResolutionFactory extends bg.Policy<PhotoResolutionConfigType> {
   async fails(config: PhotoResolutionConfigType) {
-    return config.width < VO.PHOTO_SHOWCASE_WIDTH;
+    return config.width < Showcase.Services.PHOTO_SHOWCASE_WIDTH;
   }
 
   error = InvalidPhotoResolution;

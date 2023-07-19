@@ -1,7 +1,7 @@
 import * as bg from "@bgord/node";
 import { EXIF } from "./exif";
 
-import * as infra from "../infra";
+import * as infra from "../../../infra";
 
 export class OpenGraphImage {
   static async generate(path: bg.Schema.PathType) {

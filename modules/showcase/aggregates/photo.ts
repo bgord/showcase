@@ -2,12 +2,12 @@ import * as bg from "@bgord/node";
 import _ from "lodash";
 import { parse } from "path";
 
-import * as Events from "../events";
 import * as VO from "../value-objects";
 import * as Policies from "../policies";
 import * as Services from "../services";
 
-import * as infra from "../infra";
+import * as Events from "../../../events";
+import * as infra from "../../../infra";
 
 export class Photo {
   stream: bg.EventType["stream"];
@@ -79,7 +79,7 @@ export class Photo {
     await bg.ImageResizer.resizeToWidth({
       input: path,
       output: output.path,
-      width: VO.PHOTO_SHOWCASE_WIDTH,
+      width: Services.PHOTO_SHOWCASE_WIDTH,
     });
 
     await bg.ImageCompressor.compress({ input: output.path });

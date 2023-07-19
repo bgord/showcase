@@ -2,7 +2,6 @@ import express from "express";
 import * as bg from "@bgord/node";
 
 import * as Events from "./events";
-import * as VO from "./value-objects";
 import * as Routes from "./routes";
 
 import * as Publishing from "./modules/publishing";
@@ -21,7 +20,7 @@ infra.AuthShield.applyTo(app);
 
 // Showcase ====================
 app.get("/", (_request, response) => response.redirect("/showcase"));
-app.get("/showcase", bg.Route(Routes.Showcase));
+app.get("/showcase", bg.Route(Showcase.Routes.ShowcasePage));
 // Showcase ====================
 
 // Auth ========================
@@ -75,7 +74,7 @@ app.get(
   "/photos",
   infra.AuthShield.verify,
   bg.CacheStaticFiles.handle(bg.CacheStaticFilesStrategy.never),
-  bg.Route(Routes.Photos)
+  bg.Route(Showcase.Routes.Photos)
 );
 
 app.post(
@@ -83,27 +82,35 @@ app.post(
   infra.AuthShield.verify,
   ...bg.FileUploader.handle({
     autoClean: false,
-    maxFilesSize: VO.PHOTO_MAX_SIZE_IN_BYTES,
+    maxFilesSize: Showcase.Services.PHOTO_MAX_SIZE_IN_BYTES,
     uploadDir: "static",
-    mimeTypes: VO.PhotoMimeTypes.value,
+    mimeTypes: Showcase.Services.PhotoMimeTypes.value,
   }),
-  bg.Route(Routes.PhotoUpload)
+  bg.Route(Showcase.Routes.PhotoUpload)
 );
 
-app.get("/photo/list", infra.AuthShield.verify, bg.Route(Routes.PhotoList));
+app.get(
+  "/photo/list",
+  infra.AuthShield.verify,
+  bg.Route(Showcase.Routes.PhotoList)
+);
 
-app.delete("/photo/:id", infra.AuthShield.verify, bg.Route(Routes.PhotoDelete));
+app.delete(
+  "/photo/:id",
+  infra.AuthShield.verify,
+  bg.Route(Showcase.Routes.PhotoDelete)
+);
 
 app.patch(
   "/photo/:id/edit",
   infra.AuthShield.verify,
-  bg.Route(Routes.PhotoEdit)
+  bg.Route(Showcase.Routes.PhotoEdit)
 );
 
 app.get(
   "/photo/:id/download",
   infra.AuthShield.verify,
-  bg.Route(Routes.PhotoDownload)
+  bg.Route(Showcase.Routes.PhotoDownload)
 );
 // =============================
 

@@ -6,9 +6,6 @@ import fs from "fs/promises";
 import * as Publishing from "./modules/publishing";
 import * as Showcase from "./modules/showcase";
 
-import * as VO from "./value-objects";
-import * as Repos from "./repositories";
-
 import * as infra from "./infra";
 
 export const SERVER_STARTED_EVENT = "SERVER_STARTED_EVENT";
@@ -18,7 +15,7 @@ export const PhotoUploadedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(PHOTO_UPLOADED_EVENT),
     version: z.literal(1),
-    payload: VO.Photo,
+    payload: Showcase.VO.Photo,
   })
 );
 export type PhotoUploadedEventType = z.infer<typeof PhotoUploadedEvent>;
@@ -28,7 +25,7 @@ export const PhotoDeletedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(PHOTO_DELETED_EVENT),
     version: z.literal(1),
-    payload: VO.Photo._def.type.pick({
+    payload: Showcase.VO.Photo.pick({
       id: true,
       originalPath: true,
       path: true,
@@ -42,7 +39,7 @@ export const PhotoEditedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(PHOTO_EDITED_EVENT),
     version: z.literal(1),
-    payload: VO.Photo._def.type.pick({
+    payload: Showcase.VO.Photo.pick({
       id: true,
       title: true,
       date: true,
@@ -71,11 +68,11 @@ export const emittery = new Emittery<{
 });
 
 emittery.on(PHOTO_UPLOADED_EVENT, async (event) => {
-  await Repos.PhotoRepository.create(event.payload);
+  await Showcase.Repos.PhotoRepository.create(event.payload);
 });
 
 emittery.on(PHOTO_DELETED_EVENT, async (event) => {
-  await Repos.PhotoRepository.delete(event.payload);
+  await Showcase.Repos.PhotoRepository.delete(event.payload);
 
   try {
     await fs.unlink(event.payload.originalPath);
@@ -94,11 +91,11 @@ emittery.on(PHOTO_DELETED_EVENT, async (event) => {
 });
 
 emittery.on(PHOTO_EDITED_EVENT, async (event) => {
-  await Repos.PhotoRepository.edit(event.payload);
+  await Showcase.Repos.PhotoRepository.edit(event.payload);
 });
 
 emittery.on(SERVER_STARTED_EVENT, async () => {
-  const entries = await Repos.SitemapRepository.getEntries();
+  const entries = await Showcase.Repos.SitemapRepository.getEntries();
   await bg.Sitemap.save({ BASE_URL: infra.Env.BASE_URL, entries });
 
   infra.logger.info({

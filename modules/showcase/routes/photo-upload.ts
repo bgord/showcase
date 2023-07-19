@@ -1,7 +1,7 @@
 import * as bg from "@bgord/node";
 import express from "express";
 
-import * as Publishing from "../modules/publishing";
+import * as Publishing from "../../publishing";
 
 import * as Aggregates from "../aggregates";
 import * as VO from "../value-objects";

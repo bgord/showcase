@@ -1,6 +1,8 @@
 import type { AsyncReturnType } from "@bgord/node";
-import type { PhotoRepository } from "../repositories/photo-repository";
-import type { AudioRepository } from "../modules/showcase/repositories";
+import type {
+  AudioRepository,
+  PhotoRepository,
+} from "../modules/showcase/repositories";
 
 export type PhotoType = AsyncReturnType<typeof PhotoRepository["list"]>[0];
 
@@ -10,6 +12,7 @@ export { ResourceStatusEnum } from "../modules/publishing/value-objects/resource
 
 export type ResourceType = AudioType["Resource"];
 
-// ======
+// Constants ======
 
 export * from "../modules/showcase/services/audio-file-constants";
+export * from "../modules/showcase/services/photo-file-constants";

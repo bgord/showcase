@@ -11,26 +11,24 @@ import { PhotoTitle } from "./photo-title";
 import { PhotoWidth } from "./photo-width";
 import { PhotoResourceId } from "./photo-resource-id";
 
-export const Photo = z
-  .object({
-    date: PhotoDate,
-    height: PhotoHeight,
-    id: PhotoId,
-    location: PhotoLocation,
-    name: PhotoName,
-    path: PhotoPath,
-    sizeInBytes: PhotoSizeInBytes,
-    title: PhotoTitle,
-    width: PhotoWidth,
+export const Photo = z.object({
+  date: PhotoDate,
+  height: PhotoHeight,
+  id: PhotoId,
+  location: PhotoLocation,
+  name: PhotoName,
+  path: PhotoPath,
+  sizeInBytes: PhotoSizeInBytes,
+  title: PhotoTitle,
+  width: PhotoWidth,
 
-    originalHeight: PhotoHeight,
-    originalName: PhotoName,
-    originalPath: PhotoPath,
-    originalSizeInBytes: PhotoSizeInBytes,
-    originalWidth: PhotoWidth,
+  originalHeight: PhotoHeight,
+  originalName: PhotoName,
+  originalPath: PhotoPath,
+  originalSizeInBytes: PhotoSizeInBytes,
+  originalWidth: PhotoWidth,
 
-    resourceId: PhotoResourceId,
-  })
-  .brand<"photo">();
+  resourceId: PhotoResourceId,
+});
 
 export type PhotoType = z.infer<typeof Photo>;
