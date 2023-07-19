@@ -48,10 +48,9 @@ app.post(
   "/audio/upload",
   infra.AuthShield.verify,
   ...bg.FileUploader.handle({
-    autoClean: false,
-    maxFilesSize: Showcase.Services.AUDIO_MAX_SIZE_IN_BYTES,
-    uploadDir: Showcase.Services.AUDIO_FILE_UPLOAD_DIRECTORY,
-    mimeTypes: Showcase.Services.AudioMimeTypes.value,
+    maxFilesSize: Showcase.Services.AudioFile.MAX_SIZE_IN_BYTES,
+    uploadDir: Showcase.Services.AudioFile.UPLOAD_DIRECTORY,
+    mimeTypes: Showcase.Services.AudioFile.MimeTypes.value,
   }),
   bg.Route(Showcase.Routes.AudioUpload)
 );
@@ -81,7 +80,6 @@ app.post(
   "/photo/upload",
   infra.AuthShield.verify,
   ...bg.FileUploader.handle({
-    autoClean: false,
     maxFilesSize: Showcase.Services.PHOTO_MAX_SIZE_IN_BYTES,
     uploadDir: "static",
     mimeTypes: Showcase.Services.PhotoMimeTypes.value,

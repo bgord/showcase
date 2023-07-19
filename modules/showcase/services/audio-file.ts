@@ -3,9 +3,15 @@ import * as Path from "path";
 import * as fs from "fs/promises";
 
 import * as VO from "../value-objects";
-import { AUDIO_FILE_UPLOAD_DIRECTORY } from "./audio-file-constants";
+import * as constants from "./audio-file-constants";
 
 export class AudioFile {
+  static MimeTypes = constants.AudioMimeTypes;
+
+  static MAX_SIZE_IN_BYTES = constants.AUDIO_MAX_SIZE_IN_BYTES;
+
+  static UPLOAD_DIRECTORY = constants.AUDIO_FILE_UPLOAD_DIRECTORY;
+
   private uploadPath: bg.Schema.UploadedFileType["path"];
 
   path: VO.AudioType["path"];
@@ -21,7 +27,7 @@ export class AudioFile {
 
     this.name = VO.AudioName.parse(`${id}${extension}`);
     this.path = VO.AudioPath.parse(
-      Path.join(AUDIO_FILE_UPLOAD_DIRECTORY, this.name)
+      Path.join(constants.AUDIO_FILE_UPLOAD_DIRECTORY, this.name)
     );
     this.sizeInBytes = VO.AudioSizeInBytes.parse(file.size);
   }
@@ -31,6 +37,6 @@ export class AudioFile {
   }
 
   static async delete(id: string) {
-    await fs.unlink(`${AUDIO_FILE_UPLOAD_DIRECTORY}/${id}.wav`);
+    await fs.unlink(`${constants.AUDIO_FILE_UPLOAD_DIRECTORY}/${id}.wav`);
   }
 }

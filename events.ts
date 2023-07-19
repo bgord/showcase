@@ -53,8 +53,10 @@ const EventLogger = new bg.EventLogger(infra.logger);
 
 export const emittery = new Emittery<{
   SERVER_STARTED_EVENT: undefined;
+
   AUDIO_UPLOADED_EVENT: Showcase.Events.AudioUploadedEventType;
   AUDIO_EDITED_EVENT: Showcase.Events.AudioEditedEventType;
+
   PHOTO_UPLOADED_EVENT: PhotoUploadedEventType;
   PHOTO_DELETED_EVENT: PhotoDeletedEventType;
   PHOTO_EDITED_EVENT: PhotoEditedEventType;
