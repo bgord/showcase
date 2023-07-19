@@ -8,16 +8,14 @@ import { AudioSizeInBytes } from "./audio-size-in-bytes";
 import { AudioTitle } from "./audio-title";
 import { AudioResourceId } from "./audio-resource-id";
 
-export const Audio = z
-  .object({
-    date: AudioDate,
-    id: AudioId,
-    name: AudioName,
-    path: AudioPath,
-    sizeInBytes: AudioSizeInBytes,
-    title: AudioTitle,
-    resourceId: AudioResourceId,
-  })
-  .brand<"audio">();
+export const Audio = z.object({
+  date: AudioDate,
+  id: AudioId,
+  name: AudioName,
+  path: AudioPath,
+  sizeInBytes: AudioSizeInBytes,
+  title: AudioTitle,
+  resourceId: AudioResourceId,
+});
 
 export type AudioType = z.infer<typeof Audio>;

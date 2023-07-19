@@ -68,7 +68,7 @@ export const AudioDeletedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(AUDIO_DELETED_EVENT),
     version: z.literal(1),
-    payload: VO.Audio._def.type.pick({ id: true, path: true }),
+    payload: VO.Audio.pick({ id: true, path: true }),
   })
 );
 export type AudioDeletedEventType = z.infer<typeof AudioDeletedEvent>;
@@ -78,7 +78,7 @@ export const AudioEditedEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(AUDIO_EDITED_EVENT),
     version: z.literal(1),
-    payload: VO.Audio._def.type.pick({ id: true, title: true, date: true }),
+    payload: VO.Audio.pick({ id: true, title: true, date: true }),
   })
 );
 export type AudioEditedEventType = z.infer<typeof AudioEditedEvent>;
