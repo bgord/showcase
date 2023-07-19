@@ -1,17 +1,18 @@
 import * as bg from "@bgord/node";
 import _ from "lodash";
 
-import * as Events from "../events";
-import * as VO from "../value-objects";
+import * as Showcase from "../";
 
-import * as infra from "../infra";
+import * as infra from "../../../infra";
 
 export class AudioRepository {
-  static async create(audio: VO.AudioType) {
+  static async create(audio: Showcase.VO.AudioType) {
     return infra.db.audio.create({ data: audio });
   }
 
-  static async edit(payload: Events.AudioEditedEventType["payload"]) {
+  static async edit(
+    payload: Pick<Showcase.VO.AudioType, "id" | "title" | "date">
+  ) {
     const { id, ...data } = payload;
 
     return infra.db.audio.update({ where: { id }, data });

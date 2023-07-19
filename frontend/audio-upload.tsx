@@ -1,12 +1,10 @@
 import { h, Fragment } from "preact";
 import { useMutation, useQueryClient } from "react-query";
 import * as bg from "@bgord/frontend";
-import { AudioMimeTypes } from "../value-objects/audio-mime-types";
 import prettyBytes from "pretty-bytes-es5";
 
 import * as types from "./types";
 import * as api from "./api";
-import { AUDIO_MAX_SIZE_IN_BYTES } from "../value-objects/audio-max-size-in-bytes";
 
 export function AudioUpload() {
   const t = bg.useTranslations();
@@ -20,7 +18,7 @@ export function AudioUpload() {
     bg.DateFormatter.form(new Date())
   );
 
-  const audio = bg.useFile({ maxSize: AUDIO_MAX_SIZE_IN_BYTES });
+  const audio = bg.useFile({ maxSize: types.AUDIO_MAX_SIZE_IN_BYTES });
 
   const uploadAudio = useMutation(api.Audio.upload, {
     onSuccess: () => {
@@ -56,7 +54,7 @@ export function AudioUpload() {
       <input
         id="audio"
         name="audio"
-        accept={AudioMimeTypes.form()}
+        accept={types.AudioMimeTypes.form()}
         type="file"
         onInput={audio.actions.selectFile}
         data-overflow="hidden"
@@ -150,7 +148,7 @@ export function AudioUpload() {
 
       {audio.state === "error" && (
         <div data-self="end" data-mb="6" data-fs="14">
-          Select a file up to {prettyBytes(AUDIO_MAX_SIZE_IN_BYTES)}
+          Select a file up to {prettyBytes(types.AUDIO_MAX_SIZE_IN_BYTES)}
         </div>
       )}
     </form>

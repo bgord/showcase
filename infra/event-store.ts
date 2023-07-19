@@ -5,10 +5,11 @@ import * as Events from "../events";
 import * as infra from "../infra";
 
 import * as Publishing from "../modules/publishing";
+import * as Showcase from "../modules/showcase";
 
 type AcceptedEvent =
-  | typeof Events.AudioUploadedEvent
-  | typeof Events.AudioEditedEvent
+  | typeof Showcase.Events.AudioUploadedEvent
+  | typeof Showcase.Events.AudioEditedEvent
   | typeof Events.PhotoUploadedEvent
   | typeof Events.PhotoDeletedEvent
   | typeof Events.PhotoEditedEvent

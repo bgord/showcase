@@ -6,6 +6,7 @@ import * as VO from "./value-objects";
 import * as Routes from "./routes";
 
 import * as Publishing from "./modules/publishing";
+import * as Showcase from "./modules/showcase";
 
 import * as infra from "./infra";
 
@@ -41,7 +42,7 @@ app.get(
   "/audios",
   infra.AuthShield.verify,
   bg.CacheStaticFiles.handle(bg.CacheStaticFilesStrategy.never),
-  bg.Route(Routes.Audio)
+  bg.Route(Showcase.Routes.Audio)
 );
 
 app.post(
@@ -49,20 +50,24 @@ app.post(
   infra.AuthShield.verify,
   ...bg.FileUploader.handle({
     autoClean: false,
-    maxFilesSize: VO.AUDIO_MAX_SIZE_IN_BYTES,
+    maxFilesSize: Showcase.Services.AUDIO_MAX_SIZE_IN_BYTES,
     uploadDir: "static",
-    mimeTypes: VO.AudioMimeTypes.value,
+    mimeTypes: Showcase.Services.AudioMimeTypes.value,
   }),
-  bg.Route(Routes.AudioUpload)
+  bg.Route(Showcase.Routes.AudioUpload)
 );
 
 app.patch(
   "/audio/:id/edit",
   infra.AuthShield.verify,
-  bg.Route(Routes.AudioEdit)
+  bg.Route(Showcase.Routes.AudioEdit)
 );
 
-app.get("/audio/list", infra.AuthShield.verify, bg.Route(Routes.AudioList));
+app.get(
+  "/audio/list",
+  infra.AuthShield.verify,
+  bg.Route(Showcase.Routes.AudioList)
+);
 // =============================
 
 // Photos ======================

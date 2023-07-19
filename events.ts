@@ -4,6 +4,7 @@ import Emittery from "emittery";
 import fs from "fs/promises";
 
 import * as Publishing from "./modules/publishing";
+import * as Showcase from "./modules/showcase";
 
 import * as VO from "./value-objects";
 import * as Repos from "./repositories";
@@ -53,32 +54,12 @@ export const PhotoEditedEvent = bg.EventDraft.merge(
 );
 export type PhotoEditedEventType = z.infer<typeof PhotoEditedEvent>;
 
-export const AUDIO_UPLOADED_EVENT = "AUDIO_UPLOADED_EVENT";
-export const AudioUploadedEvent = bg.EventDraft.merge(
-  z.object({
-    name: z.literal(AUDIO_UPLOADED_EVENT),
-    version: z.literal(1),
-    payload: VO.Audio,
-  })
-);
-export type AudioUploadedEventType = z.infer<typeof AudioUploadedEvent>;
-
-export const AUDIO_EDITED_EVENT = "AUDIO_EDITED_EVENT";
-export const AudioEditedEvent = bg.EventDraft.merge(
-  z.object({
-    name: z.literal(AUDIO_EDITED_EVENT),
-    version: z.literal(1),
-    payload: VO.Audio.pick({ id: true, title: true, date: true }),
-  })
-);
-export type AudioEditedEventType = z.infer<typeof AudioEditedEvent>;
-
 const EventLogger = new bg.EventLogger(infra.logger);
 
 export const emittery = new Emittery<{
   SERVER_STARTED_EVENT: undefined;
-  AUDIO_UPLOADED_EVENT: AudioUploadedEventType;
-  AUDIO_EDITED_EVENT: AudioEditedEventType;
+  AUDIO_UPLOADED_EVENT: Showcase.Events.AudioUploadedEventType;
+  AUDIO_EDITED_EVENT: Showcase.Events.AudioEditedEventType;
   PHOTO_UPLOADED_EVENT: PhotoUploadedEventType;
   PHOTO_DELETED_EVENT: PhotoDeletedEventType;
   PHOTO_EDITED_EVENT: PhotoEditedEventType;
@@ -89,14 +70,6 @@ export const emittery = new Emittery<{
   RESOURCE_DELETED_EVENT: Publishing.Events.ResourceDeletedEventType;
 }>({
   debug: { enabled: true, name: "infra/logger", logger: EventLogger.handle },
-});
-
-emittery.on(AUDIO_UPLOADED_EVENT, async (event) => {
-  await Repos.AudioRepository.create(event.payload);
-});
-
-emittery.on(AUDIO_EDITED_EVENT, async (event) => {
-  await Repos.AudioRepository.edit(event.payload);
 });
 
 emittery.on(PHOTO_UPLOADED_EVENT, async (event) => {
@@ -156,6 +129,16 @@ emittery.on(
 // =============================
 
 // Audios ======================
+emittery.on(
+  Showcase.Events.AUDIO_UPLOADED_EVENT,
+  Showcase.Handlers.onAudioUploadedEventHandler
+);
+
+emittery.on(
+  Showcase.Events.AUDIO_EDITED_EVENT,
+  Showcase.Handlers.onAudioEditedEventHandler
+);
+
 emittery.on(
   Publishing.Events.RESOURCE_DELETED_EVENT,
   EventHandler.handle<Publishing.Events.ResourceDeletedEventType>(

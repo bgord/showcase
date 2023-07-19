@@ -2,6 +2,8 @@ import express from "express";
 import render from "preact-render-to-string";
 import * as bg from "@bgord/node";
 
+import * as Showcase from "../modules/showcase";
+
 import * as Repos from "../repositories";
 
 import * as infra from "../infra";
@@ -24,7 +26,7 @@ export async function Photos(
     translations,
     url: request.url,
     photos: await Repos.PhotoRepository.list(),
-    audios: await Repos.AudioRepository.list(),
+    audios: await Showcase.Repos.AudioRepository.list(),
   };
 
   const frontend = render(App(state));

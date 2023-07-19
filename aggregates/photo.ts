@@ -62,7 +62,7 @@ export class Photo {
     title: VO.PhotoTitleType;
     date: VO.PhotoDateType;
     location: VO.PhotoLocationType;
-    resourceId: VO.AudioResourceIdType;
+    resourceId: VO.PhotoResourceIdType;
   }) {
     const id = VO.PhotoId.parse(payload.resourceId);
 

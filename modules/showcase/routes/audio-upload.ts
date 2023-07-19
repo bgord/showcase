@@ -1,12 +1,11 @@
 import * as bg from "@bgord/node";
 import express from "express";
 
-import * as Publishing from "../modules/publishing";
+import * as Publishing from "../../publishing";
 
-import * as Aggregates from "../aggregates";
 import * as VO from "../value-objects";
-
-import { AudioFile } from "../modules/showcase/services/audio-file";
+import * as Services from "../services";
+import * as Aggregates from "../aggregates";
 
 export async function AudioUpload(
   request: express.Request,
@@ -22,7 +21,7 @@ export async function AudioUpload(
     Publishing.VO.ResourceKindEnum.audio
   );
 
-  const audioFile = new AudioFile(resourceId, file);
+  const audioFile = new Services.AudioFile(resourceId, file);
   await audioFile.move();
 
   await Aggregates.Audio.upload({ title, date, resourceId, ...audioFile });

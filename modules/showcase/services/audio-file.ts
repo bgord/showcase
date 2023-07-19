@@ -2,7 +2,7 @@ import * as bg from "@bgord/node";
 import * as Path from "path";
 import * as fs from "fs/promises";
 
-import * as VO from "../../../value-objects";
+import * as VO from "../value-objects";
 
 export class AudioFile {
   private uploadPath: bg.Schema.UploadedFileType["path"];
