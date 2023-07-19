@@ -28,7 +28,7 @@ export async function ShowcasePage(
 
   const vars = {
     showcase,
-    PHOTO_SHOWCASE_WIDTH: Showcase.Services.PHOTO_SHOWCASE_WIDTH,
+    PHOTO_SHOWCASE_WIDTH: Showcase.Services.PhotoFile.SHOWCASE_WIDTH,
     isAuthenticated: request.isAuthenticated(),
     og,
   };

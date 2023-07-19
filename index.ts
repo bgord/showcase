@@ -80,9 +80,9 @@ app.post(
   "/photo/upload",
   infra.AuthShield.verify,
   ...bg.FileUploader.handle({
-    maxFilesSize: Showcase.Services.PHOTO_MAX_SIZE_IN_BYTES,
-    uploadDir: "static",
-    mimeTypes: Showcase.Services.PhotoMimeTypes.value,
+    maxFilesSize: Showcase.Services.PhotoFile.MAX_SIZE_IN_BYTES,
+    uploadDir: Showcase.Services.PhotoFile.UPLOAD_DIRECTORY,
+    mimeTypes: Showcase.Services.PhotoFile.MimeTypes.value,
   }),
   bg.Route(Showcase.Routes.PhotoUpload)
 );

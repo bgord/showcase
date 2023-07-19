@@ -12,6 +12,7 @@ export async function PhotoUpload(
   _next: express.NextFunction
 ) {
   const file = bg.Schema.UploadedFile.parse(request.body?.file);
+
   const title = VO.PhotoTitle.parse(request.body.title);
   const date = VO.PhotoDate.parse(request.body.date);
   const location = VO.PhotoLocation.parse(request.body.location);

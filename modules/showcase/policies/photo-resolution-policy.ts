@@ -12,7 +12,7 @@ type PhotoResolutionConfigType = { width: bg.Schema.WidthType };
 
 class PhotoResolutionFactory extends bg.Policy<PhotoResolutionConfigType> {
   async fails(config: PhotoResolutionConfigType) {
-    return config.width < Showcase.Services.PHOTO_SHOWCASE_WIDTH;
+    return config.width < Showcase.Services.PhotoFile.SHOWCASE_WIDTH;
   }
 
   error = InvalidPhotoResolution;

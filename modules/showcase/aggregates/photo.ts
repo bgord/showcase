@@ -79,7 +79,7 @@ export class Photo {
     await bg.ImageResizer.resizeToWidth({
       input: path,
       output: output.path,
-      width: Services.PHOTO_SHOWCASE_WIDTH,
+      width: Services.PhotoFile.SHOWCASE_WIDTH,
     });
 
     await bg.ImageCompressor.compress({ input: output.path });
