@@ -1,11 +1,11 @@
 import * as bg from "@bgord/node";
 import _ from "lodash";
 
-import * as Policies from "../policies";
-import * as Events from "../events";
-import * as VO from "../value-objects";
+import * as Policies from "../../../policies";
+import * as Events from "../../../events";
+import * as VO from "../../../value-objects";
 
-import * as infra from "../infra";
+import * as infra from "../../../infra";
 
 export class Audio {
   stream: bg.EventType["stream"];
