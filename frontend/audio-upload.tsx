@@ -71,6 +71,7 @@ export function AudioUpload() {
           data-variant="secondary"
           data-pointer-events="none"
           style={bg.Rhythm.base().times(13).minWidth}
+          disabled={uploadAudio.isLoading}
         >
           {t("app.audio_explorer")}
         </button>
@@ -86,6 +87,7 @@ export function AudioUpload() {
           pattern=".{1,128}"
           required
           value={audioTitle.value}
+          disabled={uploadAudio.isLoading}
           onInput={(event) => audioTitle.set(event.currentTarget.value)}
           style={bg.Rhythm.base().times(25).minWidth}
           {...audioTitle.input.props}
@@ -100,6 +102,7 @@ export function AudioUpload() {
           class="c-input"
           type="date"
           required
+          disabled={uploadAudio.isLoading}
           value={audioDate.value}
           onInput={(event) =>
             audioDate.set(

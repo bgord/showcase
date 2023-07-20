@@ -82,6 +82,7 @@ export function PhotoUpload() {
           data-variant="secondary"
           data-pointer-events="none"
           style={bg.Rhythm.base().times(13).minWidth}
+          disabled={uploadPhoto.isLoading}
         >
           {t("app.photo_explorer")}
         </button>
@@ -97,6 +98,7 @@ export function PhotoUpload() {
           pattern=".{1,128}"
           required
           value={photoTitle.value}
+          disabled={uploadPhoto.isLoading}
           onInput={(event) => photoTitle.set(event.currentTarget.value)}
           style={bg.Rhythm.base().times(25).minWidth}
           {...photoTitle.input.props}
@@ -111,6 +113,7 @@ export function PhotoUpload() {
           class="c-input"
           type="date"
           required
+          disabled={uploadPhoto.isLoading}
           value={photoDate.value}
           onInput={(event) =>
             photoDate.set(
@@ -130,6 +133,7 @@ export function PhotoUpload() {
           placeholder={t("photo.location.placeholder")}
           required
           pattern=".{1,128}"
+          disabled={uploadPhoto.isLoading}
           value={photoLocation.value}
           onInput={(event) => photoLocation.set(event.currentTarget.value)}
           style={bg.Rhythm.base().times(17).minWidth}
