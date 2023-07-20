@@ -96,7 +96,7 @@ app.get(
 app.delete(
   "/photo/:id",
   infra.AuthShield.verify,
-  bg.Route(Showcase.Routes.PhotoDelete)
+  bg.Route(Publishing.Routes.ResourceDelete)
 );
 
 app.patch(

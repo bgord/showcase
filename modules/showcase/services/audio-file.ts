@@ -12,7 +12,7 @@ export class AudioFile {
 
   static UPLOAD_DIRECTORY = constants.AUDIO_FILE_UPLOAD_DIRECTORY;
 
-  private uploadPath: bg.Schema.UploadedFileType["path"];
+  private originalPath: bg.Schema.UploadedFileType["path"];
 
   path: VO.AudioType["path"];
 
@@ -20,23 +20,25 @@ export class AudioFile {
 
   sizeInBytes: VO.AudioType["sizeInBytes"];
 
-  constructor(id: string, file: bg.Schema.UploadedFileType) {
+  constructor(id: VO.AudioIdType, file: bg.Schema.UploadedFileType) {
     const extension = Path.parse(file.path).ext;
 
-    this.uploadPath = file.path;
+    this.originalPath = file.path;
 
     this.name = VO.AudioName.parse(`${id}${extension}`);
+
     this.path = VO.AudioPath.parse(
       Path.join(constants.AUDIO_FILE_UPLOAD_DIRECTORY, this.name)
     );
+
     this.sizeInBytes = VO.AudioSizeInBytes.parse(file.size);
   }
 
   async move() {
-    await fs.rename(this.uploadPath, this.path);
+    await fs.rename(this.originalPath, this.path);
   }
 
-  static async delete(id: string) {
+  static async delete(id: VO.AudioIdType) {
     await fs.unlink(`${constants.AUDIO_FILE_UPLOAD_DIRECTORY}/${id}.wav`);
   }
 }

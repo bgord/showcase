@@ -1,7 +1,5 @@
 import * as bg from "@bgord/node";
-import { z } from "zod";
 import Emittery from "emittery";
-import fs from "fs/promises";
 
 import * as Publishing from "./modules/publishing";
 import * as Showcase from "./modules/showcase";
@@ -9,45 +7,6 @@ import * as Showcase from "./modules/showcase";
 import * as infra from "./infra";
 
 export const SERVER_STARTED_EVENT = "SERVER_STARTED_EVENT";
-
-export const PHOTO_UPLOADED_EVENT = "PHOTO_UPLOADED_EVENT";
-export const PhotoUploadedEvent = bg.EventDraft.merge(
-  z.object({
-    name: z.literal(PHOTO_UPLOADED_EVENT),
-    version: z.literal(1),
-    payload: Showcase.VO.Photo,
-  })
-);
-export type PhotoUploadedEventType = z.infer<typeof PhotoUploadedEvent>;
-
-export const PHOTO_DELETED_EVENT = "PHOTO_DELETED_EVENT";
-export const PhotoDeletedEvent = bg.EventDraft.merge(
-  z.object({
-    name: z.literal(PHOTO_DELETED_EVENT),
-    version: z.literal(1),
-    payload: Showcase.VO.Photo.pick({
-      id: true,
-      originalPath: true,
-      path: true,
-    }),
-  })
-);
-export type PhotoDeletedEventType = z.infer<typeof PhotoDeletedEvent>;
-
-export const PHOTO_EDITED_EVENT = "PHOTO_EDITED_EVENT";
-export const PhotoEditedEvent = bg.EventDraft.merge(
-  z.object({
-    name: z.literal(PHOTO_EDITED_EVENT),
-    version: z.literal(1),
-    payload: Showcase.VO.Photo.pick({
-      id: true,
-      title: true,
-      date: true,
-      location: true,
-    }),
-  })
-);
-export type PhotoEditedEventType = z.infer<typeof PhotoEditedEvent>;
 
 const EventLogger = new bg.EventLogger(infra.logger);
 
@@ -57,9 +16,8 @@ export const emittery = new Emittery<{
   AUDIO_UPLOADED_EVENT: Showcase.Events.AudioUploadedEventType;
   AUDIO_EDITED_EVENT: Showcase.Events.AudioEditedEventType;
 
-  PHOTO_UPLOADED_EVENT: PhotoUploadedEventType;
-  PHOTO_DELETED_EVENT: PhotoDeletedEventType;
-  PHOTO_EDITED_EVENT: PhotoEditedEventType;
+  PHOTO_UPLOADED_EVENT: Showcase.Events.PhotoUploadedEventType;
+  PHOTO_EDITED_EVENT: Showcase.Events.PhotoEditedEventType;
 
   RESOURCE_CREATED_EVENT: Publishing.Events.ResourceCreatedEventType;
   RESOURCE_PUBLISHED_EVENT: Publishing.Events.ResourcePublishedEventType;
@@ -67,33 +25,6 @@ export const emittery = new Emittery<{
   RESOURCE_DELETED_EVENT: Publishing.Events.ResourceDeletedEventType;
 }>({
   debug: { enabled: true, name: "infra/logger", logger: EventLogger.handle },
-});
-
-emittery.on(PHOTO_UPLOADED_EVENT, async (event) => {
-  await Showcase.Repos.PhotoRepository.create(event.payload);
-});
-
-emittery.on(PHOTO_DELETED_EVENT, async (event) => {
-  await Showcase.Repos.PhotoRepository.delete(event.payload);
-
-  try {
-    await fs.unlink(event.payload.path);
-
-    if (event.payload.path) {
-      await fs.unlink(event.payload.path);
-      await fs.unlink(`${event.payload.path}.br`);
-      await fs.unlink(`${event.payload.path}.gz`);
-    }
-  } catch (error) {
-    infra.logger.error({
-      message: `Error while deleting a photo file [id=${event.payload.id}]`,
-      operation: "photo_file_delete",
-    });
-  }
-});
-
-emittery.on(PHOTO_EDITED_EVENT, async (event) => {
-  await Showcase.Repos.PhotoRepository.edit(event.payload);
 });
 
 emittery.on(SERVER_STARTED_EVENT, async () => {
@@ -137,5 +68,20 @@ emittery.on(
 emittery.on(
   Publishing.Events.RESOURCE_DELETED_EVENT,
   Showcase.Handlers.onAudioDeletedEventHandler
+);
+// =============================
+
+// Photos ======================
+emittery.on(
+  Showcase.Events.PHOTO_UPLOADED_EVENT,
+  Showcase.Handlers.onPhotoUploadedEventHandler
+);
+emittery.on(
+  Showcase.Events.PHOTO_EDITED_EVENT,
+  Showcase.Handlers.onPhotoEditedEventHandler
+);
+emittery.on(
+  Publishing.Events.RESOURCE_DELETED_EVENT,
+  Showcase.Handlers.onPhotoDeletedEventHandler
 );
 // =============================

@@ -22,3 +22,28 @@ export const AudioEditedEvent = bg.EventDraft.merge(
   })
 );
 export type AudioEditedEventType = z.infer<typeof AudioEditedEvent>;
+
+export const PHOTO_UPLOADED_EVENT = "PHOTO_UPLOADED_EVENT";
+export const PhotoUploadedEvent = bg.EventDraft.merge(
+  z.object({
+    name: z.literal(PHOTO_UPLOADED_EVENT),
+    version: z.literal(1),
+    payload: VO.Photo,
+  })
+);
+export type PhotoUploadedEventType = z.infer<typeof PhotoUploadedEvent>;
+
+export const PHOTO_EDITED_EVENT = "PHOTO_EDITED_EVENT";
+export const PhotoEditedEvent = bg.EventDraft.merge(
+  z.object({
+    name: z.literal(PHOTO_EDITED_EVENT),
+    version: z.literal(1),
+    payload: VO.Photo.pick({
+      id: true,
+      title: true,
+      date: true,
+      location: true,
+    }),
+  })
+);
+export type PhotoEditedEventType = z.infer<typeof PhotoEditedEvent>;

@@ -41,6 +41,9 @@
   "og.showcase.title": "SHOWCASE by bgord",
 
   "photo.date": "taken at",
+  "photo.delete": "delete",
+  "photo.delete.confirm": "are you sure you want to delete this photo?",
+  "photo.delete.success": "photo deleted",
   "photo.download": "Download photo",
   "photo.edit": "edit",
   "photo.edit.confirm": "are you sure you want to edit this photo data?",

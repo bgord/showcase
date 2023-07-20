@@ -1,20 +1,15 @@
 import * as bg from "@bgord/node";
 
-import * as VO from "../value-objects";
-import * as Events from "../../../events";
+import * as Showcase from "../";
 
 import * as infra from "../../../infra";
 
 export class PhotoRepository {
-  static async create(photo: VO.PhotoType) {
+  static async create(photo: Showcase.VO.PhotoType) {
     return infra.db.photo.create({ data: photo });
   }
 
-  static async delete(payload: Events.PhotoDeletedEventType["payload"]) {
-    return infra.db.photo.delete({ where: { id: payload.id } });
-  }
-
-  static async edit(payload: Events.PhotoEditedEventType["payload"]) {
+  static async edit(payload: Showcase.Events.PhotoEditedEventType["payload"]) {
     const { id, ...data } = payload;
 
     return infra.db.photo.update({ where: { id }, data });
@@ -36,7 +31,7 @@ export class PhotoRepository {
     }));
   }
 
-  static async getSingle(id: VO.PhotoIdType) {
+  static async getSingle(id: Showcase.VO.PhotoIdType) {
     return infra.db.photo.findFirst({ where: { id } });
   }
 }

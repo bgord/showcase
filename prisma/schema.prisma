@@ -40,7 +40,7 @@ model Photo {
   thumbnailName       String
   thumbnailPath       String
   resourceId          String
-  Resource            Resource @relation(fields: [resourceId], references: [id])
+  Resource            Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
 }
 
 model Resource {

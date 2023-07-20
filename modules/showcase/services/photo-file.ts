@@ -16,7 +16,7 @@ export class PhotoFile {
 
   static SHOWCASE_WIDTH = constants.PHOTO_SHOWCASE_WIDTH;
 
-  private uploadPath: bg.Schema.UploadedFileType["path"];
+  private originalPath: bg.Schema.UploadedFileType["path"];
 
   path: VO.PhotoType["path"];
 
@@ -31,7 +31,7 @@ export class PhotoFile {
   constructor(id: string, file: bg.Schema.UploadedFileType) {
     const extension = Path.parse(file.path).ext;
 
-    this.uploadPath = file.path;
+    this.originalPath = file.path;
 
     this.name = VO.PhotoName.parse(`${id}${extension}`);
     this.thumbnailName = VO.PhotoName.parse(`${id}-thumbnail${extension}`);
@@ -47,8 +47,8 @@ export class PhotoFile {
   }
 
   async prepare() {
-    await Services.EXIF.clear(this.uploadPath);
-    await fs.rename(this.uploadPath, this.path);
+    await Services.EXIF.clear(this.originalPath);
+    await fs.rename(this.originalPath, this.path);
   }
 
   async createThumbnail() {
@@ -73,5 +73,16 @@ export class PhotoFile {
       height: VO.PhotoHeight.parse(metadata.height),
       width: VO.PhotoWidth.parse(metadata.width),
     };
+  }
+
+  static async delete(id: VO.PhotoIdType) {
+    await fs.unlink(`${constants.PHOTO_UPLOAD_DIRECTORY}/${id}.png`);
+    await fs.unlink(`${constants.PHOTO_UPLOAD_DIRECTORY}/${id}-thumbnail.png`);
+    await fs.unlink(
+      `${constants.PHOTO_UPLOAD_DIRECTORY}/${id}-thumbnail.png.gz`
+    );
+    await fs.unlink(
+      `${constants.PHOTO_UPLOAD_DIRECTORY}/${id}-thumbnail.png.br`
+    );
   }
 }

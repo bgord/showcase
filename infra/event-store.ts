@@ -10,9 +10,8 @@ import * as Showcase from "../modules/showcase";
 type AcceptedEvent =
   | typeof Showcase.Events.AudioUploadedEvent
   | typeof Showcase.Events.AudioEditedEvent
-  | typeof Events.PhotoUploadedEvent
-  | typeof Events.PhotoDeletedEvent
-  | typeof Events.PhotoEditedEvent
+  | typeof Showcase.Events.PhotoUploadedEvent
+  | typeof Showcase.Events.PhotoEditedEvent
   | typeof Publishing.Events.ResourceCreatedEvent
   | typeof Publishing.Events.ResourcePublishedEvent
   | typeof Publishing.Events.ResourceUnpublishedEvent

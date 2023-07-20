@@ -25,3 +25,22 @@ export const onAudioDeletedEventHandler =
       }
     }
   );
+
+export const onPhotoUploadedEventHandler =
+  EventHandler.handle<Showcase.Events.PhotoUploadedEventType>(async (event) => {
+    await Showcase.Repos.PhotoRepository.create(event.payload);
+  });
+
+export const onPhotoEditedEventHandler =
+  EventHandler.handle<Showcase.Events.PhotoEditedEventType>(async (event) => {
+    await Showcase.Repos.PhotoRepository.edit(event.payload);
+  });
+
+export const onPhotoDeletedEventHandler =
+  EventHandler.handle<Publishing.Events.ResourceDeletedEventType>(
+    async (event) => {
+      if (event.payload.kind === Publishing.VO.ResourceKindEnum.photo) {
+        await Showcase.Services.PhotoFile.delete(event.payload.id);
+      }
+    }
+  );
