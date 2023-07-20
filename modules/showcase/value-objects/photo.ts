@@ -13,20 +13,18 @@ import { PhotoResourceId } from "./photo-resource-id";
 
 export const Photo = z.object({
   date: PhotoDate,
-  height: PhotoHeight,
-  id: PhotoId,
   location: PhotoLocation,
+  title: PhotoTitle,
+  id: PhotoId,
+
   name: PhotoName,
   path: PhotoPath,
-  sizeInBytes: PhotoSizeInBytes,
-  title: PhotoTitle,
+  height: PhotoHeight,
   width: PhotoWidth,
+  sizeInBytes: PhotoSizeInBytes,
 
-  originalHeight: PhotoHeight,
-  originalName: PhotoName,
-  originalPath: PhotoPath,
-  originalSizeInBytes: PhotoSizeInBytes,
-  originalWidth: PhotoWidth,
+  thumbnailName: PhotoName,
+  thumbnailPath: PhotoPath,
 
   resourceId: PhotoResourceId,
 });

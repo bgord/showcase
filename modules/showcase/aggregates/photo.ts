@@ -85,8 +85,6 @@ export class Photo {
     await bg.ImageCompressor.compress({ input: output.path });
     await bg.ImageCompressor.package({ input: output.path });
 
-    const metadata = await Services.EXIF.read(output.path);
-
     await infra.EventStore.save(
       Events.PhotoUploadedEvent.parse({
         stream: Photo.getStream(id),
@@ -94,21 +92,16 @@ export class Photo {
         version: 1,
         payload: {
           date: payload.date,
-          height: metadata.height,
-          id,
           location: payload.location,
-          name: output.name,
-          path: output.path,
-          sizeInBytes: metadata.sizeInBytes,
           title: payload.title,
+          id,
+          name,
+          path,
+          height: original.height,
           width: metadata.width,
-
-          originalHeight: original.height,
-          originalName: name,
-          originalPath: path,
-          originalSizeInBytes: original.sizeInBytes,
-          originalWidth: original.width,
-
+          sizeInBytes: original.sizeInBytes,
+          thumbnailName: output.name,
+          thumbnailPath: output.path,
           resourceId: payload.resourceId,
         },
       })

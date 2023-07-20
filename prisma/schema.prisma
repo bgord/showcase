@@ -29,19 +29,16 @@ model Audio {
 
 model Photo {
   date                String
-  height              Int
-  id                  String @id @default(uuid())
   location            String
+  title               String
+  id                  String @id @default(uuid())
   name                String
   path                String
-  sizeInBytes         Int
-  title               String
+  height              Int
   width               Int
-  originalHeight      Int
-  originalName        String
-  originalPath        String
-  originalSizeInBytes Int
-  originalWidth       Int
+  sizeInBytes         Int
+  thumbnailName       String
+  thumbnailPath       String
   resourceId          String
   Resource            Resource @relation(fields: [resourceId], references: [id])
 }

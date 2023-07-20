@@ -16,7 +16,7 @@ export class ShowcaseRepository {
         id: true,
         location: true,
         name: true,
-        originalName: true,
+        thumbnailName: true,
         title: true,
       },
     });

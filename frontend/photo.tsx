@@ -148,7 +148,7 @@ export function Photo(props: types.PhotoType) {
             title={t("photo.link.copy")}
             onClick={() =>
               bg.copyToClipboard({
-                text: `${window.location.origin}/${props.originalName}`,
+                text: `${window.location.origin}/${props.thumbnailName}`,
                 onSuccess: () => notify({ message: "photo.link.copied" }),
               })
             }
