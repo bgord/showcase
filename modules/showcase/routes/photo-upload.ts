@@ -3,6 +3,7 @@ import express from "express";
 
 import * as Publishing from "../../publishing";
 
+import * as Services from "../services";
 import * as Aggregates from "../aggregates";
 import * as VO from "../value-objects";
 
@@ -21,12 +22,17 @@ export async function PhotoUpload(
     Publishing.VO.ResourceKindEnum.photo
   );
 
+  const photoFile = new Services.PhotoFile(resourceId, file);
+  await photoFile.prepare();
+  await photoFile.createThumbnail();
+  const metadata = await photoFile.getMetadata();
+
   await Aggregates.Photo.upload({
     resourceId,
-    file,
     title,
     date,
     location,
+    ...metadata,
   });
 
   return response.status(200).send();

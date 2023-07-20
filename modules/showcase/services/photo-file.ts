@@ -4,6 +4,7 @@ import * as bg from "@bgord/node";
 
 import * as constants from "./photo-file-constants";
 
+import * as Services from "../services";
 import * as VO from "../value-objects";
 
 export class PhotoFile {
@@ -19,7 +20,11 @@ export class PhotoFile {
 
   path: VO.PhotoType["path"];
 
+  thumbnailPath: VO.PhotoType["path"];
+
   name: VO.PhotoType["name"];
+
+  thumbnailName: VO.PhotoType["name"];
 
   sizeInBytes: VO.PhotoType["sizeInBytes"];
 
@@ -29,13 +34,44 @@ export class PhotoFile {
     this.uploadPath = file.path;
 
     this.name = VO.PhotoName.parse(`${id}${extension}`);
+    this.thumbnailName = VO.PhotoName.parse(`${id}-thumbnail${extension}`);
+
     this.path = VO.PhotoPath.parse(
       Path.join(constants.PHOTO_UPLOAD_DIRECTORY, this.name)
     );
+    this.thumbnailPath = VO.PhotoPath.parse(
+      Path.join(constants.PHOTO_UPLOAD_DIRECTORY, this.thumbnailName)
+    );
+
     this.sizeInBytes = VO.PhotoSizeInBytes.parse(file.size);
   }
 
-  async move() {
+  async prepare() {
+    await Services.EXIF.clear(this.uploadPath);
     await fs.rename(this.uploadPath, this.path);
+  }
+
+  async createThumbnail() {
+    await bg.ImageResizer.resizeToWidth({
+      input: this.path,
+      output: this.thumbnailPath,
+      width: PhotoFile.SHOWCASE_WIDTH,
+    });
+    await bg.ImageCompressor.compress({ input: this.thumbnailPath });
+    await bg.ImageCompressor.package({ input: this.thumbnailPath });
+  }
+
+  async getMetadata() {
+    const metadata = await Services.EXIF.read(this.path);
+
+    return {
+      path: this.path,
+      thumbnailPath: this.thumbnailPath,
+      name: this.name,
+      thumbnailName: this.thumbnailName,
+      sizeInBytes: this.sizeInBytes,
+      height: VO.PhotoHeight.parse(metadata.height),
+      width: VO.PhotoWidth.parse(metadata.width),
+    };
   }
 }

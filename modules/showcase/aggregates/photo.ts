@@ -4,7 +4,6 @@ import { parse } from "path";
 
 import * as VO from "../value-objects";
 import * as Policies from "../policies";
-import * as Services from "../services";
 
 import * as Events from "../../../events";
 import * as infra from "../../../infra";
@@ -57,53 +56,15 @@ export class Photo {
     return this;
   }
 
-  static async upload(payload: {
-    file: bg.Schema.UploadedFileType;
-    title: VO.PhotoTitleType;
-    date: VO.PhotoDateType;
-    location: VO.PhotoLocationType;
-    resourceId: VO.PhotoResourceIdType;
-  }) {
+  static async upload(payload: Omit<VO.PhotoType, "id">) {
     const id = VO.PhotoId.parse(payload.resourceId);
-
-    const path = payload.file.path;
-    const name = VO.PhotoName.parse(parse(payload.file.path).base);
-
-    const original = await Services.EXIF.read(path);
-
-    await Policies.PhotoResolution.perform({ width: original.width });
-    await Services.EXIF.clear(path);
-
-    const output = Photo.getOutput(name);
-
-    await bg.ImageResizer.resizeToWidth({
-      input: path,
-      output: output.path,
-      width: Services.PhotoFile.SHOWCASE_WIDTH,
-    });
-
-    await bg.ImageCompressor.compress({ input: output.path });
-    await bg.ImageCompressor.package({ input: output.path });
 
     await infra.EventStore.save(
       Events.PhotoUploadedEvent.parse({
         stream: Photo.getStream(id),
         name: Events.PHOTO_UPLOADED_EVENT,
         version: 1,
-        payload: {
-          date: payload.date,
-          location: payload.location,
-          title: payload.title,
-          id,
-          name,
-          path,
-          height: original.height,
-          width: metadata.width,
-          sizeInBytes: original.sizeInBytes,
-          thumbnailName: output.name,
-          thumbnailPath: output.path,
-          resourceId: payload.resourceId,
-        },
+        payload: { id, ...payload },
       })
     );
   }
@@ -137,17 +98,6 @@ export class Photo {
         payload: { id: this.entity.id, ...payload },
       })
     );
-  }
-
-  private static getOutput(originalName: VO.PhotoNameType) {
-    const filename = parse(originalName);
-
-    const name = VO.PhotoName.parse(
-      `${filename.name}-prepared${filename.ext.toLowerCase()}`
-    );
-    const path = VO.PhotoPath.parse(`static/${name}`);
-
-    return { name, path };
   }
 
   private static getStream(id: VO.PhotoIdType) {

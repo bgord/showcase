@@ -44,7 +44,7 @@ export function Photo(props: types.PhotoType) {
         style={bg.Rhythm.base().times(13).maxWidth}
       >
         <img
-          src={`/${props.name}`}
+          src={`/${props.thumbnailName}`}
           alt={props.title}
           data-width="100%"
           data-height="100%"
@@ -148,7 +148,7 @@ export function Photo(props: types.PhotoType) {
             title={t("photo.link.copy")}
             onClick={() =>
               bg.copyToClipboard({
-                text: `${window.location.origin}/${props.thumbnailName}`,
+                text: `${window.location.origin}/${props.name}`,
                 onSuccess: () => notify({ message: "photo.link.copied" }),
               })
             }
