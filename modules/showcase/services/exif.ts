@@ -38,8 +38,4 @@ export class EXIF {
       name: result[0].image.baseName,
     };
   }
-
-  static async clear(path: string) {
-    return execa("magick", ["mogrify", "-strip", path]);
-  }
 }

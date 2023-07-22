@@ -47,7 +47,7 @@ export class PhotoFile {
   }
 
   async prepare() {
-    await Services.EXIF.clear(this.originalPath);
+    await bg.ImageEXIF.clear(this.originalPath);
     await fs.rename(this.originalPath, this.path);
   }
 
