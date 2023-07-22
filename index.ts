@@ -1,7 +1,6 @@
 import express from "express";
 import * as bg from "@bgord/node";
 
-import * as Events from "./events";
 import * as Routes from "./routes";
 
 import * as Publishing from "./modules/publishing";
@@ -166,7 +165,10 @@ app.use(Routes.ErrorHandler.handle);
       metadata: { port: infra.Env.PORT },
     });
 
-    Events.emittery.emit(Events.SERVER_STARTED_EVENT);
+    await bg.Sitemap.save({
+      BASE_URL: infra.Env.BASE_URL,
+      entries: await Showcase.Repos.SitemapRepository.getEntries(),
+    });
   });
 
   bg.GracefulShutdown.applyTo(server);

@@ -11,8 +11,6 @@ export const SERVER_STARTED_EVENT = "SERVER_STARTED_EVENT";
 const EventLogger = new bg.EventLogger(infra.logger);
 
 export const emittery = new Emittery<{
-  SERVER_STARTED_EVENT: undefined;
-
   AUDIO_UPLOADED_EVENT: Showcase.Events.AudioUploadedEventType;
   AUDIO_EDITED_EVENT: Showcase.Events.AudioEditedEventType;
 
@@ -25,16 +23,6 @@ export const emittery = new Emittery<{
   RESOURCE_DELETED_EVENT: Publishing.Events.ResourceDeletedEventType;
 }>({
   debug: { enabled: true, name: "infra/logger", logger: EventLogger.handle },
-});
-
-emittery.on(SERVER_STARTED_EVENT, async () => {
-  const entries = await Showcase.Repos.SitemapRepository.getEntries();
-  await bg.Sitemap.save({ BASE_URL: infra.Env.BASE_URL, entries });
-
-  infra.logger.info({
-    message: "Sitemap regenerated",
-    operation: "sitemap_generate_success",
-  });
 });
 
 // Publishing ==================
