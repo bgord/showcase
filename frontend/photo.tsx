@@ -43,7 +43,8 @@ export function Photo(props: types.PhotoType) {
           src={`/${props.thumbnailName}`}
           alt={props.title}
           data-height="100%"
-          data-fit="contain"
+          data-object-fit="contain"
+          data-object-position="right"
           style={bg.Rhythm.base().times(13).width}
         />
       </div>
