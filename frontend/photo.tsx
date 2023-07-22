@@ -45,7 +45,7 @@ export function Photo(props: types.PhotoType) {
           data-height="100%"
           data-object-fit="contain"
           data-object-position="right"
-          style={bg.Rhythm.base().times(13).width}
+          {...bg.Rhythm().times(13).style.square}
         />
       </div>
 

@@ -81,8 +81,8 @@ export function PhotoEdit(props: types.PhotoType) {
               pattern={`.{1,${types.PHOTO_TITLE_MAX_LENGTH}}`}
               value={photoTitle.value}
               onInput={(event) => photoTitle.set(event.currentTarget.value)}
-              style={bg.Rhythm.base().times(25).minWidth}
               {...photoTitle.input.props}
+              {...bg.Rhythm().times(25).style.minWidth}
             />
           </div>
 

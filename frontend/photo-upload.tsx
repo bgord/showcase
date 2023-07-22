@@ -83,7 +83,7 @@ export function PhotoUpload() {
           data-variant="secondary"
           data-pointer-events="none"
           disabled={uploadPhoto.isLoading}
-          style={bg.Rhythm.base().times(13).minWidth}
+          {...bg.Rhythm().times(13).style.minWidth}
         >
           {t("app.photo_explorer")}
         </button>
@@ -101,8 +101,8 @@ export function PhotoUpload() {
           value={photoTitle.value}
           disabled={uploadPhoto.isLoading}
           onInput={(event) => photoTitle.set(event.currentTarget.value)}
-          style={bg.Rhythm.base().times(25).minWidth}
           {...photoTitle.input.props}
+          {...bg.Rhythm().times(25).style.minWidth}
         />
       </div>
 
@@ -137,8 +137,8 @@ export function PhotoUpload() {
           disabled={uploadPhoto.isLoading}
           value={photoLocation.value}
           onInput={(event) => photoLocation.set(event.currentTarget.value)}
-          style={bg.Rhythm.base().times(17).minWidth}
           {...photoLocation.input.props}
+          {...bg.Rhythm().times(17).style.minWidth}
         />
       </div>
 

@@ -13,10 +13,7 @@ export function Toasts() {
       data-mb="12"
       data-pt="12"
       data-width="100%"
-      style={{
-        ...bg.Rhythm.base().times(24).maxWidth,
-        ...bg.Rhythm.base().times(25).maxHeight,
-      }}
+      {...bg.Rhythm().times(24).style.square}
     >
       {toasts.items.map((toast) => (
         <bg.Anima key={toast.item.id} effect="opacity" {...toast.props}>

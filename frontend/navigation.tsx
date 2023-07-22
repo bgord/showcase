@@ -122,11 +122,7 @@ function NavigationMobile() {
 
 function NavigationShell() {
   return (
-    <nav
-      data-p="12"
-      data-bg="gray-800"
-      style={bg.Rhythm.base().times(4).height}
-    >
+    <nav data-p="12" data-bg="gray-800" {...bg.Rhythm().times(4).style.height}>
       <NavigationLogo />
     </nav>
   );

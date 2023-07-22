@@ -109,7 +109,7 @@ function Spacer() {
     <div
       data-height="100%"
       data-bg="gray-300"
-      style={bg.Rhythm.base().times(0.3).width}
+      {...bg.Rhythm().times(0.3).style.width}
     />
   );
 }

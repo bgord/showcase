@@ -68,8 +68,8 @@ export function AudioUpload() {
           class="c-button"
           data-variant="secondary"
           data-pointer-events="none"
-          style={bg.Rhythm.base().times(13).minWidth}
           disabled={uploadAudio.isLoading}
+          {...bg.Rhythm().times(13).style.minWidth}
         >
           {t("app.audio_explorer")}
         </button>
@@ -87,8 +87,8 @@ export function AudioUpload() {
           value={audioTitle.value}
           disabled={uploadAudio.isLoading}
           onInput={(event) => audioTitle.set(event.currentTarget.value)}
-          style={bg.Rhythm.base().times(25).minWidth}
           {...audioTitle.input.props}
+          {...bg.Rhythm().times(25).style.minWidth}
         />
       </div>
 
