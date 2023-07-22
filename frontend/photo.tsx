@@ -156,10 +156,7 @@ export function Photo(props: types.PhotoType) {
             <Icons.Copy width="20" height="20" data-color="gray-700" />
           </button>
 
-          <bg.OutboundLink
-            data-display="flex"
-            href={`/photo/${props.id}/download`}
-          >
+          <bg.OutboundLink data-display="flex" href={`/${props.name}`} download>
             <button
               type="button"
               class="c-button"

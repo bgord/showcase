@@ -102,12 +102,6 @@ app.patch(
   infra.AuthShield.verify,
   bg.Route(Showcase.Routes.PhotoEdit)
 );
-
-app.get(
-  "/photo/:id/download",
-  infra.AuthShield.verify,
-  bg.Route(Showcase.Routes.PhotoDownload)
-);
 // =============================
 
 // Resources ===================

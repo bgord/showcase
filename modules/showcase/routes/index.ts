@@ -3,7 +3,6 @@ export * from "./audio-edit";
 export * from "./audio-list";
 export * from "./audio-upload";
 export * from "./dashboard";
-export * from "./photo-download";
 export * from "./photo-edit";
 export * from "./photo-list";
 export * from "./photo-upload";

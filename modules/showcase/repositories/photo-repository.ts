@@ -30,8 +30,4 @@ export class PhotoRepository {
       },
     }));
   }
-
-  static async getSingle(id: Showcase.VO.PhotoIdType) {
-    return infra.db.photo.findFirst({ where: { id } });
-  }
 }
