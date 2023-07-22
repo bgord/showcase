@@ -1,8 +1,9 @@
 import * as bg from "@bgord/node";
 import Emittery from "emittery";
 
-import * as Publishing from "../modules/publishing";
 import * as Showcase from "../modules/showcase";
+import * as PublishingEvents from "../modules/publishing/events";
+import * as PublishingHandlers from "../modules/publishing/handlers";
 
 import * as infra from "../infra";
 
@@ -17,30 +18,30 @@ export const emittery = new Emittery<{
   PHOTO_UPLOADED_EVENT: Showcase.Events.PhotoUploadedEventType;
   PHOTO_EDITED_EVENT: Showcase.Events.PhotoEditedEventType;
 
-  RESOURCE_CREATED_EVENT: Publishing.Events.ResourceCreatedEventType;
-  RESOURCE_PUBLISHED_EVENT: Publishing.Events.ResourcePublishedEventType;
-  RESOURCE_UNPUBLISHED_EVENT: Publishing.Events.ResourceUnpublishedEventType;
-  RESOURCE_DELETED_EVENT: Publishing.Events.ResourceDeletedEventType;
+  RESOURCE_CREATED_EVENT: PublishingEvents.ResourceCreatedEventType;
+  RESOURCE_PUBLISHED_EVENT: PublishingEvents.ResourcePublishedEventType;
+  RESOURCE_UNPUBLISHED_EVENT: PublishingEvents.ResourceUnpublishedEventType;
+  RESOURCE_DELETED_EVENT: PublishingEvents.ResourceDeletedEventType;
 }>({
   debug: { enabled: true, name: "infra/logger", logger: EventLogger.handle },
 });
 
 // Publishing ==================
 emittery.on(
-  Publishing.Events.RESOURCE_CREATED_EVENT,
-  Publishing.Handlers.onResourceCreatedEventHandler
+  PublishingEvents.RESOURCE_CREATED_EVENT,
+  PublishingHandlers.onResourceCreatedEventHandler
 );
 emittery.on(
-  Publishing.Events.RESOURCE_PUBLISHED_EVENT,
-  Publishing.Handlers.onResourcePublishedEventHandler
+  PublishingEvents.RESOURCE_PUBLISHED_EVENT,
+  PublishingHandlers.onResourcePublishedEventHandler
 );
 emittery.on(
-  Publishing.Events.RESOURCE_UNPUBLISHED_EVENT,
-  Publishing.Handlers.onResourceUnpublishedEventHandler
+  PublishingEvents.RESOURCE_UNPUBLISHED_EVENT,
+  PublishingHandlers.onResourceUnpublishedEventHandler
 );
 emittery.on(
-  Publishing.Events.RESOURCE_DELETED_EVENT,
-  Publishing.Handlers.onResourceDeletedEventHandler
+  PublishingEvents.RESOURCE_DELETED_EVENT,
+  PublishingHandlers.onResourceDeletedEventHandler
 );
 // =============================
 
@@ -54,7 +55,7 @@ emittery.on(
   Showcase.Handlers.onAudioEditedEventHandler
 );
 emittery.on(
-  Publishing.Events.RESOURCE_DELETED_EVENT,
+  PublishingEvents.RESOURCE_DELETED_EVENT,
   Showcase.Handlers.onAudioDeletedEventHandler
 );
 // =============================
@@ -69,7 +70,7 @@ emittery.on(
   Showcase.Handlers.onPhotoEditedEventHandler
 );
 emittery.on(
-  Publishing.Events.RESOURCE_DELETED_EVENT,
+  PublishingEvents.RESOURCE_DELETED_EVENT,
   Showcase.Handlers.onPhotoDeletedEventHandler
 );
 // =============================

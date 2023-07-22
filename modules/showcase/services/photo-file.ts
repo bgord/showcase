@@ -58,7 +58,6 @@ export class PhotoFile {
       width: PhotoFile.SHOWCASE_WIDTH,
     });
     await bg.ImageCompressor.compress({ input: this.thumbnailPath });
-    await bg.ImageCompressor.package({ input: this.thumbnailPath });
   }
 
   async getMetadata() {
@@ -78,11 +77,5 @@ export class PhotoFile {
   static async delete(id: VO.PhotoIdType) {
     await fs.unlink(`${constants.PHOTO_UPLOAD_DIRECTORY}/${id}.png`);
     await fs.unlink(`${constants.PHOTO_UPLOAD_DIRECTORY}/${id}-thumbnail.png`);
-    await fs.unlink(
-      `${constants.PHOTO_UPLOAD_DIRECTORY}/${id}-thumbnail.png.gz`
-    );
-    await fs.unlink(
-      `${constants.PHOTO_UPLOAD_DIRECTORY}/${id}-thumbnail.png.br`
-    );
   }
 }

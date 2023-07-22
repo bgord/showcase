@@ -16,7 +16,7 @@ export const AuthShield = new bg.EnvUserAuthShield({
 
 export const Session = new bg.Session({
   secret: Env.COOKIE_SECRET,
-  store: bg.SessionFileStore.build({ ttl: bg.Time.Days(3).toSeconds() }),
+  store: bg.SessionFileStore.build({ ttl: bg.Time.Days(3).seconds }),
 });
 
 export const BasicAuthShield = new bg.BasicAuthShield({
@@ -40,13 +40,13 @@ export const prerequisites = [
   new bg.Prerequisite({
     label: "image-magick - convert",
     binary: "convert",
-    strategy: bg.PrerequisiteStrategyEnum.exists,
+    strategy: bg.PrerequisiteStrategyEnum.binary,
   }),
 
   new bg.Prerequisite({
     label: "image-magick - mogrify",
     binary: "mogrify",
-    strategy: bg.PrerequisiteStrategyEnum.exists,
+    strategy: bg.PrerequisiteStrategyEnum.binary,
   }),
 
   new bg.Prerequisite({
