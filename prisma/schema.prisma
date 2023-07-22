@@ -52,3 +52,11 @@ model Resource {
   audio     Audio?
   photo     Photo?
 }
+
+model History {
+  createdAt     Int
+  id            String  @id @default(uuid())
+  correlationId String
+  operation     String
+  payload       String?
+}

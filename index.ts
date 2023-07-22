@@ -1,10 +1,11 @@
-import express from "express";
 import * as bg from "@bgord/node";
+import express from "express";
 
 import * as Publishing from "./modules/publishing";
 import * as Showcase from "./modules/showcase";
-import * as App from "./app";
+import * as History from "./modules/history";
 
+import * as App from "./app";
 import * as infra from "./infra";
 
 const app = express();
@@ -119,6 +120,14 @@ app.delete(
   "/resource/:id",
   infra.AuthShield.verify,
   bg.Route(Publishing.Routes.ResourceDelete)
+);
+// =============================
+
+// History =====================
+app.get(
+  "/history/:correlationId/list",
+  infra.AuthShield.verify,
+  bg.Route(History.Routes.HistoryList)
 );
 // =============================
 

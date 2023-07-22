@@ -4,6 +4,7 @@ import Emittery from "emittery";
 import * as Showcase from "../modules/showcase";
 import * as PublishingEvents from "../modules/publishing/events";
 import * as PublishingHandlers from "../modules/publishing/handlers";
+import * as History from "../modules/history";
 
 import * as infra from "../infra";
 
@@ -23,6 +24,9 @@ export const emittery = new Emittery<{
   RESOURCE_PUBLISHED_EVENT: PublishingEvents.ResourcePublishedEventType;
   RESOURCE_UNPUBLISHED_EVENT: PublishingEvents.ResourceUnpublishedEventType;
   RESOURCE_DELETED_EVENT: PublishingEvents.ResourceDeletedEventType;
+
+  HISTORY_POPULATED_EVENT: History.Events.HistoryPopulatedEventType;
+  HISTORY_CLEARED_EVENT: History.Events.HistoryClearedEventType;
 }>({
   debug: { enabled: true, name: "infra/logger", logger: EventLogger.handle },
 });
@@ -77,5 +81,16 @@ emittery.on(
 emittery.on(
   PublishingEvents.RESOURCE_DELETED_EVENT,
   Showcase.Handlers.onPhotoDeletedEventHandler
+);
+// =============================
+
+// History =====================
+emittery.on(
+  History.Events.HISTORY_POPULATED_EVENT,
+  History.Handlers.onHistoryPopulatedEventHandler
+);
+emittery.on(
+  History.Events.HISTORY_CLEARED_EVENT,
+  History.Handlers.onHistoryClearedEventHandler
 );
 // =============================
