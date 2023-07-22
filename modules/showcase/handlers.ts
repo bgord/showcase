@@ -2,6 +2,7 @@ import * as bg from "@bgord/node";
 
 import * as Showcase from "./";
 import * as Publishing from "../publishing";
+import * as History from "../history";
 
 import * as infra from "../../infra";
 
@@ -9,6 +10,12 @@ const EventHandler = new bg.EventHandler(infra.logger);
 
 export const onAudioUploadedEventHandler =
   EventHandler.handle<Showcase.Events.AudioUploadedEventType>(async (event) => {
+    await History.Services.HistoryPopulator.populate({
+      createdAt: Date.now(),
+      operation: "history.audio.uploaded",
+      correlationId: event.payload.resourceId,
+      payload: { title: event.payload.title },
+    });
     await Showcase.Repos.AudioRepository.create(event.payload);
   });
 

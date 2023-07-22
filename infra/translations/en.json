@@ -16,6 +16,10 @@
   "app.preview": "preview",
   "app.showcase": "showcase",
   "app.upload": "upload",
+  "app.close": "Close",
+  "app.menu.show": "Show menu",
+  "app.menu.close": "Close menu",
+  "app.loading": "Loading...",
 
   "audio.date": "date",
   "audio.download": "Download audio",
@@ -41,6 +45,7 @@
   "audio.upload.success": "audio uploaded",
   "audio.uploaded": "uploaded {{when}}",
 
+  "history.audio.uploaded": "Audio \"{{title}}\" uploaded",
   "history.error": "Could not load history...",
   "history.page": "Page {{current}} of {{total}}",
 
