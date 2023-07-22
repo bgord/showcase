@@ -116,11 +116,6 @@ fi
 
 # ==========================================================
 
-mkdir $OUT_DIR/photos
-info "Created photos directory"
-
-# ==========================================================
-
 npx gzip build/static/*.js --extension=gz --extension=br
 npx gzip build/static/*.css --extension=gz --extension=br
 npx gzip build/static/*.png --extension=gz --extension=br

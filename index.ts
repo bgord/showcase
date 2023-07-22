@@ -19,7 +19,7 @@ infra.AuthShield.applyTo(app);
 // Showcase ====================
 app.get("/", (_request, response) => response.redirect("/showcase"));
 app.get("/showcase", bg.Route(Showcase.Routes.ShowcasePage));
-// Showcase ====================
+// =============================
 
 // Auth ========================
 app.get("/login", bg.CsrfShield.attach, bg.Route(App.Routes.Login));
