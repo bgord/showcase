@@ -1,6 +1,7 @@
 import * as bg from "@bgord/node";
 
 import * as Publishing from "../publishing";
+import * as History from "../history";
 
 import * as infra from "../../infra";
 
@@ -17,6 +18,12 @@ export const onResourcePublishedEventHandler =
   EventHandler.handle<Publishing.Events.ResourcePublishedEventType>(
     async (event) => {
       await Publishing.Repos.ResourceRepository.publish(event.payload);
+      await History.Services.HistoryPopulator.populate({
+        createdAt: Date.now(),
+        operation: "history.resource.published",
+        correlationId: event.payload.id,
+        payload: {},
+      });
     }
   );
 
@@ -24,6 +31,12 @@ export const onResourceUnpublishedEventHandler =
   EventHandler.handle<Publishing.Events.ResourceUnpublishedEventType>(
     async (event) => {
       await Publishing.Repos.ResourceRepository.unpublish(event.payload);
+      await History.Services.HistoryPopulator.populate({
+        createdAt: Date.now(),
+        operation: "history.resource.unpublished",
+        correlationId: event.payload.id,
+        payload: {},
+      });
     }
   );
 

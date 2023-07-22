@@ -10,18 +10,24 @@ const EventHandler = new bg.EventHandler(infra.logger);
 
 export const onAudioUploadedEventHandler =
   EventHandler.handle<Showcase.Events.AudioUploadedEventType>(async (event) => {
+    await Showcase.Repos.AudioRepository.create(event.payload);
     await History.Services.HistoryPopulator.populate({
       createdAt: Date.now(),
       operation: "history.audio.uploaded",
       correlationId: event.payload.resourceId,
       payload: { title: event.payload.title },
     });
-    await Showcase.Repos.AudioRepository.create(event.payload);
   });
 
 export const onAudioEditedEventHandler =
   EventHandler.handle<Showcase.Events.AudioEditedEventType>(async (event) => {
     await Showcase.Repos.AudioRepository.edit(event.payload);
+    await History.Services.HistoryPopulator.populate({
+      createdAt: Date.now(),
+      operation: "history.audio.edited",
+      correlationId: event.payload.id,
+      payload: { title: event.payload.title, date: event.payload.date },
+    });
   });
 
 export const onAudioDeletedEventHandler =
@@ -29,6 +35,10 @@ export const onAudioDeletedEventHandler =
     async (event) => {
       if (event.payload.kind === Publishing.VO.ResourceKindEnum.audio) {
         await Showcase.Services.AudioFile.delete(event.payload.id);
+
+        await History.Services.HistoryPopulator.clear({
+          correlationId: event.payload.id,
+        });
       }
     }
   );

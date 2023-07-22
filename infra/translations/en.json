@@ -46,6 +46,9 @@
   "audio.uploaded": "uploaded {{when}}",
 
   "history.audio.uploaded": "Audio \"{{title}}\" uploaded",
+  "history.audio.edited": "Details changed to \"{{title}}\" and \"{{date}}\"",
+  "history.resource.published": "Published to Showcase",
+  "history.resource.unpublished": "Unpublished from Showcase",
   "history.error": "Could not load history...",
   "history.page": "Page {{current}} of {{total}}",
 
