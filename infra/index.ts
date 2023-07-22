@@ -55,6 +55,12 @@ export const prerequisites = [
     path: "static",
     access: { write: true },
   }),
+
+  new bg.Prerequisite({
+    label: "node",
+    strategy: bg.PrerequisiteStrategyEnum.node,
+    version: bg.PackageVersion.fromStringWithV("v14.0.0"),
+  }),
 ];
 
 export const healthcheck = [
