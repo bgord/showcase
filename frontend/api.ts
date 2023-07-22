@@ -73,3 +73,16 @@ export class Resource {
     return bg.API(`/resource/${id}`, { method: "DELETE" });
   }
 }
+
+export class History {
+  static async list(
+    correlationId: types.HistoryType["correlationId"],
+    page: bg.PageType
+  ): Promise<bg.Paged<types.HistoryViewType>> {
+    return bg
+      .API(`/history/${correlationId}/list?page=${page}`, { method: "GET" })
+      .then((response) =>
+        response.ok ? response.json() : bg.Pagination.empty
+      );
+  }
+}

@@ -7,6 +7,10 @@
   "app.logout": "logout",
   "app.name": "SHOWCASE",
   "app.no_internet_connection": "no internet connection",
+  "app.pagination.first": "first",
+  "app.pagination.last": "last",
+  "app.pagination.next": "next",
+  "app.pagination.previous": "prev",
   "app.photo_explorer": "photo explorer",
   "app.photos": "photos",
   "app.preview": "preview",
@@ -36,6 +40,9 @@
   "audio.upload.error": "audio upload error",
   "audio.upload.success": "audio uploaded",
   "audio.uploaded": "uploaded {{when}}",
+
+  "history.error": "Could not load history...",
+  "history.page": "Page {{current}} of {{total}}",
 
   "og.showcase.description": "A collection of photos and audio, created and curated by me.",
   "og.showcase.title": "SHOWCASE by bgord",
@@ -71,6 +78,7 @@
   "resource.delete.success": "Deleted",
   "resource.deleted": "Deleted",
   "resource.deleting": "Deleting",
+  "resource.history": "History",
   "resource.policy.draft.error": "Resource is not a draft",
   "resource.policy.exists.error": "Resource does not exist",
   "resource.policy.published.error": "Resource not published",

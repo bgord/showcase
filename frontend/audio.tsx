@@ -15,6 +15,7 @@ import { ResourcePreview } from "./resource-preview";
 import { ResourcePublishedAt } from "./resource-published-at";
 import { ResourceUploadedAt } from "./resource-uplaoded-at";
 import { ResourceStatus } from "./resource-status";
+import { ResourceHistory } from "./resource-history";
 
 import { AudioPlayer } from "./audio-player";
 
@@ -128,6 +129,8 @@ export function Audio(props: types.AudioType) {
           {props.Resource.status === types.ResourceStatusEnum.published && (
             <ResourcePreview {...props.Resource} />
           )}
+
+          <ResourceHistory data-ml="auto" id={props.Resource.id} />
         </div>
       </div>
     </li>

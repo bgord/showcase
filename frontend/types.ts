@@ -3,6 +3,7 @@ import type {
   AudioRepository,
   PhotoRepository,
 } from "../modules/showcase/repositories";
+import type { HistoryRepository } from "../modules/history/repositories";
 
 export type PhotoType = AsyncReturnType<typeof PhotoRepository["list"]>[0];
 
@@ -11,6 +12,11 @@ export type AudioType = AsyncReturnType<typeof AudioRepository["list"]>[0];
 export { ResourceStatusEnum } from "../modules/publishing/value-objects/resource-status-enum";
 
 export type ResourceType = AudioType["Resource"];
+
+export type HistoryType = AsyncReturnType<
+  typeof HistoryRepository["pagedList"]
+>["result"][0];
+export type HistoryViewType = HistoryType & { payload: Record<string, any> };
 
 // Constants ======
 
