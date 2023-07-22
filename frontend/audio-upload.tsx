@@ -18,7 +18,9 @@ export function AudioUpload() {
     bg.DateFormatter.form(new Date())
   );
 
-  const audio = bg.useFile({ maxSize: types.AUDIO_MAX_SIZE_IN_BYTES });
+  const audio = bg.useFile("audio-file", {
+    maxSize: types.AUDIO_MAX_SIZE_IN_BYTES,
+  });
 
   const uploadAudio = useMutation(api.Audio.upload, {
     onSuccess: () => {
@@ -52,8 +54,7 @@ export function AudioUpload() {
       }}
     >
       <input
-        id="audio"
-        name="audio"
+        {...audio.input.props}
         class="c-file-explorer"
         accept={types.AudioMimeTypes.form()}
         type="file"
@@ -61,7 +62,7 @@ export function AudioUpload() {
         required
       />
 
-      <label htmlFor="audio" data-cursor="pointer">
+      <label {...audio.label.props} data-cursor="pointer">
         <button
           type="button"
           class="c-button"

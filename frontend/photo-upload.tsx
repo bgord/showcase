@@ -20,7 +20,9 @@ export function PhotoUpload() {
     ""
   );
 
-  const photo = bg.useFile({ maxSize: types.PHOTO_MAX_SIZE_IN_BYTES });
+  const photo = bg.useFile("photo-file", {
+    maxSize: types.PHOTO_MAX_SIZE_IN_BYTES,
+  });
   const photoResolution = bg.useImageFileResolution(photo);
 
   const isWidthValid =
@@ -66,23 +68,22 @@ export function PhotoUpload() {
       }}
     >
       <input
-        id="photo"
-        name="photo"
         class="c-file-explorer"
-        accept={types.PhotoMimeTypes.form()}
         type="file"
-        onInput={photo.actions.selectFile}
         required
+        accept={types.PhotoMimeTypes.form()}
+        onInput={photo.actions.selectFile}
+        {...photo.input.props}
       />
 
-      <label htmlFor="photo" data-cursor="pointer">
+      <label data-cursor="pointer" {...photo.label.props}>
         <button
           type="button"
           class="c-button"
           data-variant="secondary"
           data-pointer-events="none"
-          style={bg.Rhythm.base().times(13).minWidth}
           disabled={uploadPhoto.isLoading}
+          style={bg.Rhythm.base().times(13).minWidth}
         >
           {t("app.photo_explorer")}
         </button>
@@ -94,9 +95,9 @@ export function PhotoUpload() {
         </label>
         <input
           class="c-input"
-          placeholder={t("photo.title.placeholder")}
           pattern=".{1,128}"
           required
+          placeholder={t("photo.title.placeholder")}
           value={photoTitle.value}
           disabled={uploadPhoto.isLoading}
           onInput={(event) => photoTitle.set(event.currentTarget.value)}
@@ -130,9 +131,9 @@ export function PhotoUpload() {
         </label>
         <input
           class="c-input"
-          placeholder={t("photo.location.placeholder")}
-          required
           pattern=".{1,128}"
+          required
+          placeholder={t("photo.location.placeholder")}
           disabled={uploadPhoto.isLoading}
           value={photoLocation.value}
           onInput={(event) => photoLocation.set(event.currentTarget.value)}
