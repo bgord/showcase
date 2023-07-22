@@ -2,12 +2,13 @@ import * as bg from "@bgord/node";
 
 import * as VO from "../value-objects";
 
-class InvalidAudioEdit extends Error {
+export class AudioEditError extends Error {
   constructor(_config: AudioEditConfigType) {
     super();
-    Object.setPrototypeOf(this, InvalidAudioEdit.prototype);
+    Object.setPrototypeOf(this, AudioEditError.prototype);
   }
 }
+
 type AudioEditConfigType = {
   before: Pick<VO.AudioType, "title" | "date">;
   after: Pick<VO.AudioType, "title" | "date">;
@@ -21,7 +22,7 @@ class AudioEditFactory extends bg.Policy<AudioEditConfigType> {
     );
   }
 
-  error = InvalidAudioEdit;
+  error = AudioEditError;
 
   async perform(config: AudioEditConfigType) {
     if (await this.fails(config)) {

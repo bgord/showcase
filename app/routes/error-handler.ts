@@ -2,6 +2,7 @@ import express from "express";
 import * as bg from "@bgord/node";
 
 import * as Publishing from "../../modules/publishing";
+import * as Showcase from "../../modules/showcase";
 
 import * as infra from "../../infra";
 
@@ -59,6 +60,32 @@ export class ErrorHandler {
 
       return response.status(400).send({
         message: Publishing.Policies.ResourceShouldBePublished.message,
+        _known: true,
+      });
+    }
+
+    if (error instanceof Showcase.Policies.PhotoEditError) {
+      infra.logger.error({
+        message: "Showcase:Photo edit error",
+        operation: Showcase.Policies.PhotoEdit.message,
+        correlationId: request.requestId,
+      });
+
+      return response.status(400).send({
+        message: Showcase.Policies.PhotoEdit.message,
+        _known: true,
+      });
+    }
+
+    if (error instanceof Showcase.Policies.AudioEditError) {
+      infra.logger.error({
+        message: "Showcase:Audio edit error",
+        operation: Showcase.Policies.AudioEdit.message,
+        correlationId: request.requestId,
+      });
+
+      return response.status(400).send({
+        message: Showcase.Policies.AudioEdit.message,
         _known: true,
       });
     }

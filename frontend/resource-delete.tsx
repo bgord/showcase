@@ -23,7 +23,7 @@ export function ResourceDelete(props: ResourceDeletePropsType) {
       notify({ message: "resource.delete.success" });
       props.callback();
     },
-    onError: () => notify({ message: "resource.delete.error" }),
+    onError: (error: bg.ServerError) => notify({ message: error.message }),
   });
 
   return (

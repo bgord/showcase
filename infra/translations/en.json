@@ -66,6 +66,9 @@
   "photo.uploaded": "uploaded {{when}}",
 
   "resource.delete": "Delete",
+  "resource.policy.published.error": "Resource not published",
+  "resource.policy.draft.error": "Resource is not a draft",
+  "resource.policy.exists.error": "Resource does not exist",
   "resource.delete.confirm": "Are you sure you want to delete?",
   "resource.delete.success": "Deleted",
   "resource.deleted": "Deleted",

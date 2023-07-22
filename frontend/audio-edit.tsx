@@ -28,7 +28,7 @@ export function AudioEdit(props: types.AudioType) {
       notify({ message: "audio.edit.success" });
       queryClient.invalidateQueries("audios");
     },
-    onError: () => notify({ message: "audio.edit.error" }),
+    onError: (error: bg.ServerError) => notify({ message: error.message }),
   });
 
   return (

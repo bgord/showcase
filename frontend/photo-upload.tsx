@@ -37,8 +37,8 @@ export function PhotoUpload() {
       photoDate.clear();
       photoLocation.clear();
     },
-    onError: () => {
-      notify({ message: "photo.upload.error" });
+    onError: (error: bg.ServerError) => {
+      notify({ message: error.message });
       photo.actions.clearFile();
       photoTitle.clear();
       photoDate.clear();

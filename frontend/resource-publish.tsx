@@ -22,7 +22,7 @@ export function ResourcePublish(props: ResourcePublishPropsType) {
       notify({ message: "resource.publish.success" });
       props.callback();
     },
-    onError: () => notify({ message: "resource.publish.error" }),
+    onError: (error: bg.ServerError) => notify({ message: error.message }),
   });
 
   return (

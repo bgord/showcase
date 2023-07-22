@@ -28,8 +28,8 @@ export function AudioUpload() {
       notify({ message: "audio.upload.success" });
       bg.exec([audio.actions.clearFile, audioTitle.clear, audioDate.clear])();
     },
-    onError: () => {
-      notify({ message: "audio.upload.error" });
+    onError: (error: bg.ServerError) => {
+      notify({ message: error.message });
       bg.exec([audio.actions.clearFile, audioTitle.clear, audioDate.clear])();
     },
   });

@@ -19,7 +19,7 @@ export function PhotoDelete(props: { id: types.PhotoType["id"] }) {
       notify({ message: "photo.delete.success" });
       queryClient.invalidateQueries("photos");
     },
-    onError: () => notify({ message: "photo.delete.error" }),
+    onError: (error: bg.ServerError) => notify({ message: error.message }),
   });
 
   return (

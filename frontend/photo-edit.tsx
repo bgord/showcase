@@ -32,7 +32,7 @@ export function PhotoEdit(props: types.PhotoType) {
       notify({ message: "photo.edit.success" });
       queryClient.invalidateQueries("photos");
     },
-    onError: () => notify({ message: "photo.edit.error" }),
+    onError: (error: bg.ServerError) => notify({ message: error.message }),
   });
 
   return (
