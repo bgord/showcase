@@ -22,6 +22,7 @@
   "app.loading": "Loading...",
 
   "audio.date": "date",
+  "audio.size.error": "Select a file up to {{size}}",
   "audio.download": "Download audio",
   "audio.edit": "edit",
   "audio.edit.confirm": "are you sure you want to edit this audio data?",
@@ -38,6 +39,7 @@
   "audio.player.pause": "Pause audio",
   "audio.player.play": "Play audio",
   "audio.player.unmute": "Unmute audio",
+  "audio.player.progress": "{{current}} / {{total}}",
   "audio.preview": "Preview audio",
   "audio.title": "title",
   "audio.title.placeholder": "Describe the audio...",
@@ -57,6 +59,9 @@
   "og.showcase.description": "A collection of photos and audio, created and curated by me.",
   "og.showcase.title": "SHOWCASE by bgord",
 
+  "photo.resolution": "{{width}} x {{height}}",
+  "photo.description": "{{location}} // {{data}}",
+  "photo.width.error": "Width smaller than {{width}}",
   "photo.date": "taken at",
   "photo.delete": "delete",
   "photo.delete.confirm": "are you sure you want to delete this photo?",

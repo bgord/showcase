@@ -147,7 +147,10 @@ export function PhotoUpload() {
           <div data-display="flex" data-direction="column" data-fs="12">
             <span>{photo.data.name}</span>
             <span>
-              {photoResolution.width} x {photoResolution.height}
+              {t("photo.resolution", {
+                width: String(photoResolution.width),
+                height: String(photoResolution.height),
+              })}
             </span>
           </div>
 
@@ -186,7 +189,7 @@ export function PhotoUpload() {
 
           {!isWidthValid && (
             <div data-fs="12">
-              Width smaller than {types.PHOTO_MINIMUM_WIDTH}
+              {t("photo.width.error", { width: types.PHOTO_MINIMUM_WIDTH })}
             </div>
           )}
         </>

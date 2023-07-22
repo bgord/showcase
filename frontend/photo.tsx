@@ -77,13 +77,19 @@ export function Photo(props: types.PhotoType) {
           </strong>
 
           <div data-transform="nowrap" data-ml="auto" data-color="gray-500">
-            {`${props.location} // ${props.date}`}
+            {t("photo.description", {
+              location: props.location,
+              date: props.date,
+            })}
           </div>
         </div>
 
         <div data-display="flex" data-cross="center" data-gap="12">
           <span>
-            {props.width} x {props.height}
+            {t("photo.resolution", {
+              width: props.width,
+              height: props.height,
+            })}
           </span>
 
           <span>{prettyBytes(props.sizeInBytes)}</span>

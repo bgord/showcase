@@ -47,7 +47,12 @@ export function AudioPlayer(
           </button>
         )}
 
-        <div data-transform="nowrap">{`${audio.meta.currentTime.formatted} / ${audio.meta.duration.formatted}`}</div>
+        <div data-transform="nowrap">
+          {t("audio.player.progress", {
+            current: audio.meta.currentTime.formatted,
+            total: audio.meta.duration.formatted,
+          })}
+        </div>
 
         <input
           class="c-range"

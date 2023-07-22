@@ -149,7 +149,9 @@ export function AudioUpload() {
 
       {audio.state === "error" && (
         <div data-self="end" data-mb="6" data-fs="14">
-          Select a file up to {prettyBytes(types.AUDIO_MAX_SIZE_IN_BYTES)}
+          {t("audio.size.error", {
+            size: prettyBytes(types.AUDIO_MAX_SIZE_IN_BYTES),
+          })}
         </div>
       )}
     </form>
