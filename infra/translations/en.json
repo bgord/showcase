@@ -1,5 +1,5 @@
 {
-  "app.audio_explorer": "audio explorer",
+  "app.audio_explorer": "select audio",
   "app.audios": "audios",
   "app.cancel": "cancel",
   "app.clear": "clear",
@@ -11,7 +11,7 @@
   "app.pagination.last": "last",
   "app.pagination.next": "next",
   "app.pagination.previous": "prev",
-  "app.photo_explorer": "photo explorer",
+  "app.photo_explorer": "select photo",
   "app.photos": "photos",
   "app.preview": "preview",
   "app.showcase": "showcase",
@@ -32,7 +32,7 @@
   "audio.editing": "editing",
   "audio.link.copied": "audio link copied",
   "audio.link.copy": "Copy audio link",
-  "audio.list.empty": "add an audio above",
+  "audio.list.empty": "Upload an audio above to start",
   "audio.list.error": "loading audio error",
   "audio.list.loading": "loading music",
   "audio.player.mute": "Mute audio",
@@ -60,7 +60,7 @@
   "og.showcase.title": "SHOWCASE by bgord",
 
   "photo.resolution": "{{width}} x {{height}}",
-  "photo.description": "{{location}} // {{data}}",
+  "photo.description": "{{location}} // {{date}}",
   "photo.width.error": "Width smaller than {{width}}",
   "photo.date": "taken at",
   "photo.delete": "delete",

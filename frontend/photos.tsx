@@ -1,3 +1,4 @@
+import * as bg from "@bgord/frontend";
 import { RoutableProps } from "preact-router";
 import { h } from "preact";
 
@@ -11,7 +12,14 @@ export type InitialPhotosDataType = {
 
 export function Photos(_props: RoutableProps) {
   return (
-    <main data-display="flex" data-direction="column" data-m="48" data-gap="72">
+    <main
+      data-display="flex"
+      data-direction="column"
+      data-gap="24"
+      data-mx="auto"
+      data-width="100%"
+      {...bg.Rhythm().times(60).style.maxWidth}
+    >
       <PhotoUpload />
       <PhotoList />
     </main>

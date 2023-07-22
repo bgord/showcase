@@ -1,4 +1,4 @@
-import { h, Fragment } from "preact";
+import { h } from "preact";
 import { useMutation, useQueryClient } from "react-query";
 import * as bg from "@bgord/frontend";
 import prettyBytes from "pretty-bytes-es5";
@@ -38,7 +38,8 @@ export function AudioUpload() {
     <form
       data-display="flex"
       data-cross="end"
-      data-gap="24"
+      data-mt="24"
+      data-gap="12"
       onSubmit={(event) => {
         event.preventDefault();
 
@@ -68,14 +69,16 @@ export function AudioUpload() {
           class="c-button"
           data-variant="secondary"
           data-pointer-events="none"
-          disabled={uploadAudio.isLoading}
-          {...bg.Rhythm().times(13).style.minWidth}
+          disabled={
+            uploadAudio.isLoading || audio.state === bg.UseFileState.selected
+          }
+          {...bg.Rhythm().times(10).style.minWidth}
         >
           {t("app.audio_explorer")}
         </button>
       </label>
 
-      <div data-display="flex" data-direction="column">
+      <div data-display="flex" data-direction="column" data-grow="1">
         <label class="c-label" {...audioTitle.label.props}>
           {t("audio.title")}
         </label>
@@ -88,7 +91,6 @@ export function AudioUpload() {
           disabled={uploadAudio.isLoading}
           onInput={(event) => audioTitle.set(event.currentTarget.value)}
           {...audioTitle.input.props}
-          {...bg.Rhythm().times(25).style.minWidth}
         />
       </div>
 
@@ -111,40 +113,51 @@ export function AudioUpload() {
         />
       </div>
 
+      <button
+        type="submit"
+        class="c-button"
+        data-variant="primary"
+        disabled={
+          uploadAudio.isLoading ||
+          audio.state === bg.UseFileState.idle ||
+          audioTitle.unchanged
+        }
+      >
+        {t("app.upload")}
+      </button>
+
+      <button
+        type="button"
+        class="c-button"
+        onClick={bg.exec([
+          audio.actions.clearFile,
+          audioDate.clear,
+          audioTitle.clear,
+        ])}
+        disabled={
+          uploadAudio.isLoading ||
+          (audio.state === bg.UseFileState.idle &&
+            audioTitle.unchanged &&
+            audioDate.unchanged)
+        }
+        data-variant="bare"
+      >
+        {t("app.clear")}
+      </button>
+
       {audio.state === bg.UseFileState.selected && (
-        <>
-          <div
-            data-display="flex"
-            data-direction="column"
-            data-fs="12"
-            data-mb="6"
-          >
-            {audio.data.name}
-          </div>
-
-          <button
-            type="submit"
-            class="c-button"
-            data-variant="primary"
-            disabled={uploadAudio.isLoading}
-          >
-            {t("app.upload")}
-          </button>
-
-          <button
-            type="button"
-            class="c-button"
-            onClick={bg.exec([
-              audio.actions.clearFile,
-              audioDate.clear,
-              audioTitle.clear,
-            ])}
-            disabled={uploadAudio.isLoading}
-            data-variant="bare"
-          >
-            {t("app.clear")}
-          </button>
-        </>
+        <div
+          data-display="flex"
+          data-fs="12"
+          data-color="gray-600"
+          data-fw="700"
+          data-mb="6"
+          data-gap="12"
+        >
+          <div class="c-label">audio selected:</div>
+          <div>{audio.data.name}</div>
+          <div data-fw="500">[{prettyBytes(audio.data.size)}]</div>
+        </div>
       )}
 
       {audio.state === "error" && (
