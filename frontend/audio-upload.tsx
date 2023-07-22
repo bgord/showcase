@@ -81,9 +81,9 @@ export function AudioUpload() {
         </label>
         <input
           class="c-input"
-          placeholder={t("audio.title.placeholder")}
-          pattern=".{1,128}"
           required
+          placeholder={t("audio.title.placeholder")}
+          pattern={`.{1,${types.AUDIO_TITLE_MAX_LENGTH}}`}
           value={audioTitle.value}
           disabled={uploadAudio.isLoading}
           onInput={(event) => audioTitle.set(event.currentTarget.value)}
