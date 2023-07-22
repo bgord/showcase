@@ -47,6 +47,21 @@ export class Photo {
   static async upload(payload: Omit<Showcase.VO.PhotoType, "id">) {
     const id = Showcase.VO.PhotoId.parse(payload.resourceId);
 
+    if (
+      await Showcase.Policies.PhotoResolution.fails({ width: payload.width })
+    ) {
+      await infra.EventStore.save(
+        Showcase.Events.PhotoRejectedEvent.parse({
+          stream: Photo.getStream(id),
+          name: Showcase.Events.PHOTO_REJECTED_EVENT,
+          version: 1,
+          payload: { id },
+        })
+      );
+
+      return Showcase.Policies.PhotoResolution.throw();
+    }
+
     await infra.EventStore.save(
       Showcase.Events.PhotoUploadedEvent.parse({
         stream: Photo.getStream(id),

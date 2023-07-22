@@ -17,6 +17,7 @@ export const emittery = new Emittery<{
 
   PHOTO_UPLOADED_EVENT: Showcase.Events.PhotoUploadedEventType;
   PHOTO_EDITED_EVENT: Showcase.Events.PhotoEditedEventType;
+  PHOTO_REJECTED_EVENT: Showcase.Events.PhotoRejectedEventType;
 
   RESOURCE_CREATED_EVENT: PublishingEvents.ResourceCreatedEventType;
   RESOURCE_PUBLISHED_EVENT: PublishingEvents.ResourcePublishedEventType;
@@ -68,6 +69,10 @@ emittery.on(
 emittery.on(
   Showcase.Events.PHOTO_EDITED_EVENT,
   Showcase.Handlers.onPhotoEditedEventHandler
+);
+emittery.on(
+  Showcase.Events.PHOTO_REJECTED_EVENT,
+  Showcase.Handlers.onPhotoRejectedEventHandler
 );
 emittery.on(
   PublishingEvents.RESOURCE_DELETED_EVENT,

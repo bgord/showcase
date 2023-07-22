@@ -47,3 +47,15 @@ export const PhotoEditedEvent = bg.EventDraft.merge(
   })
 );
 export type PhotoEditedEventType = z.infer<typeof PhotoEditedEvent>;
+
+export const PHOTO_REJECTED_EVENT = "PHOTO_REJECTED_EVENT";
+export const PhotoRejectedEvent = bg.EventDraft.merge(
+  z.object({
+    name: z.literal(PHOTO_REJECTED_EVENT),
+    version: z.literal(1),
+    payload: VO.Photo.pick({ id: true }).merge(
+      z.object({ rejectedAt: bg.Schema.Timestamp })
+    ),
+  })
+);
+export type PhotoRejectedEventType = z.infer<typeof PhotoRejectedEvent>;

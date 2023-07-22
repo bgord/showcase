@@ -12,6 +12,7 @@ type AcceptedEvent =
   | typeof Showcase.Events.AudioEditedEvent
   | typeof Showcase.Events.PhotoUploadedEvent
   | typeof Showcase.Events.PhotoEditedEvent
+  | typeof Showcase.Events.PhotoRejectedEvent
   | typeof Publishing.Events.ResourceCreatedEvent
   | typeof Publishing.Events.ResourcePublishedEvent
   | typeof Publishing.Events.ResourceUnpublishedEvent

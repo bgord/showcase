@@ -2,11 +2,14 @@ import { h } from "preact";
 import * as bg from "@bgord/frontend";
 
 export function Toasts() {
-  const [_toasts] = bg.useToastsContext<bg.BaseToastType>();
+  const [_toasts] = bg.useToastsContext();
   const toasts = bg.useAnimaList(_toasts, { direction: "tail" });
 
   return (
     <bg.AnimaList
+      data-display="flex"
+      data-direction="column"
+      data-main="end"
       data-position="fixed"
       data-bottom="0"
       data-right="0"

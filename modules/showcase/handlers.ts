@@ -36,6 +36,13 @@ export const onPhotoEditedEventHandler =
     await Showcase.Repos.PhotoRepository.edit(event.payload);
   });
 
+export const onPhotoRejectedEventHandler =
+  EventHandler.handle<Showcase.Events.PhotoRejectedEventType>(async (event) => {
+    const id = event.payload.id;
+    const resource = await new Publishing.Aggregates.Resource(id).build();
+    await resource.delete();
+  });
+
 export const onPhotoDeletedEventHandler =
   EventHandler.handle<Publishing.Events.ResourceDeletedEventType>(
     async (event) => {
