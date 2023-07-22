@@ -61,7 +61,7 @@ export class PhotoFile {
   }
 
   async getMetadata() {
-    const metadata = await Services.EXIF.read(this.path);
+    const metadata = await bg.ImageEXIF.read(this.path);
 
     return {
       path: this.path,

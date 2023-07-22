@@ -1,11 +1,10 @@
 import * as bg from "@bgord/node";
-import { EXIF } from "./exif";
 
 import * as infra from "../../../infra";
 
 export class OpenGraphImage {
   static async generate(path: bg.Schema.PathType) {
-    const exif = await EXIF.read(path);
+    const exif = await bg.ImageEXIF.read(path);
 
     return new bg.OpenGraph.image.compound({
       url: new bg.OpenGraph.image.url(
