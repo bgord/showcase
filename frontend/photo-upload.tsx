@@ -95,8 +95,8 @@ export function PhotoUpload() {
         </label>
         <input
           class="c-input"
-          pattern=".{1,128}"
           required
+          pattern={`.{1,${types.PHOTO_TITLE_MAX_LENGTH}}`}
           placeholder={t("photo.title.placeholder")}
           value={photoTitle.value}
           disabled={uploadPhoto.isLoading}

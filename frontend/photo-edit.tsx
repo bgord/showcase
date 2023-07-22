@@ -77,7 +77,7 @@ export function PhotoEdit(props: types.PhotoType) {
             <input
               class="c-input"
               placeholder={t("photo.title.placeholder")}
-              pattern=".{1,128}"
+              pattern={`.{1,${types.PHOTO_TITLE_MAX_LENGTH}}`}
               required
               value={photoTitle.value}
               onInput={(event) => photoTitle.set(event.currentTarget.value)}

@@ -1,0 +1,1 @@
+export const PHOTO_TITLE_MAX_LENGTH = 128;
