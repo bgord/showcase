@@ -77,6 +77,19 @@ export class ErrorHandler {
       });
     }
 
+    if (error instanceof Showcase.Policies.PhotoResolutionError) {
+      infra.logger.error({
+        message: "Showcase:Photo invalid resolution",
+        operation: Showcase.Policies.PhotoResolution.message,
+        correlationId: request.requestId,
+      });
+
+      return response.status(400).send({
+        message: Showcase.Policies.PhotoResolution.message,
+        _known: true,
+      });
+    }
+
     if (error instanceof Showcase.Policies.AudioEditError) {
       infra.logger.error({
         message: "Showcase:Audio edit error",
