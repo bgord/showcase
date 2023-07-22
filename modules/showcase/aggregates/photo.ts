@@ -62,7 +62,7 @@ export class Photo {
       return Showcase.Policies.PhotoResolution.throw();
     }
 
-    await infra.EventStore.save(
+    return infra.EventStore.save(
       Showcase.Events.PhotoUploadedEvent.parse({
         stream: Photo.getStream(id),
         name: Showcase.Events.PHOTO_UPLOADED_EVENT,

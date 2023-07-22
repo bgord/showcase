@@ -17,38 +17,38 @@ model Event {
 }
 
 model Audio {
-  date                String
-  id                  String @id @default(uuid())
-  name                String
-  path                String
-  sizeInBytes         Int
-  title               String
-  resourceId          String
-  Resource            Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  date        String
+  id          String   @id @default(uuid())
+  name        String
+  path        String
+  sizeInBytes Int
+  title       String
+  resourceId  String   @unique
+  Resource    Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
 }
 
 model Photo {
-  date                String
-  location            String
-  title               String
-  id                  String @id @default(uuid())
-  name                String
-  path                String
-  height              Int
-  width               Int
-  sizeInBytes         Int
-  thumbnailName       String
-  thumbnailPath       String
-  resourceId          String
-  Resource            Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  date          String
+  location      String
+  title         String
+  id            String   @id @default(uuid())
+  name          String
+  path          String
+  height        Int
+  width         Int
+  sizeInBytes   Int
+  thumbnailName String
+  thumbnailPath String
+  resourceId    String   @unique
+  Resource      Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
 }
 
 model Resource {
-  createdAt           Int
-  id                  String @id @default(uuid())
-  kind                String
-  status              String
-  updatedAt           Int
-  audio               Audio?
-  photo               Photo?
+  createdAt Int
+  id        String @id @default(uuid())
+  kind      String
+  status    String
+  updatedAt Int
+  audio     Audio?
+  photo     Photo?
 }
