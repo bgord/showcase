@@ -54,14 +54,11 @@ export function AudioUpload() {
       <input
         id="audio"
         name="audio"
+        class="c-file-explorer"
         accept={types.AudioMimeTypes.form()}
         type="file"
         onInput={audio.actions.selectFile}
-        data-overflow="hidden"
-        data-position="absolute"
-        data-z="-1"
         required
-        style={{ width: "0.1px", height: "0.1px", opacity: "0" }}
       />
 
       <label htmlFor="audio" data-cursor="pointer">

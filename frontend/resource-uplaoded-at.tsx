@@ -11,9 +11,7 @@ export function ResourceUploadedAt(props: types.ResourceType) {
       data-color="gray-500"
       title={bg.DateFormatter.datetime(props.createdAt.raw)}
     >
-      {t("resource.uploaded_at", {
-        when: props.createdAt.relative,
-      })}
+      {t("resource.uploaded_at", { when: props.createdAt.relative })}
     </span>
   );
 }
