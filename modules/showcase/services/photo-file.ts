@@ -3,8 +3,6 @@ import * as fs from "fs/promises";
 import * as bg from "@bgord/node";
 
 import * as constants from "./photo-file-constants";
-
-import * as Services from "../services";
 import * as VO from "../value-objects";
 
 export class PhotoFile {

@@ -21,9 +21,10 @@ export async function ShowcasePage(
     description: new bg.OpenGraph.description(t("og.showcase.description")),
     url: new bg.OpenGraph.url(`${infra.Env.BASE_URL}/showcase`),
     type: new bg.OpenGraph.type("website"),
-    image: await Showcase.Services.OpenGraphImage.generate(
-      bg.Schema.Path.parse("static/og-image.png")
-    ),
+    image: await bg.OpenGraph.image.generator.generate({
+      path: bg.Schema.Path.parse("static/og-image.png"),
+      BASE_URL: infra.Env.BASE_URL,
+    }),
   });
 
   const vars = {
