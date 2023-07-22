@@ -38,17 +38,12 @@ export function Photo(props: types.PhotoType) {
 
   return (
     <li data-display="flex" data-wrap="nowrap" data-gap="24">
-      <div
-        data-display="flex"
-        data-main="end"
-        style={bg.Rhythm.base().times(13).maxWidth}
-      >
+      <div data-display="flex" data-main="end">
         <img
           src={`/${props.thumbnailName}`}
           alt={props.title}
-          data-width="100%"
           data-height="100%"
-          style={{ objectFit: "contain" }}
+          style={{ ...bg.Rhythm.base().times(13).width, objectFit: "contain" }}
         />
       </div>
 
