@@ -47,6 +47,8 @@
 
   "history.audio.uploaded": "Audio \"{{title}}\" uploaded",
   "history.audio.edited": "Details changed to \"{{title}}\" and \"{{date}}\"",
+  "history.photo.uploaded": "Photo \"{{title}}\" uploaded",
+  "history.photo.edited": "Details changed to \"{{title}}\", \"{{date}}\", and location \"{{location}}\",",
   "history.resource.published": "Published to Showcase",
   "history.resource.unpublished": "Unpublished from Showcase",
   "history.error": "Could not load history...",

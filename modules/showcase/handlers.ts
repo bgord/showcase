@@ -11,6 +11,7 @@ const EventHandler = new bg.EventHandler(infra.logger);
 export const onAudioUploadedEventHandler =
   EventHandler.handle<Showcase.Events.AudioUploadedEventType>(async (event) => {
     await Showcase.Repos.AudioRepository.create(event.payload);
+
     await History.Services.HistoryPopulator.populate({
       createdAt: Date.now(),
       operation: "history.audio.uploaded",
@@ -22,6 +23,7 @@ export const onAudioUploadedEventHandler =
 export const onAudioEditedEventHandler =
   EventHandler.handle<Showcase.Events.AudioEditedEventType>(async (event) => {
     await Showcase.Repos.AudioRepository.edit(event.payload);
+
     await History.Services.HistoryPopulator.populate({
       createdAt: Date.now(),
       operation: "history.audio.edited",
@@ -46,11 +48,29 @@ export const onAudioDeletedEventHandler =
 export const onPhotoUploadedEventHandler =
   EventHandler.handle<Showcase.Events.PhotoUploadedEventType>(async (event) => {
     await Showcase.Repos.PhotoRepository.create(event.payload);
+
+    await History.Services.HistoryPopulator.populate({
+      createdAt: Date.now(),
+      operation: "history.photo.uploaded",
+      correlationId: event.payload.resourceId,
+      payload: { title: event.payload.title },
+    });
   });
 
 export const onPhotoEditedEventHandler =
   EventHandler.handle<Showcase.Events.PhotoEditedEventType>(async (event) => {
     await Showcase.Repos.PhotoRepository.edit(event.payload);
+
+    await History.Services.HistoryPopulator.populate({
+      createdAt: Date.now(),
+      operation: "history.photo.edited",
+      correlationId: event.payload.id,
+      payload: {
+        title: event.payload.title,
+        location: event.payload.location,
+        date: event.payload.date,
+      },
+    });
   });
 
 export const onPhotoRejectedEventHandler =

@@ -16,6 +16,7 @@ import { ResourcePreview } from "./resource-preview";
 import { ResourcePublishedAt } from "./resource-published-at";
 import { ResourceUploadedAt } from "./resource-uplaoded-at";
 import { ResourceStatus } from "./resource-status";
+import { ResourceHistory } from "./resource-history";
 
 export function Photo(props: types.PhotoType) {
   const t = bg.useTranslations();
@@ -167,6 +168,8 @@ export function Photo(props: types.PhotoType) {
           {props.Resource.status === types.ResourceStatusEnum.published && (
             <ResourcePreview {...props.Resource} />
           )}
+
+          <ResourceHistory data-ml="auto" id={props.Resource.id} />
         </div>
       </div>
     </li>
