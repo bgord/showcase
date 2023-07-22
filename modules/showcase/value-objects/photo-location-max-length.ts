@@ -1,0 +1,1 @@
+export const PHOTO_LOCATION_MAX_LENGTH = 128;

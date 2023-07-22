@@ -131,8 +131,8 @@ export function PhotoUpload() {
         </label>
         <input
           class="c-input"
-          pattern=".{1,128}"
           required
+          pattern={`.{,${types.PHOTO_LOCATION_MAX_LENGTH}}`}
           placeholder={t("photo.location.placeholder")}
           disabled={uploadPhoto.isLoading}
           value={photoLocation.value}

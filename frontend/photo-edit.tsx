@@ -111,7 +111,7 @@ export function PhotoEdit(props: types.PhotoType) {
             <input
               class="c-input"
               onInput={(event) => photoLocation.set(event.currentTarget.value)}
-              pattern=".{1,128}"
+              pattern={`.{,${types.PHOTO_LOCATION_MAX_LENGTH}}`}
               placeholder={t("photo.location.placeholder")}
               required
               type="text"

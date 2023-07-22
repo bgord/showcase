@@ -16,3 +16,4 @@ export type ResourceType = AudioType["Resource"];
 
 export * from "../modules/showcase/services/audio-file-constants";
 export * from "../modules/showcase/services/photo-file-constants";
+export * from "../modules/showcase/value-objects/photo-location-max-length";
