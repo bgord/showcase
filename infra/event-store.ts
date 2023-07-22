@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { EventType } from "@bgord/node";
 
-import * as Events from "../events";
+import * as App from "../app";
 import * as infra from "../infra";
 
 import * as Publishing from "../modules/publishing";
@@ -55,6 +55,6 @@ export class EventStore {
       data: { ...event, payload: JSON.stringify(event.payload) },
     });
 
-    Events.emittery.emit(event.name, event);
+    App.Events.emittery.emit(event.name, event);
   }
 }

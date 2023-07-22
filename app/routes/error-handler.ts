@@ -1,9 +1,9 @@
 import express from "express";
 import * as bg from "@bgord/node";
 
-import * as Publishing from "../modules/publishing";
+import * as Publishing from "../../modules/publishing";
 
-import * as infra from "../infra";
+import * as infra from "../../infra";
 
 export class ErrorHandler {
   /* eslint-disable max-params */

@@ -1,10 +1,9 @@
 import express from "express";
 import * as bg from "@bgord/node";
 
-import * as Routes from "./routes";
-
 import * as Publishing from "./modules/publishing";
 import * as Showcase from "./modules/showcase";
+import * as App from "./app";
 
 import * as infra from "./infra";
 
@@ -23,7 +22,7 @@ app.get("/showcase", bg.Route(Showcase.Routes.ShowcasePage));
 // Showcase ====================
 
 // Auth ========================
-app.get("/login", bg.CsrfShield.attach, bg.Route(Routes.Login));
+app.get("/login", bg.CsrfShield.attach, bg.Route(App.Routes.Login));
 app.post(
   "/login",
   bg.CsrfShield.verify,
@@ -140,7 +139,7 @@ app.get(
 // =============================
 
 app.get("*", (_, response) => response.redirect("/"));
-app.use(Routes.ErrorHandler.handle);
+app.use(App.Routes.ErrorHandler.handle);
 
 (async function main() {
   await bg.GracefulStartup.check({
@@ -157,17 +156,16 @@ app.use(Routes.ErrorHandler.handle);
   });
 
   await bg.Prerequisites.check(infra.prerequisites);
+  await bg.Sitemap.save({
+    BASE_URL: infra.Env.BASE_URL,
+    entries: await App.Repos.SitemapRepository.getEntries(),
+  });
 
   const server = app.listen(infra.Env.PORT, async () => {
     infra.logger.info({
       message: "Server has started",
       operation: "server_startup",
       metadata: { port: infra.Env.PORT },
-    });
-
-    await bg.Sitemap.save({
-      BASE_URL: infra.Env.BASE_URL,
-      entries: await Showcase.Repos.SitemapRepository.getEntries(),
     });
   });
 

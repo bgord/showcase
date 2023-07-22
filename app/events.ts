@@ -1,10 +1,10 @@
 import * as bg from "@bgord/node";
 import Emittery from "emittery";
 
-import * as Publishing from "./modules/publishing";
-import * as Showcase from "./modules/showcase";
+import * as Publishing from "../modules/publishing";
+import * as Showcase from "../modules/showcase";
 
-import * as infra from "./infra";
+import * as infra from "../infra";
 
 export const SERVER_STARTED_EVENT = "SERVER_STARTED_EVENT";
 
