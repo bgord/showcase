@@ -29,7 +29,7 @@ export async function ShowcasePage(
 
   const vars = {
     showcase,
-    PHOTO_SHOWCASE_WIDTH: Showcase.Services.PhotoFile.SHOWCASE_WIDTH,
+    PHOTO_MINIMUM_WIDTH: Showcase.Services.PhotoFile.PHOTO_MINIMUM_WIDTH,
     isAuthenticated: request.isAuthenticated(),
     og,
   };

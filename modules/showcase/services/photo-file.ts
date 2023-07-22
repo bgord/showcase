@@ -12,7 +12,7 @@ export class PhotoFile {
 
   static UPLOAD_DIRECTORY = constants.PHOTO_UPLOAD_DIRECTORY;
 
-  static SHOWCASE_WIDTH = constants.PHOTO_SHOWCASE_WIDTH;
+  static PHOTO_MINIMUM_WIDTH = constants.PHOTO_MINIMUM_WIDTH;
 
   private originalPath: bg.Schema.UploadedFileType["path"];
 
@@ -53,7 +53,7 @@ export class PhotoFile {
     await bg.ImageResizer.resizeToWidth({
       input: this.path,
       output: this.thumbnailPath,
-      width: PhotoFile.SHOWCASE_WIDTH,
+      width: PhotoFile.PHOTO_MINIMUM_WIDTH,
     });
     await bg.ImageCompressor.compress({ input: this.thumbnailPath });
   }

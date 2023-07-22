@@ -26,7 +26,7 @@ export function PhotoUpload() {
   const photoResolution = bg.useImageFileResolution(photo);
 
   const isWidthValid =
-    (photoResolution?.width ?? 0) >= types.PHOTO_SHOWCASE_WIDTH;
+    (photoResolution?.width ?? 0) >= types.PHOTO_MINIMUM_WIDTH;
 
   const uploadPhoto = useMutation(api.Photo.upload, {
     onSuccess: () => {
@@ -186,7 +186,7 @@ export function PhotoUpload() {
 
           {!isWidthValid && (
             <div data-fs="12">
-              Width smaller than {types.PHOTO_SHOWCASE_WIDTH}
+              Width smaller than {types.PHOTO_MINIMUM_WIDTH}
             </div>
           )}
         </>
