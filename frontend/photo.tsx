@@ -8,8 +8,6 @@ import * as types from "./types";
 import * as api from "./api";
 
 import { PhotoEdit } from "./photo-edit";
-import { PhotoDelete } from "./photo-delete";
-
 import { ResourcePublish } from "./resource-publish";
 import { ResourceUnpublish } from "./resource-unpublish";
 import { ResourcePreview } from "./resource-preview";
@@ -17,6 +15,7 @@ import { ResourcePublishedAt } from "./resource-published-at";
 import { ResourceUploadedAt } from "./resource-uplaoded-at";
 import { ResourceStatus } from "./resource-status";
 import { ResourceHistory } from "./resource-history";
+import { ResourceDelete } from "./resource-delete";
 
 export function Photo(props: types.PhotoType) {
   const t = bg.useTranslations();
@@ -145,7 +144,10 @@ export function Photo(props: types.PhotoType) {
           </bg.OutboundLink>
 
           {props.Resource.status === types.ResourceStatusEnum.draft && (
-            <PhotoDelete id={props.id} />
+            <ResourceDelete
+              id={props.id as types.ResourceType["id"]}
+              callback={() => queryClient.invalidateQueries("photos")}
+            />
           )}
 
           {props.Resource.status === types.ResourceStatusEnum.draft && (

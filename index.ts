@@ -92,12 +92,6 @@ app.get(
   bg.Route(Showcase.Routes.PhotoList)
 );
 
-app.delete(
-  "/photo/:id",
-  infra.AuthShield.verify,
-  bg.Route(Publishing.Routes.ResourceDelete)
-);
-
 app.patch(
   "/photo/:id/edit",
   infra.AuthShield.verify,

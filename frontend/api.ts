@@ -18,10 +18,6 @@ export class Photo {
       .then((response) => (response.ok ? response.json() : []));
   }
 
-  static async delete(id: types.PhotoType["id"]) {
-    return bg.API(`/photo/${id}`, { method: "DELETE" });
-  }
-
   static async edit(
     payload: Pick<types.PhotoType, "id" | "title" | "date" | "location">
   ) {
