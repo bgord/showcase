@@ -127,6 +127,10 @@ export function Photo(props: types.PhotoType) {
         </div>
 
         <div data-display="flex" data-gap="6" data-mt="auto">
+          {props.Resource.status === types.ResourceStatusEnum.draft && (
+            <PhotoEdit {...props} />
+          )}
+
           <bg.OutboundLink data-display="flex" href={`/${props.name}`}>
             <button
               type="button"
@@ -142,8 +146,19 @@ export function Photo(props: types.PhotoType) {
             </button>
           </bg.OutboundLink>
 
-          {props.Resource.status === types.ResourceStatusEnum.draft && (
-            <PhotoEdit {...props} />
+          <bg.OutboundLink data-display="flex" href={`/${props.name}`} download>
+            <button
+              type="button"
+              class="c-button"
+              data-variant="with-icon"
+              title={t("photo.download")}
+            >
+              <Icons.Download width="20" height="20" data-color="gray-700" />
+            </button>
+          </bg.OutboundLink>
+
+          {props.Resource.status === types.ResourceStatusEnum.published && (
+            <ResourcePreview {...props.Resource} />
           )}
 
           <button
@@ -160,21 +175,6 @@ export function Photo(props: types.PhotoType) {
           >
             <Icons.Copy width="20" height="20" data-color="gray-700" />
           </button>
-
-          <bg.OutboundLink data-display="flex" href={`/${props.name}`} download>
-            <button
-              type="button"
-              class="c-button"
-              data-variant="with-icon"
-              title={t("photo.download")}
-            >
-              <Icons.Download width="20" height="20" data-color="gray-700" />
-            </button>
-          </bg.OutboundLink>
-
-          {props.Resource.status === types.ResourceStatusEnum.published && (
-            <ResourcePreview {...props.Resource} />
-          )}
 
           {props.Resource.status === types.ResourceStatusEnum.draft && (
             <ResourceDelete

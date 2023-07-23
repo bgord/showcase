@@ -107,6 +107,10 @@ export function Audio(props: types.AudioType) {
             </button>
           </bg.OutboundLink>
 
+          {props.Resource.status === types.ResourceStatusEnum.published && (
+            <ResourcePreview {...props.Resource} />
+          )}
+
           <button
             class="c-button"
             data-variant="with-icon"
@@ -123,10 +127,6 @@ export function Audio(props: types.AudioType) {
           >
             <Icons.Copy width="20" height="20" data-color="gray-700" />
           </button>
-
-          {props.Resource.status === types.ResourceStatusEnum.published && (
-            <ResourcePreview {...props.Resource} />
-          )}
 
           {props.Resource.status === types.ResourceStatusEnum.draft && (
             <ResourceDelete
