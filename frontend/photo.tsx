@@ -38,7 +38,14 @@ export function Photo(props: types.PhotoType) {
   }
 
   return (
-    <li data-display="flex" data-wrap="nowrap" data-gap="24">
+    <li
+      data-display="flex"
+      data-wrap="nowrap"
+      data-gap="24"
+      data-bw="1"
+      data-bc="gray-300"
+      data-p="6"
+    >
       <div data-display="flex" data-main="end">
         <img
           src={`/${props.thumbnailName}`}

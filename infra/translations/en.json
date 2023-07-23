@@ -62,7 +62,7 @@
   "photo.resolution": "{{width}} x {{height}}",
   "photo.description": "{{location}} // {{date}}",
   "photo.width.error": "Width smaller than {{width}}",
-  "photo.date": "taken at",
+  "photo.date": "date",
   "photo.delete": "delete",
   "photo.delete.confirm": "are you sure you want to delete this photo?",
   "photo.delete.success": "photo deleted",

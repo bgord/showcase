@@ -15,7 +15,7 @@ export function Audios(_props: RoutableProps) {
     <main
       data-display="flex"
       data-direction="column"
-      data-gap="24"
+      data-gap="48"
       data-mx="auto"
       data-width="100%"
       {...bg.Rhythm().times(60).style.maxWidth}

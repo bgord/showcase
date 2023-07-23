@@ -26,7 +26,14 @@ export function Audio(props: types.AudioType) {
   const queryClient = useQueryClient();
 
   return (
-    <li data-display="flex" data-wrap="nowrap" data-gap="24">
+    <li
+      data-display="flex"
+      data-wrap="nowrap"
+      data-gap="24"
+      data-bw="1"
+      data-bc="gray-300"
+      data-p="6"
+    >
       <div
         data-display="flex"
         data-direction="column"

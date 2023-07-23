@@ -24,7 +24,7 @@ export function PhotoList() {
   }
 
   return (
-    <ul data-display="flex" data-direction="column" data-gap="48">
+    <ul data-display="flex" data-direction="column" data-gap="24">
       {photos.data?.map((photo) => (
         <Photo key={photo.id} {...photo} />
       ))}
