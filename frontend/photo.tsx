@@ -6,6 +6,7 @@ import { useQuery, useQueryClient } from "react-query";
 
 import * as types from "./types";
 import * as api from "./api";
+import * as UI from "./ui";
 
 import { PhotoEdit } from "./photo-edit";
 import { ResourcePublish } from "./resource-publish";
@@ -41,149 +42,162 @@ export function Photo(props: types.PhotoType) {
       data-display="flex"
       data-wrap="nowrap"
       data-gap="24"
+      data-p="6"
+      data-max-width="100%"
       data-bw="1"
       data-bc="gray-300"
-      data-p="6"
     >
-      <div data-display="flex" data-main="end">
-        <img
-          src={`/${props.thumbnailName}`}
-          alt={props.title}
-          data-height="100%"
-          data-object-fit="contain"
-          data-object-position="right"
-          {...bg.Rhythm().times(13).style.square}
-        />
-      </div>
-
       <div
         data-display="flex"
         data-direction="column"
-        data-fs="12"
+        data-gap="12"
         data-width="100%"
+        data-fs="12"
       >
         <div
           data-display="flex"
           data-cross="baseline"
           data-wrap="nowrap"
           data-gap="12"
-          data-bcb="gray-200"
+          data-bcb="gray-300"
           data-bwb="1"
           data-max-width="100%"
         >
-          <strong
-            data-lh="20"
-            data-color="gray-700"
-            data-transform="truncate"
-            data-fs="14"
+          <UI.Text
+            data-fw="700"
             title={props.title}
+            data-transform="truncate"
+            data-max-width="100%"
           >
             {props.title}
-          </strong>
+          </UI.Text>
 
-          <div data-transform="nowrap" data-ml="auto" data-color="gray-500">
+          <UI.Text data-transform="nowrap" data-ml="auto">
             {t("photo.description", {
               location: props.location,
               date: props.date,
             })}
+          </UI.Text>
+        </div>
+
+        <div data-display="flex" data-gap="12">
+          <div data-display="flex" data-main="end" data-mx="auto" data-gap="12">
+            <img
+              src={`/${props.thumbnailName}`}
+              alt={props.title}
+              data-height="100%"
+              data-object-fit="contain"
+              data-object-position="right"
+              {...bg.Rhythm().times(13).style.square}
+            />
           </div>
-        </div>
 
-        <div data-display="flex" data-cross="center" data-gap="12">
-          <span>
-            {t("photo.resolution", {
-              width: props.width,
-              height: props.height,
-            })}
-          </span>
+          <div data-display="flex" data-direction="column" data-grow="1">
+            <div data-display="flex" data-cross="center" data-gap="12">
+              <span>
+                {t("photo.resolution", {
+                  width: props.width,
+                  height: props.height,
+                })}
+              </span>
 
-          <span>{prettyBytes(props.sizeInBytes)}</span>
-        </div>
+              <span>{prettyBytes(props.sizeInBytes)}</span>
+            </div>
 
-        <div data-display="flex" data-cross="center" data-gap="12">
-          {props.Resource.status === types.ResourceStatusEnum.draft && (
-            <ResourcePublish
-              id={props.id as types.ResourceType["id"]}
-              callback={() => queryClient.invalidateQueries("photos")}
-            />
-          )}
+            <div data-display="flex" data-cross="center" data-gap="12">
+              {props.Resource.status === types.ResourceStatusEnum.draft && (
+                <ResourcePublish
+                  id={props.id as types.ResourceType["id"]}
+                  callback={() => queryClient.invalidateQueries("photos")}
+                />
+              )}
 
-          {props.Resource.status === types.ResourceStatusEnum.published && (
-            <ResourceUnpublish
-              id={props.id as types.ResourceType["id"]}
-              callback={() => queryClient.invalidateQueries("photos")}
-            />
-          )}
+              {props.Resource.status === types.ResourceStatusEnum.published && (
+                <ResourceUnpublish
+                  id={props.id as types.ResourceType["id"]}
+                  callback={() => queryClient.invalidateQueries("photos")}
+                />
+              )}
 
-          <ResourceStatus {...props.Resource} />
+              <ResourceStatus {...props.Resource} />
 
-          {props.Resource.status === types.ResourceStatusEnum.draft && (
-            <ResourceUploadedAt {...props.Resource} />
-          )}
+              {props.Resource.status === types.ResourceStatusEnum.draft && (
+                <ResourceUploadedAt {...props.Resource} />
+              )}
 
-          {props.Resource.status === types.ResourceStatusEnum.published && (
-            <ResourcePublishedAt {...props.Resource} />
-          )}
-        </div>
+              {props.Resource.status === types.ResourceStatusEnum.published && (
+                <ResourcePublishedAt {...props.Resource} />
+              )}
+            </div>
 
-        <div data-display="flex" data-gap="6" data-mt="auto">
-          {props.Resource.status === types.ResourceStatusEnum.draft && (
-            <PhotoEdit {...props} />
-          )}
+            <div data-display="flex" data-gap="6" data-mt="auto">
+              {props.Resource.status === types.ResourceStatusEnum.draft && (
+                <PhotoEdit {...props} />
+              )}
 
-          <bg.OutboundLink data-display="flex" href={`/${props.name}`}>
-            <button
-              type="button"
-              class="c-button"
-              data-variant="with-icon"
-              title={t("photo.preview")}
-            >
-              <Icons.OpenNewWindow
-                width="20"
-                height="20"
-                data-color="gray-700"
-              />
-            </button>
-          </bg.OutboundLink>
+              <bg.OutboundLink data-display="flex" href={`/${props.name}`}>
+                <button
+                  type="button"
+                  class="c-button"
+                  data-variant="with-icon"
+                  title={t("photo.preview")}
+                >
+                  <Icons.OpenNewWindow
+                    width="20"
+                    height="20"
+                    data-color="gray-700"
+                  />
+                </button>
+              </bg.OutboundLink>
 
-          <bg.OutboundLink data-display="flex" href={`/${props.name}`} download>
-            <button
-              type="button"
-              class="c-button"
-              data-variant="with-icon"
-              title={t("photo.download")}
-            >
-              <Icons.Download width="20" height="20" data-color="gray-700" />
-            </button>
-          </bg.OutboundLink>
+              <bg.OutboundLink
+                data-display="flex"
+                href={`/${props.name}`}
+                download
+              >
+                <button
+                  type="button"
+                  class="c-button"
+                  data-variant="with-icon"
+                  title={t("photo.download")}
+                >
+                  <Icons.Download
+                    width="20"
+                    height="20"
+                    data-color="gray-700"
+                  />
+                </button>
+              </bg.OutboundLink>
 
-          {props.Resource.status === types.ResourceStatusEnum.published && (
-            <ResourcePreview {...props.Resource} />
-          )}
+              {props.Resource.status === types.ResourceStatusEnum.published && (
+                <ResourcePreview {...props.Resource} />
+              )}
 
-          <button
-            class="c-button"
-            data-variant="with-icon"
-            type="button"
-            title={t("photo.link.copy")}
-            onClick={() =>
-              bg.copyToClipboard({
-                text: `${window.location.origin}/${props.name}`,
-                onSuccess: () => notify({ message: "photo.link.copied" }),
-              })
-            }
-          >
-            <Icons.Copy width="20" height="20" data-color="gray-700" />
-          </button>
+              <button
+                class="c-button"
+                data-variant="with-icon"
+                type="button"
+                title={t("photo.link.copy")}
+                onClick={() =>
+                  bg.copyToClipboard({
+                    text: `${window.location.origin}/${props.name}`,
+                    onSuccess: () => notify({ message: "photo.link.copied" }),
+                  })
+                }
+              >
+                <Icons.Copy width="20" height="20" data-color="gray-700" />
+              </button>
 
-          {props.Resource.status === types.ResourceStatusEnum.draft && (
-            <ResourceDelete
-              id={props.id as types.ResourceType["id"]}
-              callback={() => queryClient.invalidateQueries("photos")}
-            />
-          )}
+              {props.Resource.status === types.ResourceStatusEnum.draft && (
+                <ResourceDelete
+                  id={props.id as types.ResourceType["id"]}
+                  callback={() => queryClient.invalidateQueries("photos")}
+                />
+              )}
 
-          <ResourceHistory data-ml="auto" id={props.Resource.id} />
+              <ResourceHistory data-ml="auto" id={props.Resource.id} />
+            </div>
+          </div>
         </div>
       </div>
     </li>
