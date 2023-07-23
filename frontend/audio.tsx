@@ -30,12 +30,17 @@ export function Audio(props: types.AudioType) {
     <li
       data-display="flex"
       data-gap="24"
+      data-max-width="100%"
       data-p="6"
       data-bw="1"
       data-bc="gray-300"
-      data-max-width="100%"
     >
-      <div data-display="flex" data-direction="column" data-width="100%">
+      <div
+        data-display="flex"
+        data-direction="column"
+        data-gap="12"
+        data-width="100%"
+      >
         <div
           data-display="flex"
           data-main="between"
@@ -56,7 +61,7 @@ export function Audio(props: types.AudioType) {
           <UI.Text>{props.date}</UI.Text>
         </div>
 
-        {bg.getSafeWindow() && <AudioPlayer url={props.name} data-my="12" />}
+        {bg.getSafeWindow() && <AudioPlayer url={props.name} />}
 
         <div data-display="flex" data-cross="center" data-gap="12">
           {props.Resource.status === types.ResourceStatusEnum.draft && (
@@ -86,7 +91,7 @@ export function Audio(props: types.AudioType) {
           <UI.Text data-ml="auto">{prettyBytes(props.sizeInBytes)}</UI.Text>
         </div>
 
-        <div data-display="flex" data-gap="6" data-mt="6">
+        <div data-display="flex" data-gap="6">
           {props.Resource.status === types.ResourceStatusEnum.draft && (
             <AudioEdit {...props} />
           )}

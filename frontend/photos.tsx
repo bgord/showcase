@@ -18,7 +18,7 @@ export function Photos(_props: RoutableProps) {
       data-gap="48"
       data-mx="auto"
       data-width="100%"
-      data-mx-px="6"
+      data-md-px="6"
       {...bg.Rhythm().times(60).style.maxWidth}
     >
       <PhotoUpload />

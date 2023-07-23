@@ -19,7 +19,6 @@ export function AudioPlayer(
         data-display="flex"
         data-cross="center"
         data-wrap="nowrap"
-        data-my="12"
         data-gap="6"
       >
         {["ready", "paused"].includes(audio.meta.state) && (
@@ -46,7 +45,7 @@ export function AudioPlayer(
           </button>
         )}
 
-        <UI.Text data-transform="nowrap" data-mr="6">
+        <UI.Text data-transform="nowrap">
           {t("audio.player.progress", {
             current: audio.meta.currentTime.formatted,
             total: audio.meta.duration.formatted,
