@@ -66,11 +66,11 @@ export function AudioPlayer(
             data-variant="primary"
             type="range"
             step={0.01}
+            data-rotate="270"
             {...audio.props.volume}
             style={{
               ...audio.props.volume.style,
               ...bg.Rhythm().times(3).maxWidth,
-              transform: "rotate(270deg)",
             }}
           />
 
