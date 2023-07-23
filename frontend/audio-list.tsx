@@ -13,11 +13,11 @@ export function AudioList() {
   const audios = useQuery("audios", api.Audio.list);
 
   if (audios.isLoading) {
-    return <UI.Info data-mx="auto">{t("audio.list.loading")}</UI.Info>;
+    return <UI.Text data-mx="auto">{t("audio.list.loading")}</UI.Text>;
   }
 
   if (audios.isError) {
-    return <UI.Info data-mx="auto">{t("audio.list.error")}</UI.Info>;
+    return <UI.Text data-mx="auto">{t("audio.list.error")}</UI.Text>;
   }
 
   return (

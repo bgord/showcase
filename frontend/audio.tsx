@@ -5,6 +5,7 @@ import { h } from "preact";
 import { useQueryClient } from "react-query";
 
 import * as types from "./types";
+import * as UI from "./ui";
 
 import { AudioEdit } from "./audio-edit";
 
@@ -28,39 +29,25 @@ export function Audio(props: types.AudioType) {
   return (
     <li
       data-display="flex"
-      data-wrap="nowrap"
       data-gap="24"
+      data-md-mx="6"
+      data-p="6"
       data-bw="1"
       data-bc="gray-300"
-      data-p="6"
     >
-      <div
-        data-display="flex"
-        data-direction="column"
-        data-fs="12"
-        data-max-width="768"
-        data-width="100%"
-      >
+      <div data-display="flex" data-direction="column" data-width="100%">
         <div
           data-display="flex"
+          data-main="between"
           data-cross="baseline"
           data-wrap="nowrap"
           data-gap="12"
-          data-max-width="100%"
         >
-          <strong
-            data-lh="20"
-            data-color="gray-700"
-            data-transform="truncate"
-            data-fs="14"
-            title={props.title}
-          >
+          <UI.Text data-fw="700" title={props.title}>
             {props.title}
-          </strong>
+          </UI.Text>
 
-          <div data-transform="nowrap" data-ml="auto" data-color="gray-500">
-            {props.date}
-          </div>
+          <UI.Text>{props.date}</UI.Text>
         </div>
 
         {bg.getSafeWindow() && <AudioPlayer url={props.name} data-my="12" />}
@@ -90,7 +77,7 @@ export function Audio(props: types.AudioType) {
             <ResourcePublishedAt {...props.Resource} />
           )}
 
-          <div data-ml="auto">{prettyBytes(props.sizeInBytes)}</div>
+          <UI.Text data-ml="auto">{prettyBytes(props.sizeInBytes)}</UI.Text>
         </div>
 
         <div data-display="flex" data-gap="6" data-mt="6">

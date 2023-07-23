@@ -1,8 +1,9 @@
 import * as bg from "@bgord/frontend";
+import * as Icons from "iconoir-react";
 import { h, Fragment } from "preact";
 
 import * as types from "./types";
-import * as Icons from "iconoir-react";
+import * as UI from "./ui";
 
 export function AudioPlayer(
   props: { url: types.AudioType["name"] } & h.JSX.IntrinsicElements["audio"]
@@ -45,12 +46,12 @@ export function AudioPlayer(
           </button>
         )}
 
-        <div data-transform="nowrap" data-mr="6">
+        <UI.Text data-transform="nowrap" data-mr="6">
           {t("audio.player.progress", {
             current: audio.meta.currentTime.formatted,
             total: audio.meta.duration.formatted,
           })}
-        </div>
+        </UI.Text>
 
         <input
           class="c-range"
