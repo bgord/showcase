@@ -64,18 +64,18 @@ export function AudioPlayer(
 
         <Spacer />
 
-        <div
-          data-display="flex"
-          data-wrap="nowrap"
-          data-cross="center"
-          data-gap="12"
-        >
+        <div data-display="flex" data-wrap="nowrap" data-cross="center">
           <input
             class="c-range"
             data-variant="primary"
             type="range"
             step={0.01}
             {...audio.props.volume}
+            style={{
+              ...audio.props.volume.style,
+              ...bg.Rhythm().times(3).maxWidth,
+              transform: "rotate(270deg)",
+            }}
           />
 
           {!audio.meta.muted && (
