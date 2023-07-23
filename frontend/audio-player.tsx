@@ -19,10 +19,8 @@ export function AudioPlayer(
         data-cross="center"
         data-wrap="nowrap"
         data-my="12"
-        data-gap="12"
+        data-gap="6"
       >
-        <Spacer />
-
         {["ready", "paused"].includes(audio.meta.state) && (
           <button
             type="button"
@@ -47,7 +45,7 @@ export function AudioPlayer(
           </button>
         )}
 
-        <div data-transform="nowrap">
+        <div data-transform="nowrap" data-mr="6">
           {t("audio.player.progress", {
             current: audio.meta.currentTime.formatted,
             total: audio.meta.duration.formatted,
@@ -61,8 +59,6 @@ export function AudioPlayer(
           type="range"
           {...audio.props.player}
         />
-
-        <Spacer />
 
         <div data-display="flex" data-wrap="nowrap" data-cross="center">
           <input
@@ -102,19 +98,7 @@ export function AudioPlayer(
             </button>
           )}
         </div>
-
-        <Spacer />
       </div>
     </>
-  );
-}
-
-function Spacer() {
-  return (
-    <div
-      data-height="100%"
-      data-bg="gray-300"
-      {...bg.Rhythm().times(0.3).style.width}
-    />
   );
 }
