@@ -60,7 +60,6 @@ export function Photo(props: types.PhotoType) {
         data-display="flex"
         data-direction="column"
         data-fs="12"
-        data-max-width="768"
         data-width="100%"
       >
         <div
@@ -127,7 +126,7 @@ export function Photo(props: types.PhotoType) {
           )}
         </div>
 
-        <div data-display="flex" data-gap="6" data-mt="6">
+        <div data-display="flex" data-gap="6" data-mt="auto">
           <bg.OutboundLink data-display="flex" href={`/${props.name}`}>
             <button
               type="button"
@@ -142,13 +141,6 @@ export function Photo(props: types.PhotoType) {
               />
             </button>
           </bg.OutboundLink>
-
-          {props.Resource.status === types.ResourceStatusEnum.draft && (
-            <ResourceDelete
-              id={props.id as types.ResourceType["id"]}
-              callback={() => queryClient.invalidateQueries("photos")}
-            />
-          )}
 
           {props.Resource.status === types.ResourceStatusEnum.draft && (
             <PhotoEdit {...props} />
@@ -182,6 +174,13 @@ export function Photo(props: types.PhotoType) {
 
           {props.Resource.status === types.ResourceStatusEnum.published && (
             <ResourcePreview {...props.Resource} />
+          )}
+
+          {props.Resource.status === types.ResourceStatusEnum.draft && (
+            <ResourceDelete
+              id={props.id as types.ResourceType["id"]}
+              callback={() => queryClient.invalidateQueries("photos")}
+            />
           )}
 
           <ResourceHistory data-ml="auto" id={props.Resource.id} />

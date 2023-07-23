@@ -56,13 +56,7 @@ export function AudioUpload() {
         uploadAudio.mutate(form);
       }}
     >
-      <div
-        data-display="flex"
-        data-cross="end"
-        data-width="100%"
-        data-gap="12"
-        data-md-px="6"
-      >
+      <div data-display="flex" data-cross="end" data-width="100%" data-gap="12">
         <input
           {...audio.input.props}
           class="c-file-explorer"
@@ -168,7 +162,6 @@ export function AudioUpload() {
           data-cross="center"
           data-wrap="nowrap"
           data-gap="12"
-          data-md-px="6"
           data-max-width="100%"
         >
           <Icons.Music1

@@ -3,6 +3,7 @@ import { h } from "preact";
 import { useQuery } from "react-query";
 
 import * as api from "./api";
+import * as UI from "./ui";
 
 import { Photo } from "./photo";
 
@@ -12,15 +13,11 @@ export function PhotoList() {
   const photos = useQuery("photos", api.Photo.list);
 
   if (photos.isLoading) {
-    return <div data-transform="upper-first">{t("photo.list.loading")}</div>;
+    return <UI.Text data-mx="auto">{t("photo.list.loading")}</UI.Text>;
   }
 
   if (photos.isError) {
-    return <div data-transform="upper-first">{t("photo.list.error")}</div>;
-  }
-
-  if (photos.isSuccess && !photos.data.length) {
-    return <div data-transform="upper-first">{t("photo.list.empty")}</div>;
+    return <UI.Text data-mx="auto">{t("photo.list.error")}</UI.Text>;
   }
 
   return (

@@ -91,6 +91,17 @@ export function Audio(props: types.AudioType) {
             <AudioEdit {...props} />
           )}
 
+          <bg.OutboundLink data-display="flex" href={`/${props.name}`} download>
+            <button
+              type="button"
+              class="c-button"
+              data-variant="with-icon"
+              title={t("audio.download")}
+            >
+              <Icons.Download width="20" height="20" data-color="gray-700" />
+            </button>
+          </bg.OutboundLink>
+
           <button
             class="c-button"
             data-variant="with-icon"
@@ -107,17 +118,6 @@ export function Audio(props: types.AudioType) {
           >
             <Icons.Copy width="20" height="20" data-color="gray-700" />
           </button>
-
-          <bg.OutboundLink data-display="flex" href={`/${props.name}`} download>
-            <button
-              type="button"
-              class="c-button"
-              data-variant="with-icon"
-              title={t("audio.download")}
-            >
-              <Icons.Download width="20" height="20" data-color="gray-700" />
-            </button>
-          </bg.OutboundLink>
 
           {props.Resource.status === types.ResourceStatusEnum.published && (
             <ResourcePreview {...props.Resource} />
