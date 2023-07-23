@@ -30,10 +30,10 @@ export function Audio(props: types.AudioType) {
     <li
       data-display="flex"
       data-gap="24"
-      data-md-mx="6"
       data-p="6"
       data-bw="1"
       data-bc="gray-300"
+      data-max-width="100%"
     >
       <div data-display="flex" data-direction="column" data-width="100%">
         <div
@@ -42,8 +42,14 @@ export function Audio(props: types.AudioType) {
           data-cross="baseline"
           data-wrap="nowrap"
           data-gap="12"
+          data-max-width="100%"
         >
-          <UI.Text data-fw="700" title={props.title}>
+          <UI.Text
+            data-fw="700"
+            title={props.title}
+            data-transform="truncate"
+            data-max-width="100%"
+          >
             {props.title}
           </UI.Text>
 
@@ -82,13 +88,6 @@ export function Audio(props: types.AudioType) {
 
         <div data-display="flex" data-gap="6" data-mt="6">
           {props.Resource.status === types.ResourceStatusEnum.draft && (
-            <ResourceDelete
-              id={props.id as types.ResourceType["id"]}
-              callback={() => queryClient.invalidateQueries("audios")}
-            />
-          )}
-
-          {props.Resource.status === types.ResourceStatusEnum.draft && (
             <AudioEdit {...props} />
           )}
 
@@ -122,6 +121,13 @@ export function Audio(props: types.AudioType) {
 
           {props.Resource.status === types.ResourceStatusEnum.published && (
             <ResourcePreview {...props.Resource} />
+          )}
+
+          {props.Resource.status === types.ResourceStatusEnum.draft && (
+            <ResourceDelete
+              id={props.id as types.ResourceType["id"]}
+              callback={() => queryClient.invalidateQueries("audios")}
+            />
           )}
 
           <ResourceHistory data-ml="auto" id={props.Resource.id} />

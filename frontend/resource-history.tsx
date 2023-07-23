@@ -5,6 +5,7 @@ import { useQuery } from "react-query";
 
 import * as types from "./types";
 import * as api from "./api";
+import * as UI from "./ui";
 
 export function ResourceHistory(
   props: { id: types.ResourceType["id"] } & h.JSX.IntrinsicElements["button"]
@@ -82,13 +83,7 @@ export function ResourceHistory(
                 - {t(item.operation, item.payload)}
               </div>
 
-              <div
-                data-color="gray-400"
-                data-ml="auto"
-                title={bg.DateFormatter.datetime(item.createdAt.raw)}
-              >
-                {item.createdAt.relative}
-              </div>
+              <UI.Text data-ml="auto">{item.createdAt.relative}</UI.Text>
             </li>
           ))}
         </ul>

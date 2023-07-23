@@ -39,7 +39,7 @@ export function ResourceDelete(props: ResourceDeletePropsType) {
         <Icons.DeleteCircledOutline
           width="20"
           height="20"
-          data-color="gray-700"
+          data-color="red-600"
         />
       </button>
 

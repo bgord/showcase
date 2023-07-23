@@ -34,7 +34,7 @@ export function AudioPlayer(
           </button>
         )}
 
-        {audio.meta.state === "playing" && (
+        {audio.meta.isPlaying && (
           <button
             type="button"
             class="c-button"

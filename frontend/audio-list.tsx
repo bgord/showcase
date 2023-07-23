@@ -21,7 +21,12 @@ export function AudioList() {
   }
 
   return (
-    <ul data-display="flex" data-direction="column" data-gap="24">
+    <ul
+      data-display="flex"
+      data-direction="column"
+      data-gap="24"
+      data-max-width="100%"
+    >
       {audios.data?.map((audio) => (
         <Audio key={audio.id} {...audio} />
       ))}
