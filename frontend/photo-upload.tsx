@@ -68,101 +68,89 @@ export function PhotoUpload() {
         uploadPhoto.mutate(form);
       }}
     >
-      <input
-        class="c-file-explorer"
-        type="file"
-        required
-        accept={types.PhotoMimeTypes.form()}
-        onInput={photo.actions.selectFile}
-        {...photo.input.props}
-      />
-
-      <label data-cursor="pointer" {...photo.label.props}>
-        <button
-          type="button"
-          class="c-button"
-          data-variant="secondary"
-          data-pointer-events="none"
-          disabled={uploadPhoto.isLoading}
-        >
-          {t("app.photo_explorer")}
-        </button>
-      </label>
-
-      <div data-display="flex" data-direction="column">
-        <label class="c-label" {...photoTitle.label.props}>
-          {t("photo.title")}
-        </label>
+      <div data-display="flex" data-cross="end" data-gap="12">
         <input
-          class="c-input"
+          class="c-file-explorer"
+          type="file"
           required
-          pattern={`.{1,${types.PHOTO_TITLE_MAX_LENGTH}}`}
-          placeholder={t("photo.title.placeholder")}
-          value={photoTitle.value}
-          disabled={uploadPhoto.isLoading}
-          onInput={(event) => photoTitle.set(event.currentTarget.value)}
-          {...photoTitle.input.props}
-          {...bg.Rhythm().times(20).style.minWidth}
+          accept={types.PhotoMimeTypes.form()}
+          onInput={photo.actions.selectFile}
+          {...photo.input.props}
         />
-      </div>
 
-      <div data-display="flex" data-direction="column">
-        <label class="c-label" {...photoDate.label.props}>
-          {t("photo.date")}
+        <label data-cursor="pointer" {...photo.label.props}>
+          <button
+            type="button"
+            class="c-button"
+            data-variant="secondary"
+            data-pointer-events="none"
+            disabled={uploadPhoto.isLoading}
+          >
+            {t("app.photo_explorer")}
+          </button>
         </label>
-        <input
-          class="c-input"
-          type="date"
-          required
-          disabled={uploadPhoto.isLoading}
-          value={photoDate.value}
-          onInput={(event) =>
-            photoDate.set(
-              bg.DateFormatter.form(event.currentTarget.valueAsDate)
-            )
-          }
-          {...photoDate.input.props}
-        />
-      </div>
 
-      <div data-display="flex" data-direction="column">
-        <label class="c-label" {...photoLocation.label.props}>
-          {t("photo.location")}
-        </label>
-        <input
-          class="c-input"
-          required
-          pattern={`.{,${types.PHOTO_LOCATION_MAX_LENGTH}}`}
-          placeholder={t("photo.location.placeholder")}
-          disabled={uploadPhoto.isLoading}
-          value={photoLocation.value}
-          onInput={(event) => photoLocation.set(event.currentTarget.value)}
-          {...photoLocation.input.props}
-          {...bg.Rhythm().times(15).style.minWidth}
-        />
-      </div>
+        <div data-display="flex" data-direction="column" data-grow="1">
+          <label class="c-label" {...photoTitle.label.props}>
+            {t("photo.title")}
+          </label>
+          <input
+            class="c-input"
+            required
+            pattern={`.{1,${types.PHOTO_TITLE_MAX_LENGTH}}`}
+            placeholder={t("photo.title.placeholder")}
+            value={photoTitle.value}
+            disabled={uploadPhoto.isLoading}
+            onInput={(event) => photoTitle.set(event.currentTarget.value)}
+            {...photoTitle.input.props}
+            {...bg.Rhythm().times(17).style.minWidth}
+          />
+        </div>
 
-      {photo.state === bg.UseFileState.selected && (
-        <>
-          <div data-display="flex" data-direction="column" data-fs="12">
-            <span>{photo.data.name}</span>
-            <span>
-              {t("photo.resolution", {
-                width: String(photoResolution.width),
-                height: String(photoResolution.height),
-              })}
-            </span>
+        <div data-display="flex" data-wrap="nowrap" data-gap="12">
+          <div data-display="flex" data-direction="column">
+            <label class="c-label" {...photoDate.label.props}>
+              {t("photo.date")}
+            </label>
+            <input
+              class="c-input"
+              type="date"
+              required
+              disabled={uploadPhoto.isLoading}
+              value={photoDate.value}
+              onInput={(event) =>
+                photoDate.set(
+                  bg.DateFormatter.form(event.currentTarget.valueAsDate)
+                )
+              }
+              {...photoDate.input.props}
+            />
           </div>
 
-          <img
-            alt={t("app.preview")}
-            src={photo.actions.previewFile()}
-            height={60}
-            data-self="end"
-            data-bw="1"
-            data-bc="gray-300"
-          />
+          <div data-display="flex" data-direction="column" data-grow="1">
+            <label class="c-label" {...photoLocation.label.props}>
+              {t("photo.location")}
+            </label>
+            <input
+              class="c-input"
+              required
+              pattern={`.{,${types.PHOTO_LOCATION_MAX_LENGTH}}`}
+              placeholder={t("photo.location.placeholder")}
+              disabled={uploadPhoto.isLoading}
+              value={photoLocation.value}
+              onInput={(event) => photoLocation.set(event.currentTarget.value)}
+              {...photoLocation.input.props}
+              {...bg.Rhythm().times(13).style.minWidth}
+            />
+          </div>
+        </div>
 
+        <div
+          data-display="flex"
+          data-wrap="nowrap"
+          data-gap="12"
+          data-mx="auto"
+        >
           <button
             type="submit"
             class="c-button"
@@ -186,6 +174,34 @@ export function PhotoUpload() {
           >
             {t("app.clear")}
           </button>
+        </div>
+      </div>
+
+      {photo.state === bg.UseFileState.selected && (
+        <>
+          <div
+            data-display="flex"
+            data-direction="column"
+            data-fs="12"
+            data-self="center"
+          >
+            <span>{photo.data.name}</span>
+            <span>
+              {t("photo.resolution", {
+                width: String(photoResolution.width),
+                height: String(photoResolution.height),
+              })}
+            </span>
+          </div>
+
+          <img
+            alt={t("app.preview")}
+            src={photo.actions.previewFile()}
+            height={60}
+            data-self="end"
+            data-bw="1"
+            data-bc="gray-300"
+          />
 
           {!isWidthValid && (
             <div data-fs="12">

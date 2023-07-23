@@ -75,7 +75,6 @@ export function AudioUpload() {
             disabled={
               uploadAudio.isLoading || audio.state === bg.UseFileState.selected
             }
-            {...bg.Rhythm().times(10).style.minWidth}
           >
             {t("app.audio_explorer")}
           </button>
