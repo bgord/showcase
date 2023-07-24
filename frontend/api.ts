@@ -31,10 +31,10 @@ export class Photo {
 }
 
 export class Audio {
-  static async list(): Promise<types.AudioType[]> {
-    return bg
-      .API("/audio/list")
-      .then((response) => (response.ok ? response.json() : []));
+  static async list(filters?: bg.FilterType): Promise<types.AudioType[]> {
+    const url = new bg.FilterUrl("/audio/list", filters).value;
+
+    return bg.API(url).then((response) => (response.ok ? response.json() : []));
   }
 
   static async edit(payload: Pick<types.AudioType, "id" | "title" | "date">) {

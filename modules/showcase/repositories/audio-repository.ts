@@ -18,8 +18,9 @@ export class AudioRepository {
     return infra.db.audio.update({ where: { id }, data });
   }
 
-  static async list() {
+  static async list(filters?: infra.Prisma.ResourceWhereInput) {
     const audios = await infra.db.audio.findMany({
+      where: { Resource: filters },
       orderBy: { Resource: { createdAt: "desc" } },
       include: { Resource: true },
     });

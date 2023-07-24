@@ -3,11 +3,12 @@ import express from "express";
 import * as Repos from "../repositories";
 
 export async function AudioList(
-  _request: express.Request,
+  request: express.Request,
   response: express.Response,
   _next: express.NextFunction
 ) {
-  const audios = await Repos.AudioRepository.list();
+  const filters = Repos.ResourceFilter.parse(request.query);
+  const audios = await Repos.AudioRepository.list(filters);
 
   return response.send(audios);
 }
