@@ -7,6 +7,7 @@ import * as types from "./types";
 import * as UI from "./ui";
 
 import { Audio } from "./audio";
+import { ResourceFilters } from "./resource-filters";
 
 export function AudioList() {
   const t = bg.useTranslations();
@@ -29,40 +30,7 @@ export function AudioList() {
 
   return (
     <>
-      <div
-        data-display="flex"
-        data-gap="12"
-        data-cross="end"
-        key={statusFilter.query}
-      >
-        <div data-display="flex" data-direction="column">
-          <label class="c-label" htmlFor="status">
-            {t("resource.status")}
-          </label>
-          <UI.Select
-            id="status"
-            name="status"
-            value={statusFilter.query}
-            onInput={statusFilter.onChange}
-          >
-            <option selected>{t("all")}</option>
-
-            {statusFilter.options.map((status) => (
-              <option value={status}>{t(String(status))}</option>
-            ))}
-          </UI.Select>
-        </div>
-
-        <button
-          type="button"
-          class="c-button"
-          onClick={statusFilter.clear}
-          disabled={statusFilter.unchanged}
-          data-variant="bare"
-        >
-          {t("app.clear")}
-        </button>
-      </div>
+      <ResourceFilters key={statusFilter.query} {...statusFilter} />
 
       <ul
         data-display="flex"

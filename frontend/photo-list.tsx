@@ -7,6 +7,7 @@ import * as UI from "./ui";
 import * as types from "./types";
 
 import { Photo } from "./photo";
+import { ResourceFilters } from "./resource-filters";
 
 export function PhotoList() {
   const t = bg.useTranslations();
@@ -29,35 +30,8 @@ export function PhotoList() {
 
   return (
     <>
-      <div data-display="flex" data-gap="12" data-cross="end">
-        <div data-display="flex" data-direction="column">
-          <label class="c-label" htmlFor="status">
-            {t("resource.status")}
-          </label>
-          <UI.Select
-            id="status"
-            name="status"
-            value={statusFilter.query}
-            onInput={statusFilter.onChange}
-          >
-            <option selected>{t("all")}</option>
+      <ResourceFilters key={statusFilter.query} {...statusFilter} />
 
-            {statusFilter.options.map((status) => (
-              <option value={status}>{t(String(status))}</option>
-            ))}
-          </UI.Select>
-        </div>
-
-        <button
-          type="button"
-          class="c-button"
-          onClick={statusFilter.clear}
-          disabled={statusFilter.unchanged}
-          data-variant="bare"
-        >
-          {t("app.clear")}
-        </button>
-      </div>
       <ul
         data-display="flex"
         data-direction="column"
