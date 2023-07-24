@@ -37,6 +37,7 @@ export function AudioList() {
         data-direction="column"
         data-gap="12"
         data-max-width="100%"
+        data-pb="48"
       >
         {audios.data?.map((audio) => (
           <Audio key={audio.id} {...audio} />

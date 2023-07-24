@@ -37,6 +37,7 @@ export function PhotoList() {
         data-direction="column"
         data-gap="12"
         data-max-width="100%"
+        data-pb="48"
       >
         {photos.data?.map((photo) => (
           <Photo key={photo.id} {...photo} />
