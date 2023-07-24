@@ -40,7 +40,7 @@ export function AudioUpload() {
     <form
       data-display="flex"
       data-gap="24"
-      data-my="24"
+      data-my="12"
       data-max-width="100%"
       onSubmit={(event) => {
         event.preventDefault();

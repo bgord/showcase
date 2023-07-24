@@ -15,8 +15,9 @@ export class PhotoRepository {
     return infra.db.photo.update({ where: { id }, data });
   }
 
-  static async list() {
+  static async list(filters?: infra.Prisma.ResourceWhereInput) {
     const photos = await infra.db.photo.findMany({
+      where: { Resource: filters },
       orderBy: { Resource: { createdAt: "desc" } },
       include: { Resource: true },
     });

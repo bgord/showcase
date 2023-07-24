@@ -15,7 +15,7 @@ export function Photos(_props: RoutableProps) {
     <main
       data-display="flex"
       data-direction="column"
-      data-gap="48"
+      data-gap="12"
       data-mx="auto"
       data-md-px="6"
       {...bg.Rhythm().times(60).style.maxWidth}

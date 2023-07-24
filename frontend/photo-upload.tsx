@@ -50,7 +50,7 @@ export function PhotoUpload() {
     <form
       data-display="flex"
       data-cross="end"
-      data-mt="24"
+      data-my="12"
       data-gap="12"
       onSubmit={(event) => {
         event.preventDefault();

@@ -17,7 +17,6 @@ export function AudioList() {
   });
 
   const filters = { status: statusFilter.query };
-
   const audios = useQuery(["audios", filters], () => api.Audio.list(filters));
 
   if (audios.isLoading) {
@@ -30,7 +29,7 @@ export function AudioList() {
 
   return (
     <>
-      <div data-display="flex" data-main="between" data-cross="end">
+      <div data-display="flex" data-gap="12" data-cross="end">
         <div data-display="flex" data-direction="column">
           <label class="c-label" htmlFor="status">
             {t("resource.status")}
@@ -63,7 +62,7 @@ export function AudioList() {
       <ul
         data-display="flex"
         data-direction="column"
-        data-gap="24"
+        data-gap="12"
         data-max-width="100%"
       >
         {audios.data?.map((audio) => (

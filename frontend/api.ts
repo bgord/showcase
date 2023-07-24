@@ -12,10 +12,10 @@ export class Photo {
       .catch(bg.ServerError.handle);
   }
 
-  static async list(): Promise<types.PhotoType[]> {
-    return bg
-      .API("/photo/list")
-      .then((response) => (response.ok ? response.json() : []));
+  static async list(filters?: bg.FilterType): Promise<types.PhotoType[]> {
+    const url = new bg.FilterUrl("/photo/list", filters).value;
+
+    return bg.API(url).then((response) => (response.ok ? response.json() : []));
   }
 
   static async edit(
