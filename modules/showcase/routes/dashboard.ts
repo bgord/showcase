@@ -23,8 +23,12 @@ export async function Photos(
     language: request.language,
     translations,
     url: request.url,
-    photos: await Showcase.Repos.PhotoRepository.list(),
-    audios: await Showcase.Repos.AudioRepository.list(),
+    photos: await Showcase.Repos.PhotoRepository.list(
+      Showcase.Repos.ResourceFilter.parse(request.query)
+    ),
+    audios: await Showcase.Repos.AudioRepository.list(
+      Showcase.Repos.ResourceFilter.parse(request.query)
+    ),
   };
 
   const frontend = render(App(state));

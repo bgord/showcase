@@ -25,8 +25,8 @@ const queryClient = new QueryClient({
 });
 
 export function App(props: InitialDataType) {
-  queryClient.setQueryData("photos", props.photos);
-  queryClient.setQueryData("audios", props.audios);
+  queryClient.setQueryData(["photos", { status: undefined }], props.photos);
+  queryClient.setQueryData(["audios", { status: undefined }], props.audios);
 
   return (
     <QueryClientProvider client={queryClient}>
