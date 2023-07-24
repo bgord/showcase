@@ -1,9 +1,10 @@
-import { h, Fragment } from "preact";
+import { h } from "preact";
 import { useMutation, useQueryClient } from "react-query";
 import * as bg from "@bgord/frontend";
 
 import * as types from "./types";
 import * as api from "./api";
+import * as UI from "./ui";
 
 export function PhotoUpload() {
   const t = bg.useTranslations();
@@ -52,6 +53,7 @@ export function PhotoUpload() {
       data-cross="end"
       data-my="12"
       data-gap="12"
+      data-max-width="100%"
       onSubmit={(event) => {
         event.preventDefault();
 
@@ -84,7 +86,7 @@ export function PhotoUpload() {
             class="c-button"
             data-variant="secondary"
             data-pointer-events="none"
-            disabled={uploadPhoto.isLoading}
+            disabled={uploadPhoto.isLoading || photo.isSelected}
           >
             {t("app.photo_explorer")}
           </button>
@@ -155,7 +157,12 @@ export function PhotoUpload() {
             type="submit"
             class="c-button"
             data-variant="primary"
-            disabled={uploadPhoto.isLoading}
+            disabled={
+              uploadPhoto.isLoading ||
+              photo.isIdle ||
+              photoTitle.unchanged ||
+              photoLocation.unchanged
+            }
           >
             {t("app.upload")}
           </button>
@@ -169,7 +176,10 @@ export function PhotoUpload() {
               photoTitle.clear,
               photoLocation.clear,
             ])}
-            disabled={uploadPhoto.isLoading}
+            disabled={
+              uploadPhoto.isLoading ||
+              (photo.isIdle && photoTitle.unchanged && photoDate.unchanged)
+            }
             data-variant="bare"
           >
             {t("app.clear")}
@@ -178,22 +188,13 @@ export function PhotoUpload() {
       </div>
 
       {photo.isSelected && (
-        <>
-          <div
-            data-display="flex"
-            data-direction="column"
-            data-fs="12"
-            data-self="center"
-          >
-            <span>{photo.data.name}</span>
-            <span>
-              {t("photo.resolution", {
-                width: String(photoResolution.width),
-                height: String(photoResolution.height),
-              })}
-            </span>
-          </div>
-
+        <div
+          data-display="flex"
+          data-cross="center"
+          data-gap="12"
+          data-mt="12"
+          data-max-width="100%"
+        >
           <img
             alt={t("app.preview")}
             src={photo.actions.previewFile()}
@@ -203,12 +204,32 @@ export function PhotoUpload() {
             data-bc="gray-300"
           />
 
+          <div
+            data-display="flex"
+            data-direction="column"
+            data-max-width="100%"
+          >
+            <UI.Text
+              data-transform="truncate"
+              data-max-width="100%"
+              title={photo.data.name}
+            >
+              {photo.data.name}
+            </UI.Text>
+            <UI.Text>
+              {t("photo.resolution", {
+                width: String(photoResolution.width),
+                height: String(photoResolution.height),
+              })}
+            </UI.Text>
+          </div>
+
           {!isWidthValid && (
             <div data-fs="12">
               {t("photo.width.error", { width: types.PHOTO_MINIMUM_WIDTH })}
             </div>
           )}
-        </>
+        </div>
       )}
     </form>
   );

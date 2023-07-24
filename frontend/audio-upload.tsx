@@ -64,9 +64,10 @@ export function AudioUpload() {
           type="file"
           onInput={audio.actions.selectFile}
           required
+          {...audio.input.props}
         />
 
-        <label {...audio.label.props} data-cursor="pointer">
+        <label data-cursor="pointer" {...audio.label.props}>
           <button
             type="button"
             class="c-button"
