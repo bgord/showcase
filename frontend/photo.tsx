@@ -62,6 +62,7 @@ export function Photo(props: types.PhotoType) {
           data-bcb="gray-300"
           data-bwb="1"
           data-max-width="100%"
+          data-pb="3"
         >
           <UI.Text
             data-fw="700"
