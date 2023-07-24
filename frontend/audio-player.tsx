@@ -21,7 +21,10 @@ export function AudioPlayer(
         data-wrap="nowrap"
         data-gap="6"
       >
-        {["ready", "paused"].includes(audio.meta.state) && (
+        {audio.meta.matches([
+          bg.UseAudioState.ready,
+          bg.UseAudioState.paused,
+        ]) && (
           <button
             type="button"
             class="c-button"
