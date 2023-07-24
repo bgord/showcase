@@ -25,6 +25,7 @@ export async function PhotoUpload(
   const photoFile = new Services.PhotoFile(resourceId, file);
   await photoFile.prepare();
   await photoFile.createThumbnail();
+
   const metadata = await photoFile.getMetadata();
 
   await Aggregates.Photo.upload({

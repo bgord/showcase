@@ -21,10 +21,12 @@ export function ResourceFilters(
           value={props.query}
           onInput={props.onChange}
         >
-          <option selected>{t("all")}</option>
+          <option selected>{t("resource.status.all")}</option>
 
           {props.options.map((status) => (
-            <option value={status}>{t(String(status))}</option>
+            <option value={status}>
+              {t(`resource.status.${String(status)}`)}
+            </option>
           ))}
         </UI.Select>
       </div>
