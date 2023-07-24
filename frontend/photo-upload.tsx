@@ -56,7 +56,7 @@ export function PhotoUpload() {
         event.preventDefault();
 
         if (uploadPhoto.isLoading) return;
-        if (photo.state !== bg.UseFileState.selected) return;
+        if (!photo.isSelected) return;
         if (!isWidthValid) return;
 
         const form = new FormData();
@@ -177,7 +177,7 @@ export function PhotoUpload() {
         </div>
       </div>
 
-      {photo.state === bg.UseFileState.selected && (
+      {photo.isSelected && (
         <>
           <div
             data-display="flex"

@@ -46,7 +46,7 @@ export function AudioUpload() {
         event.preventDefault();
 
         if (uploadAudio.isLoading) return;
-        if (audio.state !== bg.UseFileState.selected) return;
+        if (!audio.isSelected) return;
 
         const form = new FormData();
         form.append("date", audioDate.value);
@@ -72,9 +72,7 @@ export function AudioUpload() {
             class="c-button"
             data-variant="secondary"
             data-pointer-events="none"
-            disabled={
-              uploadAudio.isLoading || audio.state === bg.UseFileState.selected
-            }
+            disabled={uploadAudio.isLoading || audio.isSelected}
           >
             {t("app.audio_explorer")}
           </button>
@@ -126,9 +124,7 @@ export function AudioUpload() {
             class="c-button"
             data-variant="primary"
             disabled={
-              uploadAudio.isLoading ||
-              audio.state === bg.UseFileState.idle ||
-              audioTitle.unchanged
+              uploadAudio.isLoading || audio.isIdle || audioTitle.unchanged
             }
           >
             {t("app.upload")}
@@ -144,9 +140,7 @@ export function AudioUpload() {
             ])}
             disabled={
               uploadAudio.isLoading ||
-              (audio.state === bg.UseFileState.idle &&
-                audioTitle.unchanged &&
-                audioDate.unchanged)
+              (audio.isIdle && audioTitle.unchanged && audioDate.unchanged)
             }
             data-variant="bare"
           >
@@ -155,7 +149,7 @@ export function AudioUpload() {
         </div>
       </div>
 
-      {audio.state === bg.UseFileState.selected && (
+      {audio.isSelected && (
         <UI.Text
           data-display="flex"
           data-cross="center"
@@ -179,7 +173,7 @@ export function AudioUpload() {
         </UI.Text>
       )}
 
-      {audio.state === "error" && (
+      {audio.isError && (
         <UI.Text>
           <Icons.InfoEmpty height="20" width="20" data-mr="6" />
 
