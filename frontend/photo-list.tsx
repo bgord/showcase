@@ -43,7 +43,7 @@ export function PhotoList() {
             <option selected>{t("all")}</option>
 
             {statusFilter.options.map((status) => (
-              <option value={status}>{t(status)}</option>
+              <option value={status}>{t(String(status))}</option>
             ))}
           </UI.Select>
         </div>

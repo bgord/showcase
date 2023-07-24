@@ -29,7 +29,12 @@ export function AudioList() {
 
   return (
     <>
-      <div data-display="flex" data-gap="12" data-cross="end">
+      <div
+        data-display="flex"
+        data-gap="12"
+        data-cross="end"
+        key={statusFilter.query}
+      >
         <div data-display="flex" data-direction="column">
           <label class="c-label" htmlFor="status">
             {t("resource.status")}
@@ -43,7 +48,7 @@ export function AudioList() {
             <option selected>{t("all")}</option>
 
             {statusFilter.options.map((status) => (
-              <option value={status}>{t(status)}</option>
+              <option value={status}>{t(String(status))}</option>
             ))}
           </UI.Select>
         </div>

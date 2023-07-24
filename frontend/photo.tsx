@@ -2,10 +2,9 @@ import * as bg from "@bgord/frontend";
 import * as Icons from "iconoir-react";
 import prettyBytes from "pretty-bytes-es5";
 import { h } from "preact";
-import { useQuery, useQueryClient } from "react-query";
+import { useQueryClient } from "react-query";
 
 import * as types from "./types";
-import * as api from "./api";
 import * as UI from "./ui";
 
 import { PhotoEdit } from "./photo-edit";
@@ -22,20 +21,6 @@ export function Photo(props: types.PhotoType) {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
   const queryClient = useQueryClient();
-
-  const photos = useQuery("photos", api.Photo.list);
-
-  if (photos.isLoading) {
-    return <div data-transform="upper-first">{t("photo.list.loading")}</div>;
-  }
-
-  if (photos.isError) {
-    return <div data-transform="upper-first">{t("photo.list.error")}</div>;
-  }
-
-  if (photos.isSuccess && photos.data.length === 0) {
-    return <div data-transform="upper-first">{t("photo.list.empty")}</div>;
-  }
 
   return (
     <li
