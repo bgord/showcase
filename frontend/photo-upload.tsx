@@ -50,7 +50,7 @@ export function PhotoUpload() {
   return (
     <form
       data-display="flex"
-      data-cross="end"
+      data-direction="column"
       data-my="12"
       data-gap="12"
       data-max-width="100%"
@@ -70,7 +70,7 @@ export function PhotoUpload() {
         uploadPhoto.mutate(form);
       }}
     >
-      <div data-display="flex" data-cross="end" data-gap="12">
+      <div data-display="flex" data-cross="end" data-gap="12" data-width="100%">
         <input
           class="c-file-explorer"
           type="file"
@@ -193,6 +193,7 @@ export function PhotoUpload() {
           data-cross="center"
           data-gap="12"
           data-mt="12"
+          data-mr="auto"
           data-max-width="100%"
         >
           <img
@@ -223,13 +224,13 @@ export function PhotoUpload() {
               })}
             </UI.Text>
           </div>
-
-          {!isWidthValid && (
-            <div data-fs="12">
-              {t("photo.width.error", { width: types.PHOTO_MINIMUM_WIDTH })}
-            </div>
-          )}
         </div>
+      )}
+
+      {!isWidthValid && photo.isSelected && (
+        <UI.Text data-color="red-600">
+          {t("photo.width.error", { width: types.PHOTO_MINIMUM_WIDTH })}
+        </UI.Text>
       )}
     </form>
   );
