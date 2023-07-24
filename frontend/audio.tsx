@@ -48,6 +48,9 @@ export function Audio(props: types.AudioType) {
           data-wrap="nowrap"
           data-gap="12"
           data-max-width="100%"
+          data-bcb="gray-300"
+          data-bwb="1"
+          data-pb="3"
         >
           <UI.Text
             data-fw="700"

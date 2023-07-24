@@ -59,9 +59,9 @@ export function Photo(props: types.PhotoType) {
           data-cross="baseline"
           data-wrap="nowrap"
           data-gap="12"
+          data-max-width="100%"
           data-bcb="gray-300"
           data-bwb="1"
-          data-max-width="100%"
           data-pb="3"
         >
           <UI.Text
@@ -93,7 +93,12 @@ export function Photo(props: types.PhotoType) {
             />
           </div>
 
-          <div data-display="flex" data-direction="column" data-grow="1">
+          <div
+            data-display="flex"
+            data-direction="column"
+            data-grow="1"
+            data-gap="6"
+          >
             <div data-display="flex" data-cross="center" data-gap="12">
               <span>
                 {t("photo.resolution", {
