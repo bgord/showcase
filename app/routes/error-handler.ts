@@ -64,6 +64,21 @@ export class ErrorHandler {
       });
     }
 
+    if (
+      error instanceof Publishing.Policies.PublicationShouldBeForFutureError
+    ) {
+      infra.logger.error({
+        message: "Publishing:Resource publication not in the future",
+        operation: Publishing.Policies.PublicationShouldBeForFuture.message,
+        correlationId: request.requestId,
+      });
+
+      return response.status(400).send({
+        message: Publishing.Policies.PublicationShouldBeForFuture.message,
+        _known: true,
+      });
+    }
+
     if (error instanceof Showcase.Policies.PhotoEditError) {
       infra.logger.error({
         message: "Showcase:Photo edit error",

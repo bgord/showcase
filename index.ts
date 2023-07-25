@@ -110,6 +110,10 @@ app.post(
   infra.AuthShield.verify,
   bg.Route(Publishing.Routes.ResourceUnpublish)
 );
+app.post(
+  "/resource/:id/schedule",
+  bg.Route(Publishing.Routes.ResourceSchedule)
+);
 app.delete(
   "/resource/:id",
   infra.AuthShield.verify,

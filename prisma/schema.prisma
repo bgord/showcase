@@ -40,17 +40,19 @@ model Photo {
   thumbnailName String
   thumbnailPath String
   resourceId    String   @unique
+  scheduledFor  Int?
   Resource      Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
 }
 
 model Resource {
-  createdAt Int
-  id        String @id @default(uuid())
-  kind      String
-  status    String
-  updatedAt Int
-  audio     Audio?
-  photo     Photo?
+  createdAt    Int
+  id           String @id @default(uuid())
+  kind         String
+  status       String
+  updatedAt    Int
+  scheduledFor Int?
+  audio        Audio?
+  photo        Photo?
 }
 
 model History {

@@ -24,6 +24,7 @@ export const emittery = new Emittery<{
   RESOURCE_PUBLISHED_EVENT: PublishingEvents.ResourcePublishedEventType;
   RESOURCE_UNPUBLISHED_EVENT: PublishingEvents.ResourceUnpublishedEventType;
   RESOURCE_DELETED_EVENT: PublishingEvents.ResourceDeletedEventType;
+  PUBLICATION_SCHEDULED_EVENT: PublishingEvents.PublicationScheduledEventType;
 
   HISTORY_POPULATED_EVENT: History.Events.HistoryPopulatedEventType;
   HISTORY_CLEARED_EVENT: History.Events.HistoryClearedEventType;
@@ -47,6 +48,10 @@ emittery.on(
 emittery.on(
   PublishingEvents.RESOURCE_DELETED_EVENT,
   PublishingHandlers.onResourceDeletedEventHandler
+);
+emittery.on(
+  PublishingEvents.PUBLICATION_SCHEDULED_EVENT,
+  PublishingHandlers.onPublicationScheduledEventHandler
 );
 // =============================
 

@@ -5,6 +5,7 @@ import { ResourceId } from "./resource-id";
 import { ResourceKind } from "./resource-kind";
 import { ResourceStatus } from "./resource-status";
 import { ResourceUpdatedAt } from "./resource-updated-at";
+import { ResourceScheduledFor } from "./resource-scheduled-for";
 
 export const Resource = z.object({
   createdAt: ResourceCreatedAt,
@@ -12,5 +13,6 @@ export const Resource = z.object({
   kind: ResourceKind,
   status: ResourceStatus,
   updatedAt: ResourceUpdatedAt,
+  scheduledFor: ResourceScheduledFor.optional(),
 });
 export type ResourceType = z.infer<typeof Resource>;

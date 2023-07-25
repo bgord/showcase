@@ -44,3 +44,20 @@ export const ResourceDeletedEvent = bg.EventDraft.merge(
   })
 );
 export type ResourceDeletedEventType = z.infer<typeof ResourceDeletedEvent>;
+
+export const PUBLICATION_SCHEDULED_EVENT = "PUBLICATION_SCHEDULED_EVENT";
+export const PublicationScheduledEvent = bg.EventDraft.merge(
+  z.object({
+    name: z.literal(PUBLICATION_SCHEDULED_EVENT),
+    version: z.literal(1),
+    payload: VO.Resource.pick({ id: true }).merge(
+      z.object({
+        scheduledFor: bg.Schema.Timestamp,
+        scheduledAt: bg.Schema.Timestamp,
+      })
+    ),
+  })
+);
+export type PublicationScheduledEventType = z.infer<
+  typeof PublicationScheduledEvent
+>;

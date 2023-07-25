@@ -16,6 +16,7 @@ import { ResourceUploadedAt } from "./resource-uplaoded-at";
 import { ResourceStatus } from "./resource-status";
 import { ResourceHistory } from "./resource-history";
 import { ResourceDelete } from "./resource-delete";
+import { ResourceScheduledFor } from "./resource-scheduled-for";
 
 export function Photo(props: types.PhotoType) {
   const t = bg.useTranslations();
@@ -118,6 +119,10 @@ export function Photo(props: types.PhotoType) {
 
               {props.Resource.status === types.ResourceStatusEnum.published && (
                 <ResourcePublishedAt {...props.Resource} />
+              )}
+
+              {props.Resource.status === types.ResourceStatusEnum.scheduled && (
+                <ResourceScheduledFor {...props.Resource} />
               )}
             </div>
 

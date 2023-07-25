@@ -46,3 +46,10 @@ export const onResourceDeletedEventHandler =
       await Publishing.Repos.ResourceRepository.delete(event.payload);
     }
   );
+
+export const onPublicationScheduledEventHandler =
+  EventHandler.handle<Publishing.Events.PublicationScheduledEventType>(
+    async (event) => {
+      await Publishing.Repos.ResourceRepository.schedule(event.payload);
+    }
+  );

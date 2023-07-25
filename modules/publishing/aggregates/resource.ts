@@ -23,6 +23,7 @@ export class Resource {
         Publishing.Events.ResourcePublishedEvent,
         Publishing.Events.ResourceUnpublishedEvent,
         Publishing.Events.ResourceDeletedEvent,
+        Publishing.Events.PublicationScheduledEvent,
       ],
       Resource.getStream(this.id)
     );
@@ -43,6 +44,12 @@ export class Resource {
           if (!this.entity) continue;
           this.entity.status = Publishing.VO.ResourceStatusEnum.draft;
           this.entity.updatedAt = event.payload.updatedAt;
+          break;
+
+        case Publishing.Events.PUBLICATION_SCHEDULED_EVENT:
+          if (!this.entity) continue;
+          this.entity.status = Publishing.VO.ResourceStatusEnum.scheduled;
+          this.entity.scheduledFor = event.payload.scheduledFor;
           break;
 
         case Publishing.Events.RESOURCE_DELETED_EVENT:
@@ -100,6 +107,24 @@ export class Resource {
         stream: Resource.getStream(this.id),
         version: 1,
         payload: { id: this.id },
+      })
+    );
+  }
+
+  async schedule(scheduledFor: Publishing.VO.ResourceScheduledForType) {
+    await Publishing.Policies.ResourceShouldBeDraft.perform({
+      resource: this,
+    });
+    await Publishing.Policies.PublicationShouldBeForFuture.perform({
+      scheduledFor,
+    });
+
+    await infra.EventStore.save(
+      Publishing.Events.PublicationScheduledEvent.parse({
+        name: Publishing.Events.PUBLICATION_SCHEDULED_EVENT,
+        stream: Resource.getStream(this.id),
+        version: 1,
+        payload: { id: this.id, scheduledFor },
       })
     );
   }

@@ -31,6 +31,18 @@ export class ResourceRepository {
     });
   }
 
+  static async schedule(
+    payload: Pick<Publishing.VO.ResourceType, "id" | "scheduledFor">
+  ) {
+    return infra.db.resource.update({
+      where: { id: payload.id },
+      data: {
+        status: Publishing.VO.ResourceStatusEnum.scheduled,
+        scheduledFor: payload.scheduledFor,
+      },
+    });
+  }
+
   static async delete(payload: Pick<Publishing.VO.ResourceType, "id">) {
     return infra.db.resource.delete({ where: { id: payload.id } });
   }

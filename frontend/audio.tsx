@@ -17,6 +17,7 @@ import { ResourcePublishedAt } from "./resource-published-at";
 import { ResourceUploadedAt } from "./resource-uplaoded-at";
 import { ResourceStatus } from "./resource-status";
 import { ResourceHistory } from "./resource-history";
+import { ResourceScheduledFor } from "./resource-scheduled-for";
 
 import { AudioPlayer } from "./audio-player";
 
@@ -89,6 +90,10 @@ export function Audio(props: types.AudioType) {
 
           {props.Resource.status === types.ResourceStatusEnum.published && (
             <ResourcePublishedAt {...props.Resource} />
+          )}
+
+          {props.Resource.status === types.ResourceStatusEnum.scheduled && (
+            <ResourceScheduledFor {...props.Resource} />
           )}
 
           <UI.Text data-ml="auto">{prettyBytes(props.sizeInBytes)}</UI.Text>
