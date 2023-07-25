@@ -38,19 +38,7 @@ export const prerequisites = [
   }),
 
   new bg.Prerequisite({
-    label: "image-magick - convert",
-    binary: "convert",
-    strategy: bg.PrerequisiteStrategyEnum.binary,
-  }),
-
-  new bg.Prerequisite({
-    label: "image-magick - mogrify",
-    binary: "mogrify",
-    strategy: bg.PrerequisiteStrategyEnum.binary,
-  }),
-
-  new bg.Prerequisite({
-    label: "static directory",
+    label: "static",
     strategy: bg.PrerequisiteStrategyEnum.path,
     path: "static",
     access: { write: true },
