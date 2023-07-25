@@ -32,7 +32,7 @@ export class PhotoFile {
     this.originalPath = file.path;
 
     this.name = VO.PhotoName.parse(`${id}${extension}`);
-    this.thumbnailName = VO.PhotoName.parse(`${id}-thumbnail${extension}`);
+    this.thumbnailName = VO.PhotoName.parse(`${id}-thumbnail.webp`);
 
     this.path = VO.PhotoPath.parse(
       Path.join(constants.PHOTO_UPLOAD_DIRECTORY, this.name)
@@ -45,20 +45,22 @@ export class PhotoFile {
   }
 
   async prepare() {
-    const thumbnailPathTmp = bg.Schema.Path.parse(`${this.thumbnailPath}-tmp`);
+    const thumbnailPathUnconverted = bg.Schema.Path.parse(
+      `${this.thumbnailPath}-unconverted`
+    );
 
     await bg.ImageEXIF.clear(this.originalPath);
     await fs.rename(this.originalPath, this.path);
     await bg.ImageResizer.resizeToWidth({
       input: this.path,
-      output: thumbnailPathTmp,
+      output: thumbnailPathUnconverted,
       width: PhotoFile.PHOTO_MINIMUM_WIDTH,
     });
-    await bg.ImageCompressor.compress({
-      input: thumbnailPathTmp,
+    await bg.ImageConverter.convert("webp", {
+      input: thumbnailPathUnconverted,
       output: this.thumbnailPath,
     });
-    await fs.unlink(thumbnailPathTmp);
+    await fs.unlink(thumbnailPathUnconverted);
   }
 
   async getMetadata() {
@@ -77,6 +79,6 @@ export class PhotoFile {
 
   static async delete(id: VO.PhotoIdType) {
     await fs.unlink(`${constants.PHOTO_UPLOAD_DIRECTORY}/${id}.png`);
-    await fs.unlink(`${constants.PHOTO_UPLOAD_DIRECTORY}/${id}-thumbnail.png`);
+    await fs.unlink(`${constants.PHOTO_UPLOAD_DIRECTORY}/${id}-thumbnail.webp`);
   }
 }

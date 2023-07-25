@@ -22,5 +22,6 @@ static/*.gz
 static/*.jpg
 static/*.png
 static/*.wav
+static/*.webp
 !static/og-image.png
 tmp/
