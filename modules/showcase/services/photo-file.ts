@@ -49,14 +49,14 @@ export class PhotoFile {
       `${this.thumbnailPath}-unconverted`
     );
 
-    await bg.ImageEXIF.clear(this.originalPath);
-    await fs.rename(this.originalPath, this.path);
+    await bg.ImageEXIF.clear({ input: this.originalPath, output: this.path });
     await bg.ImageResizer.resizeToWidth({
       input: this.path,
       output: thumbnailPathUnconverted,
       width: PhotoFile.PHOTO_MINIMUM_WIDTH,
     });
-    await bg.ImageConverter.convert("webp", {
+    await bg.ImageConverter.convert({
+      format: "webp",
       input: thumbnailPathUnconverted,
       output: this.thumbnailPath,
     });
