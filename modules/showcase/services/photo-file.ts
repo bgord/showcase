@@ -45,17 +45,20 @@ export class PhotoFile {
   }
 
   async prepare() {
+    const thumbnailPathTmp = bg.Schema.Path.parse(`${this.thumbnailPath}-tmp`);
+
     await bg.ImageEXIF.clear(this.originalPath);
     await fs.rename(this.originalPath, this.path);
-  }
-
-  async createThumbnail() {
     await bg.ImageResizer.resizeToWidth({
       input: this.path,
-      output: this.thumbnailPath,
+      output: thumbnailPathTmp,
       width: PhotoFile.PHOTO_MINIMUM_WIDTH,
     });
-    await bg.ImageCompressor.compress({ input: this.thumbnailPath });
+    await bg.ImageCompressor.compress({
+      input: thumbnailPathTmp,
+      output: this.thumbnailPath,
+    });
+    await fs.unlink(thumbnailPathTmp);
   }
 
   async getMetadata() {
