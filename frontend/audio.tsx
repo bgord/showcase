@@ -18,6 +18,7 @@ import { ResourceUploadedAt } from "./resource-uplaoded-at";
 import { ResourceStatus } from "./resource-status";
 import { ResourceHistory } from "./resource-history";
 import { ResourceScheduledFor } from "./resource-scheduled-for";
+import { ResourceSchedule } from "./resource-schedule";
 
 import { AudioPlayer } from "./audio-player";
 
@@ -70,6 +71,13 @@ export function Audio(props: types.AudioType) {
         <div data-display="flex" data-cross="center" data-gap="12">
           {props.Resource.status === types.ResourceStatusEnum.draft && (
             <ResourcePublish
+              id={props.id as types.ResourceType["id"]}
+              callback={() => queryClient.invalidateQueries("audios")}
+            />
+          )}
+
+          {props.Resource.status === types.ResourceStatusEnum.draft && (
+            <ResourceSchedule
               id={props.id as types.ResourceType["id"]}
               callback={() => queryClient.invalidateQueries("audios")}
             />

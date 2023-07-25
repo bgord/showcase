@@ -65,6 +65,15 @@ export class Resource {
     return bg.API(`/resource/${id}/unpublish`, { method: "POST" });
   }
 
+  static async schedule(
+    config: Pick<types.ResourceType, "id" | "scheduledFor">
+  ) {
+    return bg.API(`/resource/${config.id}/schedule`, {
+      method: "POST",
+      body: JSON.stringify(config),
+    });
+  }
+
   static async delete(id: types.ResourceType["id"]) {
     return bg.API(`/resource/${id}`, { method: "DELETE" });
   }

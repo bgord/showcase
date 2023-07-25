@@ -8,7 +8,7 @@ export function ResourceScheduledFor(props: types.ResourceType) {
   const t = bg.useTranslations();
 
   return (
-    <UI.Text title={bg.DateFormatter.datetime(props.updatedAt.raw)}>
+    <UI.Text title={bg.DateFormatter.datetime(props.scheduledFor.raw)}>
       {t("resource.scheduled_for", { when: props.scheduledFor.relative })}
     </UI.Text>
   );

@@ -20,7 +20,7 @@ class PublicationShouldBeForFutureFactory extends bg.Policy<PublicationShouldBeF
     return config.scheduledFor <= Date.now();
   }
 
-  message = "resource.publication.future.error";
+  message = "resource.schedule.publication.future.error";
 
   error = PublicationShouldBeForFutureError;
 }

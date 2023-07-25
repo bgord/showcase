@@ -56,7 +56,7 @@ export function ResourcePublish(props: ResourcePublishPropsType) {
             data-variant="primary"
             onClick={() => {
               dialog.disable();
-              publishResource.mutate(props.id as types.ResourceType["id"]);
+              publishResource.mutate(props.id);
             }}
           >
             {t("resource.publish")}
