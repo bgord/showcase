@@ -92,6 +92,8 @@
 
   "resource.delete": "Delete",
   "resource.schedule_for": "Schedule for",
+  "resource.refresh": "Refresh",
+  "resource.refreshed": "List refreshed",
   "resource.publication.cancel": "Cancel",
   "resource.publication.canceling": "Cancelling",
   "resource.publication.canceled": "Publication cancelled",
