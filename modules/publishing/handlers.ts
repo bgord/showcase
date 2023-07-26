@@ -50,6 +50,20 @@ export const onResourceDeletedEventHandler =
 export const onPublicationScheduledEventHandler =
   EventHandler.handle<Publishing.Events.PublicationScheduledEventType>(
     async (event) => {
-      await Publishing.Repos.ResourceRepository.schedule(event.payload);
+      await Publishing.Repos.ResourceRepository.schedule({
+        id: event.payload.id,
+        scheduledFor: event.payload.scheduledFor,
+        updatedAt: event.payload.scheduledAt,
+      });
+    }
+  );
+
+export const onPublicationCanceledEventHandler =
+  EventHandler.handle<Publishing.Events.PublicationCanceledEventType>(
+    async (event) => {
+      await Publishing.Repos.ResourceRepository.cancel({
+        id: event.payload.id,
+        updatedAt: event.payload.canceledAt,
+      });
     }
   );

@@ -61,3 +61,17 @@ export const PublicationScheduledEvent = bg.EventDraft.merge(
 export type PublicationScheduledEventType = z.infer<
   typeof PublicationScheduledEvent
 >;
+
+export const PUBLICATION_CANCELED_EVENT = "PUBLICATION_CANCELED_EVENT";
+export const PublicationCanceledEvent = bg.EventDraft.merge(
+  z.object({
+    name: z.literal(PUBLICATION_CANCELED_EVENT),
+    version: z.literal(1),
+    payload: VO.Resource.pick({ id: true }).merge(
+      z.object({ canceledAt: bg.Schema.Timestamp })
+    ),
+  })
+);
+export type PublicationCanceledEventType = z.infer<
+  typeof PublicationCanceledEvent
+>;

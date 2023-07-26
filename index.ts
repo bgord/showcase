@@ -114,6 +114,7 @@ app.post(
   "/resource/:id/schedule",
   bg.Route(Publishing.Routes.ResourceSchedule)
 );
+app.post("/resource/:id/cancel", bg.Route(Publishing.Routes.ResourceCancel));
 app.delete(
   "/resource/:id",
   infra.AuthShield.verify,

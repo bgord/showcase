@@ -19,6 +19,7 @@ type AcceptedEvent =
   | typeof Publishing.Events.ResourceUnpublishedEvent
   | typeof Publishing.Events.ResourceDeletedEvent
   | typeof Publishing.Events.PublicationScheduledEvent
+  | typeof Publishing.Events.PublicationCanceledEvent
   | typeof History.Events.HistoryPopulatedEvent
   | typeof History.Events.HistoryClearedEvent;
 type AcceptedEventType = z.infer<AcceptedEvent>;

@@ -32,13 +32,29 @@ export class ResourceRepository {
   }
 
   static async schedule(
-    payload: Pick<Publishing.VO.ResourceType, "id" | "scheduledFor">
+    payload: Pick<
+      Publishing.VO.ResourceType,
+      "id" | "scheduledFor" | "updatedAt"
+    >
   ) {
     return infra.db.resource.update({
       where: { id: payload.id },
       data: {
         status: Publishing.VO.ResourceStatusEnum.scheduled,
         scheduledFor: payload.scheduledFor,
+        updatedAt: payload.updatedAt,
+      },
+    });
+  }
+
+  static async cancel(
+    payload: Pick<Publishing.VO.ResourceType, "id" | "updatedAt">
+  ) {
+    return infra.db.resource.update({
+      where: { id: payload.id },
+      data: {
+        status: Publishing.VO.ResourceStatusEnum.draft,
+        updatedAt: payload.updatedAt,
       },
     });
   }
