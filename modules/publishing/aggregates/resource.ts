@@ -95,14 +95,26 @@ export class Resource {
       resource: this,
     });
 
-    await infra.EventStore.save(
-      Publishing.Events.ResourcePublishedEvent.parse({
-        name: Publishing.Events.RESOURCE_PUBLISHED_EVENT,
-        stream: Resource.getStream(this.id),
-        version: 1,
-        payload: { id: this.id },
-      })
-    );
+    const isDraft =
+      this.entity?.status === Publishing.VO.ResourceStatusEnum.draft;
+
+    const hasPublicationScheduledTimeArrived =
+      await Publishing.Policies.ResourceScheduledTimeArrived.passes({
+        resource: this,
+      });
+
+    const publishable = isDraft || hasPublicationScheduledTimeArrived;
+
+    if (publishable) {
+      await infra.EventStore.save(
+        Publishing.Events.ResourcePublishedEvent.parse({
+          name: Publishing.Events.RESOURCE_PUBLISHED_EVENT,
+          stream: Resource.getStream(this.id),
+          version: 1,
+          payload: { id: this.id },
+        })
+      );
+    }
   }
 
   async unpublish() {

@@ -1,5 +1,19 @@
+import * as Repos from "../repositories";
+import * as Aggregates from "../aggregates";
+
 export class ResourceScheduledPublicationsProcessor {
-  static getCronExpression() {
-    return "* * * * *";
+  static cron = "* * * * *";
+
+  static async process() {
+    const scheduledResources =
+      await Repos.ResourceRepository.getScheduledResources();
+
+    for (const scheduledResource of scheduledResources) {
+      const resource = await new Aggregates.Resource(
+        scheduledResource.id
+      ).build();
+
+      await resource.publish();
+    }
   }
 }

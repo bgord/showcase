@@ -4,13 +4,15 @@ import { ResourceScheduledPublicationsProcessor } from "../modules/publishing/se
 import { logger } from "./logger";
 
 const ResourceScheduledPublicationsProcessorTask = Cron(
-  ResourceScheduledPublicationsProcessor.getCronExpression(),
+  ResourceScheduledPublicationsProcessor.cron,
   async () => {
     try {
       logger.info({
         message: "ResourceScheduledPublicationsProcessorTask start",
         operation: "weekly_trackers_report_scheduler_task_start",
       });
+
+      await ResourceScheduledPublicationsProcessor.process();
 
       logger.info({
         message: "ResourceScheduledPublicationsProcessorTask success",

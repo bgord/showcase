@@ -62,4 +62,11 @@ export class ResourceRepository {
   static async delete(payload: Pick<Publishing.VO.ResourceType, "id">) {
     return infra.db.resource.delete({ where: { id: payload.id } });
   }
+
+  static async getScheduledResources() {
+    return infra.db.resource.findMany({
+      where: { status: Publishing.VO.ResourceStatusEnum.scheduled },
+      orderBy: { scheduledFor: "asc" },
+    });
+  }
 }
