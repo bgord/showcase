@@ -90,6 +90,12 @@
 
   "resource.delete": "Delete",
   "resource.schedule_for": "Schedule for",
+  "resource.publication.cancel": "Cancel",
+  "resource.publication.canceling": "Cancelling",
+  "resource.publication.canceled": "Publication cancelled",
+  "resource.publication.cancel.confirm": "Are you sure you want to cancen this publication?",
+  "resource.publication.cancel.success": "Publication cancelled",
+  "resource.publication.cancel.error": "Publication cancel error",
   "resource.schedule.publication.future.error": "Publication should be in the future",
   "resource.schedule.confirm": "Schedule resource publication",
   "resource.schedule": "Schedule",

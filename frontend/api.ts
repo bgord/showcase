@@ -74,6 +74,10 @@ export class Resource {
     });
   }
 
+  static async cancel(id: types.ResourceType["id"]) {
+    return bg.API(`/resource/${id}/cancel`, { method: "POST" });
+  }
+
   static async delete(id: types.ResourceType["id"]) {
     return bg.API(`/resource/${id}`, { method: "DELETE" });
   }

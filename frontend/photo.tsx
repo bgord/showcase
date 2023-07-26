@@ -18,6 +18,7 @@ import { ResourceHistory } from "./resource-history";
 import { ResourceDelete } from "./resource-delete";
 import { ResourceScheduledFor } from "./resource-scheduled-for";
 import { ResourceSchedule } from "./resource-schedule";
+import { ResourceCancel } from "./resource-cancel";
 
 export function Photo(props: types.PhotoType) {
   const t = bg.useTranslations();
@@ -107,6 +108,13 @@ export function Photo(props: types.PhotoType) {
 
               {props.Resource.status === types.ResourceStatusEnum.draft && (
                 <ResourceSchedule
+                  id={props.id as types.ResourceType["id"]}
+                  callback={() => queryClient.invalidateQueries("photos")}
+                />
+              )}
+
+              {props.Resource.status === types.ResourceStatusEnum.scheduled && (
+                <ResourceCancel
                   id={props.id as types.ResourceType["id"]}
                   callback={() => queryClient.invalidateQueries("photos")}
                 />
