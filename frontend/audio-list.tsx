@@ -28,6 +28,10 @@ export function AudioList() {
     return <UI.Text data-mx="auto">{t("audio.list.error")}</UI.Text>;
   }
 
+  if (audios.data?.length === 0) {
+    return <UI.Text data-mx="auto">{t("audio.list.empty")}</UI.Text>;
+  }
+
   return (
     <>
       <ResourceFilters key={statusFilter.query} {...statusFilter} />

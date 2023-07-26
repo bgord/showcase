@@ -14,6 +14,8 @@ export class PhotoFile {
 
   static PHOTO_MINIMUM_WIDTH = constants.PHOTO_MINIMUM_WIDTH;
 
+  static SHOWCASE_PHOTO_WIDTH = constants.SHOWCASE_PHOTO_WIDTH;
+
   private originalPath: bg.Schema.UploadedFileType["path"];
 
   path: VO.PhotoType["path"];
