@@ -91,7 +91,9 @@ export class Resource {
 
   async publish() {
     await Publishing.Policies.ResourceShouldExist.perform({ resource: this });
-    await Publishing.Policies.ResourceShouldBeDraft.perform({ resource: this });
+    await Publishing.Policies.ResourceShouldNotBePublished.perform({
+      resource: this,
+    });
 
     await infra.EventStore.save(
       Publishing.Events.ResourcePublishedEvent.parse({

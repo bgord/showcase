@@ -171,5 +171,7 @@ app.use(App.Routes.ErrorHandler.handle);
     });
   });
 
-  bg.GracefulShutdown.applyTo(server);
+  bg.GracefulShutdown.applyTo(server, () =>
+    infra.jobs.ResourceScheduledPublicationsProcessorTask.stop()
+  );
 })();

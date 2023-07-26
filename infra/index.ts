@@ -3,6 +3,7 @@ export * from "./logger";
 export * from "./db";
 export * from "./event-store";
 export * from "./html";
+export * from "./jobs";
 
 import * as bg from "@bgord/node";
 
