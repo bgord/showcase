@@ -55,6 +55,12 @@ export const onPublicationScheduledEventHandler =
         scheduledFor: event.payload.scheduledFor,
         updatedAt: event.payload.scheduledAt,
       });
+      await History.Services.HistoryPopulator.populate({
+        createdAt: Date.now(),
+        operation: "history.resource.scheduled",
+        correlationId: event.payload.id,
+        payload: { when: event.payload.scheduledFor },
+      });
     }
   );
 
@@ -64,6 +70,12 @@ export const onPublicationCanceledEventHandler =
       await Publishing.Repos.ResourceRepository.cancel({
         id: event.payload.id,
         updatedAt: event.payload.canceledAt,
+      });
+      await History.Services.HistoryPopulator.populate({
+        createdAt: Date.now(),
+        operation: "history.resource.canceled",
+        correlationId: event.payload.id,
+        payload: {},
       });
     }
   );

@@ -48,6 +48,8 @@
   "audio.uploaded": "uploaded {{when}}",
 
   "history.audio.uploaded": "Audio \"{{title}}\" uploaded",
+  "history.resource.canceled": "Resource publication cancelled",
+  "history.resource.scheduled": "Resource publication schedueld for {{when}}",
   "history.audio.edited": "Details changed to \"{{title}}\" and \"{{date}}\"",
   "history.photo.uploaded": "Photo \"{{title}}\" uploaded",
   "history.photo.edited": "Details changed to \"{{title}}\", \"{{date}}\", and location \"{{location}}\",",

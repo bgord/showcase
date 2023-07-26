@@ -77,15 +77,32 @@ export function ResourceHistory(
         )}
 
         <ul data-display="flex" data-direction="column" data-md-gap="6">
-          {history.data?.result.map((item) => (
-            <li data-display="flex" data-main="between" key={item.id}>
-              <div data-fs="14" data-color="gray-600">
-                - {t(item.operation, item.payload)}
-              </div>
+          {history.data?.result.map((item) => {
+            if (item.operation === "history.resource.scheduled") {
+              return (
+                <li data-display="flex" data-main="between" key={item.id}>
+                  <div data-fs="14" data-color="gray-600">
+                    -{" "}
+                    {t(item.operation, {
+                      when: bg.DateFormatter.datetime(item.payload.when),
+                    })}
+                  </div>
 
-              <UI.Text data-ml="auto">{item.createdAt.relative}</UI.Text>
-            </li>
-          ))}
+                  <UI.Text data-ml="auto">{item.createdAt.relative}</UI.Text>
+                </li>
+              );
+            }
+
+            return (
+              <li data-display="flex" data-main="between" key={item.id}>
+                <div data-fs="14" data-color="gray-600">
+                  - {t(item.operation, item.payload)}
+                </div>
+
+                <UI.Text data-ml="auto">{item.createdAt.relative}</UI.Text>
+              </li>
+            );
+          })}
         </ul>
 
         <div

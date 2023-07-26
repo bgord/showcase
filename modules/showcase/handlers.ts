@@ -85,6 +85,9 @@ export const onPhotoDeletedEventHandler =
     async (event) => {
       if (event.payload.kind === Publishing.VO.ResourceKindEnum.photo) {
         await Showcase.Services.PhotoFile.delete(event.payload.id);
+        await History.Services.HistoryPopulator.clear({
+          correlationId: event.payload.id,
+        });
       }
     }
   );
