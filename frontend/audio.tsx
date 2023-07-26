@@ -19,6 +19,7 @@ import { ResourceStatus } from "./resource-status";
 import { ResourceHistory } from "./resource-history";
 import { ResourceScheduledFor } from "./resource-scheduled-for";
 import { ResourceSchedule } from "./resource-schedule";
+import { ResourceCancel } from "./resource-cancel";
 
 import { AudioPlayer } from "./audio-player";
 
@@ -78,6 +79,13 @@ export function Audio(props: types.AudioType) {
 
           {props.Resource.status === types.ResourceStatusEnum.draft && (
             <ResourceSchedule
+              id={props.id as types.ResourceType["id"]}
+              callback={() => queryClient.invalidateQueries("audios")}
+            />
+          )}
+
+          {props.Resource.status === types.ResourceStatusEnum.scheduled && (
+            <ResourceCancel
               id={props.id as types.ResourceType["id"]}
               callback={() => queryClient.invalidateQueries("audios")}
             />
