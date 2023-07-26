@@ -21,7 +21,7 @@ class ResourceScheduledTimeArrivedFactory extends bg.Policy<ResourceScheduledTim
     return config.resource.entity?.scheduledFor >= Date.now();
   }
 
-  message = "todo";
+  message = "resource.schedule.time.error";
 
   error = ResourceScheduledTimeArrivedError;
 }

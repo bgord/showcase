@@ -23,7 +23,7 @@ class ResourceShouldNotBePublishedFactory extends bg.Policy<ResourceShouldNotBeP
     );
   }
 
-  message = "todo";
+  message = "resource.policy.not_published.error";
 
   error = ResourceShouldNotBePublishedError;
 }

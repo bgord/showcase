@@ -79,6 +79,34 @@ export class ErrorHandler {
       });
     }
 
+    if (error instanceof Publishing.Policies.ResourceShouldBeScheduledError) {
+      infra.logger.error({
+        message: "Publishing:Resource is not scheduled",
+        operation: Publishing.Policies.ResourceShouldBeScheduled.message,
+        correlationId: request.requestId,
+      });
+
+      return response.status(400).send({
+        message: Publishing.Policies.ResourceShouldBeScheduled.message,
+        _known: true,
+      });
+    }
+
+    if (
+      error instanceof Publishing.Policies.ResourceShouldNotBePublishedError
+    ) {
+      infra.logger.error({
+        message: "Publishing:Resource is already published",
+        operation: Publishing.Policies.ResourceShouldNotBePublished.message,
+        correlationId: request.requestId,
+      });
+
+      return response.status(400).send({
+        message: Publishing.Policies.ResourceShouldNotBePublished.message,
+        _known: true,
+      });
+    }
+
     if (error instanceof Showcase.Policies.PhotoEditError) {
       infra.logger.error({
         message: "Showcase:Photo edit error",
