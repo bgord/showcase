@@ -47,7 +47,9 @@ export function ResourceHistory(
         {...bg.Rhythm().times(50).style.height}
       >
         <div data-display="flex" data-main="between" data-cross="center">
-          <div data-fw="700">{t("resource.history")}</div>
+          <div data-fs="16" data-fw="700">
+            {t("resource.history")}
+          </div>
 
           <button
             type="button"
