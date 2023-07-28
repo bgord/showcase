@@ -8,7 +8,6 @@ import * as types from "./types";
 import * as UI from "./ui";
 
 import { AudioEdit } from "./audio-edit";
-
 import { ResourcePublish } from "./resource-publish";
 import { ResourceUnpublish } from "./resource-unpublish";
 import { ResourceDelete } from "./resource-delete";
@@ -123,9 +122,7 @@ export function Audio(props: types.AudioType) {
         </div>
 
         <div data-display="flex" data-gap="6">
-          {props.Resource.status === types.ResourceStatusEnum.draft && (
-            <AudioEdit {...props} />
-          )}
+          <AudioEdit {...props} />
 
           <bg.OutboundLink data-display="flex" href={`/${props.name}`} download>
             <button

@@ -150,9 +150,7 @@ export function Photo(props: types.PhotoType) {
             </div>
 
             <div data-display="flex" data-gap="6" data-mt="auto">
-              {props.Resource.status === types.ResourceStatusEnum.draft && (
-                <PhotoEdit {...props} />
-              )}
+              <PhotoEdit {...props} />
 
               <bg.OutboundLink data-display="flex" href={`/${props.name}`}>
                 <button
