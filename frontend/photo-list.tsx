@@ -28,13 +28,13 @@ export function PhotoList() {
     return <UI.Text data-mx="auto">{t("photo.list.error")}</UI.Text>;
   }
 
-  if (photos.data?.length === 0) {
-    return <UI.Text data-mx="auto">{t("photo.list.empty")}</UI.Text>;
-  }
-
   return (
     <>
       <ResourceFilters key={statusFilter.query} {...statusFilter} />
+
+      {photos.data?.length === 0 && (
+        <UI.Text data-mx="auto">{t("photo.list.empty")}</UI.Text>
+      )}
 
       <ul
         data-display="flex"
