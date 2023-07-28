@@ -77,7 +77,8 @@ export function Photo(props: types.PhotoType) {
               alt={props.title}
               data-height="100%"
               data-object-fit="contain"
-              data-object-position="right"
+              data-object-position="top-right"
+              data-md-object-position="center"
               {...bg.Rhythm().times(13).style.square}
             />
           </div>
