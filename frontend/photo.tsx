@@ -100,6 +100,8 @@ export function Photo(props: types.PhotoType) {
             </div>
 
             <div data-display="flex" data-cross="center" data-gap="12">
+              <ResourceStatus {...props.Resource} />
+
               {props.Resource.status === types.ResourceStatusEnum.draft && (
                 <ResourcePublish
                   id={props.id as types.ResourceType["id"]}
@@ -133,8 +135,6 @@ export function Photo(props: types.PhotoType) {
                   callback={() => queryClient.invalidateQueries("photos")}
                 />
               )}
-
-              <ResourceStatus {...props.Resource} />
 
               {props.Resource.status === types.ResourceStatusEnum.draft && (
                 <ResourceUploadedAt {...props.Resource} />
