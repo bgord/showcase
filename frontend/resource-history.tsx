@@ -99,7 +99,12 @@ export function ResourceHistory(
                   - {t(item.operation, item.payload)}
                 </div>
 
-                <UI.Text data-ml="auto">{item.createdAt.relative}</UI.Text>
+                <UI.Text
+                  data-ml="auto"
+                  title={bg.DateFormatter.datetime(item.createdAt.raw)}
+                >
+                  {item.createdAt.relative}
+                </UI.Text>
               </li>
             );
           })}
