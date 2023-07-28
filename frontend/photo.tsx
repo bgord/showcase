@@ -162,8 +162,8 @@ export function Photo(props: types.PhotoType) {
                   title={t("photo.preview")}
                 >
                   <Icons.OpenNewWindow
-                    width="20"
-                    height="20"
+                    width="18"
+                    height="18"
                     data-color="gray-700"
                   />
                 </button>
