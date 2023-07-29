@@ -35,7 +35,7 @@ function NavigationDesktop() {
 
         <LanguageSelector />
 
-        <strong data-mx="12" data-color="white">
+        <strong data-my="auto" data-mx="12" data-color="white">
           admin
         </strong>
 
@@ -134,7 +134,7 @@ function NavigationMobile() {
 
 function NavigationShell() {
   return (
-    <nav data-p="12" data-bg="gray-800" {...bg.Rhythm().times(4).style.height}>
+    <nav data-p="12" data-bg="gray-800" {...bg.Rhythm().times(5).style.height}>
       <NavigationLogo />
     </nav>
   );
@@ -148,6 +148,7 @@ function NavigationLink(props: h.JSX.HTMLAttributes) {
       data-transform="capitalize"
       data-color="white"
       data-variant="bare"
+      data-my="auto"
       {...props}
     />
   );
