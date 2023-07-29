@@ -70,6 +70,8 @@ export function Audio(props: types.AudioType) {
         {bg.getSafeWindow() && <AudioPlayer url={props.name} />}
 
         <div data-display="flex" data-cross="center" data-gap="12">
+          <ResourceStatus {...props.Resource} />
+
           {props.Resource.status === types.ResourceStatusEnum.draft && (
             <ResourcePublish
               id={props.id as types.ResourceType["id"]}
@@ -104,11 +106,8 @@ export function Audio(props: types.AudioType) {
             />
           )}
 
-          <ResourceStatus {...props.Resource} />
-
-          {props.Resource.status === types.ResourceStatusEnum.draft && (
-            <ResourceUploadedAt {...props.Resource} />
-          )}
+          <UI.Text data-ml="auto">{prettyBytes(props.sizeInBytes)}</UI.Text>
+        </div>
 
           {props.Resource.status === types.ResourceStatusEnum.published && (
             <ResourcePublishedAt {...props.Resource} />
