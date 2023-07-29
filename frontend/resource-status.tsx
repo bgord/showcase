@@ -1,12 +1,15 @@
+import * as bg from "@bgord/frontend";
 import { h } from "preact";
 
 import * as types from "./types";
 
 export function ResourceStatus(props: types.ResourceType) {
+  const t = bg.useTranslations();
+
   if (props.status === types.ResourceStatusEnum.draft) {
     return (
       <div class="c-badge" data-px="12">
-        {props.status}
+        {t(`resource.status.${props.status}`)}
       </div>
     );
   }
@@ -19,7 +22,7 @@ export function ResourceStatus(props: types.ResourceType) {
         data-color="gray-100"
         data-px="12"
       >
-        {props.status}
+        {t(`resource.status.${props.status}`)}
       </div>
     );
   }
@@ -31,7 +34,7 @@ export function ResourceStatus(props: types.ResourceType) {
       data-color="green-700"
       data-bg="green-100"
     >
-      {props.status}
+      {t(`resource.status.${props.status}`)}
     </div>
   );
 }
