@@ -4,6 +4,7 @@ export * from "./db";
 export * from "./event-store";
 export * from "./html";
 export * from "./jobs";
+export * from "./supported-languages";
 
 import * as bg from "@bgord/node";
 

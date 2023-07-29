@@ -1,7 +1,27 @@
-import { Link } from "preact-router/match";
-import { h, Fragment } from "preact";
 import * as bg from "@bgord/frontend";
 import * as Icons from "iconoir-react";
+import { Link } from "preact-router/match";
+import { h, Fragment } from "preact";
+
+import * as UI from "./ui";
+import { SupportedLanguages } from "../infra/supported-languages";
+
+export function LanguageSelector() {
+  const languageSelector = bg.useLanguageSelector(SupportedLanguages);
+
+  return (
+    <UI.Select
+      value={languageSelector.query}
+      onChange={languageSelector.onChange}
+    >
+      {languageSelector.options.map((option) => (
+        <option value={option} selected={option === languageSelector.query}>
+          {option}
+        </option>
+      ))}
+    </UI.Select>
+  );
+}
 
 export function Navigation() {
   const { width } = bg.useWindowDimensions();
@@ -15,7 +35,13 @@ function NavigationDesktop() {
   const t = bg.useTranslations();
 
   return (
-    <nav data-display="flex" data-main="between" data-p="12" data-bg="gray-800">
+    <nav
+      data-display="flex"
+      data-cross="center"
+      data-main="between"
+      data-p="12"
+      data-bg="gray-800"
+    >
       <NavigationLogo />
 
       <OfflineIndicator />
@@ -24,6 +50,8 @@ function NavigationDesktop() {
         <NavigationLink href="/photos">{t("app.photos")}</NavigationLink>
 
         <NavigationLink href="/audios">{t("app.audios")}</NavigationLink>
+
+        <LanguageSelector />
 
         <strong data-mx="12" data-color="white">
           admin
@@ -109,6 +137,8 @@ function NavigationMobile() {
             <NavigationLink href="/audios">{t("app.audios")}</NavigationLink>
 
             <strong data-color="white">admin</strong>
+
+            <LanguageSelector />
 
             <NavigationLink onClick={navigation.disable} href="/logout">
               {t("app.logout")}
