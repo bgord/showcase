@@ -133,5 +133,8 @@
   "resource.unpublished": "Niezopublikowane",
   "resource.unpublishing": "Wycofywanie publikacji",
   "resource.uploaded_at": "Przesłane {{when}}",
-  "resource.count": "Wyświetlono {{count}} {{noun}}"
+  "resource.count": "Wyświetlono {{count}} {{noun}}",
+
+  "photo": "zdjęcie",
+  "audio": "dźwięk"
 }
