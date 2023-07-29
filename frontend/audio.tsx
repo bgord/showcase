@@ -109,16 +109,17 @@ export function Audio(props: types.AudioType) {
           <UI.Text data-ml="auto">{prettyBytes(props.sizeInBytes)}</UI.Text>
         </div>
 
-          {props.Resource.status === types.ResourceStatusEnum.published && (
-            <ResourcePublishedAt {...props.Resource} />
-          )}
+        {props.Resource.status === types.ResourceStatusEnum.draft && (
+          <ResourceUploadedAt {...props.Resource} />
+        )}
 
-          {props.Resource.status === types.ResourceStatusEnum.scheduled && (
-            <ResourceScheduledFor {...props.Resource} />
-          )}
+        {props.Resource.status === types.ResourceStatusEnum.published && (
+          <ResourcePublishedAt {...props.Resource} />
+        )}
 
-          <UI.Text data-ml="auto">{prettyBytes(props.sizeInBytes)}</UI.Text>
-        </div>
+        {props.Resource.status === types.ResourceStatusEnum.scheduled && (
+          <ResourceScheduledFor {...props.Resource} />
+        )}
 
         <div data-display="flex" data-gap="6">
           <AudioEdit {...props} />
@@ -145,9 +146,7 @@ export function Audio(props: types.AudioType) {
             onClick={() =>
               bg.copyToClipboard({
                 text: `${window.location.origin}/${props.name}`,
-                onSuccess: () => {
-                  notify({ message: "audio.link.copied" });
-                },
+                onSuccess: () => notify({ message: "audio.link.copied" }),
               })
             }
             title={t("audio.link.copy")}
