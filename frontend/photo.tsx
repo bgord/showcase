@@ -87,7 +87,7 @@ export function Photo(props: types.PhotoType) {
             data-display="flex"
             data-direction="column"
             data-grow="1"
-            data-gap="6"
+            data-gap="3"
           >
             <div data-display="flex" data-cross="center" data-gap="12">
               <span>
@@ -136,19 +136,19 @@ export function Photo(props: types.PhotoType) {
                   callback={() => queryClient.invalidateQueries("photos")}
                 />
               )}
-
-              {props.Resource.status === types.ResourceStatusEnum.draft && (
-                <ResourceUploadedAt {...props.Resource} />
-              )}
-
-              {props.Resource.status === types.ResourceStatusEnum.published && (
-                <ResourcePublishedAt {...props.Resource} />
-              )}
-
-              {props.Resource.status === types.ResourceStatusEnum.scheduled && (
-                <ResourceScheduledFor {...props.Resource} />
-              )}
             </div>
+
+            {props.Resource.status === types.ResourceStatusEnum.draft && (
+              <ResourceUploadedAt {...props.Resource} />
+            )}
+
+            {props.Resource.status === types.ResourceStatusEnum.published && (
+              <ResourcePublishedAt {...props.Resource} />
+            )}
+
+            {props.Resource.status === types.ResourceStatusEnum.scheduled && (
+              <ResourceScheduledFor {...props.Resource} />
+            )}
 
             <div data-display="flex" data-gap="6" data-mt="auto">
               <PhotoEdit {...props} />
