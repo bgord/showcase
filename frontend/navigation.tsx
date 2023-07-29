@@ -3,25 +3,7 @@ import * as Icons from "iconoir-react";
 import { Link } from "preact-router/match";
 import { h, Fragment } from "preact";
 
-import * as UI from "./ui";
-import { SupportedLanguages } from "../infra/supported-languages";
-
-export function LanguageSelector() {
-  const languageSelector = bg.useLanguageSelector(SupportedLanguages);
-
-  return (
-    <UI.Select
-      value={languageSelector.query}
-      onChange={languageSelector.onChange}
-    >
-      {languageSelector.options.map((option) => (
-        <option value={option} selected={option === languageSelector.query}>
-          {option}
-        </option>
-      ))}
-    </UI.Select>
-  );
-}
+import { LanguageSelector } from "./language-selector";
 
 export function Navigation() {
   const { width } = bg.useWindowDimensions();
