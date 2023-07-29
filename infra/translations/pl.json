@@ -48,8 +48,8 @@
   "audio.uploaded": "przesłano {{when}}",
 
   "history.audio.uploaded": "Przesłano dźwięk \"{{title}}\"",
-  "history.resource.canceled": "Anulowano publikację zasobu",
-  "history.resource.scheduled": "Publikacja zasobu zaplanowana na {{when}}",
+  "history.resource.canceled": "Anulowano publikację",
+  "history.resource.scheduled": "Publikacja zaplanowana na {{when}}",
   "history.audio.edited": "Zmieniono szczegóły na \"{{title}}\" i \"{{date}}\"",
   "history.photo.uploaded": "Przesłano zdjęcie \"{{title}}\"",
   "history.photo.edited": "Zmieniono szczegóły na \"{{title}}\", \"{{date}}\" i lokalizację \"{{location}}\"",
@@ -102,7 +102,7 @@
   "resource.publication.cancel.error": "Błąd anulowania publikacji",
   "resource.schedule.publication.future.error": "Publikacja powinna być zaplanowana na przyszłość",
   "resource.schedule.time.error": "Czas publikacji nie nadszedł",
-  "resource.schedule.confirm": "Zaplanuj publikację zasobu",
+  "resource.schedule.confirm": "Zaplanuj publikację",
   "resource.schedule": "Zaplanuj",
   "resource.schedule.success": "Publikacja zaplanowana",
   "resource.delete.confirm": "Czy na pewno chcesz usunąć?",
@@ -127,7 +127,7 @@
   "resource.status.draft": "szkic",
   "resource.status.published": "opublikowane",
   "resource.status.scheduled": "zaplanowane",
-  "resource.unpublish": "Cofnij publikację",
+  "resource.unpublish": "Cofnij",
   "resource.unpublish.confirm": "Czy na pewno chcesz cofnąć publikację?",
   "resource.unpublish.success": "Publikacja wycofana",
   "resource.unpublished": "Niezopublikowane",
@@ -136,5 +136,10 @@
   "resource.count": "Wyświetlono {{count}} {{noun}}",
 
   "photo": "zdjęcie",
-  "audio": "dźwięk"
+  "photo.plural": "zdjęcia",
+  "photo.genitive": "zdjęć",
+
+  "audio": "dźwięk",
+  "audio.plural": "dźwięk",
+  "audio.genitive": "dźwięk"
 }

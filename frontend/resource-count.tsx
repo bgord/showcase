@@ -16,7 +16,12 @@ export function ResourceCount(props: ResourceCountPropsType) {
     <UI.Text>
       {t("resource.count", {
         count: props.value ?? 0,
-        noun: pluralize({ singular: t(props.singular), value: props.value }),
+        noun: pluralize({
+          singular: t(props.singular),
+          plural: t(`${props.singular}.plural`),
+          genitive: t(`${props.singular}.genitive`),
+          value: props.value,
+        }),
       })}
     </UI.Text>
   );

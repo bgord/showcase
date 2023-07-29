@@ -133,5 +133,13 @@
   "resource.unpublished": "Unpublished",
   "resource.unpublishing": "Unpublishing",
   "resource.uploaded_at": "Uploaded {{when}}",
-  "resource.count": "Showing {{count}} {{noun}}"
+  "resource.count": "Showing {{count}} {{noun}}",
+
+  "photo": "photo",
+  "photo.plural": "photos",
+  "photo.genitive": "photos",
+
+  "audio": "audio",
+  "audio.plural": "audios",
+  "audio.genitive": "audios"
 }
