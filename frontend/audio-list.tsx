@@ -38,7 +38,7 @@ export function AudioList() {
         data-mb="12"
       >
         <ResourceFilters key={statusFilter.query} {...statusFilter} />
-        <ResourceCount singular="photo" value={audios.data?.length} />
+        <ResourceCount singular="audio" value={audios.data?.length} />
       </div>
 
       {audios.data?.length === 0 && (

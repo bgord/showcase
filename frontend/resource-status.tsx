@@ -11,6 +11,19 @@ export function ResourceStatus(props: types.ResourceType) {
     );
   }
 
+  if (props.status === types.ResourceStatusEnum.scheduled) {
+    return (
+      <div
+        class="c-badge"
+        data-bg="gray-600"
+        data-color="gray-100"
+        data-px="12"
+      >
+        {props.status}
+      </div>
+    );
+  }
+
   return (
     <div
       class="c-badge"
