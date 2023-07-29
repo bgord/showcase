@@ -12,7 +12,7 @@ const app = express();
 
 bg.addExpressEssentials(app);
 bg.Handlebars.applyTo(app);
-bg.I18n.applyTo(app);
+bg.I18n.applyTo(app, { supportedLanguages: infra.SupportedLanguages });
 bg.HttpLogger.applyTo(app, infra.logger);
 infra.Session.applyTo(app);
 infra.AuthShield.applyTo(app);
