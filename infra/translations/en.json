@@ -132,5 +132,6 @@
   "resource.unpublish.success": "Unpublished",
   "resource.unpublished": "Unpublished",
   "resource.unpublishing": "Unpublishing",
-  "resource.uploaded_at": "Uploaded {{when}}"
+  "resource.uploaded_at": "Uploaded {{when}}",
+  "resource.count": "Showing {{count}} {{noun}}"
 }

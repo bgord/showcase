@@ -8,6 +8,7 @@ import * as types from "./types";
 
 import { Photo } from "./photo";
 import { ResourceFilters } from "./resource-filters";
+import { ResourceCount } from "./resource-count";
 
 export function PhotoList() {
   const t = bg.useTranslations();
@@ -30,7 +31,15 @@ export function PhotoList() {
 
   return (
     <>
-      <ResourceFilters key={statusFilter.query} {...statusFilter} />
+      <div
+        data-display="flex"
+        data-main="between"
+        data-cross="end"
+        data-mb="12"
+      >
+        <ResourceFilters key={statusFilter.query} {...statusFilter} />
+        <ResourceCount singular="photo" value={photos.data?.length} />
+      </div>
 
       {photos.data?.length === 0 && (
         <UI.Text data-mx="auto">{t("photo.list.empty")}</UI.Text>

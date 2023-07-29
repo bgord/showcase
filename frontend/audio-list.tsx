@@ -8,6 +8,7 @@ import * as UI from "./ui";
 
 import { Audio } from "./audio";
 import { ResourceFilters } from "./resource-filters";
+import { ResourceCount } from "./resource-count";
 
 export function AudioList() {
   const t = bg.useTranslations();
@@ -28,13 +29,21 @@ export function AudioList() {
     return <UI.Text data-mx="auto">{t("audio.list.error")}</UI.Text>;
   }
 
-  if (audios.data?.length === 0) {
-    return <UI.Text data-mx="auto">{t("audio.list.empty")}</UI.Text>;
-  }
-
   return (
     <>
-      <ResourceFilters key={statusFilter.query} {...statusFilter} />
+      <div
+        data-display="flex"
+        data-main="between"
+        data-cross="end"
+        data-mb="12"
+      >
+        <ResourceFilters key={statusFilter.query} {...statusFilter} />
+        <ResourceCount singular="photo" value={audios.data?.length} />
+      </div>
+
+      {audios.data?.length === 0 && (
+        <UI.Text data-mx="auto">{t("audio.list.empty")}</UI.Text>
+      )}
 
       <ul
         data-display="flex"
