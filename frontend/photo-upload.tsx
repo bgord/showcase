@@ -105,7 +105,7 @@ export function PhotoUpload() {
             disabled={uploadPhoto.isLoading}
             onInput={(event) => photoTitle.set(event.currentTarget.value)}
             {...photoTitle.input.props}
-            {...bg.Rhythm().times(17).style.minWidth}
+            {...bg.Rhythm().times(15).style.minWidth}
           />
         </div>
 
@@ -142,7 +142,7 @@ export function PhotoUpload() {
               value={photoLocation.value}
               onInput={(event) => photoLocation.set(event.currentTarget.value)}
               {...photoLocation.input.props}
-              {...bg.Rhythm().times(13).style.minWidth}
+              {...bg.Rhythm().times(11).style.minWidth}
             />
           </div>
         </div>
