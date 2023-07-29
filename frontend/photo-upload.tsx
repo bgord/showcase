@@ -198,7 +198,7 @@ export function PhotoUpload() {
         >
           <img
             alt={t("app.preview")}
-            src={photo.actions.previewFile()}
+            src={photo.preview}
             height={60}
             data-self="end"
             data-bw="1"
