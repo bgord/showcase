@@ -82,7 +82,12 @@ export function ResourceHistory(
           {history.data?.result.map((item) => {
             if (item.operation === "history.resource.scheduled") {
               return (
-                <li data-display="flex" data-main="between" key={item.id}>
+                <li
+                  data-display="flex"
+                  data-main="between"
+                  data-wrap="nowrap"
+                  key={item.id}
+                >
                   <div data-fs="14" data-color="gray-600">
                     -{" "}
                     {t(item.operation, {
@@ -90,19 +95,32 @@ export function ResourceHistory(
                     })}
                   </div>
 
-                  <UI.Text data-ml="auto">{item.createdAt.relative}</UI.Text>
+                  <UI.Text
+                    data-ml="auto"
+                    data-transform="nowrap"
+                    title={bg.DateFormatter.datetime(item.createdAt.raw)}
+                  >
+                    {item.createdAt.relative}
+                  </UI.Text>
                 </li>
               );
             }
 
             return (
-              <li data-display="flex" data-main="between" key={item.id}>
+              <li
+                data-display="flex"
+                data-main="between"
+                data-wrap="nowrap"
+                data-gap="6"
+                key={item.id}
+              >
                 <div data-fs="14" data-color="gray-600">
                   - {t(item.operation, item.payload)}
                 </div>
 
                 <UI.Text
                   data-ml="auto"
+                  data-transform="nowrap"
                   title={bg.DateFormatter.datetime(item.createdAt.raw)}
                 >
                   {item.createdAt.relative}
