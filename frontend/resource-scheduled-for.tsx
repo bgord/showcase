@@ -12,9 +12,10 @@ export function ResourceScheduledFor(props: types.ResourceType) {
     <UI.Text
       data-display="flex"
       data-cross="center"
+      data-gap="6"
       title={bg.DateFormatter.datetime(props.scheduledFor.raw)}
     >
-      <Icons.ClockOutline height="14" width="14" data-mr="6" />
+      <Icons.ClockOutline height="14" width="14" />
       {t("resource.scheduled_for", { when: props.scheduledFor.relative })}
     </UI.Text>
   );

@@ -44,7 +44,7 @@ export function ResourceSchedule(props: ResourceSchedulePropsType) {
         disabled={scheduleResource.isLoading}
         title={t("resource.schedule")}
       >
-        <Icons.ClockOutline />
+        <Icons.Calendar />
       </button>
 
       <bg.Dialog

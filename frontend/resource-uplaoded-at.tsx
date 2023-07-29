@@ -12,9 +12,10 @@ export function ResourceUploadedAt(props: types.ResourceType) {
     <UI.Text
       data-display="flex"
       data-cross="center"
+      data-gap="6"
       title={bg.DateFormatter.datetime(props.createdAt.raw)}
     >
-      <Icons.ClockOutline height="14" width="14" data-mr="6" />
+      <Icons.ClockOutline height="14" width="14" />
       {t("resource.uploaded_at", { when: props.createdAt.relative })}
     </UI.Text>
   );

@@ -12,9 +12,10 @@ export function ResourcePublishedAt(props: types.ResourceType) {
     <UI.Text
       data-display="flex"
       data-cross="center"
+      data-gap="6"
       title={bg.DateFormatter.datetime(props.updatedAt.raw)}
     >
-      <Icons.ClockOutline height="14" width="14" data-mr="6" />
+      <Icons.ClockOutline height="14" width="14" />
       {t("resource.published_at", { when: props.updatedAt.relative })}
     </UI.Text>
   );
