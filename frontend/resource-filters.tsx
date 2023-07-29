@@ -12,14 +12,13 @@ export function ResourceFilters(
   return (
     <div data-display="flex" data-gap="12" data-cross="end">
       <div data-display="flex" data-direction="column">
-        <label class="c-label" htmlFor="status">
+        <label class="c-label" {...props.label.props}>
           {t("resource.status")}
         </label>
         <UI.Select
-          id="status"
-          name="status"
           value={props.query}
           onInput={props.onChange}
+          {...props.input.props}
         >
           <option selected>{t("resource.status.all")}</option>
 

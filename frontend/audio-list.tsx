@@ -15,7 +15,7 @@ export function AudioList() {
 
   const statusFilter = bg.useUrlFilter({
     enum: types.ResourceStatusEnum,
-    label: "status",
+    name: "status",
   });
 
   const filters = { status: statusFilter.query };
