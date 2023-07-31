@@ -8,3 +8,4 @@ export * from "./photo-list";
 export * from "./photo-upload";
 export * from "./showcase";
 export * from "./videos";
+export * from "./video-list";

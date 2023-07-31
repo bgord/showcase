@@ -2,12 +2,15 @@ import type { AsyncReturnType } from "@bgord/node";
 import type {
   AudioRepository,
   PhotoRepository,
+  VideoRepository,
 } from "../modules/showcase/repositories";
 import type { HistoryRepository } from "../modules/history/repositories";
 
 export type PhotoType = AsyncReturnType<typeof PhotoRepository["list"]>[0];
 
 export type AudioType = AsyncReturnType<typeof AudioRepository["list"]>[0];
+
+export type VideoType = AsyncReturnType<typeof VideoRepository["list"]>[0];
 
 export { ResourceStatusEnum } from "../modules/publishing/value-objects/resource-status-enum";
 

@@ -2,9 +2,14 @@ import * as bg from "@bgord/frontend";
 import { RoutableProps } from "preact-router";
 import { h } from "preact";
 
-export function Videos(_props: RoutableProps) {
-  const t = bg.useTranslations();
+import * as types from "./types";
+import { VideoList } from "./video-list";
 
+export type InitialVideosDataType = {
+  videos: types.VideoType[];
+};
+
+export function Videos(_props: RoutableProps) {
   return (
     <main
       data-display="flex"
@@ -15,7 +20,7 @@ export function Videos(_props: RoutableProps) {
       data-md-px="6"
       {...bg.Rhythm().times(60).style.maxWidth}
     >
-      {t("app.videos")}
+      <VideoList />
     </main>
   );
 }

@@ -29,6 +29,9 @@ export async function Photos(
     audios: await Showcase.Repos.AudioRepository.list(
       Showcase.Repos.ResourceFilter.parse(request.query)
     ),
+    videos: await Showcase.Repos.VideoRepository.list(
+      Showcase.Repos.ResourceFilter.parse(request.query)
+    ),
   };
 
   const frontend = render(App(state));

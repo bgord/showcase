@@ -143,5 +143,12 @@
   "audio.plural": "audios",
   "audio.genitive": "audios",
 
-  "app.videos": "Videos"
+  "app.videos": "Videos",
+
+  "video": "video",
+  "video.plural": "videos",
+  "video.genitive": "videos",
+  "video.list.empty": "No videos matching your filter",
+  "video.list.error": "Loading videos error",
+  "video.list.loading": "Loading videos..."
 }

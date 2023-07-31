@@ -95,3 +95,11 @@ export class History {
       );
   }
 }
+
+export class Video {
+  static async list(filters?: bg.FilterType): Promise<types.VideoType[]> {
+    const url = new bg.FilterUrl("/video/list", filters).value;
+
+    return bg.API(url).then((response) => (response.ok ? response.json() : []));
+  }
+}

@@ -74,6 +74,12 @@ app.get(
   bg.CacheStaticFiles.handle(bg.CacheStaticFilesStrategy.never),
   bg.Route(Showcase.Routes.Videos)
 );
+
+app.get(
+  "/video/list",
+  infra.AuthShield.verify,
+  bg.Route(Showcase.Routes.VideoList)
+);
 // =============================
 
 // Photos ======================

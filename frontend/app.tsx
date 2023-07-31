@@ -11,10 +11,11 @@ import { BuildMetaDataType } from "./build-meta";
 
 import { Photos, InitialPhotosDataType } from "./photos";
 import { Audios, InitialAudiosDataType } from "./audios";
-import { Videos } from "./videos";
+import { Videos, InitialVideosDataType } from "./videos";
 
 export type InitialDataType = InitialPhotosDataType &
   InitialAudiosDataType &
+  InitialVideosDataType &
   BuildMetaDataType & {
     url: string;
     language: Schema.LanguageType;
@@ -28,6 +29,7 @@ const queryClient = new QueryClient({
 export function App(props: InitialDataType) {
   queryClient.setQueryData(["photos", { status: undefined }], props.photos);
   queryClient.setQueryData(["audios", { status: undefined }], props.audios);
+  queryClient.setQueryData(["videos", { status: undefined }], props.videos);
 
   return (
     <QueryClientProvider client={queryClient}>

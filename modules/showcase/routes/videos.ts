@@ -23,8 +23,15 @@ export async function Videos(
     language: request.language,
     translations,
     url: request.url,
-    photos: await Showcase.Repos.PhotoRepository.list(),
-    audios: await Showcase.Repos.AudioRepository.list(),
+    photos: await Showcase.Repos.PhotoRepository.list(
+      Showcase.Repos.ResourceFilter.parse(request.query)
+    ),
+    audios: await Showcase.Repos.AudioRepository.list(
+      Showcase.Repos.ResourceFilter.parse(request.query)
+    ),
+    videos: await Showcase.Repos.VideoRepository.list(
+      Showcase.Repos.ResourceFilter.parse(request.query)
+    ),
   };
 
   const frontend = render(App(state));
