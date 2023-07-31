@@ -13,7 +13,7 @@ export function AudioPlayer(
 
   return (
     <>
-      <audio {...audio.props.audio} {...props} />
+      {bg.getSafeWindow() && <audio {...audio.props.audio} {...props} />}
 
       <div
         data-display="flex"

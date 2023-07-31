@@ -155,5 +155,10 @@
   "video.plural": "filmy",
   "video.preview": "Podgląd filmu",
   "video.title": "Tytuł",
-  "video.title.placeholder": "Film o..."
+  "video.title.placeholder": "Film o...",
+  "video.player.mute": "Wycisz film",
+  "video.player.pause": "Zatrzymaj film",
+  "video.player.play": "Odtwórz film",
+  "video.player.progress": "{{current}} / {{total}}",
+  "video.player.unmute": "Odcisz film"
 }

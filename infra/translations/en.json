@@ -155,5 +155,10 @@
   "video.plural": "videos",
   "video.preview": "Video preview",
   "video.title": "Title",
-  "video.title.placeholder": "Video about..."
+  "video.title.placeholder": "Video about...",
+  "video.player.mute": "Mute video",
+  "video.player.pause": "Pause video",
+  "video.player.play": "Play video",
+  "video.player.progress": "{{current}} / {{total}}",
+  "video.player.unmute": "Unmute video"
 }

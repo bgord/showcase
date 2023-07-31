@@ -8,6 +8,7 @@ import * as types from "./types";
 import * as UI from "./ui";
 
 import { VideoEdit } from "./video-edit";
+import { VideoPlayerControls } from "./video-player-controls";
 import { ResourcePublish } from "./resource-publish";
 import { ResourceUnpublish } from "./resource-unpublish";
 import { ResourcePreview } from "./resource-preview";
@@ -25,6 +26,8 @@ export function Video(props: types.VideoType) {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
   const queryClient = useQueryClient();
+
+  const video = bg.useVideo(props.name);
 
   return (
     <li
@@ -67,18 +70,14 @@ export function Video(props: types.VideoType) {
           </UI.Text>
         </div>
 
-        <div data-display="flex" data-gap="12">
-          <div data-display="flex" data-main="end" data-mx="auto" data-gap="12">
-            <video
-              controls
-              alt={props.title}
-              data-height="100%"
-              data-object-fit="contain"
-              data-object-position="center"
-              {...bg.Rhythm().times(13).style.square}
-            >
-              <source src={props.name} type="video/mp4" />
-            </video>
+        <div data-display="flex" data-gap="24">
+          <div data-display="flex" data-main="end" data-mx="auto">
+            {bg.getSafeWindow() && (
+              <video
+                {...video.props.video}
+                {...bg.Rhythm().times(13).style.square}
+              />
+            )}
           </div>
 
           <div
@@ -87,6 +86,8 @@ export function Video(props: types.VideoType) {
             data-grow="1"
             data-gap="3"
           >
+            <VideoPlayerControls {...video} />
+
             <div data-display="flex" data-cross="center" data-gap="12">
               {prettyBytes(props.sizeInBytes)}
             </div>
