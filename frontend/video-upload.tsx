@@ -158,10 +158,7 @@ export function VideoUpload() {
           data-gap="12"
           data-max-width="100%"
         >
-          <Icons.Music1
-            height="20"
-            {...bg.Rhythm(20).times(1).style.minWidth}
-          />
+          <Icons.Movie height="20" {...bg.Rhythm(20).times(1).style.minWidth} />
           <div
             data-fw="700"
             data-transform="truncate"
