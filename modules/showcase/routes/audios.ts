@@ -8,7 +8,7 @@ import { App, InitialDataType } from "../../../frontend/app";
 
 import * as infra from "../../../infra";
 
-export async function Audio(
+export async function Audios(
   request: express.Request,
   response: express.Response,
   _next: express.NextFunction

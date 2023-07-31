@@ -1,4 +1,4 @@
-export * from "./audio";
+export * from "./audios";
 export * from "./audio-edit";
 export * from "./audio-list";
 export * from "./audio-upload";

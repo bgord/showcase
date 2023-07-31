@@ -40,7 +40,7 @@ app.get(
   "/audios",
   infra.AuthShield.verify,
   bg.CacheStaticFiles.handle(bg.CacheStaticFilesStrategy.never),
-  bg.Route(Showcase.Routes.Audio)
+  bg.Route(Showcase.Routes.Audios)
 );
 
 app.post(
