@@ -43,6 +43,16 @@ export function VideoPlayerControls(props: UseVideoReturnType) {
         </button>
       )}
 
+      <button
+        type="button"
+        class="c-button"
+        data-variant="with-icon"
+        title={t("video.player.reset")}
+        onClick={props.actions.reset}
+      >
+        <Icons.Restart />
+      </button>
+
       <UI.Text data-transform="nowrap">
         {t("video.player.progress", {
           current: props.meta.currentTime.formatted,
@@ -153,6 +163,16 @@ export function VideoMiniPlayerControls(props: UseVideoReturnType) {
           <Icons.PauseOutline data-color="white" />
         </button>
       )}
+
+      <button
+        type="button"
+        class="c-button"
+        data-variant="with-icon"
+        title={t("video.player.reset")}
+        onClick={props.actions.reset}
+      >
+        <Icons.Restart data-color="white" />
+      </button>
     </div>
   );
 }
