@@ -4,6 +4,7 @@ import { h } from "preact";
 
 import * as types from "./types";
 import { VideoList } from "./video-list";
+import { VideoUpload } from "./video-upload";
 
 export type InitialVideosDataType = {
   videos: types.VideoType[];
@@ -20,6 +21,7 @@ export function Videos(_props: RoutableProps) {
       data-md-px="6"
       {...bg.Rhythm().times(60).style.maxWidth}
     >
+      <VideoUpload />
       <VideoList />
     </main>
   );

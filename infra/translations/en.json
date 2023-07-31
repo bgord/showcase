@@ -150,5 +150,9 @@
   "video.genitive": "videos",
   "video.list.empty": "No videos matching your filter",
   "video.list.error": "Loading videos error",
-  "video.list.loading": "Loading videos..."
+  "video.list.loading": "Loading videos...",
+  "app.video_explorer": "Select video",
+  "video.title": "Title",
+  "video.date": "Date",
+  "video.title.placeholder": "A video about x"
 }

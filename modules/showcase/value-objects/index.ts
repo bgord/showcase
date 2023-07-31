@@ -20,3 +20,4 @@ export * from "./photo-size-in-bytes";
 export * from "./photo-title";
 export * from "./photo-title-max-length";
 export * from "./photo-width";
+export * from "./video-title-max-length";

@@ -25,6 +25,8 @@ export type HistoryViewType = HistoryType & { payload: Record<string, any> };
 
 export * from "../modules/showcase/services/audio-file-constants";
 export * from "../modules/showcase/services/photo-file-constants";
+export * from "../modules/showcase/services/video-file-constants";
 export * from "../modules/showcase/value-objects/audio-title-max-length";
 export * from "../modules/showcase/value-objects/photo-location-max-length";
 export * from "../modules/showcase/value-objects/photo-title-max-length";
+export * from "../modules/showcase/value-objects/video-title-max-length";

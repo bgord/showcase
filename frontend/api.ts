@@ -97,6 +97,15 @@ export class History {
 }
 
 export class Video {
+  static async upload(form: FormData) {
+    return fetch("/video/upload", {
+      method: "POST",
+      body: form,
+    })
+      .then(bg.ServerError.extract)
+      .catch(bg.ServerError.handle);
+  }
+
   static async list(filters?: bg.FilterType): Promise<types.VideoType[]> {
     const url = new bg.FilterUrl("/video/list", filters).value;
 
