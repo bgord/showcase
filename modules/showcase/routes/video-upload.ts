@@ -24,5 +24,7 @@ export async function VideoUpload(
   const videoFile = new Services.VideoFile(resourceId, file);
   await videoFile.move();
 
+  await Aggregates.Video.upload({ title, date, resourceId, ...videoFile });
+
   return response.status(200).send();
 }

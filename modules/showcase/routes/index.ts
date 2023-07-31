@@ -7,6 +7,7 @@ export * from "./photo-edit";
 export * from "./photo-list";
 export * from "./photo-upload";
 export * from "./showcase";
+export * from "./video-edit";
 export * from "./video-list";
 export * from "./video-upload";
 export * from "./videos";

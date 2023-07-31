@@ -42,7 +42,6 @@ app.get(
   bg.CacheStaticFiles.handle(bg.CacheStaticFilesStrategy.never),
   bg.Route(Showcase.Routes.Audios)
 );
-
 app.post(
   "/audio/upload",
   infra.AuthShield.verify,
@@ -53,13 +52,11 @@ app.post(
   }),
   bg.Route(Showcase.Routes.AudioUpload)
 );
-
 app.patch(
   "/audio/:id/edit",
   infra.AuthShield.verify,
   bg.Route(Showcase.Routes.AudioEdit)
 );
-
 app.get(
   "/audio/list",
   infra.AuthShield.verify,
@@ -74,7 +71,6 @@ app.get(
   bg.CacheStaticFiles.handle(bg.CacheStaticFilesStrategy.never),
   bg.Route(Showcase.Routes.Videos)
 );
-
 app.post(
   "/video/upload",
   infra.AuthShield.verify,
@@ -85,7 +81,11 @@ app.post(
   }),
   bg.Route(Showcase.Routes.VideoUpload)
 );
-
+app.patch(
+  "/video/:id/edit",
+  infra.AuthShield.verify,
+  bg.Route(Showcase.Routes.VideoEdit)
+);
 app.get(
   "/video/list",
   infra.AuthShield.verify,
@@ -100,7 +100,6 @@ app.get(
   bg.CacheStaticFiles.handle(bg.CacheStaticFilesStrategy.never),
   bg.Route(Showcase.Routes.Photos)
 );
-
 app.post(
   "/photo/upload",
   infra.AuthShield.verify,
@@ -111,13 +110,11 @@ app.post(
   }),
   bg.Route(Showcase.Routes.PhotoUpload)
 );
-
 app.get(
   "/photo/list",
   infra.AuthShield.verify,
   bg.Route(Showcase.Routes.PhotoList)
 );
-
 app.patch(
   "/photo/:id/edit",
   infra.AuthShield.verify,
