@@ -23,5 +23,6 @@ static/*.jpg
 static/*.png
 static/*.wav
 static/*.webp
+static/*.mp4
 !static/og-image.png
 tmp/

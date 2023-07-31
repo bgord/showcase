@@ -75,6 +75,17 @@ app.get(
   bg.Route(Showcase.Routes.Videos)
 );
 
+app.post(
+  "/video/upload",
+  infra.AuthShield.verify,
+  ...bg.FileUploader.handle({
+    maxFilesSize: Showcase.Services.VideoFile.MAX_SIZE_IN_BYTES,
+    uploadDir: Showcase.Services.VideoFile.UPLOAD_DIRECTORY,
+    mimeTypes: Showcase.Services.VideoFile.MimeTypes.value,
+  }),
+  bg.Route(Showcase.Routes.VideoUpload)
+);
+
 app.get(
   "/video/list",
   infra.AuthShield.verify,
