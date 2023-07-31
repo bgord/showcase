@@ -8,7 +8,10 @@ import * as types from "./types";
 import * as UI from "./ui";
 
 import { VideoEdit } from "./video-edit";
-import { VideoPlayerControls } from "./video-player-controls";
+import {
+  VideoPlayerControls,
+  VideoMiniPlayerControls,
+} from "./video-player-controls";
 import { ResourcePublish } from "./resource-publish";
 import { ResourceUnpublish } from "./resource-unpublish";
 import { ResourcePreview } from "./resource-preview";
@@ -27,6 +30,7 @@ export function Video(props: types.VideoType) {
   const notify = bg.useToastTrigger();
   const queryClient = useQueryClient();
 
+  const hover = bg.useHover();
   const video = bg.useVideo(props.name);
 
   return (
@@ -71,13 +75,20 @@ export function Video(props: types.VideoType) {
         </div>
 
         <div data-display="flex" data-gap="24">
-          <div data-display="flex" data-main="end" data-mx="auto">
+          <div
+            data-position="relative"
+            data-display="flex"
+            data-main="end"
+            data-mx="auto"
+            {...hover.attach}
+          >
             {bg.getSafeWindow() && (
               <video
                 {...video.props.video}
                 {...bg.Rhythm().times(13).style.square}
               />
             )}
+            {hover.isHovering && <VideoMiniPlayerControls {...video} />}
           </div>
 
           <div

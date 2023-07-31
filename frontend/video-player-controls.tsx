@@ -104,3 +104,45 @@ export function VideoPlayerControls(props: UseVideoReturnType) {
     </div>
   );
 }
+
+export function VideoMiniPlayerControls(props: UseVideoReturnType) {
+  const t = bg.useTranslations();
+
+  return (
+    <div
+      data-position="absolute"
+      data-inset="0"
+      data-display="flex"
+      data-main="center"
+      data-cross="center"
+      data-bg="transparent"
+    >
+      {props.meta.matches([
+        bg.UseVideoState.ready,
+        bg.UseVideoState.paused,
+      ]) && (
+        <button
+          type="button"
+          class="c-button"
+          data-variant="with-icon"
+          onClick={props.actions.play}
+          title={t("video.player.play")}
+        >
+          <Icons.PlayOutline data-color="white" />
+        </button>
+      )}
+
+      {props.meta.isPlaying && (
+        <button
+          type="button"
+          class="c-button"
+          data-variant="with-icon"
+          onClick={props.actions.pause}
+          title={t("video.player.pause")}
+        >
+          <Icons.PauseOutline data-color="white" />
+        </button>
+      )}
+    </div>
+  );
+}
