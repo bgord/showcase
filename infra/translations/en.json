@@ -141,5 +141,7 @@
 
   "audio": "audio",
   "audio.plural": "audios",
-  "audio.genitive": "audios"
+  "audio.genitive": "audios",
+
+  "app.videos": "Videos"
 }

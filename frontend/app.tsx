@@ -11,6 +11,7 @@ import { BuildMetaDataType } from "./build-meta";
 
 import { Photos, InitialPhotosDataType } from "./photos";
 import { Audios, InitialAudiosDataType } from "./audios";
+import { Videos } from "./videos";
 
 export type InitialDataType = InitialPhotosDataType &
   InitialAudiosDataType &
@@ -41,6 +42,7 @@ export function App(props: InitialDataType) {
           <Router url={props.url}>
             <Photos path="/photos" />
             <Audios path="/audios" />
+            <Videos path="/videos" />
           </Router>
 
           <Toasts />

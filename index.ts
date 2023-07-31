@@ -67,6 +67,15 @@ app.get(
 );
 // =============================
 
+// Videos ======================
+app.get(
+  "/videos",
+  infra.AuthShield.verify,
+  bg.CacheStaticFiles.handle(bg.CacheStaticFilesStrategy.never),
+  bg.Route(Showcase.Routes.Videos)
+);
+// =============================
+
 // Photos ======================
 app.get(
   "/photos",
