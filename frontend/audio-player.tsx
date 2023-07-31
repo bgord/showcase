@@ -48,6 +48,16 @@ export function AudioPlayer(
           </button>
         )}
 
+        <button
+          type="button"
+          class="c-button"
+          data-variant="with-icon"
+          title={t("audio.player.reset")}
+          onClick={audio.actions.reset}
+        >
+          <Icons.Restart />
+        </button>
+
         <UI.Text data-transform="nowrap">
           {t("audio.player.progress", {
             current: audio.meta.currentTime.formatted,
