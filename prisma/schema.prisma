@@ -44,6 +44,17 @@ model Photo {
   Resource      Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
 }
 
+model Video {
+  date        String
+  id          String   @id @default(uuid())
+  name        String
+  path        String
+  sizeInBytes Int
+  title       String
+  resourceId  String   @unique
+  Resource    Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+}
+
 model Resource {
   createdAt    Int
   id           String @id @default(uuid())
@@ -53,6 +64,7 @@ model Resource {
   scheduledFor Int?
   audio        Audio?
   photo        Photo?
+  video        Video?
 }
 
 model History {
