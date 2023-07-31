@@ -8,6 +8,7 @@ import * as UI from "./ui";
 
 import { ResourceFilters } from "./resource-filters";
 import { ResourceCount } from "./resource-count";
+import { Video } from "./video";
 
 export function VideoList() {
   const t = bg.useTranslations();
@@ -43,6 +44,18 @@ export function VideoList() {
       {videos.data?.length === 0 && (
         <UI.Text data-mx="auto">{t("video.list.empty")}</UI.Text>
       )}
+
+      <ul
+        data-display="flex"
+        data-direction="column"
+        data-gap="12"
+        data-max-width="100%"
+        data-pb="48"
+      >
+        {videos.data?.map((video) => (
+          <Video key={video.id} {...video} />
+        ))}
+      </ul>
     </>
   );
 }

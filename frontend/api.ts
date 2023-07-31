@@ -106,6 +106,15 @@ export class Video {
       .catch(bg.ServerError.handle);
   }
 
+  static async edit(payload: Pick<types.VideoType, "id" | "title" | "date">) {
+    const { id, ...data } = payload;
+
+    return bg.API(`/video/${id}/edit`, {
+      method: "PATCH",
+      body: JSON.stringify(data),
+    });
+  }
+
   static async list(filters?: bg.FilterType): Promise<types.VideoType[]> {
     const url = new bg.FilterUrl("/video/list", filters).value;
 
