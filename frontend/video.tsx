@@ -149,7 +149,7 @@ export function Video(props: types.VideoType) {
                   type="button"
                   class="c-button"
                   data-variant="with-icon"
-                  title={t("videos.preview")}
+                  title={t("video.preview")}
                 >
                   <Icons.OpenNewWindow
                     width="18"

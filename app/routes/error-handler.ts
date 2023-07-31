@@ -146,6 +146,19 @@ export class ErrorHandler {
       });
     }
 
+    if (error instanceof Showcase.Policies.VideoEditError) {
+      infra.logger.error({
+        message: "Showcase:Video edit error",
+        operation: Showcase.Policies.VideoEdit.message,
+        correlationId: request.requestId,
+      });
+
+      return response.status(400).send({
+        message: Showcase.Policies.VideoEdit.message,
+        _known: true,
+      });
+    }
+
     return next(error);
   };
 }
