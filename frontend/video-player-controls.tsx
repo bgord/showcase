@@ -100,6 +100,16 @@ export function VideoPlayerControls(props: UseVideoReturnType) {
             <Icons.SoundOff />
           </button>
         )}
+
+        <button
+          type="button"
+          class="c-button"
+          data-variant="with-icon"
+          title={t("video.player.fullscreen")}
+          onClick={props.actions.triggerFullscreen}
+        >
+          <Icons.Movie />
+        </button>
       </div>
     </div>
   );
