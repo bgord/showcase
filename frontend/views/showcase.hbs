@@ -102,6 +102,36 @@
           </div>
         </li>
       {{/if}}
+
+      {{#if this.isVideo}}
+        <li
+          id="{{this.id}}"
+          data-display="flex"
+          data-direction="column"
+          data-gap="12"
+          data-width="100%"
+          style="max-width: {{../SHOWCASE_PHOTO_WIDTH}}px;"
+          data-md-px="6"
+        >
+          <video
+            controls
+            alt="{{this.title}}"
+            data-height="100%"
+            data-object-fit="contain"
+            data-object-position="center"
+          >
+            <source src="{{this.name}}" type="video/mp4" />
+          </video>
+
+          <div data-display="flex" data-main="between" data-fs="14">
+            <strong data-color="gray-400">{{this.title}}</strong>
+
+            <div data-fs="14" data-color="gray-500" data-transform="nowrap" data-ml="auto">
+              {{this.date}}
+            </div>
+          </div>
+        </li>
+      {{/if}}
     {{/each}}
   </ul>
 </main>

@@ -6,10 +6,12 @@ import * as infra from "../../../infra";
 
 export class ShowcaseRepository {
   static async get() {
+    const resourceIsPublished = {
+      Resource: { status: Publishing.VO.ResourceStatusEnum.published },
+    };
+
     const photos = await infra.db.photo.findMany({
-      where: {
-        Resource: { status: Publishing.VO.ResourceStatusEnum.published },
-      },
+      where: resourceIsPublished,
       orderBy: { date: "desc" },
       select: {
         date: true,
@@ -22,9 +24,13 @@ export class ShowcaseRepository {
     });
 
     const audios = await infra.db.audio.findMany({
-      where: {
-        Resource: { status: Publishing.VO.ResourceStatusEnum.published },
-      },
+      where: resourceIsPublished,
+      orderBy: { date: "desc" },
+      select: { id: true, name: true, date: true, title: true },
+    });
+
+    const videos = await infra.db.video.findMany({
+      where: resourceIsPublished,
       orderBy: { date: "desc" },
       select: { id: true, name: true, date: true, title: true },
     });
@@ -32,6 +38,7 @@ export class ShowcaseRepository {
     return [
       ...photos.map((photo) => ({ isPhoto: true, ...photo })),
       ...audios.map((audio) => ({ isAudio: true, ...audio })),
+      ...videos.map((video) => ({ isVideo: true, ...video })),
     ].sort((a, b) => b.date.localeCompare(a.date));
   }
 }
