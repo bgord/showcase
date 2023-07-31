@@ -91,3 +91,40 @@ export const onPhotoDeletedEventHandler =
       }
     }
   );
+
+export const onVideoUploadedEventHandler =
+  EventHandler.handle<Showcase.Events.VideoUploadedEventType>(async (event) => {
+    await Showcase.Repos.VideoRepository.create(event.payload);
+
+    await History.Services.HistoryPopulator.populate({
+      createdAt: Date.now(),
+      operation: "history.video.uploaded",
+      correlationId: event.payload.resourceId,
+      payload: { title: event.payload.title },
+    });
+  });
+
+export const onVideoEditedEventHandler =
+  EventHandler.handle<Showcase.Events.VideoEditedEventType>(async (event) => {
+    await Showcase.Repos.VideoRepository.edit(event.payload);
+
+    await History.Services.HistoryPopulator.populate({
+      createdAt: Date.now(),
+      operation: "history.video.edited",
+      correlationId: event.payload.id,
+      payload: { title: event.payload.title, date: event.payload.date },
+    });
+  });
+
+export const onVideoDeletedEventHandler =
+  EventHandler.handle<Publishing.Events.ResourceDeletedEventType>(
+    async (event) => {
+      if (event.payload.kind === Publishing.VO.ResourceKindEnum.video) {
+        await Showcase.Services.VideoFile.delete(event.payload.id);
+
+        await History.Services.HistoryPopulator.clear({
+          correlationId: event.payload.id,
+        });
+      }
+    }
+  );

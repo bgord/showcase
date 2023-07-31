@@ -59,3 +59,23 @@ export const PhotoRejectedEvent = bg.EventDraft.merge(
   })
 );
 export type PhotoRejectedEventType = z.infer<typeof PhotoRejectedEvent>;
+
+export const VIDEO_UPLOADED_EVENT = "VIDEO_UPLOADED_EVENT";
+export const VideoUploadedEvent = bg.EventDraft.merge(
+  z.object({
+    name: z.literal(VIDEO_UPLOADED_EVENT),
+    version: z.literal(1),
+    payload: VO.Video,
+  })
+);
+export type VideoUploadedEventType = z.infer<typeof VideoUploadedEvent>;
+
+export const VIDEO_EDITED_EVENT = "VIDEO_EDITED_EVENT";
+export const VideoEditedEvent = bg.EventDraft.merge(
+  z.object({
+    name: z.literal(VIDEO_EDITED_EVENT),
+    version: z.literal(1),
+    payload: VO.Video.pick({ id: true, title: true, date: true }),
+  })
+);
+export type VideoEditedEventType = z.infer<typeof VideoEditedEvent>;

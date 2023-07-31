@@ -14,6 +14,8 @@ type AcceptedEvent =
   | typeof Showcase.Events.PhotoUploadedEvent
   | typeof Showcase.Events.PhotoEditedEvent
   | typeof Showcase.Events.PhotoRejectedEvent
+  | typeof Showcase.Events.VideoUploadedEvent
+  | typeof Showcase.Events.VideoEditedEvent
   | typeof Publishing.Events.ResourceCreatedEvent
   | typeof Publishing.Events.ResourcePublishedEvent
   | typeof Publishing.Events.ResourceUnpublishedEvent

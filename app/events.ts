@@ -20,6 +20,9 @@ export const emittery = new Emittery<{
   PHOTO_EDITED_EVENT: Showcase.Events.PhotoEditedEventType;
   PHOTO_REJECTED_EVENT: Showcase.Events.PhotoRejectedEventType;
 
+  VIDEO_UPLOADED_EVENT: Showcase.Events.VideoUploadedEventType;
+  VIDEO_EDITED_EVENT: Showcase.Events.VideoEditedEventType;
+
   RESOURCE_CREATED_EVENT: PublishingEvents.ResourceCreatedEventType;
   RESOURCE_PUBLISHED_EVENT: PublishingEvents.ResourcePublishedEventType;
   RESOURCE_UNPUBLISHED_EVENT: PublishingEvents.ResourceUnpublishedEventType;
@@ -91,6 +94,21 @@ emittery.on(
 emittery.on(
   PublishingEvents.RESOURCE_DELETED_EVENT,
   Showcase.Handlers.onPhotoDeletedEventHandler
+);
+// =============================
+
+// Videos ======================
+emittery.on(
+  Showcase.Events.VIDEO_UPLOADED_EVENT,
+  Showcase.Handlers.onVideoUploadedEventHandler
+);
+emittery.on(
+  Showcase.Events.VIDEO_EDITED_EVENT,
+  Showcase.Handlers.onVideoEditedEventHandler
+);
+emittery.on(
+  PublishingEvents.RESOURCE_DELETED_EVENT,
+  Showcase.Handlers.onVideoDeletedEventHandler
 );
 // =============================
 
