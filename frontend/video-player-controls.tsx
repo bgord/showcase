@@ -4,9 +4,7 @@ import { h } from "preact";
 
 import * as UI from "./ui";
 
-type UseVideoReturnType = ReturnType<typeof bg.useVideo>;
-
-export function VideoPlayerControls(props: UseVideoReturnType) {
+export function VideoPlayerControls(props: bg.UseVideoReturnType) {
   const t = bg.useTranslations();
 
   return (
@@ -125,7 +123,7 @@ export function VideoPlayerControls(props: UseVideoReturnType) {
   );
 }
 
-export function VideoMiniPlayerControls(props: UseVideoReturnType) {
+export function VideoMiniPlayerControls(props: bg.UseVideoReturnType) {
   const t = bg.useTranslations();
 
   return (
