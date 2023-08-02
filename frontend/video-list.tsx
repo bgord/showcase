@@ -6,8 +6,6 @@ import * as api from "./api";
 import * as types from "./types";
 import * as UI from "./ui";
 
-import { ResourceFilters } from "./resource-filters";
-import { ResourceCount } from "./resource-count";
 import { Video } from "./video";
 
 export function VideoList() {
@@ -37,8 +35,8 @@ export function VideoList() {
         data-cross="end"
         data-mb="12"
       >
-        <ResourceFilters key={statusFilter.query} {...statusFilter} />
-        <ResourceCount singular="video" value={videos.data?.length} />
+        <UI.Resource.Filters key={statusFilter.query} {...statusFilter} />
+        <UI.Resource.Count singular="video" value={videos.data?.length} />
       </div>
 
       {videos.data?.length === 0 && (

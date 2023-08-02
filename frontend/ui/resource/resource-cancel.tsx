@@ -2,15 +2,15 @@ import * as bg from "@bgord/frontend";
 import { h, Fragment } from "preact";
 import { useMutation } from "react-query";
 
-import * as types from "./types";
-import * as api from "./api";
+import * as types from "../../types";
+import * as api from "../../api";
 
 type ResourceCancelPropsType = {
   id: types.ResourceType["id"];
   callback: VoidFunction;
 };
 
-export function ResourceCancel(props: ResourceCancelPropsType) {
+export function Cancel(props: ResourceCancelPropsType) {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
 

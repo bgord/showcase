@@ -8,20 +8,6 @@ import * as types from "./types";
 import * as UI from "./ui";
 
 import { PhotoEdit } from "./photo-edit";
-import { ResourcePublish } from "./resource-publish";
-import { ResourceUnpublish } from "./resource-unpublish";
-import { ResourcePreview } from "./resource-preview";
-import { ResourcePublishedAt } from "./resource-published-at";
-import { ResourceUploadedAt } from "./resource-uplaoded-at";
-import { ResourceStatus } from "./resource-status";
-import { ResourceHistory } from "./resource-history";
-import { ResourceDelete } from "./resource-delete";
-import { ResourceScheduledFor } from "./resource-scheduled-for";
-import { ResourceSchedule } from "./resource-schedule";
-import { ResourceCancel } from "./resource-cancel";
-import { ResourceRefresh } from "./resource-refresh";
-import { ResourceDownload } from "./resource-download";
-import { ResourceLinkCopy } from "./resource-link-copy";
 
 export function Photo(props: types.PhotoType) {
   const t = bg.useTranslations();
@@ -102,37 +88,37 @@ export function Photo(props: types.PhotoType) {
             </div>
 
             <div data-display="flex" data-cross="center" data-gap="12">
-              <ResourceStatus {...props.Resource} />
+              <UI.Resource.Status {...props.Resource} />
 
               {props.Resource.status === types.ResourceStatusEnum.draft && (
-                <ResourcePublish
+                <UI.Resource.Publish
                   id={props.id as types.ResourceType["id"]}
                   callback={() => queryClient.invalidateQueries("photos")}
                 />
               )}
 
               {props.Resource.status === types.ResourceStatusEnum.draft && (
-                <ResourceSchedule
+                <UI.Resource.Schedule
                   id={props.id as types.ResourceType["id"]}
                   callback={() => queryClient.invalidateQueries("photos")}
                 />
               )}
 
               {props.Resource.status === types.ResourceStatusEnum.scheduled && (
-                <ResourceCancel
+                <UI.Resource.Cancel
                   id={props.id as types.ResourceType["id"]}
                   callback={() => queryClient.invalidateQueries("photos")}
                 />
               )}
 
               {props.Resource.status === types.ResourceStatusEnum.scheduled && (
-                <ResourceRefresh
+                <UI.Resource.Refresh
                   callback={() => queryClient.invalidateQueries("photos")}
                 />
               )}
 
               {props.Resource.status === types.ResourceStatusEnum.published && (
-                <ResourceUnpublish
+                <UI.Resource.Unpublish
                   id={props.id as types.ResourceType["id"]}
                   callback={() => queryClient.invalidateQueries("photos")}
                 />
@@ -140,15 +126,15 @@ export function Photo(props: types.PhotoType) {
             </div>
 
             {props.Resource.status === types.ResourceStatusEnum.draft && (
-              <ResourceUploadedAt {...props.Resource} />
+              <UI.Resource.UploadedAt {...props.Resource} />
             )}
 
             {props.Resource.status === types.ResourceStatusEnum.published && (
-              <ResourcePublishedAt {...props.Resource} />
+              <UI.Resource.PublishedAt {...props.Resource} />
             )}
 
             {props.Resource.status === types.ResourceStatusEnum.scheduled && (
-              <ResourceScheduledFor {...props.Resource} />
+              <UI.Resource.ScheduledFor {...props.Resource} />
             )}
 
             <div data-display="flex" data-gap="6" data-mt="auto">
@@ -169,24 +155,26 @@ export function Photo(props: types.PhotoType) {
                 </button>
               </bg.OutboundLink>
 
-              <ResourceDownload href={`/${props.name}`} />
+              <UI.Resource.Download href={`/${props.name}`} />
 
               {props.Resource.status === types.ResourceStatusEnum.published && (
-                <ResourcePreview {...props.Resource} />
+                <UI.Resource.Preview {...props.Resource} />
               )}
 
-              <ResourceLinkCopy
-                link={`${window.location.origin}/${props.name}`}
-              />
+              {bg.getSafeWindow() && (
+                <UI.Resource.LinkCopy
+                  link={`${window.location.origin}/${props.name}`}
+                />
+              )}
 
               {props.Resource.status === types.ResourceStatusEnum.draft && (
-                <ResourceDelete
+                <UI.Resource.Delete
                   id={props.id as types.ResourceType["id"]}
                   callback={() => queryClient.invalidateQueries("photos")}
                 />
               )}
 
-              <ResourceHistory data-ml="auto" id={props.Resource.id} />
+              <UI.Resource.History data-ml="auto" id={props.Resource.id} />
             </div>
           </div>
         </div>

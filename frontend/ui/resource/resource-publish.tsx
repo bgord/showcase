@@ -1,26 +1,25 @@
 import * as bg from "@bgord/frontend";
-import * as Icons from "iconoir-react";
 import { h, Fragment } from "preact";
 import { useMutation } from "react-query";
 
-import * as types from "./types";
-import * as api from "./api";
+import * as types from "../../types";
+import * as api from "../../api";
 
-type ResourceDeletePropsType = {
+type ResourcePublishPropsType = {
   id: types.ResourceType["id"];
   callback: VoidFunction;
 };
 
-export function ResourceDelete(props: ResourceDeletePropsType) {
+export function Publish(props: ResourcePublishPropsType) {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
 
   const dialog = bg.useToggle();
 
-  const deleteResource = useMutation(api.Resource.delete, {
+  const publishResource = useMutation(api.Resource.publish, {
     onSuccess: () => {
       dialog.disable();
-      notify({ message: "resource.delete.success" });
+      notify({ message: "resource.publish.success" });
       props.callback();
     },
     onError: (error: bg.ServerError) => notify({ message: error.message }),
@@ -29,18 +28,16 @@ export function ResourceDelete(props: ResourceDeletePropsType) {
   return (
     <>
       <button
-        type="button"
         class="c-button"
-        data-variant="with-icon"
+        data-variant="bare"
+        type="button"
         onClick={dialog.enable}
-        disabled={deleteResource.isLoading}
-        title={t("resource.delete")}
+        disabled={publishResource.isLoading}
       >
-        <Icons.DeleteCircledOutline
-          width="20"
-          height="20"
-          data-color="red-600"
-        />
+        {publishResource.isIdle && t("resource.publish")}
+        {publishResource.isLoading && t("resource.publishing")}
+        {publishResource.isSuccess && t("resource.published")}
+        {publishResource.isError && t("resource.publish")}
       </button>
 
       <bg.Dialog
@@ -50,21 +47,19 @@ export function ResourceDelete(props: ResourceDeletePropsType) {
         data-mt="72"
         data-top="0"
       >
-        <div data-transform="upper-first">{t("resource.delete.confirm")}</div>
+        <div data-transform="upper-first">{t("resource.publish.confirm")}</div>
 
         <div data-display="flex" data-gap="48" data-mx="auto">
           <button
             type="button"
             class="c-button"
             data-variant="primary"
-            onClick={() =>
-              deleteResource.mutate(props.id as types.ResourceType["id"])
-            }
+            onClick={() => {
+              dialog.disable();
+              publishResource.mutate(props.id);
+            }}
           >
-            {deleteResource.isIdle && t("resource.delete")}
-            {deleteResource.isLoading && t("resource.deleting")}
-            {deleteResource.isSuccess && t("resource.deleted")}
-            {deleteResource.isError && t("resource.delete")}
+            {t("resource.publish")}
           </button>
 
           <button

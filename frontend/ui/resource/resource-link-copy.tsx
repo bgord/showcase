@@ -2,7 +2,7 @@ import * as bg from "@bgord/frontend";
 import * as Icons from "iconoir-react";
 import { h } from "preact";
 
-export function ResourceLinkCopy(props: { link: bg.CopyToClipboardTextType }) {
+export function LinkCopy(props: { link: bg.CopyToClipboardTextType }) {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
 

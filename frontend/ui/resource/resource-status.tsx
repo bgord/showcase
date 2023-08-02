@@ -1,9 +1,9 @@
 import * as bg from "@bgord/frontend";
 import { h } from "preact";
 
-import * as types from "./types";
+import * as types from "../../types";
 
-export function ResourceStatus(props: types.ResourceType) {
+export function Status(props: types.ResourceType) {
   const t = bg.useTranslations();
 
   if (props.status === types.ResourceStatusEnum.draft) {

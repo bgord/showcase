@@ -7,8 +7,6 @@ import * as types from "./types";
 import * as UI from "./ui";
 
 import { Audio } from "./audio";
-import { ResourceFilters } from "./resource-filters";
-import { ResourceCount } from "./resource-count";
 
 export function AudioList() {
   const t = bg.useTranslations();
@@ -37,8 +35,8 @@ export function AudioList() {
         data-cross="end"
         data-mb="12"
       >
-        <ResourceFilters key={statusFilter.query} {...statusFilter} />
-        <ResourceCount singular="audio" value={audios.data?.length} />
+        <UI.Resource.Filters key={statusFilter.query} {...statusFilter} />
+        <UI.Resource.Count singular="audio" value={audios.data?.length} />
       </div>
 
       {audios.data?.length === 0 && (

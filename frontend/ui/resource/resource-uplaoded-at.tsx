@@ -2,10 +2,10 @@ import * as bg from "@bgord/frontend";
 import * as Icons from "iconoir-react";
 import { h } from "preact";
 
-import * as types from "./types";
-import * as UI from "./ui";
+import * as types from "../../types";
+import * as UI from "../";
 
-export function ResourceScheduledFor(props: types.ResourceType) {
+export function UploadedAt(props: types.ResourceType) {
   const t = bg.useTranslations();
 
   return (
@@ -13,10 +13,10 @@ export function ResourceScheduledFor(props: types.ResourceType) {
       data-display="flex"
       data-cross="center"
       data-gap="6"
-      title={bg.DateFormatter.datetime(props.scheduledFor.raw)}
+      title={bg.DateFormatter.datetime(props.createdAt.raw)}
     >
       <Icons.ClockOutline height="14" width="14" />
-      {t("resource.scheduled_for", { when: props.scheduledFor.relative })}
+      {t("resource.uploaded_at", { when: props.createdAt.relative })}
     </UI.Text>
   );
 }

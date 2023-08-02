@@ -6,7 +6,7 @@ type ResourceRefreshPropsType = {
   callback: VoidFunction;
 };
 
-export function ResourceRefresh(props: ResourceRefreshPropsType) {
+export function Refresh(props: ResourceRefreshPropsType) {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
 

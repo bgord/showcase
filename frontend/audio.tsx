@@ -1,5 +1,4 @@
 import * as bg from "@bgord/frontend";
-import * as Icons from "iconoir-react";
 import prettyBytes from "pretty-bytes-es5";
 import { h } from "preact";
 import { useQueryClient } from "react-query";
@@ -8,27 +7,9 @@ import * as types from "./types";
 import * as UI from "./ui";
 
 import { AudioEdit } from "./audio-edit";
-import { ResourcePublish } from "./resource-publish";
-import { ResourceUnpublish } from "./resource-unpublish";
-import { ResourceDelete } from "./resource-delete";
-import { ResourcePreview } from "./resource-preview";
-import { ResourcePublishedAt } from "./resource-published-at";
-import { ResourceUploadedAt } from "./resource-uplaoded-at";
-import { ResourceStatus } from "./resource-status";
-import { ResourceHistory } from "./resource-history";
-import { ResourceScheduledFor } from "./resource-scheduled-for";
-import { ResourceSchedule } from "./resource-schedule";
-import { ResourceCancel } from "./resource-cancel";
-import { ResourceRefresh } from "./resource-refresh";
-import { ResourceDownload } from "./resource-download";
-import { ResourceLinkCopy } from "./resource-link-copy";
-
 import { AudioPlayer } from "./audio-player";
 
 export function Audio(props: types.AudioType) {
-  const t = bg.useTranslations();
-  const notify = bg.useToastTrigger();
-
   const queryClient = useQueryClient();
 
   return (
@@ -72,37 +53,37 @@ export function Audio(props: types.AudioType) {
         {bg.getSafeWindow() && <AudioPlayer url={props.name} />}
 
         <div data-display="flex" data-cross="center" data-gap="12">
-          <ResourceStatus {...props.Resource} />
+          <UI.Resource.Status {...props.Resource} />
 
           {props.Resource.status === types.ResourceStatusEnum.draft && (
-            <ResourcePublish
+            <UI.Resource.Publish
               id={props.id as types.ResourceType["id"]}
               callback={() => queryClient.invalidateQueries("audios")}
             />
           )}
 
           {props.Resource.status === types.ResourceStatusEnum.draft && (
-            <ResourceSchedule
+            <UI.Resource.Schedule
               id={props.id as types.ResourceType["id"]}
               callback={() => queryClient.invalidateQueries("audios")}
             />
           )}
 
           {props.Resource.status === types.ResourceStatusEnum.scheduled && (
-            <ResourceCancel
+            <UI.Resource.Cancel
               id={props.id as types.ResourceType["id"]}
               callback={() => queryClient.invalidateQueries("audios")}
             />
           )}
 
           {props.Resource.status === types.ResourceStatusEnum.scheduled && (
-            <ResourceRefresh
+            <UI.Resource.Refresh
               callback={() => queryClient.invalidateQueries("audios")}
             />
           )}
 
           {props.Resource.status === types.ResourceStatusEnum.published && (
-            <ResourceUnpublish
+            <UI.Resource.Unpublish
               id={props.id as types.ResourceType["id"]}
               callback={() => queryClient.invalidateQueries("audios")}
             />
@@ -112,36 +93,40 @@ export function Audio(props: types.AudioType) {
         </div>
 
         {props.Resource.status === types.ResourceStatusEnum.draft && (
-          <ResourceUploadedAt {...props.Resource} />
+          <UI.Resource.UploadedAt {...props.Resource} />
         )}
 
         {props.Resource.status === types.ResourceStatusEnum.published && (
-          <ResourcePublishedAt {...props.Resource} />
+          <UI.Resource.PublishedAt {...props.Resource} />
         )}
 
         {props.Resource.status === types.ResourceStatusEnum.scheduled && (
-          <ResourceScheduledFor {...props.Resource} />
+          <UI.Resource.ScheduledFor {...props.Resource} />
         )}
 
         <div data-display="flex" data-gap="6">
           <AudioEdit {...props} />
 
-          <ResourceDownload href={`/${props.name}`} />
+          <UI.Resource.Download href={`/${props.name}`} />
 
           {props.Resource.status === types.ResourceStatusEnum.published && (
-            <ResourcePreview {...props.Resource} />
+            <UI.Resource.Preview {...props.Resource} />
           )}
 
-          <ResourceLinkCopy link={`${window.location.origin}/${props.name}`} />
+          {bg.getSafeWindow() && (
+            <UI.Resource.LinkCopy
+              link={`${window.location.origin}/${props.name}`}
+            />
+          )}
 
           {props.Resource.status === types.ResourceStatusEnum.draft && (
-            <ResourceDelete
+            <UI.Resource.Delete
               id={props.id as types.ResourceType["id"]}
               callback={() => queryClient.invalidateQueries("audios")}
             />
           )}
 
-          <ResourceHistory data-ml="auto" id={props.Resource.id} />
+          <UI.Resource.History data-ml="auto" id={props.Resource.id} />
         </div>
       </div>
     </li>

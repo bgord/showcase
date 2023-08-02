@@ -1,14 +1,14 @@
 import * as bg from "@bgord/frontend";
 import { h } from "preact";
 
-import * as UI from "./ui";
+import * as UI from "../../ui";
 
 type ResourceCountPropsType = Pick<
   bg.PluralizeOptionsType,
   "singular" | "value"
 >;
 
-export function ResourceCount(props: ResourceCountPropsType) {
+export function Count(props: ResourceCountPropsType) {
   const t = bg.useTranslations();
   const pluralize = bg.usePluralize();
 

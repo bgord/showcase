@@ -2,20 +2,20 @@ import * as bg from "@bgord/frontend";
 import * as Icons from "iconoir-react";
 import { h } from "preact";
 
-import * as types from "./types";
-
-export function ResourcePreview(props: Pick<types.ResourceType, "id">) {
+export function Download(props: {
+  href: h.JSX.IntrinsicElements["a"]["href"];
+}) {
   const t = bg.useTranslations();
 
   return (
-    <bg.OutboundLink data-display="flex" href={`/showcase#${props.id}`}>
+    <bg.OutboundLink data-display="flex" href={`/${props.href}`} download>
       <button
         type="button"
         class="c-button"
         data-variant="with-icon"
-        title={t("resource.preview")}
+        title={t("resource.download")}
       >
-        <Icons.EyeAlt width="20" height="20" data-color="gray-700" />
+        <Icons.Download width="20" height="20" data-color="gray-700" />
       </button>
     </bg.OutboundLink>
   );

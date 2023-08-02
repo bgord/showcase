@@ -1,10 +1,10 @@
 import * as bg from "@bgord/frontend";
 import { h } from "preact";
 
-import * as types from "./types";
-import * as UI from "./ui";
+import * as types from "../../types";
+import * as UI from "../../ui";
 
-export function ResourceFilters(
+export function Filters(
   props: bg.UseFilterReturnType<types.ResourceStatusEnum>
 ) {
   const t = bg.useTranslations();
