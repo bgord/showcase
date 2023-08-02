@@ -29,16 +29,6 @@ export function Filters(
           ))}
         </UI.Select>
       </div>
-
-      <button
-        type="button"
-        class="c-button"
-        onClick={props.clear}
-        disabled={props.unchanged}
-        data-variant="bare"
-      >
-        {t("app.clear")}
-      </button>
     </div>
   );
 }

@@ -44,6 +44,7 @@
   "audio.size.error": "Select a file up to {{size}}",
   "audio.title": "title",
   "audio.title.placeholder": "Describe the audio...",
+  "audios.search.placeholder": "Search for an audio...",
   "audio.upload.error": "audio upload error",
   "audio.upload.success": "audio uploaded",
   "audio.uploaded": "uploaded {{when}}",

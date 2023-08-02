@@ -1,4 +1,5 @@
 import * as bg from "@bgord/frontend";
+import * as Icons from "iconoir-react";
 import { h, Fragment } from "preact";
 import { useQuery } from "react-query";
 
@@ -11,35 +12,52 @@ import { Audio } from "./audio";
 export function AudioList() {
   const t = bg.useTranslations();
 
+  const search = bg.useClientSearch();
+
   const statusFilter = bg.useUrlFilter({
     enum: types.ResourceStatusEnum,
     name: "status",
   });
-
   const filters = { status: statusFilter.query };
-  const audios = useQuery(["audios", filters], () => api.Audio.list(filters));
 
-  if (audios.isLoading) {
+  const audiosQuery = useQuery(["audios", filters], () =>
+    api.Audio.list(filters)
+  );
+
+  const audios =
+    audiosQuery.data?.filter((audio) => search.filterFn(audio.title)) ?? [];
+
+  if (audiosQuery.isLoading) {
     return <UI.Text data-mx="auto">{t("audio.list.loading")}</UI.Text>;
   }
 
-  if (audios.isError) {
+  if (audiosQuery.isError) {
     return <UI.Text data-mx="auto">{t("audio.list.error")}</UI.Text>;
   }
 
   return (
     <>
-      <div
-        data-display="flex"
-        data-main="between"
-        data-cross="end"
-        data-mb="12"
-      >
+      <div data-display="flex" data-cross="end" data-gap="24" data-mb="12">
+        <UI.Search {...search} placeholder={t("audios.search.placeholder")} />
         <UI.Resource.Filters key={statusFilter.query} {...statusFilter} />
-        <UI.Resource.Count singular="audio" value={audios.data?.length} />
+        <button
+          type="button"
+          class="c-button"
+          onClick={bg.exec([statusFilter.clear, search.clear])}
+          disabled={statusFilter.unchanged && search.query === ""}
+          data-variant="bare"
+        >
+          {t("app.clear")}
+        </button>
+        <UI.Resource.Count
+          singular="audio"
+          value={audios.length}
+          data-mb="6"
+          data-ml="24"
+        />
       </div>
 
-      {audios.data?.length === 0 && (
+      {audios.length === 0 && (
         <UI.Text data-mx="auto">{t("audio.list.empty")}</UI.Text>
       )}
 
@@ -50,7 +68,7 @@ export function AudioList() {
         data-max-width="100%"
         data-pb="48"
       >
-        {audios.data?.map((audio) => (
+        {audios.map((audio) => (
           <Audio key={audio.id} {...audio} />
         ))}
       </ul>

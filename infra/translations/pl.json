@@ -44,6 +44,7 @@
   "audio.size.error": "Wybierz plik do {{size}}",
   "audio.title": "tytuł",
   "audio.title.placeholder": "Opisz utwór...",
+  "audios.search.placeholder": "Szukaj audio...",
   "audio.upload.error": "błąd przesyłania utworu",
   "audio.upload.success": "utwór przesłany",
   "audio.uploaded": "przesłano {{when}}",

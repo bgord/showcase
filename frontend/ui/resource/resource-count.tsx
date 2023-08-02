@@ -6,21 +6,24 @@ import * as UI from "../../ui";
 type ResourceCountPropsType = Pick<
   bg.PluralizeOptionsType,
   "singular" | "value"
->;
+> &
+  h.JSX.IntrinsicElements["div"];
 
 export function Count(props: ResourceCountPropsType) {
+  const { value, singular, ...rest } = props;
+
   const t = bg.useTranslations();
   const pluralize = bg.usePluralize();
 
   return (
-    <UI.Text>
+    <UI.Text {...rest}>
       {t("resource.count", {
-        count: props.value ?? 0,
+        count: value ?? 0,
         noun: pluralize({
-          singular: t(props.singular),
-          plural: t(`${props.singular}.plural`),
-          genitive: t(`${props.singular}.genitive`),
-          value: props.value,
+          singular: t(singular),
+          plural: t(`${singular}.plural`),
+          genitive: t(`${singular}.genitive`),
+          value,
         }),
       })}
     </UI.Text>
