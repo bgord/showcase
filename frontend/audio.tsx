@@ -20,6 +20,7 @@ import { ResourceScheduledFor } from "./resource-scheduled-for";
 import { ResourceSchedule } from "./resource-schedule";
 import { ResourceCancel } from "./resource-cancel";
 import { ResourceRefresh } from "./resource-refresh";
+import { ResourceDownload } from "./resource-download";
 
 import { AudioPlayer } from "./audio-player";
 
@@ -124,16 +125,7 @@ export function Audio(props: types.AudioType) {
         <div data-display="flex" data-gap="6">
           <AudioEdit {...props} />
 
-          <bg.OutboundLink data-display="flex" href={`/${props.name}`} download>
-            <button
-              type="button"
-              class="c-button"
-              data-variant="with-icon"
-              title={t("audio.download")}
-            >
-              <Icons.Download width="20" height="20" data-color="gray-700" />
-            </button>
-          </bg.OutboundLink>
+          <ResourceDownload href={`/${props.name}`} />
 
           {props.Resource.status === types.ResourceStatusEnum.published && (
             <ResourcePreview {...props.Resource} />

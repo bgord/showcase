@@ -20,6 +20,7 @@ import { ResourceScheduledFor } from "./resource-scheduled-for";
 import { ResourceSchedule } from "./resource-schedule";
 import { ResourceCancel } from "./resource-cancel";
 import { ResourceRefresh } from "./resource-refresh";
+import { ResourceDownload } from "./resource-download";
 
 export function Photo(props: types.PhotoType) {
   const t = bg.useTranslations();
@@ -168,24 +169,7 @@ export function Photo(props: types.PhotoType) {
                 </button>
               </bg.OutboundLink>
 
-              <bg.OutboundLink
-                data-display="flex"
-                href={`/${props.name}`}
-                download
-              >
-                <button
-                  type="button"
-                  class="c-button"
-                  data-variant="with-icon"
-                  title={t("photo.download")}
-                >
-                  <Icons.Download
-                    width="20"
-                    height="20"
-                    data-color="gray-700"
-                  />
-                </button>
-              </bg.OutboundLink>
+              <ResourceDownload href={`/${props.name}`} />
 
               {props.Resource.status === types.ResourceStatusEnum.published && (
                 <ResourcePreview {...props.Resource} />
