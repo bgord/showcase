@@ -77,8 +77,6 @@ export function Video(props: types.VideoType) {
           >
             <VideoPlayerControls {...video} />
 
-            <UI.Text>{prettyBytes(props.sizeInBytes)}</UI.Text>
-
             <div data-display="flex" data-cross="center" data-gap="12">
               <UI.Resource.Status {...props.Resource} />
 
@@ -115,6 +113,8 @@ export function Video(props: types.VideoType) {
                   callback={() => queryClient.invalidateQueries("videos")}
                 />
               )}
+
+              <UI.Text data-ml="auto">{prettyBytes(props.sizeInBytes)}</UI.Text>
             </div>
 
             {props.Resource.status === types.ResourceStatusEnum.draft && (
