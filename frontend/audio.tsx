@@ -21,6 +21,7 @@ import { ResourceSchedule } from "./resource-schedule";
 import { ResourceCancel } from "./resource-cancel";
 import { ResourceRefresh } from "./resource-refresh";
 import { ResourceDownload } from "./resource-download";
+import { ResourceLinkCopy } from "./resource-link-copy";
 
 import { AudioPlayer } from "./audio-player";
 
@@ -131,20 +132,7 @@ export function Audio(props: types.AudioType) {
             <ResourcePreview {...props.Resource} />
           )}
 
-          <button
-            class="c-button"
-            data-variant="with-icon"
-            type="button"
-            onClick={() =>
-              bg.copyToClipboard({
-                text: `${window.location.origin}/${props.name}`,
-                onSuccess: () => notify({ message: "audio.link.copied" }),
-              })
-            }
-            title={t("audio.link.copy")}
-          >
-            <Icons.Copy width="20" height="20" data-color="gray-700" />
-          </button>
+          <ResourceLinkCopy link={`${window.location.origin}/${props.name}`} />
 
           {props.Resource.status === types.ResourceStatusEnum.draft && (
             <ResourceDelete

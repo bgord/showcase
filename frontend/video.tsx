@@ -25,6 +25,7 @@ import { ResourceSchedule } from "./resource-schedule";
 import { ResourceCancel } from "./resource-cancel";
 import { ResourceRefresh } from "./resource-refresh";
 import { ResourceDownload } from "./resource-download";
+import { ResourceLinkCopy } from "./resource-link-copy";
 
 export function Video(props: types.VideoType) {
   const t = bg.useTranslations();
@@ -178,20 +179,9 @@ export function Video(props: types.VideoType) {
                 <ResourcePreview {...props.Resource} />
               )}
 
-              <button
-                class="c-button"
-                data-variant="with-icon"
-                type="button"
-                title={t("video.link.copy")}
-                onClick={() =>
-                  bg.copyToClipboard({
-                    text: `${window.location.origin}/${props.name}`,
-                    onSuccess: () => notify({ message: "video.link.copied" }),
-                  })
-                }
-              >
-                <Icons.Copy width="20" height="20" data-color="gray-700" />
-              </button>
+              <ResourceLinkCopy
+                link={`${window.location.origin}/${props.name}`}
+              />
 
               {props.Resource.status === types.ResourceStatusEnum.draft && (
                 <ResourceDelete
