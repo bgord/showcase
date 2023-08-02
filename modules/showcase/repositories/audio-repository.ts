@@ -29,9 +29,9 @@ export class AudioRepository {
       ...audio,
       Resource: {
         ...audio.Resource,
-        createdAt: bg.RelativeDate.to.now.truthy(audio.Resource.createdAt),
-        updatedAt: bg.RelativeDate.to.now.truthy(audio.Resource.updatedAt),
-        scheduledFor: bg.RelativeDate.to.now.falsy(audio.Resource.scheduledFor),
+        createdAt: bg.RelativeDate.truthy(audio.Resource.createdAt),
+        updatedAt: bg.RelativeDate.truthy(audio.Resource.updatedAt),
+        scheduledFor: bg.RelativeDate.falsy(audio.Resource.scheduledFor),
       },
     }));
   }

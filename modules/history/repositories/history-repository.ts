@@ -30,7 +30,7 @@ export class HistoryRepository {
     const result = histories.map((item) => ({
       ...item,
       payload: item.payload ? JSON.parse(item.payload) : {},
-      createdAt: bg.RelativeDate.to.now.truthy(item.createdAt),
+      createdAt: bg.RelativeDate.truthy(item.createdAt),
     }));
 
     return bg.Pagination.prepare({ total, pagination, result });

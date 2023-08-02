@@ -29,10 +29,9 @@ export function Schedule(props: ResourceSchedulePropsType) {
   const now = Date.now();
   const defaultScheduledFor = now + bg.Time.Minutes(30).ms;
   const minimumScheduledFor = bg.DateFormatter.formDatetimeLocal(now);
-  const scheduledFor = bg.useField<types.ResourceType["scheduledFor"]>(
-    "scheduled-for",
-    defaultScheduledFor
-  );
+  const scheduledFor = bg.useField<
+    NonNullable<types.ResourceType["scheduledFor"]>["raw"]
+  >("scheduled-for", defaultScheduledFor);
 
   return (
     <>

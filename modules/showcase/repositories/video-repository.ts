@@ -28,9 +28,9 @@ export class VideoRepository {
       ...video,
       Resource: {
         ...video.Resource,
-        createdAt: bg.RelativeDate.to.now.truthy(video.Resource.createdAt),
-        updatedAt: bg.RelativeDate.to.now.truthy(video.Resource.updatedAt),
-        scheduledFor: bg.RelativeDate.to.now.falsy(video.Resource.scheduledFor),
+        createdAt: bg.RelativeDate.truthy(video.Resource.createdAt),
+        updatedAt: bg.RelativeDate.truthy(video.Resource.updatedAt),
+        scheduledFor: bg.RelativeDate.falsy(video.Resource.scheduledFor),
       },
     }));
   }

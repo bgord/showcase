@@ -26,11 +26,9 @@ export class PhotoRepository {
       ...photo,
       Resource: {
         ...photo.Resource,
-        createdAt: bg.RelativeDate.to.now.truthy(photo.Resource.createdAt),
-        updatedAt: bg.RelativeDate.to.now.truthy(photo.Resource.updatedAt),
-        scheduledFor: bg.RelativeDate.to.now.falsy(
-          photo.Resource.scheduledFor
-        ),
+        createdAt: bg.RelativeDate.truthy(photo.Resource.createdAt),
+        updatedAt: bg.RelativeDate.truthy(photo.Resource.updatedAt),
+        scheduledFor: bg.RelativeDate.falsy(photo.Resource.scheduledFor),
       },
     }));
   }
