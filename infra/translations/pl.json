@@ -125,6 +125,7 @@
   "resource.schedule.time.error": "Czas publikacji nie nadszedł",
   "resource.schedule_for": "Zaplanuj na",
   "resource.scheduled_for": "Zaplanowane na {{when}}",
+  "resource.showcase.link": "Pokaż w SHOWCASE",
   "resource.status": "Status",
   "resource.status.all": "wszystkie",
   "resource.status.draft": "szkic",
@@ -155,5 +156,7 @@
   "video.player.pause": "Zatrzymaj film",
   "video.player.play": "Odtwórz film",
   "video.player.progress": "{{current}} / {{total}}",
-  "video.player.unmute": "Odcisz film"
+  "video.player.unmute": "Odcisz film",
+  "video.player.reset": "Restart",
+  "video.player.fullscreen": "Pełny ekran"
 }

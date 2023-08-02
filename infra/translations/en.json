@@ -125,6 +125,7 @@
   "resource.schedule.time.error": "Publication time not arrived",
   "resource.schedule_for": "Schedule for",
   "resource.scheduled_for": "Scheduled {{when}}",
+  "resource.showcase.link": "Show in SHOWCASE",
   "resource.status": "Status",
   "resource.status.all": "all",
   "resource.status.draft": "draft",
@@ -154,5 +155,7 @@
   "video.player.pause": "Pause video",
   "video.player.play": "Play video",
   "video.player.progress": "{{current}} / {{total}}",
-  "video.player.unmute": "Unmute video"
+  "video.player.unmute": "Unmute video",
+  "video.player.reset": "Restart",
+  "video.player.fullscreen": "Fullscreen"
 }

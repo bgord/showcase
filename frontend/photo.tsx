@@ -7,6 +7,7 @@ import * as types from "./types";
 import * as UI from "./ui";
 
 import { PhotoEdit } from "./photo-edit";
+import { PhotoThumbnail } from "./photo-thumbnail";
 
 export function Photo(props: types.PhotoType) {
   const t = bg.useTranslations();
@@ -50,17 +51,7 @@ export function Photo(props: types.PhotoType) {
         </div>
 
         <div data-display="flex" data-gap="12">
-          <div data-display="flex" data-main="end" data-mx="auto" data-gap="12">
-            <img
-              src={`/${props.thumbnailName}`}
-              alt={props.title}
-              data-height="100%"
-              data-object-fit="contain"
-              data-object-position="top-right"
-              data-md-object-position="center"
-              {...bg.Rhythm().times(13).style.square}
-            />
-          </div>
+          <PhotoThumbnail {...props} />
 
           <div
             data-display="flex"
