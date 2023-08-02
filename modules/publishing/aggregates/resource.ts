@@ -11,6 +11,8 @@ export class Resource {
 
   entity: Publishing.VO.ResourceType | null = null;
 
+  hasEverBeenPublished = false;
+
   constructor(id: Publishing.VO.ResourceType["id"]) {
     this.id = id;
     this.stream = Resource.getStream(id);
@@ -39,6 +41,7 @@ export class Resource {
           if (!this.entity) continue;
           this.entity.status = Publishing.VO.ResourceStatusEnum.published;
           this.entity.updatedAt = event.payload.updatedAt;
+          this.hasEverBeenPublished = true;
           break;
 
         case Publishing.Events.RESOURCE_UNPUBLISHED_EVENT:
@@ -105,7 +108,10 @@ export class Resource {
 
     const publishable = isDraft || hasPublicationScheduledTimeArrived;
 
-    if (publishable) {
+    if (!publishable) return;
+
+    if (this.hasEverBeenPublished) {
+      // TODO: events republish
       await infra.EventStore.save(
         Publishing.Events.ResourcePublishedEvent.parse({
           name: Publishing.Events.RESOURCE_PUBLISHED_EVENT,
@@ -115,6 +121,15 @@ export class Resource {
         })
       );
     }
+
+    await infra.EventStore.save(
+      Publishing.Events.ResourcePublishedEvent.parse({
+        name: Publishing.Events.RESOURCE_PUBLISHED_EVENT,
+        stream: Resource.getStream(this.id),
+        version: 1,
+        payload: { id: this.id },
+      })
+    );
   }
 
   async unpublish() {
