@@ -29,6 +29,12 @@ export const BasicAuthShield = new bg.BasicAuthShield({
 
 export const prerequisites = [
   new bg.Prerequisite({
+    label: "port",
+    strategy: bg.PrerequisiteStrategyEnum.port,
+    port: Env.PORT,
+  }),
+
+  new bg.Prerequisite({
     label: "timezone",
     strategy: bg.PrerequisiteStrategyEnum.timezoneUTC,
     timezone: Env.TZ,
@@ -77,5 +83,7 @@ export const healthcheck = [
     label: "self",
     strategy: bg.PrerequisiteStrategyEnum.self,
   }),
-  ...prerequisites,
+  ...prerequisites.filter(
+    (prerequisite) => prerequisite.config.label !== "port"
+  ),
 ];

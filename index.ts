@@ -167,19 +167,6 @@ app.get("*", (_, response) => response.redirect("/"));
 app.use(App.Routes.ErrorHandler.handle);
 
 (async function main() {
-  await bg.GracefulStartup.check({
-    port: infra.Env.PORT,
-    callback: () => {
-      infra.logger.error({
-        message: "Busy port",
-        operation: "server_startup_error",
-        metadata: { port: infra.Env.PORT },
-      });
-
-      process.exit(1);
-    },
-  });
-
   await bg.Prerequisites.check(infra.prerequisites);
   await bg.Sitemap.save({
     BASE_URL: infra.Env.BASE_URL,
