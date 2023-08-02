@@ -11,35 +11,51 @@ import { Video } from "./video";
 export function VideoList() {
   const t = bg.useTranslations();
 
+  const search = bg.useClientSearch();
   const statusFilter = bg.useUrlFilter({
     enum: types.ResourceStatusEnum,
     name: "status",
   });
-
   const filters = { status: statusFilter.query };
-  const videos = useQuery(["videos", filters], () => api.Video.list(filters));
 
-  if (videos.isLoading) {
+  const videosQuery = useQuery(["videos", filters], () =>
+    api.Video.list(filters)
+  );
+
+  const videos =
+    videosQuery.data?.filter((video) => search.filterFn(video.title)) ?? [];
+
+  if (videosQuery.isLoading) {
     return <UI.Text data-mx="auto">{t("video.list.loading")}</UI.Text>;
   }
 
-  if (videos.isError) {
+  if (videosQuery.isError) {
     return <UI.Text data-mx="auto">{t("video.list.error")}</UI.Text>;
   }
 
   return (
     <>
-      <div
-        data-display="flex"
-        data-main="between"
-        data-cross="end"
-        data-mb="12"
-      >
+      <div data-display="flex" data-cross="end" data-gap="24" data-mb="12">
+        <UI.Search {...search} placeholder={t("videos.search.placeholder")} />
         <UI.Resource.Filters key={statusFilter.query} {...statusFilter} />
-        <UI.Resource.Count singular="video" value={videos.data?.length} />
+        <button
+          type="button"
+          class="c-button"
+          onClick={bg.exec([statusFilter.clear, search.clear])}
+          disabled={statusFilter.unchanged && search.query === ""}
+          data-variant="bare"
+        >
+          {t("app.clear")}
+        </button>
+        <UI.Resource.Count
+          singular="video"
+          value={videos.length}
+          data-mb="6"
+          data-ml="24"
+        />
       </div>
 
-      {videos.data?.length === 0 && (
+      {videos.length === 0 && (
         <UI.Text data-mx="auto">{t("video.list.empty")}</UI.Text>
       )}
 
@@ -50,7 +66,7 @@ export function VideoList() {
         data-max-width="100%"
         data-pb="48"
       >
-        {videos.data?.map((video) => (
+        {videos.map((video) => (
           <Video key={video.id} {...video} />
         ))}
       </ul>
