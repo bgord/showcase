@@ -47,14 +47,7 @@ export function Video(props: types.VideoType) {
           data-bwb="1"
           data-pb="3"
         >
-          <UI.Text
-            data-fw="700"
-            title={props.title}
-            data-transform="truncate"
-            data-max-width="100%"
-          >
-            {props.title}
-          </UI.Text>
+          <UI.Resource.Title {...props} />
 
           <UI.Text data-transform="nowrap" data-ml="auto">
             {props.date}
