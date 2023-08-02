@@ -27,6 +27,19 @@ export const onResourcePublishedEventHandler =
     }
   );
 
+export const onResourceRepublishedEventHandler =
+  EventHandler.handle<Publishing.Events.ResourceRepublishedEventType>(
+    async (event) => {
+      await Publishing.Repos.ResourceRepository.publish(event.payload);
+      await History.Services.HistoryPopulator.populate({
+        createdAt: Date.now(),
+        operation: "history.resource.republished",
+        correlationId: event.payload.id,
+        payload: {},
+      });
+    }
+  );
+
 export const onResourceUnpublishedEventHandler =
   EventHandler.handle<Publishing.Events.ResourceUnpublishedEventType>(
     async (event) => {

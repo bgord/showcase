@@ -56,6 +56,7 @@
   "history.photo.uploaded": "Przesłano zdjęcie \"{{title}}\"",
   "history.resource.canceled": "Anulowano publikację",
   "history.resource.published": "Opublikowano w Showcase",
+  "history.resource.republished": "Opublikowano ponownie w Showcase",
   "history.resource.scheduled": "Publikacja zaplanowana na {{when}}",
   "history.resource.unpublished": "Wycofano publikację z Showcase",
   "history.video.edited": "Zmieniono opis na \"{{title}}\", \"{{date}}\", i lokalizację \"{{location}}\",",

@@ -56,6 +56,7 @@
   "history.photo.uploaded": "Photo \"{{title}}\" uploaded",
   "history.resource.canceled": "Resource publication cancelled",
   "history.resource.published": "Published to Showcase",
+  "history.resource.republished": "Republished to Showcase",
   "history.resource.scheduled": "Resource publication schedueld for {{when}}",
   "history.resource.unpublished": "Unpublished from Showcase",
   "history.video.edited": "Details changed to \"{{title}}\", \"{{date}}\", and location \"{{location}}\",",

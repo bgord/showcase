@@ -23,6 +23,7 @@ export class Resource {
       [
         Publishing.Events.ResourceCreatedEvent,
         Publishing.Events.ResourcePublishedEvent,
+        Publishing.Events.ResourceRepublishedEvent,
         Publishing.Events.ResourceUnpublishedEvent,
         Publishing.Events.ResourceDeletedEvent,
         Publishing.Events.PublicationScheduledEvent,
@@ -38,6 +39,7 @@ export class Resource {
           break;
 
         case Publishing.Events.RESOURCE_PUBLISHED_EVENT:
+        case Publishing.Events.RESOURCE_REPUBLISHED_EVENT:
           if (!this.entity) continue;
           this.entity.status = Publishing.VO.ResourceStatusEnum.published;
           this.entity.updatedAt = event.payload.updatedAt;
@@ -98,21 +100,17 @@ export class Resource {
       resource: this,
     });
 
-    const isDraft =
-      this.entity?.status === Publishing.VO.ResourceStatusEnum.draft;
-
     const hasPublicationScheduledTimeArrived =
       await Publishing.Policies.ResourceScheduledTimeArrived.passes({
         resource: this,
       });
 
-    const publishable = isDraft || hasPublicationScheduledTimeArrived;
+    const publishable = this.isDraft() || hasPublicationScheduledTimeArrived;
 
     if (!publishable) return;
 
-    if (this.hasEverBeenPublished) {
-      // TODO: events republish
-      await infra.EventStore.save(
+    if (!this.hasEverBeenPublished) {
+      return infra.EventStore.save(
         Publishing.Events.ResourcePublishedEvent.parse({
           name: Publishing.Events.RESOURCE_PUBLISHED_EVENT,
           stream: Resource.getStream(this.id),
@@ -122,9 +120,9 @@ export class Resource {
       );
     }
 
-    await infra.EventStore.save(
-      Publishing.Events.ResourcePublishedEvent.parse({
-        name: Publishing.Events.RESOURCE_PUBLISHED_EVENT,
+    return infra.EventStore.save(
+      Publishing.Events.ResourceRepublishedEvent.parse({
+        name: Publishing.Events.RESOURCE_REPUBLISHED_EVENT,
         stream: Resource.getStream(this.id),
         version: 1,
         payload: { id: this.id },
@@ -197,5 +195,9 @@ export class Resource {
 
   static getStream(id: Publishing.VO.ResourceType["id"]) {
     return `resource_${id}`;
+  }
+
+  private isDraft() {
+    return this.entity?.status === Publishing.VO.ResourceStatusEnum.draft;
   }
 }

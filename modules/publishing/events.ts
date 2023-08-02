@@ -23,6 +23,18 @@ export const ResourcePublishedEvent = bg.EventDraft.merge(
 );
 export type ResourcePublishedEventType = z.infer<typeof ResourcePublishedEvent>;
 
+export const RESOURCE_REPUBLISHED_EVENT = "RESOURCE_REPUBLISHED_EVENT";
+export const ResourceRepublishedEvent = bg.EventDraft.merge(
+  z.object({
+    name: z.literal(RESOURCE_REPUBLISHED_EVENT),
+    version: z.literal(1),
+    payload: VO.Resource.pick({ id: true, updatedAt: true }),
+  })
+);
+export type ResourceRepublishedEventType = z.infer<
+  typeof ResourceRepublishedEvent
+>;
+
 export const RESOURCE_UNPUBLISHED_EVENT = "RESOURCE_UNPUBLISHED_EVENT";
 export const ResourceUnpublishedEvent = bg.EventDraft.merge(
   z.object({

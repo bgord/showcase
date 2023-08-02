@@ -18,6 +18,7 @@ type AcceptedEvent =
   | typeof Showcase.Events.VideoEditedEvent
   | typeof Publishing.Events.ResourceCreatedEvent
   | typeof Publishing.Events.ResourcePublishedEvent
+  | typeof Publishing.Events.ResourceRepublishedEvent
   | typeof Publishing.Events.ResourceUnpublishedEvent
   | typeof Publishing.Events.ResourceDeletedEvent
   | typeof Publishing.Events.PublicationScheduledEvent
