@@ -100,10 +100,12 @@ export function Audio(props: types.AudioType) {
         <div data-display="flex" data-gap="6">
           <AudioEdit {...props} />
 
+          <UI.Resource.ShowcaseLink {...props.Resource} />
+
           <UI.Resource.Download href={`/${props.name}`} />
 
           {props.Resource.status === types.ResourceStatusEnum.published && (
-            <UI.Resource.Preview {...props.Resource} />
+            <UI.Resource.Preview href={`/${props.name}`} />
           )}
 
           {bg.getSafeWindow() && (

@@ -1,5 +1,4 @@
 import * as bg from "@bgord/frontend";
-import * as Icons from "iconoir-react";
 import prettyBytes from "pretty-bytes-es5";
 import { h } from "preact";
 import { useQueryClient } from "react-query";
@@ -133,25 +132,12 @@ export function Photo(props: types.PhotoType) {
             <div data-display="flex" data-gap="6" data-mt="auto">
               <PhotoEdit {...props} />
 
-              <bg.OutboundLink data-display="flex" href={`/${props.name}`}>
-                <button
-                  type="button"
-                  class="c-button"
-                  data-variant="with-icon"
-                  title={t("photo.preview")}
-                >
-                  <Icons.OpenNewWindow
-                    width="18"
-                    height="18"
-                    data-color="gray-700"
-                  />
-                </button>
-              </bg.OutboundLink>
+              <UI.Resource.ShowcaseLink {...props.Resource} />
 
               <UI.Resource.Download href={`/${props.name}`} />
 
               {props.Resource.status === types.ResourceStatusEnum.published && (
-                <UI.Resource.Preview {...props.Resource} />
+                <UI.Resource.Preview href={`/${props.name}`} />
               )}
 
               {bg.getSafeWindow() && (
