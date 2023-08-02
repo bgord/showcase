@@ -69,14 +69,14 @@ export function Photo(props: types.PhotoType) {
             data-gap="3"
           >
             <div data-display="flex" data-cross="center" data-gap="12">
-              <span>
+              <UI.Text>
                 {t("photo.resolution", {
                   width: props.width,
                   height: props.height,
                 })}
-              </span>
+              </UI.Text>
 
-              <span>{prettyBytes(props.sizeInBytes)}</span>
+              <UI.Text>{prettyBytes(props.sizeInBytes)}</UI.Text>
             </div>
 
             <div data-display="flex" data-cross="center" data-gap="12">

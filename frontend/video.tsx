@@ -77,9 +77,7 @@ export function Video(props: types.VideoType) {
           >
             <VideoPlayerControls {...video} />
 
-            <div data-display="flex" data-cross="center" data-gap="12">
-              {prettyBytes(props.sizeInBytes)}
-            </div>
+            <UI.Text>{prettyBytes(props.sizeInBytes)}</UI.Text>
 
             <div data-display="flex" data-cross="center" data-gap="12">
               <UI.Resource.Status {...props.Resource} />
