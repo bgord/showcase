@@ -47,12 +47,7 @@ export function PhotoList() {
         >
           {t("app.clear")}
         </button>
-        <UI.Resource.Count
-          singular="photo"
-          value={photos.length}
-          data-mb="6"
-          data-ml="24"
-        />
+        <UI.Resource.Count singular="photo" value={photos.length} />
       </div>
 
       {photos.length === 0 && (

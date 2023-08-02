@@ -47,12 +47,7 @@ export function AudioList() {
         >
           {t("app.clear")}
         </button>
-        <UI.Resource.Count
-          singular="audio"
-          value={audios.length}
-          data-mb="6"
-          data-ml="24"
-        />
+        <UI.Resource.Count singular="audio" value={audios.length} />
       </div>
 
       {audios.length === 0 && (

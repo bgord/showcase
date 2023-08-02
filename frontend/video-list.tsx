@@ -47,12 +47,7 @@ export function VideoList() {
         >
           {t("app.clear")}
         </button>
-        <UI.Resource.Count
-          singular="video"
-          value={videos.length}
-          data-mb="6"
-          data-ml="24"
-        />
+        <UI.Resource.Count singular="video" value={videos.length} />
       </div>
 
       {videos.length === 0 && (

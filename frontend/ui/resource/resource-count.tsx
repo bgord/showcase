@@ -16,7 +16,12 @@ export function Count(props: ResourceCountPropsType) {
   const pluralize = bg.usePluralize();
 
   return (
-    <UI.Text {...rest}>
+    <UI.Text
+      data-mb="6"
+      data-ml="24"
+      {...bg.Rhythm().times(8).style.width}
+      {...rest}
+    >
       {t("resource.count", {
         count: value ?? 0,
         noun: pluralize({
