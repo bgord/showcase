@@ -11,35 +11,51 @@ import { Photo } from "./photo";
 export function PhotoList() {
   const t = bg.useTranslations();
 
+  const search = bg.useClientSearch();
   const statusFilter = bg.useUrlFilter({
     enum: types.ResourceStatusEnum,
     name: "status",
   });
-
   const filters = { status: statusFilter.query };
-  const photos = useQuery(["photos", filters], () => api.Photo.list(filters));
 
-  if (photos.isLoading) {
+  const photosQuery = useQuery(["photos", filters], () =>
+    api.Photo.list(filters)
+  );
+
+  const photos =
+    photosQuery.data?.filter((photo) => search.filterFn(photo.title)) ?? [];
+
+  if (photosQuery.isLoading) {
     return <UI.Text data-mx="auto">{t("photo.list.loading")}</UI.Text>;
   }
 
-  if (photos.isError) {
+  if (photosQuery.isError) {
     return <UI.Text data-mx="auto">{t("photo.list.error")}</UI.Text>;
   }
 
   return (
     <>
-      <div
-        data-display="flex"
-        data-main="between"
-        data-cross="end"
-        data-mb="12"
-      >
+      <div data-display="flex" data-cross="end" data-gap="24" data-mb="12">
+        <UI.Search {...search} placeholder={t("photos.search.placeholder")} />
         <UI.Resource.Filters key={statusFilter.query} {...statusFilter} />
-        <UI.Resource.Count singular="photo" value={photos.data?.length} />
+        <button
+          type="button"
+          class="c-button"
+          onClick={bg.exec([statusFilter.clear, search.clear])}
+          disabled={statusFilter.unchanged && search.query === ""}
+          data-variant="bare"
+        >
+          {t("app.clear")}
+        </button>
+        <UI.Resource.Count
+          singular="photo"
+          value={photos.length}
+          data-mb="6"
+          data-ml="24"
+        />
       </div>
 
-      {photos.data?.length === 0 && (
+      {photos.length === 0 && (
         <UI.Text data-mx="auto">{t("photo.list.empty")}</UI.Text>
       )}
 
@@ -50,7 +66,7 @@ export function PhotoList() {
         data-max-width="100%"
         data-pb="48"
       >
-        {photos.data?.map((photo) => (
+        {photos.map((photo) => (
           <Photo key={photo.id} {...photo} />
         ))}
       </ul>

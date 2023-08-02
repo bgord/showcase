@@ -86,6 +86,7 @@
   "photo.resolution.error": "Zbyt mała szerokość",
   "photo.title": "tytuł",
   "photo.title.placeholder": "Opisz zdjęcie...",
+  "photos.search.placeholder": "Szukaj zdjęcia...",
   "photo.upload.error": "błąd przesyłania zdjęcia",
   "photo.upload.success": "zdjęcie przesłane",
   "photo.uploaded": "przesłano {{when}}",

@@ -86,6 +86,7 @@
   "photo.resolution.error": "Too small width",
   "photo.title": "title",
   "photo.title.placeholder": "Describe the photo...",
+  "photos.search.placeholder": "Search for a photo...",
   "photo.upload.error": "photo upload error",
   "photo.upload.success": "photo uploaded",
   "photo.uploaded": "uploaded {{when}}",

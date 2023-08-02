@@ -1,5 +1,4 @@
 import * as bg from "@bgord/frontend";
-import * as Icons from "iconoir-react";
 import { h, Fragment } from "preact";
 import { useQuery } from "react-query";
 
@@ -13,7 +12,6 @@ export function AudioList() {
   const t = bg.useTranslations();
 
   const search = bg.useClientSearch();
-
   const statusFilter = bg.useUrlFilter({
     enum: types.ResourceStatusEnum,
     name: "status",
