@@ -105,9 +105,11 @@ export class Resource {
         resource: this,
       });
 
-    const publishable = this.isDraft() || hasPublicationScheduledTimeArrived;
+    const isDraft = await Publishing.Policies.ResourceShouldBeDraft.passes({
+      resource: this,
+    });
 
-    if (!publishable) return;
+    if (!isDraft && !hasPublicationScheduledTimeArrived) return;
 
     if (!this.hasEverBeenPublished) {
       return infra.EventStore.save(
@@ -195,9 +197,5 @@ export class Resource {
 
   static getStream(id: Publishing.VO.ResourceType["id"]) {
     return `resource_${id}`;
-  }
-
-  private isDraft() {
-    return this.entity?.status === Publishing.VO.ResourceStatusEnum.draft;
   }
 }
