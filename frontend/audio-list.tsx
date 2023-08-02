@@ -42,7 +42,7 @@ export function AudioList() {
           type="button"
           class="c-button"
           onClick={bg.exec([statusFilter.clear, search.clear])}
-          disabled={statusFilter.unchanged && search.query === ""}
+          disabled={statusFilter.unchanged && search.unchanged}
           data-variant="bare"
         >
           {t("app.clear")}
