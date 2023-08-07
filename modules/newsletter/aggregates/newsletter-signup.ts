@@ -28,7 +28,7 @@ export class NewsletterSignup {
     return this;
   }
 
-  static async create(_payload: Newsletter.VO.NewsletterSignupType) {
+  static async request(_email: Newsletter.VO.NewsletterSignupType["email"]) {
     return Newsletter.VO.NewsletterSignupId.parse(bg.NewUUID.generate());
   }
 

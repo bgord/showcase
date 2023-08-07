@@ -4,6 +4,7 @@ import express from "express";
 import * as Publishing from "./modules/publishing";
 import * as Showcase from "./modules/showcase";
 import * as History from "./modules/history";
+import * as Newsletter from "./modules/newsletter";
 
 import * as App from "./app";
 import * as infra from "./infra";
@@ -150,6 +151,13 @@ app.get(
   "/history/:correlationId/list",
   infra.AuthShield.verify,
   bg.Route(History.Routes.HistoryList)
+);
+// =============================
+
+// Newsletter ==================
+app.get(
+  "/newsletter-signup/request",
+  bg.Route(Newsletter.Routes.NewsletterSignupRequest)
 );
 // =============================
 
