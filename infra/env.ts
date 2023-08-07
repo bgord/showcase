@@ -11,6 +11,7 @@ const EnvironmentSchema = z.object({
   BASIC_AUTH_PASSWORD: bg.Schema.BasicAuthPassword,
   LOGS_LEVEL: bg.Schema.LogLevel,
   TZ: bg.Schema.TimezoneUTC,
+  HCAPTCHA_SECRET_KEY: bg.Schema.HCaptchaSecretKey,
 });
 type EnvironmentSchemaType = z.infer<typeof EnvironmentSchema>;
 

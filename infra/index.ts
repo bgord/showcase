@@ -87,3 +87,11 @@ export const healthcheck = [
     (prerequisite) => prerequisite.config.label !== "port"
   ),
 ];
+
+export const hCaptchaShield = new bg.HCaptchaShield({
+  mode:
+    Env.type === bg.Schema.NodeEnvironmentEnum.production
+      ? "production"
+      : "local",
+  secretKey: Env.HCAPTCHA_SECRET_KEY,
+});
