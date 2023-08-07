@@ -12,6 +12,7 @@ const EnvironmentSchema = z.object({
   LOGS_LEVEL: bg.Schema.LogLevel,
   TZ: bg.Schema.TimezoneUTC,
   HCAPTCHA_SECRET_KEY: bg.Schema.HCaptchaSecretKey,
+  HCAPTCHA_SITE_KEY: bg.Schema.HCaptchaSiteKey,
 });
 type EnvironmentSchemaType = z.infer<typeof EnvironmentSchema>;
 

@@ -30,6 +30,7 @@ export async function ShowcasePage(
   const vars = {
     showcase,
     SHOWCASE_PHOTO_WIDTH: Showcase.Services.PhotoFile.SHOWCASE_PHOTO_WIDTH,
+    HCAPTCHA_SITE_KEY: infra.Env.HCAPTCHA_SITE_KEY,
     isAuthenticated: request.isAuthenticated(),
     og,
   };
