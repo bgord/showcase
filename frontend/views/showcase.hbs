@@ -136,15 +136,33 @@
     {{/each}}
   </ul>
 
-  <form id="newsletter-signup-request" action="/newsletter-signup/request" method="POST">
-    <label class="c-label" for="email">Email</label>
-    <input class="c-input" type="email" id="email" name="email" required inputMode="email">
+  <form
+    id="newsletter-signup-request"
+    action="/newsletter-signup/request"
+    method="POST"
+    data-display="flex"
+    data-mx="auto"
+    data-gap="12"
+    data-md-px="6"
+    style="max-width: {{SHOWCASE_PHOTO_WIDTH}}px;"
+  >
+    <label class="c-label" data-color="white" for="email">Email</label>
 
-    <div class="h-captcha" data-sitekey="{{HCAPTCHA_SITE_KEY}}"></div>
+    <input
+      class="c-input"
+      type="email"
+      id="email"
+      name="email"
+      required
+      inputMode="email"
+      data-grow="1"
+    >
 
-    <button class="c-button" data-variant="primary" type="submit">
+    <button class="c-button" data-variant="primary" type="submit" data-ml="12">
       Sign up
     </button>
+
+    <div class="h-captcha" data-sitekey="{{HCAPTCHA_SITE_KEY}}" data-mx="auto"></div>
   </form>
 </main>
 
