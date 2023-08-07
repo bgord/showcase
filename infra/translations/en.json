@@ -149,6 +149,7 @@
   "video.editing": "editing",
   "video.genitive": "videos",
   "video.list.error": "Loading videos error",
+  "video.list.empty": "No videos matching your filter",
   "video.list.loading": "Loading videos...",
   "video.plural": "videos",
   "video.preview": "Video preview",
