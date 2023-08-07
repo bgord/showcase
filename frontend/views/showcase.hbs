@@ -141,28 +141,46 @@
     action="/newsletter-signup/request"
     method="POST"
     data-display="flex"
-    data-mx="auto"
+    data-direction="column"
     data-gap="12"
+    data-mx="auto"
     data-md-px="6"
+    data-my="72"
+    data-pt="24"
+    data-pb="72"
+    data-bwt="1"
+    data-bct="gray-800"
     style="max-width: {{SHOWCASE_PHOTO_WIDTH}}px;"
   >
-    <label class="c-label" data-color="white" for="email">Email</label>
+    <legend data-color="gray-300" data-mb="12" data-transform="center" data-fs="14">
+      Sign up for the newsletter to receive all updates
+    </legend>
 
-    <input
-      class="c-input"
-      type="email"
-      id="email"
-      name="email"
-      required
-      inputMode="email"
-      data-grow="1"
-    >
+    <div data-display="flex" data-gap="12">
+      <label class="c-label" data-my="auto" data-color="white" for="email">Email</label>
 
-    <button class="c-button" data-variant="primary" type="submit" data-ml="12">
-      Sign up
-    </button>
+      <input
+        class="c-input"
+        type="email"
+        id="email"
+        name="email"
+        required
+        inputMode="email"
+        data-grow="1"
+      >
 
-    <div class="h-captcha" data-sitekey="{{HCAPTCHA_SITE_KEY}}" data-mx="auto"></div>
+      <button class="c-button" data-variant="primary" type="submit" data-ml="12">
+        Sign up
+      </button>
+    </div>
+
+    <div data-color="gray-600" data-fs="12" data-mx="auto">
+      This site is protected by hCaptcha and its
+      <a class="c-link" data-color="gray-500" href="https://www.hcaptcha.com/privacy">Privacy Policy</a> and
+      <a class="c-link" data-color="gray-500" href="https://www.hcaptcha.com/terms">Terms of Service</a> apply.
+    </div>
+
+    <div class="h-captcha" data-sitekey="{{HCAPTCHA_SITE_KEY}}" data-size="invisible"></div>
   </form>
 </main>
 
