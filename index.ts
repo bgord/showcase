@@ -155,7 +155,7 @@ app.get(
 // =============================
 
 // Newsletter ==================
-app.get(
+app.post(
   "/newsletter-signup/request",
   infra.hCaptchaShield.build(),
   bg.Route(Newsletter.Routes.NewsletterSignupRequest)

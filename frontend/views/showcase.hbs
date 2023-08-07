@@ -135,6 +135,17 @@
       {{/if}}
     {{/each}}
   </ul>
+
+  <form id="newsletter-signup-request" action="/newsletter-signup/request" method="POST">
+    <label class="c-label" for="email">Email</label>
+    <input class="c-input" type="email" id="email" name="email" required inputMode="email">
+
+    <div class="h-captcha" data-sitekey="{{HCAPTCHA_SITE_KEY}}"></div>
+
+    <button class="c-button" data-variant="primary" type="submit">
+      Sign up
+    </button>
+  </form>
 </main>
 
 <script>
