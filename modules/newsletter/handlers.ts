@@ -1,14 +1,14 @@
 import * as bg from "@bgord/node";
 
-import * as Events from "./events";
+import * as Newsletter from "./";
 
 import * as infra from "../../infra";
 
 const EventHandler = new bg.EventHandler(infra.logger);
 
 export const onNewsletterSignupRequestedEventHandler =
-  EventHandler.handle<Events.NewsletterSignupRequestedEventType>(
+  EventHandler.handle<Newsletter.Events.NewsletterSignupRequestedEventType>(
     async (event) => {
-      console.log(event);
+      await Newsletter.Repos.NewsletterSignupRepository.request(event.payload);
     }
   );
