@@ -7,6 +7,7 @@ import * as infra from "../infra";
 import * as Publishing from "../modules/publishing";
 import * as Showcase from "../modules/showcase";
 import * as History from "../modules/history";
+import * as Newsletter from "../modules/newsletter";
 
 type AcceptedEvent =
   | typeof Showcase.Events.AudioUploadedEvent
@@ -24,7 +25,8 @@ type AcceptedEvent =
   | typeof Publishing.Events.PublicationScheduledEvent
   | typeof Publishing.Events.PublicationCanceledEvent
   | typeof History.Events.HistoryPopulatedEvent
-  | typeof History.Events.HistoryClearedEvent;
+  | typeof History.Events.HistoryClearedEvent
+  | typeof Newsletter.Events.NewsletterSignupRequestedEvent;
 type AcceptedEventType = z.infer<AcceptedEvent>;
 
 export class EventStore {

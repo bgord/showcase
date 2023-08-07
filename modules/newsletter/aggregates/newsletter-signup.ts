@@ -18,18 +18,36 @@ export class NewsletterSignup {
 
   async build() {
     const events = await infra.EventStore.find(
-      [],
+      [Newsletter.Events.NewsletterSignupRequestedEvent],
       NewsletterSignup.getStream(this.id)
     );
 
-    for (const _event of events) {
+    for (const event of events) {
+      /* eslint-disable sonarjs/no-small-switch */
+      switch (event.name) {
+        case Newsletter.Events.NEWSLETTER_SIGNUP_REQUESTED:
+          this.entity = event.payload;
+          break;
+
+        default:
+          continue;
+      }
     }
 
     return this;
   }
 
-  static async request(_email: Newsletter.VO.NewsletterSignupType["email"]) {
-    return Newsletter.VO.NewsletterSignupId.parse(bg.NewUUID.generate());
+  static async request(email: Newsletter.VO.NewsletterSignupType["email"]) {
+    const id = Newsletter.VO.NewsletterSignupId.parse(bg.NewUUID.generate());
+
+    await infra.EventStore.save(
+      Newsletter.Events.NewsletterSignupRequestedEvent.parse({
+        stream: NewsletterSignup.getStream(id),
+        name: Newsletter.Events.NEWSLETTER_SIGNUP_REQUESTED,
+        version: 1,
+        payload: { id, email },
+      })
+    );
   }
 
   static getStream(id: Newsletter.VO.NewsletterSignupType["id"]) {

@@ -5,6 +5,7 @@ import * as Showcase from "../modules/showcase";
 import * as PublishingEvents from "../modules/publishing/events";
 import * as PublishingHandlers from "../modules/publishing/handlers";
 import * as History from "../modules/history";
+import * as Newsletter from "../modules/newsletter";
 
 import * as infra from "../infra";
 
@@ -33,6 +34,8 @@ export const emittery = new Emittery<{
 
   HISTORY_POPULATED_EVENT: History.Events.HistoryPopulatedEventType;
   HISTORY_CLEARED_EVENT: History.Events.HistoryClearedEventType;
+
+  NEWSLETTER_SIGNUP_REQUESTED: Newsletter.Events.NewsletterSignupRequestedEventType;
 }>({
   debug: { enabled: true, name: "infra/logger", logger: EventLogger.handle },
 });
@@ -127,3 +130,9 @@ emittery.on(
   History.Handlers.onHistoryClearedEventHandler
 );
 // =============================
+
+// Newsletter ==================
+emittery.on(
+  Newsletter.Events.NEWSLETTER_SIGNUP_REQUESTED,
+  Newsletter.Handlers.onNewsletterSignupRequestedEventHandler
+);
