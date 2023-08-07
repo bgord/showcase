@@ -74,3 +74,10 @@ model History {
   operation     String
   payload       String?
 }
+
+model NewsletterSignup {
+  createdAt Int
+  id        String @id @default(uuid())
+  status    String
+  email     String
+}
