@@ -1,6 +1,6 @@
 import { h } from "preact";
 
-import * as UI from "../../ui";
+import * as UI from "../ui";
 
 export type ResourceTitlePropsType = { title: string };
 

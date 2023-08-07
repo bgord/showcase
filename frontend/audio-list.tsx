@@ -5,6 +5,7 @@ import { useQuery } from "react-query";
 import * as api from "./api";
 import * as types from "./types";
 import * as UI from "./ui";
+import * as Resource from "./resource";
 
 import { Audio } from "./audio";
 
@@ -37,7 +38,7 @@ export function AudioList() {
     <>
       <div data-display="flex" data-cross="end" data-gap="24" data-mb="12">
         <UI.Search {...search} placeholder={t("audios.search.placeholder")} />
-        <UI.Resource.Filters key={statusFilter.query} {...statusFilter} />
+        <Resource.Filters key={statusFilter.query} {...statusFilter} />
         <button
           type="button"
           class="c-button"
@@ -47,7 +48,7 @@ export function AudioList() {
         >
           {t("app.clear")}
         </button>
-        <UI.Resource.Count singular="audio" value={audios.length} />
+        <Resource.Count singular="audio" value={audios.length} />
       </div>
 
       {audios.length === 0 && (

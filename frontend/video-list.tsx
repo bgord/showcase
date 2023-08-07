@@ -5,6 +5,7 @@ import { useQuery } from "react-query";
 import * as api from "./api";
 import * as types from "./types";
 import * as UI from "./ui";
+import * as Resource from "./resource";
 
 import { Video } from "./video";
 
@@ -37,7 +38,7 @@ export function VideoList() {
     <>
       <div data-display="flex" data-cross="end" data-gap="24" data-mb="12">
         <UI.Search {...search} placeholder={t("videos.search.placeholder")} />
-        <UI.Resource.Filters key={statusFilter.query} {...statusFilter} />
+        <Resource.Filters key={statusFilter.query} {...statusFilter} />
         <button
           type="button"
           class="c-button"
@@ -47,7 +48,7 @@ export function VideoList() {
         >
           {t("app.clear")}
         </button>
-        <UI.Resource.Count singular="video" value={videos.length} />
+        <Resource.Count singular="video" value={videos.length} />
       </div>
 
       {videos.length === 0 && (

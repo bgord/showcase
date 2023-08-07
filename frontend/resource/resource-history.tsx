@@ -3,9 +3,9 @@ import * as Icons from "iconoir-react";
 import { h, Fragment } from "preact";
 import { useQuery } from "react-query";
 
-import * as types from "../../types";
-import * as api from "../../api";
-import * as UI from "../../ui";
+import * as types from "../types";
+import * as api from "../api";
+import * as UI from "../ui";
 
 export function History(
   props: { id: types.ResourceType["id"] } & h.JSX.IntrinsicElements["button"]

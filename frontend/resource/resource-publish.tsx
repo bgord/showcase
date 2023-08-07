@@ -2,24 +2,24 @@ import * as bg from "@bgord/frontend";
 import { h, Fragment } from "preact";
 import { useMutation } from "react-query";
 
-import * as types from "../../types";
-import * as api from "../../api";
+import * as types from "../types";
+import * as api from "../api";
 
-type ResourceUnpublishPropsType = {
+type ResourcePublishPropsType = {
   id: types.ResourceType["id"];
   callback: VoidFunction;
 };
 
-export function Unpublish(props: ResourceUnpublishPropsType) {
+export function Publish(props: ResourcePublishPropsType) {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
 
   const dialog = bg.useToggle();
 
-  const unpublishResource = useMutation(api.Resource.unpublish, {
+  const publishResource = useMutation(api.Resource.publish, {
     onSuccess: () => {
       dialog.disable();
-      notify({ message: "resource.unpublish.success" });
+      notify({ message: "resource.publish.success" });
       props.callback();
     },
     onError: (error: bg.ServerError) => notify({ message: error.message }),
@@ -32,12 +32,12 @@ export function Unpublish(props: ResourceUnpublishPropsType) {
         data-variant="bare"
         type="button"
         onClick={dialog.enable}
-        disabled={unpublishResource.isLoading}
+        disabled={publishResource.isLoading}
       >
-        {unpublishResource.isIdle && t("resource.unpublish")}
-        {unpublishResource.isLoading && t("resource.unpublishing")}
-        {unpublishResource.isSuccess && t("resource.unpublished")}
-        {unpublishResource.isError && t("resource.unpublish")}
+        {publishResource.isIdle && t("resource.publish")}
+        {publishResource.isLoading && t("resource.publishing")}
+        {publishResource.isSuccess && t("resource.published")}
+        {publishResource.isError && t("resource.publish")}
       </button>
 
       <bg.Dialog
@@ -47,9 +47,7 @@ export function Unpublish(props: ResourceUnpublishPropsType) {
         data-mt="72"
         data-top="0"
       >
-        <div data-transform="upper-first">
-          {t("resource.unpublish.confirm")}
-        </div>
+        <div data-transform="upper-first">{t("resource.publish.confirm")}</div>
 
         <div data-display="flex" data-gap="48" data-mx="auto">
           <button
@@ -58,10 +56,10 @@ export function Unpublish(props: ResourceUnpublishPropsType) {
             data-variant="primary"
             onClick={() => {
               dialog.disable();
-              unpublishResource.mutate(props.id);
+              publishResource.mutate(props.id);
             }}
           >
-            {t("resource.unpublish")}
+            {t("resource.publish")}
           </button>
 
           <button

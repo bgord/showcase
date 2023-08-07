@@ -2,24 +2,24 @@ import * as bg from "@bgord/frontend";
 import { h, Fragment } from "preact";
 import { useMutation } from "react-query";
 
-import * as types from "../../types";
-import * as api from "../../api";
+import * as types from "../types";
+import * as api from "../api";
 
-type ResourceCancelPropsType = {
+type ResourceUnpublishPropsType = {
   id: types.ResourceType["id"];
   callback: VoidFunction;
 };
 
-export function Cancel(props: ResourceCancelPropsType) {
+export function Unpublish(props: ResourceUnpublishPropsType) {
   const t = bg.useTranslations();
   const notify = bg.useToastTrigger();
 
   const dialog = bg.useToggle();
 
-  const cancelPublication = useMutation(api.Resource.cancel, {
+  const unpublishResource = useMutation(api.Resource.unpublish, {
     onSuccess: () => {
       dialog.disable();
-      notify({ message: "resource.publication.cancel.success" });
+      notify({ message: "resource.unpublish.success" });
       props.callback();
     },
     onError: (error: bg.ServerError) => notify({ message: error.message }),
@@ -28,14 +28,16 @@ export function Cancel(props: ResourceCancelPropsType) {
   return (
     <>
       <button
-        type="button"
         class="c-button"
-        data-variant="with-icon"
+        data-variant="bare"
+        type="button"
         onClick={dialog.enable}
-        disabled={cancelPublication.isLoading}
-        title={t("resource.publication.cancel")}
+        disabled={unpublishResource.isLoading}
       >
-        {t("resource.publication.cancel")}
+        {unpublishResource.isIdle && t("resource.unpublish")}
+        {unpublishResource.isLoading && t("resource.unpublishing")}
+        {unpublishResource.isSuccess && t("resource.unpublished")}
+        {unpublishResource.isError && t("resource.unpublish")}
       </button>
 
       <bg.Dialog
@@ -46,7 +48,7 @@ export function Cancel(props: ResourceCancelPropsType) {
         data-top="0"
       >
         <div data-transform="upper-first">
-          {t("resource.publication.cancel.confirm")}
+          {t("resource.unpublish.confirm")}
         </div>
 
         <div data-display="flex" data-gap="48" data-mx="auto">
@@ -54,14 +56,12 @@ export function Cancel(props: ResourceCancelPropsType) {
             type="button"
             class="c-button"
             data-variant="primary"
-            onClick={() =>
-              cancelPublication.mutate(props.id as types.ResourceType["id"])
-            }
+            onClick={() => {
+              dialog.disable();
+              unpublishResource.mutate(props.id);
+            }}
           >
-            {cancelPublication.isIdle && t("resource.publication.cancel")}
-            {cancelPublication.isLoading && t("resource.publication.canceling")}
-            {cancelPublication.isSuccess && t("resource.publication.canceled")}
-            {cancelPublication.isError && t("resource.publication.cancel")}
+            {t("resource.unpublish")}
           </button>
 
           <button

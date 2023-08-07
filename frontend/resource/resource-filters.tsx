@@ -1,8 +1,8 @@
 import * as bg from "@bgord/frontend";
 import { h } from "preact";
 
-import * as types from "../../types";
-import * as UI from "../../ui";
+import * as types from "../types";
+import * as UI from "../ui";
 
 export function Filters(
   props: bg.UseFilterReturnType<types.ResourceStatusEnum>

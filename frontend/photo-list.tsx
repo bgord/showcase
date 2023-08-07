@@ -4,6 +4,7 @@ import { useQuery } from "react-query";
 
 import * as api from "./api";
 import * as UI from "./ui";
+import * as Resource from "./resource";
 import * as types from "./types";
 
 import { Photo } from "./photo";
@@ -37,7 +38,7 @@ export function PhotoList() {
     <>
       <div data-display="flex" data-cross="end" data-gap="24" data-mb="12">
         <UI.Search {...search} placeholder={t("photos.search.placeholder")} />
-        <UI.Resource.Filters key={statusFilter.query} {...statusFilter} />
+        <Resource.Filters key={statusFilter.query} {...statusFilter} />
         <button
           type="button"
           class="c-button"
@@ -47,7 +48,7 @@ export function PhotoList() {
         >
           {t("app.clear")}
         </button>
-        <UI.Resource.Count singular="photo" value={photos.length} />
+        <Resource.Count singular="photo" value={photos.length} />
       </div>
 
       {photos.length === 0 && (

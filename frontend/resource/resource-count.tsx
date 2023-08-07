@@ -1,7 +1,7 @@
 import * as bg from "@bgord/frontend";
 import { h } from "preact";
 
-import * as UI from "../../ui";
+import * as UI from "../ui";
 
 type ResourceCountPropsType = Pick<
   bg.PluralizeOptionsType,

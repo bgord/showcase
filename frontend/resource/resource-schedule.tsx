@@ -3,8 +3,8 @@ import * as Icons from "iconoir-react";
 import { h, Fragment } from "preact";
 import { useMutation } from "react-query";
 
-import * as types from "../../types";
-import * as api from "../../api";
+import * as types from "../types";
+import * as api from "../api";
 
 type ResourceSchedulePropsType = {
   id: types.ResourceType["id"];

@@ -2,8 +2,8 @@ import * as bg from "@bgord/frontend";
 import * as Icons from "iconoir-react";
 import { h } from "preact";
 
-import * as types from "../../types";
-import * as UI from "../../ui";
+import * as types from "../types";
+import * as UI from "../ui";
 
 export function ScheduledFor(props: types.ResourceType) {
   const t = bg.useTranslations();

@@ -2,7 +2,7 @@ import * as bg from "@bgord/frontend";
 import * as Icons from "iconoir-react";
 import { h } from "preact";
 
-import * as types from "../../types";
+import * as types from "../types";
 
 export function ShowcaseLink(props: Pick<types.ResourceType, "id">) {
   const t = bg.useTranslations();

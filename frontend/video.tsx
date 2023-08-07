@@ -5,6 +5,7 @@ import { useQueryClient } from "react-query";
 
 import * as types from "./types";
 import * as UI from "./ui";
+import * as Resource from "./resource";
 
 import { VideoEdit } from "./video-edit";
 import {
@@ -45,7 +46,7 @@ export function Video(props: types.VideoType) {
           data-bwb="1"
           data-pb="3"
         >
-          <UI.Resource.Title {...props} />
+          <Resource.Title {...props} />
 
           <UI.Text data-transform="nowrap" data-ml="auto">
             {props.date}
@@ -76,37 +77,37 @@ export function Video(props: types.VideoType) {
             <VideoPlayerControls {...video} />
 
             <div data-display="flex" data-cross="center" data-gap="12">
-              <UI.Resource.Status {...props.Resource} />
+              <Resource.Status {...props.Resource} />
 
               {props.Resource.status === types.ResourceStatusEnum.draft && (
-                <UI.Resource.Publish
+                <Resource.Publish
                   id={props.id as types.ResourceType["id"]}
                   callback={() => queryClient.invalidateQueries("videos")}
                 />
               )}
 
               {props.Resource.status === types.ResourceStatusEnum.draft && (
-                <UI.Resource.Schedule
+                <Resource.Schedule
                   id={props.id as types.ResourceType["id"]}
                   callback={() => queryClient.invalidateQueries("videos")}
                 />
               )}
 
               {props.Resource.status === types.ResourceStatusEnum.scheduled && (
-                <UI.Resource.Cancel
+                <Resource.Cancel
                   id={props.id as types.ResourceType["id"]}
                   callback={() => queryClient.invalidateQueries("videos")}
                 />
               )}
 
               {props.Resource.status === types.ResourceStatusEnum.scheduled && (
-                <UI.Resource.Refresh
+                <Resource.Refresh
                   callback={() => queryClient.invalidateQueries("videos")}
                 />
               )}
 
               {props.Resource.status === types.ResourceStatusEnum.published && (
-                <UI.Resource.Unpublish
+                <Resource.Unpublish
                   id={props.id as types.ResourceType["id"]}
                   callback={() => queryClient.invalidateQueries("videos")}
                 />
@@ -116,42 +117,42 @@ export function Video(props: types.VideoType) {
             </div>
 
             {props.Resource.status === types.ResourceStatusEnum.draft && (
-              <UI.Resource.UploadedAt {...props.Resource} />
+              <Resource.UploadedAt {...props.Resource} />
             )}
 
             {props.Resource.status === types.ResourceStatusEnum.published && (
-              <UI.Resource.PublishedAt {...props.Resource} />
+              <Resource.PublishedAt {...props.Resource} />
             )}
 
             {props.Resource.status === types.ResourceStatusEnum.scheduled && (
-              <UI.Resource.ScheduledFor {...props.Resource} />
+              <Resource.ScheduledFor {...props.Resource} />
             )}
 
             <div data-display="flex" data-gap="6" data-mt="auto">
               <VideoEdit {...props} />
 
-              <UI.Resource.ShowcaseLink {...props.Resource} />
+              <Resource.ShowcaseLink {...props.Resource} />
 
-              <UI.Resource.Download href={`/${props.name}`} />
+              <Resource.Download href={`/${props.name}`} />
 
               {props.Resource.status === types.ResourceStatusEnum.published && (
-                <UI.Resource.Preview href={`/${props.name}`} />
+                <Resource.Preview href={`/${props.name}`} />
               )}
 
               {bg.getSafeWindow() && (
-                <UI.Resource.LinkCopy
+                <Resource.LinkCopy
                   link={`${window.location.origin}/${props.name}`}
                 />
               )}
 
               {props.Resource.status === types.ResourceStatusEnum.draft && (
-                <UI.Resource.Delete
+                <Resource.Delete
                   id={props.id as types.ResourceType["id"]}
                   callback={() => queryClient.invalidateQueries("videos")}
                 />
               )}
 
-              <UI.Resource.History data-ml="auto" id={props.Resource.id} />
+              <Resource.History data-ml="auto" id={props.Resource.id} />
             </div>
           </div>
         </div>
