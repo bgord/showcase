@@ -124,13 +124,13 @@ export function Photo(props: types.PhotoType) {
             <div data-display="flex" data-gap="6" data-mt="auto">
               <PhotoEdit {...props} />
 
-              <Resource.ShowcaseLink {...props.Resource} />
+              {props.Resource.status === types.ResourceStatusEnum.published && (
+                <Resource.ShowcaseLink {...props.Resource} />
+              )}
 
               <Resource.Download href={`/${props.name}`} />
 
-              {props.Resource.status === types.ResourceStatusEnum.published && (
-                <Resource.Preview href={`/${props.name}`} />
-              )}
+              <Resource.Preview href={`/${props.name}`} />
 
               {bg.getSafeWindow() && (
                 <Resource.LinkCopy
