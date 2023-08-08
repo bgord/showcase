@@ -138,8 +138,6 @@
 
   <form
     id="newsletter-signup-request"
-    action="/newsletter-signup/request"
-    method="POST"
     data-display="flex"
     data-direction="column"
     data-gap="12"
@@ -170,9 +168,39 @@
         data-grow="1"
       >
 
-      <button class="c-button" data-variant="primary" type="submit" data-ml="12">
+      <button id="signup" class="c-button" data-variant="primary" type="submit" data-ml="12">
         Sign up
       </button>
+    </div>
+
+    <div
+      id="loading"
+      data-display="none"
+      data-transform="center"
+      data-fs="12"
+      data-color="gray-600"
+    >
+      Processing...
+    </div>
+
+    <div
+      id="error"
+      data-display="none"
+      data-transform="center"
+      data-fs="12"
+      data-color="red-600"
+    >
+      Something went wrong, please try again later.
+    </div>
+
+    <div
+      id="success"
+      data-display="none"
+      data-transform="center"
+      data-fs="12"
+      data-color="green-600"
+    >
+      Success! Please, check your email inbox to confirm.
     </div>
 
     <div data-color="gray-600" data-fs="12" data-mx="auto">
@@ -203,3 +231,69 @@
 </script>
 
 <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+
+<script>
+  const states = {
+    idle: "idle",
+    loading: "loading",
+    success: "success",
+    error: "error",
+  };
+
+  let state = states.idle;
+
+  const form = document.querySelector("#newsletter-signup-request");
+  const emailInput = document.querySelector("#email");
+  const signupButton = document.querySelector("#signup");
+  const loadingMessage = document.querySelector("#loading");
+  const successMessage = document.querySelector("#success");
+  const errorMessage = document.querySelector("#error");
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    state = states.loading;
+    loadingMessage.setAttribute("data-display", "block");
+    successMessage.setAttribute("data-display", "none");
+    errorMessage.setAttribute("data-display", "none");
+    signupButton.disabled = true;
+    emailInput.disabled = true;
+
+    try {
+      const token = await hcaptcha.execute({ async: true });
+      const response = await fetch("/newsletter-signup/request", {
+        mode: "same-origin",
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "time-zone-offset": new Date().getTimezoneOffset().toString(),
+        },
+        body: JSON.stringify({
+          email: emailInput.value,
+          "h-captcha-response": token.response,
+        }),
+      });
+
+      if (!response.ok) {
+        console.error(response);
+        throw new Error();
+      }
+
+      state = states.success;
+      loadingMessage.setAttribute("data-display", "none");
+      successMessage.setAttribute("data-display", "block");
+      errorMessage.setAttribute("data-display", "none");
+      signupButton.disabled = false;
+      emailInput.disabled = false;
+      emailInput.value = "";
+    } catch (error) {
+      console.error(error);
+      state = states.error;
+      loadingMessage.setAttribute("data-display", "none");
+      successMessage.setAttribute("data-display", "none");
+      errorMessage.setAttribute("data-display", "block");
+      signupButton.disabled = false;
+      emailInput.disabled = false;
+    }
+  });
+</script>
