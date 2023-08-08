@@ -172,5 +172,9 @@
   "newsletter.signups.count": "Showing {{count}} {{noun}}",
   "newsletter.signup.singular": "newsletter signup",
   "newsletter.signup.plural": "newsletter signups",
-  "newsletter.signup.genitive": "newsletter signups"
+  "newsletter.signup.genitive": "newsletter signups",
+  "newsletter.signup.status": "status",
+  "newsletter.signup.status.all": "all",
+  "newsletter.signup.status.active": "active",
+  "newsletter.signup.status.unconfirmed": "unconfirmed"
 }

@@ -16,8 +16,14 @@ export function Newsletter(_props: RoutableProps) {
   const t = bg.useTranslations();
   const pluralize = bg.usePluralize();
 
-  const newsletterSignups = useQuery("newsletter-signups", () =>
-    api.NewsletterSignup.list()
+  const statusFilter = bg.useUrlFilter({
+    enum: types.NewsletterSignupStatusEnum,
+    name: "status",
+  });
+  const filters = { status: statusFilter.query };
+
+  const newsletterSignups = useQuery(["newsletter-signups", filters], () =>
+    api.NewsletterSignup.list(filters)
   );
 
   if (newsletterSignups.isLoading) {
@@ -55,8 +61,29 @@ export function Newsletter(_props: RoutableProps) {
         {t("newsletter.signups")}
       </div>
 
-      <div data-display="flex" data-my="24">
-        <UI.Text data-ml="auto">
+      <div data-display="flex" data-cross="end" data-mt="12" data-mb="48">
+        <div data-display="flex" data-gap="12" data-cross="end">
+          <div data-display="flex" data-direction="column">
+            <label class="c-label" {...statusFilter.label.props}>
+              {t("newsletter.signup.status")}
+            </label>
+            <UI.Select
+              value={statusFilter.query}
+              onInput={statusFilter.onChange}
+              {...statusFilter.input.props}
+            >
+              <option selected>{t("newsletter.signup.status.all")}</option>
+
+              {statusFilter.options.map((status) => (
+                <option value={status}>
+                  {t(`newsletter.signup.status.${String(status)}`)}
+                </option>
+              ))}
+            </UI.Select>
+          </div>
+        </div>
+
+        <UI.Text data-ml="auto" data-mb="12">
           {t("newsletter.signups.count", {
             count: newsletterSignups?.data?.length ?? 0,
             noun: pluralize({

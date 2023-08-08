@@ -124,9 +124,11 @@ export class Video {
 }
 
 export class NewsletterSignup {
-  static async list(): Promise<types.NewsletterSignupType[]> {
-    return bg
-      .API("/newsletter-signup/list")
-      .then((response) => (response.ok ? response.json() : []));
+  static async list(
+    filters?: bg.FilterType
+  ): Promise<types.NewsletterSignupType[]> {
+    const url = new bg.FilterUrl("/newsletter-signup/list", filters).value;
+
+    return bg.API(url).then((response) => (response.ok ? response.json() : []));
   }
 }

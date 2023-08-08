@@ -27,9 +27,10 @@ export class NewsletterSignupRepository {
     return infra.db.newsletterSignup.count({ where });
   }
 
-  static async list() {
+  static async list(filters?: infra.Prisma.NewsletterSignupWhereInput) {
     const newsletterSignups = await infra.db.newsletterSignup.findMany({
       orderBy: { createdAt: "desc" },
+      where: { ...filters },
     });
 
     return newsletterSignups.map((newsletterSignup) => ({

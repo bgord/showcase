@@ -25,6 +25,7 @@ export type HistoryViewType = HistoryType & { payload: Record<string, any> };
 export type NewsletterSignupType = AsyncReturnType<
   typeof NewsletterSignupRepository["list"]
 >[0];
+export { NewsletterSignupStatusEnum } from "../modules/newsletter/value-objects/newsletter-signup-status-enum";
 
 // Constants ======
 

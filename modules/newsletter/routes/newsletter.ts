@@ -25,7 +25,9 @@ export async function Newsletter(
     photos: [],
     audios: [],
     videos: [],
-    newsletterSignups: await Repos.NewsletterSignupRepository.list(),
+    newsletterSignups: await Repos.NewsletterSignupRepository.list(
+      Repos.NewsletterSignupFilter.parse(request.query)
+    ),
   };
 
   const frontend = render(App(state));

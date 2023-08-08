@@ -172,5 +172,9 @@
   "newsletter.signups.count": "Znaleziono {{count}} {{noun}}",
   "newsletter.signup.singular": "zapis do newslettera",
   "newsletter.signup.plural": "zapisy do newslettera",
-  "newsletter.signup.genitive": "zapisów do newslettera"
+  "newsletter.signup.genitive": "zapisów do newslettera",
+  "newsletter.signup.status": "status",
+  "newsletter.signup.status.all": "wszystkie",
+  "newsletter.signup.status.active": "aktywny",
+  "newsletter.signup.status.unconfirmed": "niepotwierdzony"
 }
