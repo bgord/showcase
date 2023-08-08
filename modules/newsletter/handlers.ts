@@ -12,7 +12,9 @@ export const onNewsletterSignupRequestedEventHandler =
       await Newsletter.Repos.NewsletterSignupRepository.request(event.payload);
 
       const message =
-        new Newsletter.Services.NewsletterSignupRequestConfirmationMessage();
+        new Newsletter.Services.NewsletterSignupRequestConfirmationMessage(
+          event.payload
+        );
 
       await message.send(event.payload.email);
     }

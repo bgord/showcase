@@ -80,4 +80,5 @@ model NewsletterSignup {
   id        String @id @default(uuid())
   status    String
   email     String
+  requestToken String
 }

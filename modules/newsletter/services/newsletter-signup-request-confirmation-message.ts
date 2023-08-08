@@ -1,5 +1,6 @@
 import * as bg from "@bgord/node";
 
+import * as VO from "../value-objects";
 import * as infra from "../../../infra";
 
 type NewsletterSignupConfirmationMessageType = {
@@ -10,7 +11,13 @@ type NewsletterSignupConfirmationMessageType = {
 export class NewsletterSignupRequestConfirmationMessage {
   message: NewsletterSignupConfirmationMessageType;
 
-  constructor() {
+  constructor(payload: VO.NewsletterSignupType) {
+    const { BASE_URL } = infra.Env;
+    const { id, requestToken } = payload;
+
+    const link = `${BASE_URL}/newsletter-signup/${id}/confirm/${requestToken}`;
+    const year = new Date().getFullYear();
+
     this.message = {
       subject: bg.Schema.EmailSubject.parse(
         "SHOWCASE newsletter signup confirmation"
@@ -24,13 +31,13 @@ export class NewsletterSignupRequestConfirmationMessage {
         </p>
 
         <p>
-          Click <a href="${infra.Env.BASE_URL}">this link</a> to confirm the
-          newsletter access.
+          Click <a href="${link}">this link</a> to confirm the newsletter
+          access.
         </p>
 
         <p>If you received this email by accident, you can safely ignore it.</p>
 
-        <footer>SHOWCASE ${new Date().getFullYear()}</footer>
+        <footer>SHOWCASE ${year}</footer>
       `),
     };
   }
