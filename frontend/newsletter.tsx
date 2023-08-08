@@ -1,25 +1,131 @@
 import * as bg from "@bgord/frontend";
+import * as Icons from "iconoir-react";
 import { RoutableProps } from "preact-router";
 import { h } from "preact";
+import { useQuery } from "react-query";
 
 import * as types from "./types";
+import * as api from "./api";
+import * as UI from "./ui";
 
 export type InitialNewsletterDataType = {
   newsletterSignups: types.NewsletterSignupType[];
 };
 
 export function Newsletter(_props: RoutableProps) {
+  const t = bg.useTranslations();
+  const pluralize = bg.usePluralize();
+
+  const newsletterSignups = useQuery("newsletter-signups", () =>
+    api.NewsletterSignup.list()
+  );
+
+  if (newsletterSignups.isLoading) {
+    return (
+      <UI.Text data-transform="center">
+        {t("newsletter.signups.loading")}
+      </UI.Text>
+    );
+  }
+
+  if (newsletterSignups.isError) {
+    return (
+      <UI.Text data-transform="center">{t("newsletter.signups.error")}</UI.Text>
+    );
+  }
+
   return (
     <main
       data-display="flex"
       data-direction="column"
-      data-gap="12"
       data-mx="auto"
       data-width="100%"
       data-md-px="6"
       {...bg.Rhythm().times(60).style.maxWidth}
     >
-      Newsletters signups
+      <div
+        data-mt="24"
+        data-pb="6"
+        data-fw="700"
+        data-fs="14"
+        data-bwb="2"
+        data-bcb="gray-200"
+        data-color="gray-500"
+      >
+        {t("newsletter.signups")}
+      </div>
+
+      <div data-display="flex" data-my="24">
+        <UI.Text data-ml="auto">
+          {t("newsletter.signups.count", {
+            count: newsletterSignups?.data?.length ?? 0,
+            noun: pluralize({
+              singular: t("newsletter.signup.singular"),
+              plural: t("newsletter.signup.plural"),
+              genitive: t("newsletter.signup.genitive"),
+              value: newsletterSignups?.data?.length ?? 0,
+            }),
+          })}
+        </UI.Text>
+      </div>
+
+      <ul
+        data-display="flex"
+        data-direction="column"
+        data-gap="24"
+        data-max-width="100%"
+      >
+        {newsletterSignups.data?.map((newsletterSignup) => (
+          <li
+            data-display="flex"
+            data-wrap="nowrap"
+            data-gap="12"
+            data-max-width="100%"
+            key={newsletterSignup.id}
+          >
+            {newsletterSignup.status === "unconfirmed" && (
+              <div class="c-badge" {...bg.Rhythm().times(9).style.minWidth}>
+                {newsletterSignup.status}
+              </div>
+            )}
+
+            {newsletterSignup.status === "active" && (
+              <div
+                class="c-badge"
+                data-color="green-700"
+                data-bg="green-100"
+                {...bg.Rhythm().times(9).style.minWidth}
+              >
+                {newsletterSignup.status}
+              </div>
+            )}
+
+            <div
+              data-fs="14"
+              data-transform="truncate"
+              title={newsletterSignup.email}
+              data-max-width="100%"
+            >
+              {newsletterSignup.email}
+            </div>
+
+            <UI.Text
+              data-ml="auto"
+              data-display="flex"
+              data-cross="center"
+              data-gap="6"
+              data-transform="nowrap"
+              data-wrap="nowrap"
+              title={bg.DateFormatter.datetime(newsletterSignup.updatedAt.raw)}
+            >
+              <Icons.ClockOutline height="14" width="14" />
+              {t("newsletter.signups.updated_at", {
+                when: newsletterSignup.updatedAt.relative,
+              })}
+            </UI.Text>
+          </li>
+        ))}
+      </ul>
     </main>
   );
 }

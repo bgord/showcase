@@ -32,10 +32,10 @@ export class NewsletterSignupRepository {
       orderBy: { createdAt: "desc" },
     });
 
-    return newsletterSignups.filter((newsletterSignup) => ({
+    return newsletterSignups.map((newsletterSignup) => ({
       ...newsletterSignup,
       createdAt: bg.RelativeDate.truthy(newsletterSignup.createdAt),
-      updatedAt: bg.RelativeDate.truthy(newsletterSignup.createdAt),
+      updatedAt: bg.RelativeDate.truthy(newsletterSignup.updatedAt),
     }));
   }
 }

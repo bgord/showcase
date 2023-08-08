@@ -163,5 +163,14 @@
   "video.player.progress": "{{current}} / {{total}}",
   "video.player.unmute": "Odcisz film",
   "video.player.reset": "Restart",
-  "video.player.fullscreen": "Pełny ekran"
+  "video.player.fullscreen": "Pełny ekran",
+
+  "newsletter.signups": "Zapisy do newslettera",
+  "newsletter.signups.loading": "Ładowanie zapisów do newslettera",
+  "newsletter.signups.error": "Błąd ładowania zapisów do newslettera",
+  "newsletter.signups.updated_at": "{{when}}",
+  "newsletter.signups.count": "Znaleziono {{count}} {{noun}}",
+  "newsletter.signup.singular": "zapis do newslettera",
+  "newsletter.signup.plural": "zapisy do newslettera",
+  "newsletter.signup.genitive": "zapisów do newslettera"
 }

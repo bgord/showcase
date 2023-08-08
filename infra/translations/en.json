@@ -163,5 +163,14 @@
   "video.player.progress": "{{current}} / {{total}}",
   "video.player.unmute": "Unmute video",
   "video.player.reset": "Restart",
-  "video.player.fullscreen": "Fullscreen"
+  "video.player.fullscreen": "Fullscreen",
+
+  "newsletter.signups": "Newsletter signups",
+  "newsletter.signups.loading": "Newsletter signups loading",
+  "newsletter.signups.error": "Newsletter signups error",
+  "newsletter.signups.updated_at": "{{when}}",
+  "newsletter.signups.count": "Showing {{count}} {{noun}}",
+  "newsletter.signup.singular": "newsletter signup",
+  "newsletter.signup.plural": "newsletter signups",
+  "newsletter.signup.genitive": "newsletter signups"
 }
