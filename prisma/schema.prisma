@@ -76,9 +76,10 @@ model History {
 }
 
 model NewsletterSignup {
-  createdAt Int
-  id        String @id @default(uuid())
-  status    String
-  email     String
+  createdAt    Int
+  id           String @id @default(uuid())
+  status       String
+  email        String
   requestToken String
+  updatedAt    Int
 }
