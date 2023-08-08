@@ -10,5 +10,10 @@ export const onNewsletterSignupRequestedEventHandler =
   EventHandler.handle<Newsletter.Events.NewsletterSignupRequestedEventType>(
     async (event) => {
       await Newsletter.Repos.NewsletterSignupRepository.request(event.payload);
+
+      const message =
+        new Newsletter.Services.NewsletterSignupRequestConfirmationMessage();
+
+      await message.send(event.payload.email);
     }
   );

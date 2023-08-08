@@ -5,12 +5,14 @@ export * from "./event-store";
 export * from "./html";
 export * from "./jobs";
 export * from "./supported-languages";
+export * from "./mailer";
 
 import * as bg from "@bgord/node";
 
 import { db } from "./db";
 import { Env } from "./env";
 import { SupportedLanguages } from "./supported-languages";
+import { Mailer } from "./mailer";
 
 export const AuthShield = new bg.EnvUserAuthShield({
   ADMIN_USERNAME: Env.ADMIN_USERNAME,
@@ -75,6 +77,12 @@ export const prerequisites = [
     label: "translations",
     strategy: bg.PrerequisiteStrategyEnum.translations,
     supportedLanguages: SupportedLanguages,
+  }),
+
+  new bg.Prerequisite({
+    label: "nodemailer",
+    strategy: bg.PrerequisiteStrategyEnum.mailer,
+    mailer: Mailer,
   }),
 ];
 
