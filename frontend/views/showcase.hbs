@@ -286,8 +286,19 @@
       signupButton.disabled = false;
       emailInput.disabled = false;
       emailInput.value = "";
+
+      setTimeout(() => {
+        state = states.idle;
+        loadingMessage.setAttribute("data-display", "none");
+        successMessage.setAttribute("data-display", "none");
+        errorMessage.setAttribute("data-display", "none");
+        signupButton.disabled = false;
+        emailInput.disabled = false;
+        emailInput.value = "";
+      }, 5000)
     } catch (error) {
       console.error(error);
+
       state = states.error;
       loadingMessage.setAttribute("data-display", "none");
       successMessage.setAttribute("data-display", "none");
