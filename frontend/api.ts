@@ -122,3 +122,11 @@ export class Video {
     return bg.API(url).then((response) => (response.ok ? response.json() : []));
   }
 }
+
+export class NewsletterSignup {
+  static async list(): Promise<types.NewsletterSignupType[]> {
+    return bg
+      .API("/newsletter-signup/list")
+      .then((response) => (response.ok ? response.json() : []));
+  }
+}

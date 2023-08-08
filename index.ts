@@ -165,6 +165,11 @@ app.get(
   infra.AuthShield.verify,
   bg.Route(Newsletter.Routes.NewsletterSignupConfirm)
 );
+app.get(
+  "/newsletter-signup/list",
+  infra.AuthShield.verify,
+  bg.Route(Newsletter.Routes.NewsletterSignupList)
+);
 // =============================
 
 // Healthcheck =================

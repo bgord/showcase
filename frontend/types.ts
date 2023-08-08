@@ -5,6 +5,7 @@ import type {
   VideoRepository,
 } from "../modules/showcase/repositories";
 import type { HistoryRepository } from "../modules/history/repositories";
+import type { NewsletterSignupRepository } from "../modules/newsletter/repositories";
 
 export type PhotoType = AsyncReturnType<typeof PhotoRepository["list"]>[0];
 
@@ -20,6 +21,10 @@ export type HistoryType = AsyncReturnType<
   typeof HistoryRepository["pagedList"]
 >["result"][0];
 export type HistoryViewType = HistoryType & { payload: Record<string, any> };
+
+export type NewsletterSignupType = AsyncReturnType<
+  typeof NewsletterSignupRepository["list"]
+>[0];
 
 // Constants ======
 

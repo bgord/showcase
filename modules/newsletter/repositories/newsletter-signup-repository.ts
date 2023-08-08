@@ -1,3 +1,5 @@
+import * as bg from "@bgord/node";
+
 import * as Newsletter from "../";
 
 import * as infra from "../../../infra";
@@ -23,5 +25,17 @@ export class NewsletterSignupRepository {
     where: Pick<Newsletter.VO.NewsletterSignupType, "email">
   ) {
     return infra.db.newsletterSignup.count({ where });
+  }
+
+  static async list() {
+    const newsletterSignups = await infra.db.newsletterSignup.findMany({
+      orderBy: { createdAt: "desc" },
+    });
+
+    return newsletterSignups.filter((newsletterSignup) => ({
+      ...newsletterSignup,
+      createdAt: bg.RelativeDate.truthy(newsletterSignup.createdAt),
+      updatedAt: bg.RelativeDate.truthy(newsletterSignup.createdAt),
+    }));
   }
 }
