@@ -56,6 +56,9 @@ export class NewsletterSignup {
     await Newsletter.Policies.NewsletterSignupShouldExist.perform({
       newsletterSignup: this,
     });
+    await Newsletter.Policies.NewsletterSignupShouldBeUnconfirmed.perform({
+      newsletterSignup: this,
+    });
   }
 
   static getStream(id: Newsletter.VO.NewsletterSignupType["id"]) {
