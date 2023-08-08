@@ -52,9 +52,11 @@ export class NewsletterSignup {
     );
   }
 
-  async confirm(
-    _requestToken: Newsletter.VO.NewsletterSignupRequestTokenType
-  ) {}
+  async confirm(_requestToken: Newsletter.VO.NewsletterSignupRequestTokenType) {
+    await Newsletter.Policies.NewsletterSignupShouldExist.perform({
+      newsletterSignup: this,
+    });
+  }
 
   static getStream(id: Newsletter.VO.NewsletterSignupType["id"]) {
     return `newsletter_signup_${id}`;
