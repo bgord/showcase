@@ -40,6 +40,8 @@ export class NewsletterSignup {
   static async request(email: Newsletter.VO.NewsletterSignupType["email"]) {
     const id = Newsletter.VO.NewsletterSignupId.parse(bg.NewUUID.generate());
 
+    await Newsletter.Policies.NewsletterEmailIsUnused.perform({ email });
+
     await infra.EventStore.save(
       Newsletter.Events.NewsletterSignupRequestedEvent.parse({
         stream: NewsletterSignup.getStream(id),
