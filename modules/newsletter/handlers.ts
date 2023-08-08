@@ -19,3 +19,10 @@ export const onNewsletterSignupRequestedEventHandler =
       await message.send(event.payload.email);
     }
   );
+
+export const onNewsletterSignupConfirmedEventHandler =
+  EventHandler.handle<Newsletter.Events.NewsletterSignupConfirmedEventType>(
+    async (event) => {
+      await Newsletter.Repos.NewsletterSignupRepository.confirm(event.payload);
+    }
+  );

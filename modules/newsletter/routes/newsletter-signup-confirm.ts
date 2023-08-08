@@ -16,7 +16,11 @@ export async function NewsletterSignupConfirm(
     id
   ).build();
 
-  await newsletterSignup.confirm(requestToken);
+  try {
+    await newsletterSignup.confirm(requestToken);
 
-  return response.render("newsletter-signup-confirmation");
+    return response.render("newsletter-signup-confirmation", { success: true });
+  } catch (error) {
+    return response.render("newsletter-signup-confirmation", { error: true });
+  }
 }

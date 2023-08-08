@@ -36,6 +36,7 @@ export const emittery = new Emittery<{
   HISTORY_CLEARED_EVENT: History.Events.HistoryClearedEventType;
 
   NEWSLETTER_SIGNUP_REQUESTED: Newsletter.Events.NewsletterSignupRequestedEventType;
+  NEWSLETTER_SIGNUP_CONFIRMED: Newsletter.Events.NewsletterSignupConfirmedEventType;
 }>({
   debug: { enabled: true, name: "infra/logger", logger: EventLogger.handle },
 });
@@ -135,4 +136,8 @@ emittery.on(
 emittery.on(
   Newsletter.Events.NEWSLETTER_SIGNUP_REQUESTED,
   Newsletter.Handlers.onNewsletterSignupRequestedEventHandler
+);
+emittery.on(
+  Newsletter.Events.NEWSLETTER_SIGNUP_CONFIRMED,
+  Newsletter.Handlers.onNewsletterSignupConfirmedEventHandler
 );

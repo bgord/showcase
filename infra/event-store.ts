@@ -26,7 +26,8 @@ type AcceptedEvent =
   | typeof Publishing.Events.PublicationCanceledEvent
   | typeof History.Events.HistoryPopulatedEvent
   | typeof History.Events.HistoryClearedEvent
-  | typeof Newsletter.Events.NewsletterSignupRequestedEvent;
+  | typeof Newsletter.Events.NewsletterSignupRequestedEvent
+  | typeof Newsletter.Events.NewsletterSignupConfirmedEvent;
 type AcceptedEventType = z.infer<AcceptedEvent>;
 
 export class EventStore {

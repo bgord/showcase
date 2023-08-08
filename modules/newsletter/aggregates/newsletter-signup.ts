@@ -18,15 +18,23 @@ export class NewsletterSignup {
 
   async build() {
     const events = await infra.EventStore.find(
-      [Newsletter.Events.NewsletterSignupRequestedEvent],
+      [
+        Newsletter.Events.NewsletterSignupRequestedEvent,
+        Newsletter.Events.NewsletterSignupConfirmedEvent,
+      ],
       NewsletterSignup.getStream(this.id)
     );
 
     for (const event of events) {
-      /* eslint-disable sonarjs/no-small-switch */
       switch (event.name) {
         case Newsletter.Events.NEWSLETTER_SIGNUP_REQUESTED:
           this.entity = event.payload;
+          break;
+
+        case Newsletter.Events.NEWSLETTER_SIGNUP_CONFIRMED:
+          if (!this.entity) continue;
+          this.entity.status = Newsletter.VO.NewsletterSignupStatusEnum.active;
+          this.entity.updatedAt = event.payload.updatedAt;
           break;
 
         default:
@@ -61,6 +69,15 @@ export class NewsletterSignup {
     });
     await Newsletter.Policies.NewsletterSignupRequestTokenShouldBeActive.perform(
       { newsletterSignup: this, requestToken }
+    );
+
+    await infra.EventStore.save(
+      Newsletter.Events.NewsletterSignupConfirmedEvent.parse({
+        stream: NewsletterSignup.getStream(this.id),
+        name: Newsletter.Events.NEWSLETTER_SIGNUP_CONFIRMED,
+        version: 1,
+        payload: { id: this.id },
+      })
     );
   }
 
