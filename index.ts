@@ -170,6 +170,11 @@ app.get(
   infra.AuthShield.verify,
   bg.Route(Newsletter.Routes.NewsletterSignupList)
 );
+app.get(
+  "/newsletter",
+  infra.AuthShield.verify,
+  bg.Route(Newsletter.Routes.Newsletter)
+);
 // =============================
 
 // Healthcheck =================

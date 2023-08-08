@@ -35,6 +35,10 @@ function NavigationDesktop() {
 
         <NavigationLink href="/videos">{t("app.videos")}</NavigationLink>
 
+        <NavigationLink href="/newsletter">
+          {t("app.newsletter")}
+        </NavigationLink>
+
         <LanguageSelector />
 
         <strong data-my="auto" data-mx="12" data-color="white">
@@ -121,6 +125,10 @@ function NavigationMobile() {
             <NavigationLink href="/audios">{t("app.audios")}</NavigationLink>
 
             <NavigationLink href="/videos">{t("app.videos")}</NavigationLink>
+
+            <NavigationLink href="/newsletter">
+              {t("app.newsletter")}
+            </NavigationLink>
 
             <strong data-color="white">admin</strong>
 

@@ -32,6 +32,7 @@ export async function Videos(
     videos: await Showcase.Repos.VideoRepository.list(
       Showcase.Repos.ResourceFilter.parse(request.query)
     ),
+    newsletterSignups: [],
   };
 
   const frontend = render(App(state));

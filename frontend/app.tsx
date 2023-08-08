@@ -12,10 +12,12 @@ import { BuildMetaDataType } from "./build-meta";
 import { Photos, InitialPhotosDataType } from "./photos";
 import { Audios, InitialAudiosDataType } from "./audios";
 import { Videos, InitialVideosDataType } from "./videos";
+import { Newsletter, InitialNewsletterDataType } from "./newsletter";
 
 export type InitialDataType = InitialPhotosDataType &
   InitialAudiosDataType &
   InitialVideosDataType &
+  InitialNewsletterDataType &
   BuildMetaDataType & {
     url: string;
     language: Schema.LanguageType;
@@ -45,6 +47,7 @@ export function App(props: InitialDataType) {
             <Photos path="/photos" />
             <Audios path="/audios" />
             <Videos path="/videos" />
+            <Newsletter path="/newsletter" />
           </Router>
 
           <Toasts />
