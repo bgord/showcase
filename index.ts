@@ -160,6 +160,11 @@ app.post(
   infra.hCaptchaShield.build(),
   bg.Route(Newsletter.Routes.NewsletterSignupRequest)
 );
+app.get(
+  "/newsletter-signup/:id/confirm/:requestToken",
+  infra.AuthShield.verify,
+  bg.Route(Newsletter.Routes.NewsletterSignupConfirm)
+);
 // =============================
 
 // Healthcheck =================
