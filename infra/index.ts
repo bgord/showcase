@@ -98,8 +98,6 @@ export const healthcheck = [
 
 export const hCaptchaShield = new bg.HCaptchaShield({
   mode:
-    Env.type === bg.Schema.NodeEnvironmentEnum.production
-      ? "production"
-      : "local",
+    Env.type === bg.Schema.NodeEnvironmentEnum.local ? "local" : "production",
   secretKey: Env.HCAPTCHA_SECRET_KEY,
 });
