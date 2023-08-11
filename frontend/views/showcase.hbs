@@ -283,9 +283,8 @@
       loadingMessage.setAttribute("data-display", "none");
       successMessage.setAttribute("data-display", "block");
       errorMessage.setAttribute("data-display", "none");
-      signupButton.disabled = false;
-      emailInput.disabled = false;
-      emailInput.value = "";
+      signupButton.disabled = true;
+      emailInput.disabled = true;
 
       setTimeout(() => {
         state = states.idle;

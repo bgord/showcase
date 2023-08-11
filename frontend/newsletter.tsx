@@ -105,6 +105,7 @@ export function Newsletter(_props: RoutableProps) {
         {newsletterSignups.data?.map((newsletterSignup) => (
           <li
             data-display="flex"
+            data-cross="center"
             data-wrap="nowrap"
             data-gap="12"
             data-max-width="100%"

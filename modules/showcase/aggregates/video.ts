@@ -2,7 +2,6 @@ import * as bg from "@bgord/node";
 import _ from "lodash";
 
 import * as Showcase from "../";
-
 import * as infra from "../../../infra";
 
 export class Video {
