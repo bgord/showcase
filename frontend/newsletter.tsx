@@ -18,17 +18,21 @@ export function Newsletter(_props: RoutableProps) {
   const t = bg.useTranslations();
   const pluralize = bg.usePluralize();
 
+  const search = bg.useClientSearch();
   const statusFilter = bg.useUrlFilter({
     enum: types.NewsletterSignupStatusEnum,
     name: "status",
   });
   const filters = { status: statusFilter.query };
 
-  const newsletterSignups = useQuery(["newsletter-signups", filters], () =>
+  const signupsQuery = useQuery(["newsletter-signups", filters], () =>
     api.NewsletterSignup.list(filters)
   );
 
-  if (newsletterSignups.isLoading) {
+  const signups =
+    signupsQuery.data?.filter((signup) => search.filterFn(signup.email)) ?? [];
+
+  if (signupsQuery.isLoading) {
     return (
       <UI.Text data-transform="center">
         {t("newsletter.signups.loading")}
@@ -36,7 +40,7 @@ export function Newsletter(_props: RoutableProps) {
     );
   }
 
-  if (newsletterSignups.isError) {
+  if (signupsQuery.isError) {
     return (
       <UI.Text data-transform="center">{t("newsletter.signups.error")}</UI.Text>
     );
@@ -48,6 +52,7 @@ export function Newsletter(_props: RoutableProps) {
       data-direction="column"
       data-mx="auto"
       data-width="100%"
+      data-gap="24"
       data-md-px="6"
       {...bg.Rhythm().times(60).style.maxWidth}
     >
@@ -63,46 +68,47 @@ export function Newsletter(_props: RoutableProps) {
         {t("newsletter.signups")}
       </div>
 
-      <div data-display="flex" data-cross="end" data-mt="12" data-mb="48">
-        <div data-display="flex" data-gap="12" data-cross="end">
-          <div data-display="flex" data-direction="column">
-            <label class="c-label" {...statusFilter.label.props}>
-              {t("newsletter.signup.status")}
-            </label>
-            <UI.Select
-              value={statusFilter.query}
-              onInput={statusFilter.onChange}
-              {...statusFilter.input.props}
-            >
-              <option selected>{t("newsletter.signup.status.all")}</option>
+      <div data-display="flex" data-gap="24" data-cross="end">
+        <UI.Search {...search} placeholder={t("audios.search.placeholder")} />
 
-              {statusFilter.options.map((status) => (
-                <option value={status}>
-                  {t(`newsletter.signup.status.${String(status)}`)}
-                </option>
-              ))}
-            </UI.Select>
-          </div>
+        <div data-display="flex" data-direction="column">
+          <label class="c-label" {...statusFilter.label.props}>
+            {t("newsletter.signup.status")}
+          </label>
 
-          <button
-            type="button"
-            class="c-button"
-            onClick={bg.exec([statusFilter.clear])}
-            disabled={statusFilter.unchanged}
-            data-variant="bare"
+          <UI.Select
+            value={statusFilter.query}
+            onInput={statusFilter.onChange}
+            {...statusFilter.input.props}
           >
-            {t("app.clear")}
-          </button>
+            <option selected>{t("newsletter.signup.status.all")}</option>
+
+            {statusFilter.options.map((status) => (
+              <option value={status}>
+                {t(`newsletter.signup.status.${String(status)}`)}
+              </option>
+            ))}
+          </UI.Select>
         </div>
 
-        <UI.Text data-ml="auto" data-mb="12">
+        <button
+          type="button"
+          class="c-button"
+          onClick={bg.exec([statusFilter.clear])}
+          disabled={statusFilter.unchanged}
+          data-variant="bare"
+        >
+          {t("app.clear")}
+        </button>
+
+        <UI.Text data-mb="6" data-ml="24">
           {t("newsletter.signups.count", {
-            count: newsletterSignups?.data?.length ?? 0,
+            count: signups.length,
             noun: pluralize({
               singular: t("newsletter.signup.singular"),
               plural: t("newsletter.signup.plural"),
               genitive: t("newsletter.signup.genitive"),
-              value: newsletterSignups?.data?.length ?? 0,
+              value: signups.length,
             }),
           })}
         </UI.Text>
@@ -112,41 +118,42 @@ export function Newsletter(_props: RoutableProps) {
         data-display="flex"
         data-direction="column"
         data-gap="24"
+        data-mt="24"
         data-max-width="100%"
       >
-        {newsletterSignups.data?.map((newsletterSignup) => (
+        {signups.map((signup) => (
           <li
             data-display="flex"
             data-cross="center"
             data-wrap="nowrap"
             data-gap="12"
             data-max-width="100%"
-            key={newsletterSignup.id}
+            key={signup.id}
           >
-            {newsletterSignup.status === "unconfirmed" && (
+            {signup.status === "unconfirmed" && (
               <div class="c-badge" {...bg.Rhythm().times(9).style.minWidth}>
-                {newsletterSignup.status}
+                {signup.status}
               </div>
             )}
 
-            {newsletterSignup.status === "active" && (
+            {signup.status === "active" && (
               <div
                 class="c-badge"
                 data-color="green-700"
                 data-bg="green-100"
                 {...bg.Rhythm().times(9).style.minWidth}
               >
-                {newsletterSignup.status}
+                {signup.status}
               </div>
             )}
 
             <div
               data-fs="14"
               data-transform="truncate"
-              title={newsletterSignup.email}
+              title={signup.email}
               data-max-width="100%"
             >
-              {newsletterSignup.email}
+              {signup.email}
             </div>
 
             <UI.Text
@@ -156,17 +163,16 @@ export function Newsletter(_props: RoutableProps) {
               data-gap="6"
               data-transform="nowrap"
               data-wrap="nowrap"
-              title={bg.DateFormatter.datetime(newsletterSignup.updatedAt.raw)}
+              title={bg.DateFormatter.datetime(signup.updatedAt.raw)}
             >
               <Icons.ClockOutline height="14" width="14" />
               {t("newsletter.signups.updated_at", {
-                when: newsletterSignup.updatedAt.relative,
+                when: signup.updatedAt.relative,
               })}
             </UI.Text>
 
-            {newsletterSignup.status ===
-              types.NewsletterSignupStatusEnum.active && (
-              <NewsletterUnsubscribe {...newsletterSignup} />
+            {signup.status === types.NewsletterSignupStatusEnum.active && (
+              <NewsletterUnsubscribe {...signup} />
             )}
           </li>
         ))}

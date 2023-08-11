@@ -26,7 +26,7 @@ export function Search(
         data-width="100%"
         onInput={onChange}
         value={query}
-        {...bg.Rhythm().times(18).minWidth}
+        {...bg.Rhythm().times(18).style.minWidth}
         {...rest}
       />
       <Icons.Search
