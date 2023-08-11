@@ -5,6 +5,7 @@ import * as bg from "@bgord/frontend";
 import * as types from "./types";
 import * as api from "./api";
 import * as UI from "./ui";
+import { PhotoUploadPreview } from "./photo-upload-preview";
 
 export function PhotoUpload() {
   const t = bg.useTranslations();
@@ -187,45 +188,7 @@ export function PhotoUpload() {
         </div>
       </div>
 
-      {photo.isSelected && (
-        <div
-          data-display="flex"
-          data-cross="center"
-          data-gap="12"
-          data-mt="12"
-          data-mr="auto"
-          data-max-width="100%"
-        >
-          <img
-            alt={t("app.preview")}
-            src={photo.preview}
-            height={60}
-            data-self="end"
-            data-bw="1"
-            data-bc="gray-300"
-          />
-
-          <div
-            data-display="flex"
-            data-direction="column"
-            data-max-width="100%"
-          >
-            <UI.Text
-              data-transform="truncate"
-              data-max-width="100%"
-              title={photo.data.name}
-            >
-              {photo.data.name}
-            </UI.Text>
-            <UI.Text>
-              {t("photo.resolution", {
-                width: String(photoResolution.width),
-                height: String(photoResolution.height),
-              })}
-            </UI.Text>
-          </div>
-        </div>
-      )}
+      <PhotoUploadPreview {...photo} />
 
       {!isWidthValid && photo.isSelected && (
         <UI.Text data-color="red-600">
