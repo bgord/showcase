@@ -23,7 +23,6 @@ export function Search(
     <div data-display="flex" data-grow="1" data-position="relative">
       <input
         class="c-input"
-        list="audios"
         data-width="100%"
         onInput={onChange}
         value={query}

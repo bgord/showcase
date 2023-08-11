@@ -83,6 +83,16 @@ export function Newsletter(_props: RoutableProps) {
               ))}
             </UI.Select>
           </div>
+
+          <button
+            type="button"
+            class="c-button"
+            onClick={bg.exec([statusFilter.clear])}
+            disabled={statusFilter.unchanged}
+            data-variant="bare"
+          >
+            {t("app.clear")}
+          </button>
         </div>
 
         <UI.Text data-ml="auto" data-mb="12">
