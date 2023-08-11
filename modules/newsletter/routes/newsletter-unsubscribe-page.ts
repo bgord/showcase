@@ -2,7 +2,7 @@ import express from "express";
 
 import * as Newsletter from "../";
 
-export async function NewsletterSignupUnsubscribePage(
+export async function NewsletterUnsubscribePage(
   request: express.Request,
   response: express.Response,
   _next: express.NextFunction

@@ -178,7 +178,7 @@ app.get(
 app.get(
   "/newsletter-signup/:id/unsubscribe/:requestToken",
   infra.AuthShield.verify,
-  bg.Route(Newsletter.Routes.NewsletterSignupUnsubscribePage)
+  bg.Route(Newsletter.Routes.NewsletterUnsubscribePage)
 );
 // =============================
 
