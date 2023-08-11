@@ -43,7 +43,9 @@ export const onNewsletterSignupExpiredEventHandler =
 
 export const onNewsletterScheduledEventHandler =
   EventHandler.handle<Newsletter.Events.NewsletteScheduledEventType>(
-    async () => {
-      await Newsletter.Services.NewsletterPublicationProcessor.process();
+    async (event) => {
+      await Newsletter.Services.NewsletterPublicationProcessor.process(
+        event.payload.resourceId
+      );
     }
   );

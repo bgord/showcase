@@ -19,12 +19,22 @@ export const onResourcePublishedEventHandler =
   EventHandler.handle<Publishing.Events.ResourcePublishedEventType>(
     async (event) => {
       await Publishing.Repos.ResourceRepository.publish(event.payload);
+
       await History.Services.HistoryPopulator.populate({
         createdAt: Date.now(),
         operation: "history.resource.published",
         correlationId: event.payload.id,
         payload: {},
       });
+
+      await infra.EventStore.save(
+        Newsletter.Events.NewsletterScheduledEvent.parse({
+          stream: `newsletter_scheduled_${event.payload.id}`,
+          name: Newsletter.Events.NEWSLETTER_SCHEDULED,
+          version: 1,
+          payload: { resourceId: event.payload.id },
+        })
+      );
     }
   );
 
@@ -39,15 +49,6 @@ export const onResourceRepublishedEventHandler =
         correlationId: event.payload.id,
         payload: {},
       });
-
-      await infra.EventStore.save(
-        Newsletter.Events.NewsletterScheduledEvent.parse({
-          stream: `newsletter_scheduled_${event.payload.id}`,
-          name: Newsletter.Events.NEWSLETTER_SCHEDULED,
-          version: 1,
-          payload: {},
-        })
-      );
     }
   );
 

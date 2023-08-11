@@ -1,5 +1,6 @@
 import * as bg from "@bgord/node";
 
+import * as Publishing from "../../publishing";
 import * as VO from "../value-objects";
 import * as infra from "../../../infra";
 
@@ -16,7 +17,10 @@ type NewsletterPublicationMessageConfigType = Pick<
 export class NewsletterPublicationMessage {
   message: NewsletterPublicationMessageType;
 
-  constructor(config: NewsletterPublicationMessageConfigType) {
+  constructor(
+    config: NewsletterPublicationMessageConfigType,
+    resourceId: Publishing.VO.ResourceIdType
+  ) {
     const year = new Date().getFullYear();
 
     this.message = {
@@ -26,7 +30,7 @@ export class NewsletterPublicationMessage {
 
         <p>New SHOWCASE publication just dropped.</p>
 
-        <a href="${this.getShowcaseLink()}">VISIT SHOWCASE</a>.
+        <a href="${this.getShowcaseLink(resourceId)}">VISIT NEW SHOWCASE</a>.
 
         <p>
           If you no longer want to receive this emails, you can
@@ -52,7 +56,7 @@ export class NewsletterPublicationMessage {
     return `${infra.Env.BASE_URL}/newsletter-signup/${payload.id}/unsubscribe/${payload.requestToken}`;
   }
 
-  private getShowcaseLink() {
-    return `${infra.Env.BASE_URL}/showcase`;
+  private getShowcaseLink(resourceId: Publishing.VO.ResourceIdType) {
+    return `${infra.Env.BASE_URL}/showcase#${resourceId}`;
   }
 }

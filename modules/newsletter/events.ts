@@ -2,6 +2,7 @@ import * as bg from "@bgord/node";
 import { z } from "zod";
 
 import * as VO from "./value-objects";
+import { ResourceId } from "../publishing/value-objects/resource-id";
 
 export const NEWSLETTER_SIGNUP_REQUESTED = "NEWSLETTER_SIGNUP_REQUESTED";
 export const NewsletterSignupRequestedEvent = bg.EventDraft.merge(
@@ -56,7 +57,7 @@ export const NewsletterScheduledEvent = bg.EventDraft.merge(
   z.object({
     name: z.literal(NEWSLETTER_SCHEDULED),
     version: z.literal(1),
-    payload: z.object({}),
+    payload: z.object({ resourceId: ResourceId }),
   })
 );
 export type NewsletteScheduledEventType = z.infer<
