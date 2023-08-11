@@ -177,5 +177,7 @@
   "newsletter.signup.status.all": "wszystkie",
   "newsletter.signup.status.active": "aktywny",
   "newsletter.signup.status.unconfirmed": "niepotwierdzony",
-  "newsletter.unsubscribe": "Odsubskrybuj"
+  "newsletter.unsubscribe": "Odsubskrybuj",
+  "newsletter.unsubscribe.confirm": "Na pewno chcesz odsubskrybować?",
+  "newsletter.unsubscribe.success": "Odsubskrybowano z newslettera"
 }

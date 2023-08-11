@@ -131,4 +131,11 @@ export class NewsletterSignup {
 
     return bg.API(url).then((response) => (response.ok ? response.json() : []));
   }
+
+  static async unsubscribe(data: types.NewsletterSignupType) {
+    return bg.API(
+      `/newsletter-signup/${data.id}/unsubscribe/${data.requestToken}`,
+      { method: "POST" }
+    );
+  }
 }

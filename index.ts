@@ -180,6 +180,11 @@ app.get(
   infra.AuthShield.verify,
   bg.Route(Newsletter.Routes.NewsletterUnsubscribePage)
 );
+app.post(
+  "/newsletter-signup/:id/unsubscribe/:requestToken",
+  infra.AuthShield.verify,
+  bg.Route(Newsletter.Routes.NewsletterUnsubscribe)
+);
 // =============================
 
 // Healthcheck =================

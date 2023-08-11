@@ -8,6 +8,8 @@ import * as types from "./types";
 import * as api from "./api";
 import * as UI from "./ui";
 
+import { NewsletterUnsubscribe } from "./newsletter-unsubscribe";
+
 export type InitialNewsletterDataType = {
   newsletterSignups: types.NewsletterSignupType[];
 };
@@ -151,6 +153,11 @@ export function Newsletter(_props: RoutableProps) {
                 when: newsletterSignup.updatedAt.relative,
               })}
             </UI.Text>
+
+            {newsletterSignup.status ===
+              types.NewsletterSignupStatusEnum.active && (
+              <NewsletterUnsubscribe {...newsletterSignup} />
+            )}
           </li>
         ))}
       </ul>

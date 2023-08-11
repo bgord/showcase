@@ -32,7 +32,7 @@
   "audio.edited": "edited",
   "audio.editing": "editing",
   "audio.genitive": "audios",
-  "audio.list.empty": "Upload an audio above to start",
+  "audio.list.empty": "No audios matching your filter",
   "audio.list.error": "Loading audios error",
   "audio.list.loading": "Loading audios...",
   "audio.player.mute": "Mute audio",
@@ -177,5 +177,7 @@
   "newsletter.signup.status.all": "all",
   "newsletter.signup.status.active": "active",
   "newsletter.signup.status.unconfirmed": "unconfirmed",
-  "newsletter.unsubscribe": "Unsubscribe"
+  "newsletter.unsubscribe": "Unsubscribe",
+  "newsletter.unsubscribe.confirm": "Are you sure you want to unsubscribe?",
+  "newsletter.unsubscribe.success": "Unsubscribed from newsletter"
 }
