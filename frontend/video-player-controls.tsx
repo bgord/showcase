@@ -76,8 +76,8 @@ export function VideoPlayerControls(props: bg.UseVideoReturnType) {
           class="c-range"
           data-variant="primary"
           type="range"
-          step={0.01}
           data-rotate="270"
+          title={props.meta.volume.formatted}
           {...props.props.volume}
           style={{
             ...props.props.volume.style,

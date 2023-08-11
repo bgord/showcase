@@ -78,8 +78,8 @@ export function AudioPlayer(
             class="c-range"
             data-variant="primary"
             type="range"
-            step={0.01}
             data-rotate="270"
+            title={audio.meta.volume.formatted}
             {...audio.props.volume}
             style={{
               ...audio.props.volume.style,

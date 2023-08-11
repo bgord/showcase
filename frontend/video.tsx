@@ -59,11 +59,16 @@ export function Video(props: types.VideoType) {
             data-display="flex"
             data-main="end"
             data-mx="auto"
+            data-bg="gray-300"
             {...hover.attach}
             {...bg.Rhythm().times(13).style.square}
           >
             {bg.getSafeWindow() && (
-              <video data-max-width="100%" {...video.props.video} />
+              <video
+                data-max-width="100%"
+                style={{ maxHeight: "100%" }}
+                {...video.props.video}
+              />
             )}
             {hover.isHovering && <VideoMiniPlayerControls {...video} />}
           </div>
