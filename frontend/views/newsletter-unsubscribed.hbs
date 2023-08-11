@@ -1,0 +1,40 @@
+<main data-mx="auto" style="min-height: 100vh; background: black;">
+  <header
+    data-display="flex"
+    data-main="center"
+    data-cross="baseline"
+    data-p="36"
+    data-gap="12"
+  >
+    <h1
+      data-transform="uppercase"
+      data-fs="20"
+      data-ls="4"
+      data-color="gray-100"
+      data-fw="500"
+    >showcase</h1>
+
+    <div data-self="end" data-fs="12" data-ls="1" data-color="gray-100">by bgord</div>
+  </header>
+
+  {{#if success}}
+    <div data-color="green-600" data-transform="center" data-fs="14">
+      Unsubscribed from the newsletter.
+    </div>
+  {{/if}}
+
+  {{#if error}}
+    <div data-color="red-600" data-transform="center" data-fs="14">
+      Could not unsubscribe from the newsletter, please try again.
+    </div>
+  {{/if}}
+
+  <a
+    class="c-link"
+    data-display="block"
+    data-color="gray-500"
+    data-transform="center"
+    data-mt="24"
+    href="/showcase"
+  >VISIT HOMEPAGE</a>
+</main>
