@@ -37,6 +37,9 @@ export const emittery = new Emittery<{
 
   NEWSLETTER_SIGNUP_REQUESTED: Newsletter.Events.NewsletterSignupRequestedEventType;
   NEWSLETTER_SIGNUP_CONFIRMED: Newsletter.Events.NewsletterSignupConfirmedEventType;
+  NEWSLETTER_SIGNUP_UNSUBSCRIBED: Newsletter.Events.NewsletterSignupUnsubscribedEventType;
+  NEWSLETTER_SIGNUP_EXPIRED: Newsletter.Events.NewsletterSignupExpiredEventType;
+  NEWSLETTER_SCHEDULED: Newsletter.Events.NewsletteScheduledEventType;
 }>({
   debug: { enabled: true, name: "infra/logger", logger: EventLogger.handle },
 });
@@ -140,4 +143,16 @@ emittery.on(
 emittery.on(
   Newsletter.Events.NEWSLETTER_SIGNUP_CONFIRMED,
   Newsletter.Handlers.onNewsletterSignupConfirmedEventHandler
+);
+emittery.on(
+  Newsletter.Events.NEWSLETTER_SIGNUP_UNSUBSCRIBED,
+  Newsletter.Handlers.onNewsletterSignupUnsubscribedEventHandler
+);
+emittery.on(
+  Newsletter.Events.NEWSLETTER_SIGNUP_EXPIRED,
+  Newsletter.Handlers.onNewsletterSignupExpiredEventHandler
+);
+emittery.on(
+  Newsletter.Events.NEWSLETTER_SCHEDULED,
+  Newsletter.Handlers.onNewsletterScheduledEventHandler
 );

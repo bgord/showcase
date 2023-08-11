@@ -26,3 +26,24 @@ export const onNewsletterSignupConfirmedEventHandler =
       await Newsletter.Repos.NewsletterSignupRepository.confirm(event.payload);
     }
   );
+
+export const onNewsletterSignupUnsubscribedEventHandler =
+  EventHandler.handle<Newsletter.Events.NewsletterSignupUnsubscribedEventType>(
+    async (event) => {
+      await Newsletter.Repos.NewsletterSignupRepository.delete(event.payload);
+    }
+  );
+
+export const onNewsletterSignupExpiredEventHandler =
+  EventHandler.handle<Newsletter.Events.NewsletterSignupExpiredEventType>(
+    async (event) => {
+      await Newsletter.Repos.NewsletterSignupRepository.delete(event.payload);
+    }
+  );
+
+export const onNewsletterScheduledEventHandler =
+  EventHandler.handle<Newsletter.Events.NewsletteScheduledEventType>(
+    async () => {
+      await Newsletter.Services.NewsletterPublicationProcessor.process();
+    }
+  );

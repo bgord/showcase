@@ -14,21 +14,17 @@ export class NewsletterSignupRequestTokenShouldBeActiveError extends Error {
 
 type NewsletterSignupRequestTokenShouldBeActiveConfigType = {
   newsletterSignup: Newsletter.Aggregates.NewsletterSignup;
-  requestToken: Newsletter.VO.NewsletterSignupRequestTokenType;
 };
 
 class NewsletterSignupRequestTokenShouldBeActiveFactory extends bg.Policy<NewsletterSignupRequestTokenShouldBeActiveConfigType> {
   async fails(
     config: NewsletterSignupRequestTokenShouldBeActiveConfigType
   ): Promise<boolean> {
-    const sevenDaysAgoInMs = Date.now() - bg.Time.Days(7).ms;
-
     if (!config.newsletterSignup.entity) return true;
 
-    if (config.newsletterSignup.entity.requestToken !== config.requestToken)
-      return true;
+    const threeDaysAgoInMs = Date.now() - bg.Time.Days(3).ms;
 
-    return sevenDaysAgoInMs > config.newsletterSignup.entity.createdAt;
+    return threeDaysAgoInMs > config.newsletterSignup.entity.createdAt;
   }
 
   message = "newsletter.signup.request.token.active.error";

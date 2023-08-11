@@ -21,6 +21,10 @@ export class NewsletterSignupRepository {
     });
   }
 
+  static async delete(data: Pick<Newsletter.VO.NewsletterSignupType, "id">) {
+    return infra.db.newsletterSignup.delete({ where: { id: data.id } });
+  }
+
   static async countByEmail(
     where: Pick<Newsletter.VO.NewsletterSignupType, "email">
   ) {

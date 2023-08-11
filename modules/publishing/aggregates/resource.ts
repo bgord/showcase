@@ -1,7 +1,6 @@
 import * as bg from "@bgord/node";
 
 import * as Publishing from "../";
-
 import * as infra from "../../../infra";
 
 export class Resource {

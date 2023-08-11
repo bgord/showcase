@@ -26,3 +26,39 @@ export const NewsletterSignupConfirmedEvent = bg.EventDraft.merge(
 export type NewsletterSignupConfirmedEventType = z.infer<
   typeof NewsletterSignupConfirmedEvent
 >;
+
+export const NEWSLETTER_SIGNUP_UNSUBSCRIBED = "NEWSLETTER_SIGNUP_UNSUBSCRIBED";
+export const NewsletterSignupUnsubscribedEvent = bg.EventDraft.merge(
+  z.object({
+    name: z.literal(NEWSLETTER_SIGNUP_UNSUBSCRIBED),
+    version: z.literal(1),
+    payload: VO.NewsletterSignup.pick({ id: true, updatedAt: true }),
+  })
+);
+export type NewsletterSignupUnsubscribedEventType = z.infer<
+  typeof NewsletterSignupUnsubscribedEvent
+>;
+
+export const NEWSLETTER_SIGNUP_EXPIRED = "NEWSLETTER_SIGNUP_EXPIRED";
+export const NewsletterSignupExpiredEvent = bg.EventDraft.merge(
+  z.object({
+    name: z.literal(NEWSLETTER_SIGNUP_EXPIRED),
+    version: z.literal(1),
+    payload: VO.NewsletterSignup.pick({ id: true, updatedAt: true }),
+  })
+);
+export type NewsletterSignupExpiredEventType = z.infer<
+  typeof NewsletterSignupExpiredEvent
+>;
+
+export const NEWSLETTER_SCHEDULED = "NEWSLETTER_SCHEDULED";
+export const NewsletterScheduledEvent = bg.EventDraft.merge(
+  z.object({
+    name: z.literal(NEWSLETTER_SCHEDULED),
+    version: z.literal(1),
+    payload: z.object({}),
+  })
+);
+export type NewsletteScheduledEventType = z.infer<
+  typeof NewsletterScheduledEvent
+>;

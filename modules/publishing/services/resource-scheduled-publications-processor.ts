@@ -1,8 +1,10 @@
+import * as bg from "@bgord/node";
+
 import * as Repos from "../repositories";
 import * as Aggregates from "../aggregates";
 
 export class ResourceScheduledPublicationsProcessor {
-  static cron = "* * * * *";
+  static cron = bg.Jobs.Schedule.EVERY_MINUTE;
 
   static async process() {
     const scheduledResources =

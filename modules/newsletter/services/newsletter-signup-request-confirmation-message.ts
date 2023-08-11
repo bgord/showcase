@@ -12,11 +12,10 @@ export class NewsletterSignupRequestConfirmationMessage {
   message: NewsletterSignupConfirmationMessageType;
 
   constructor(payload: VO.NewsletterSignupType) {
-    const { BASE_URL } = infra.Env;
-    const { id, requestToken } = payload;
-
-    const link = `${BASE_URL}/newsletter-signup/${id}/confirm/${requestToken}`;
     const year = new Date().getFullYear();
+
+    const confirmationLink =
+      NewsletterSignupRequestConfirmationMessage.getConfirmationLink(payload);
 
     this.message = {
       subject: bg.Schema.EmailSubject.parse(
@@ -31,8 +30,9 @@ export class NewsletterSignupRequestConfirmationMessage {
         </p>
 
         <p>
-          Click <a href="${link}">this link</a> to confirm the newsletter
-          access.
+          Click
+          <a href="${confirmationLink}">this link</a>
+          to confirm the newsletter access.
         </p>
 
         <p>If you received this email by accident, you can safely ignore it.</p>
@@ -50,5 +50,9 @@ export class NewsletterSignupRequestConfirmationMessage {
       text: this.message.html,
       html: this.message.html,
     });
+  }
+
+  static getConfirmationLink(payload: VO.NewsletterSignupType) {
+    return `${infra.Env.BASE_URL}/newsletter-signup/${payload.id}/confirm/${payload.requestToken}`;
   }
 }
