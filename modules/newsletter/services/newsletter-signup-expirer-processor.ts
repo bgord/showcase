@@ -5,15 +5,15 @@ import * as Repos from "../repositories";
 import * as VO from "../value-objects";
 
 export class NewsletterSignupExpirerProcessor {
-  static cron = bg.Jobs.Schedule.EVERY_MINUTE;
+  static cron = bg.Jobs.SCHEDULES.EVERY_MINUTE;
 
   static async process() {
     const signups = await Repos.NewsletterSignupRepository.list({
       status: VO.NewsletterSignupStatusEnum.unconfirmed,
     });
 
-    for (const item of signups) {
-      const signup = await new Aggregates.NewsletterSignup(item.id).build();
+    for (const given of signups) {
+      const signup = await new Aggregates.NewsletterSignup(given.id).build();
       await signup.expire();
     }
   }

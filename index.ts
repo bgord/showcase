@@ -157,7 +157,7 @@ app.get(
 // Newsletter ==================
 app.post(
   "/newsletter-signup/request",
-  infra.hCaptchaShield.build(),
+  infra.hCaptchaShield.verify,
   bg.Route(Newsletter.Routes.NewsletterSignupRequest)
 );
 app.get(
@@ -210,7 +210,5 @@ app.use(App.Routes.ErrorHandler.handle);
     });
   });
 
-  bg.GracefulShutdown.applyTo(server, () =>
-    infra.jobs.ResourceScheduledPublicationsProcessorTask.stop()
-  );
+  bg.GracefulShutdown.applyTo(server, () => bg.Jobs.stopAll(infra.jobs));
 })();

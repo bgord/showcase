@@ -13,7 +13,7 @@ export class NewsletterPublicationProcessor {
     for (const signup of signups) {
       const message = new NewsletterPublicationMessage(signup);
 
-      await message.send(bg.Schema.EmailTo.parse(signup.email));
+      await message.send(signup.email);
       await bg.sleep({ ms: bg.Time.Seconds(2).ms });
     }
   }

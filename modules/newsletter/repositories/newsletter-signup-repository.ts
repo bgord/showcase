@@ -31,16 +31,25 @@ export class NewsletterSignupRepository {
     return infra.db.newsletterSignup.count({ where });
   }
 
-  static async list(filters?: infra.Prisma.NewsletterSignupWhereInput) {
+  static async list(filters?: infra.Prisma.NewsletterSignupWhereInput): Promise<
+    (Omit<Newsletter.VO.NewsletterSignupType, "createdAt" | "updatedAt"> & {
+      createdAt: bg.RelativeDateType;
+      updatedAt: bg.RelativeDateType;
+    })[]
+  > {
     const newsletterSignups = await infra.db.newsletterSignup.findMany({
       orderBy: { createdAt: "desc" },
       where: { ...filters },
     });
 
-    return newsletterSignups.map((newsletterSignup) => ({
-      ...newsletterSignup,
-      createdAt: bg.RelativeDate.truthy(newsletterSignup.createdAt),
-      updatedAt: bg.RelativeDate.truthy(newsletterSignup.updatedAt),
-    }));
+    return newsletterSignups
+      .map((newsletterSignup) =>
+        Newsletter.VO.NewsletterSignup.parse(newsletterSignup)
+      )
+      .map((newsletterSignup) => ({
+        ...newsletterSignup,
+        createdAt: bg.RelativeDate.truthy(newsletterSignup.createdAt),
+        updatedAt: bg.RelativeDate.truthy(newsletterSignup.updatedAt),
+      }));
   }
 }

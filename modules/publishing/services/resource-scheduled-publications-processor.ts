@@ -4,7 +4,7 @@ import * as Repos from "../repositories";
 import * as Aggregates from "../aggregates";
 
 export class ResourceScheduledPublicationsProcessor {
-  static cron = bg.Jobs.Schedule.EVERY_MINUTE;
+  static cron = bg.Jobs.SCHEDULES.EVERY_MINUTE;
 
   static async process() {
     const scheduledResources =
