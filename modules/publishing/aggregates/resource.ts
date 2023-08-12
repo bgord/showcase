@@ -79,7 +79,7 @@ export class Resource {
   static async create(
     kind: Publishing.VO.ResourceKindEnum
   ): Promise<Publishing.VO.ResourceIdType> {
-    const id = Publishing.VO.ResourceId.parse(bg.NewUUID.generate());
+    const id = bg.NewUUID.generate();
 
     await infra.EventStore.save(
       Publishing.Events.ResourceCreatedEvent.parse({

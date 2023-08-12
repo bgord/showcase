@@ -52,10 +52,8 @@ export class NewsletterSignup {
   }
 
   static async request(email: Newsletter.VO.NewsletterSignupType["email"]) {
-    const id = Newsletter.VO.NewsletterSignupId.parse(bg.NewUUID.generate());
-    const requestToken = Newsletter.VO.NewsletterSignupRequestToken.parse(
-      bg.NewUUID.generate()
-    );
+    const id = bg.NewUUID.generate();
+    const requestToken = bg.NewUUID.generate();
 
     await Newsletter.Policies.NewsletterEmailIsUnused.perform({ email });
 
