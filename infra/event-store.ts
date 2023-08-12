@@ -27,6 +27,7 @@ type AcceptedEvent =
   | typeof History.Events.HistoryPopulatedEvent
   | typeof History.Events.HistoryClearedEvent
   | typeof Newsletter.Events.NewsletterSignupRequestedEvent
+  | typeof Newsletter.Events.NewsletterConfirmationEmailSentEvent
   | typeof Newsletter.Events.NewsletterSignupConfirmedEvent
   | typeof Newsletter.Events.NewsletterSignupUnsubscribedEvent
   | typeof Newsletter.Events.NewsletterSignupExpiredEvent

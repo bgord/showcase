@@ -53,6 +53,9 @@ export class NewsletterSignup {
 
   static async request(email: Newsletter.VO.NewsletterSignupType["email"]) {
     const id = Newsletter.VO.NewsletterSignupId.parse(bg.NewUUID.generate());
+    const requestToken = Newsletter.VO.NewsletterSignupRequestToken.parse(
+      bg.NewUUID.generate()
+    );
 
     await Newsletter.Policies.NewsletterEmailIsUnused.perform({ email });
 
@@ -61,7 +64,41 @@ export class NewsletterSignup {
         stream: NewsletterSignup.getStream(id),
         name: Newsletter.Events.NEWSLETTER_SIGNUP_REQUESTED,
         version: 1,
-        payload: { id, email },
+        payload: { id, email, requestToken },
+      })
+    );
+
+    await infra.EventStore.save(
+      Newsletter.Events.NewsletterConfirmationEmailSentEvent.parse({
+        stream: NewsletterSignup.getStream(id),
+        name: Newsletter.Events.NEWSLETTER_CONFIRMATION_EMAIL_SENT,
+        version: 1,
+        payload: { id, email, requestToken },
+      })
+    );
+  }
+
+  async sendConfirmationEmail() {
+    await Newsletter.Policies.NewsletterSignupShouldExist.perform({
+      newsletterSignup: this,
+    });
+    await Newsletter.Policies.NewsletterSignupShouldBeUnconfirmed.perform({
+      newsletterSignup: this,
+    });
+    await Newsletter.Policies.NewsletterSignupRequestTokenShouldBeActive.perform(
+      { newsletterSignup: this }
+    );
+
+    await infra.EventStore.save(
+      Newsletter.Events.NewsletterConfirmationEmailSentEvent.parse({
+        stream: NewsletterSignup.getStream(this.id),
+        name: Newsletter.Events.NEWSLETTER_CONFIRMATION_EMAIL_SENT,
+        version: 1,
+        payload: {
+          id: this.id,
+          email: this.entity?.email,
+          requestToken: this.entity?.requestToken,
+        },
       })
     );
   }

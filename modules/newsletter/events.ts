@@ -28,6 +28,23 @@ export type NewsletterSignupConfirmedEventType = z.infer<
   typeof NewsletterSignupConfirmedEvent
 >;
 
+export const NEWSLETTER_CONFIRMATION_EMAIL_SENT =
+  "NEWSLETTER_CONFIRMATION_EMAIL_SENT";
+export const NewsletterConfirmationEmailSentEvent = bg.EventDraft.merge(
+  z.object({
+    name: z.literal(NEWSLETTER_CONFIRMATION_EMAIL_SENT),
+    version: z.literal(1),
+    payload: VO.NewsletterSignup.pick({
+      id: true,
+      email: true,
+      requestToken: true,
+    }),
+  })
+);
+export type NewsletterConfirmationEmailSentEventType = z.infer<
+  typeof NewsletterConfirmationEmailSentEvent
+>;
+
 export const NEWSLETTER_SIGNUP_UNSUBSCRIBED = "NEWSLETTER_SIGNUP_UNSUBSCRIBED";
 export const NewsletterSignupUnsubscribedEvent = bg.EventDraft.merge(
   z.object({

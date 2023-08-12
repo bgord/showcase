@@ -36,6 +36,7 @@ export const emittery = new Emittery<{
   HISTORY_CLEARED_EVENT: History.Events.HistoryClearedEventType;
 
   NEWSLETTER_SIGNUP_REQUESTED: Newsletter.Events.NewsletterSignupRequestedEventType;
+  NEWSLETTER_CONFIRMATION_EMAIL_SENT: Newsletter.Events.NewsletterConfirmationEmailSentEventType;
   NEWSLETTER_SIGNUP_CONFIRMED: Newsletter.Events.NewsletterSignupConfirmedEventType;
   NEWSLETTER_SIGNUP_UNSUBSCRIBED: Newsletter.Events.NewsletterSignupUnsubscribedEventType;
   NEWSLETTER_SIGNUP_EXPIRED: Newsletter.Events.NewsletterSignupExpiredEventType;
@@ -139,6 +140,10 @@ emittery.on(
 emittery.on(
   Newsletter.Events.NEWSLETTER_SIGNUP_REQUESTED,
   Newsletter.Handlers.onNewsletterSignupRequestedEventHandler
+);
+emittery.on(
+  Newsletter.Events.NEWSLETTER_CONFIRMATION_EMAIL_SENT,
+  Newsletter.Handlers.onNewsletterConfirmationEmailSentEventHandler
 );
 emittery.on(
   Newsletter.Events.NEWSLETTER_SIGNUP_CONFIRMED,

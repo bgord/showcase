@@ -8,10 +8,15 @@ type NewsletterSignupConfirmationMessageType = {
   html: bg.Schema.EmailContentHtmlType;
 };
 
+type NewsletterSignupRequestConfirmationMessageConfigType = Pick<
+  VO.NewsletterSignupType,
+  "id" | "requestToken"
+>;
+
 export class NewsletterSignupRequestConfirmationMessage {
   message: NewsletterSignupConfirmationMessageType;
 
-  constructor(payload: VO.NewsletterSignupType) {
+  constructor(payload: NewsletterSignupRequestConfirmationMessageConfigType) {
     const year = new Date().getFullYear();
 
     const confirmationLink =
@@ -52,7 +57,9 @@ export class NewsletterSignupRequestConfirmationMessage {
     });
   }
 
-  static getConfirmationLink(payload: VO.NewsletterSignupType) {
+  static getConfirmationLink(
+    payload: NewsletterSignupRequestConfirmationMessageConfigType
+  ) {
     return `${infra.Env.BASE_URL}/newsletter-signup/${payload.id}/confirm/${payload.requestToken}`;
   }
 }
