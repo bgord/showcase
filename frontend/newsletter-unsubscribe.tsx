@@ -1,13 +1,14 @@
 import * as bg from "@bgord/frontend";
 import * as Icons from "iconoir-react";
 import { h, Fragment } from "preact";
-import { useMutation } from "react-query";
+import { useMutation, useQueryClient } from "react-query";
 
 import * as types from "./types";
 import * as api from "./api";
 
 export function NewsletterUnsubscribe(props: types.NewsletterSignupType) {
   const t = bg.useTranslations();
+  const queryClient = useQueryClient();
   const notify = bg.useToastTrigger();
 
   const dialog = bg.useToggle();
@@ -15,6 +16,7 @@ export function NewsletterUnsubscribe(props: types.NewsletterSignupType) {
   const newsletterUnsubscribe = useMutation(api.NewsletterSignup.unsubscribe, {
     onSuccess: () => {
       dialog.disable();
+      queryClient.invalidateQueries("newsletter-signups");
       notify({ message: "newsletter.unsubscribe.success" });
     },
     onError: (error: bg.ServerError) => notify({ message: error.message }),
