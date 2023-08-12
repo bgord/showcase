@@ -78,7 +78,7 @@ export class NewsletterSignup {
     );
   }
 
-  async sendConfirmationEmail() {
+  async resendConfirmationEmail() {
     await Newsletter.Policies.NewsletterSignupShouldExist.perform({
       newsletterSignup: this,
     });
@@ -152,7 +152,7 @@ export class NewsletterSignup {
     );
   }
 
-  async expire() {
+  async tryToExpire() {
     await Newsletter.Policies.NewsletterSignupShouldExist.perform({
       newsletterSignup: this,
     });

@@ -180,5 +180,8 @@
   "newsletter.signup.status.unconfirmed": "niepotwierdzony",
   "newsletter.unsubscribe": "Odsubskrybuj",
   "newsletter.unsubscribe.confirm": "Na pewno chcesz odsubskrybować?",
-  "newsletter.unsubscribe.success": "Odsubskrybowano z newslettera"
+  "newsletter.unsubscribe.success": "Odsubskrybowano z newslettera",
+  "newsletter.confirmation-email.resend.success": "Wyślij email z potwierdzeniem",
+  "newsletter.confirmation-email.resend": "Email z potwierdzeniem wysłany",
+  "newsletter.confirmation-email.resend.confirm": "Czy na pewno chcesz wysłać email z potwierdzeniem?"
 }

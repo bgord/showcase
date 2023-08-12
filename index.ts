@@ -185,6 +185,11 @@ app.post(
   infra.AuthShield.verify,
   bg.Route(Newsletter.Routes.NewsletterUnsubscribe)
 );
+app.post(
+  "/newsletter-signup/:id/confirmation-email/resend",
+  infra.AuthShield.verify,
+  bg.Route(Newsletter.Routes.NewsletterConfirmationEmailResend)
+);
 // =============================
 
 // Healthcheck =================

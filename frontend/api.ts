@@ -138,4 +138,12 @@ export class NewsletterSignup {
       { method: "POST" }
     );
   }
+
+  static async resendConfirmationEmail(
+    data: Pick<types.NewsletterSignupType, "id">
+  ) {
+    return bg.API(`/newsletter-signup/${data.id}/confirmation-email/resend`, {
+      method: "POST",
+    });
+  }
 }

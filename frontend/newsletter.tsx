@@ -9,6 +9,7 @@ import * as api from "./api";
 import * as UI from "./ui";
 
 import { NewsletterUnsubscribe } from "./newsletter-unsubscribe";
+import { NewsletterResendConfirmationEmail } from "./newsletter-resend-confirmation-email";
 
 export type InitialNewsletterDataType = {
   newsletterSignups: types.NewsletterSignupType[];
@@ -181,6 +182,10 @@ export function Newsletter(_props: RoutableProps) {
 
             {signup.status === types.NewsletterSignupStatusEnum.active && (
               <NewsletterUnsubscribe {...signup} />
+            )}
+
+            {signup.status === types.NewsletterSignupStatusEnum.unconfirmed && (
+              <NewsletterResendConfirmationEmail {...signup} />
             )}
           </li>
         ))}
