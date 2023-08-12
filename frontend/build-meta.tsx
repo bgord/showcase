@@ -2,6 +2,7 @@ import { h } from "preact";
 import * as bg from "@bgord/frontend";
 
 export type BuildMetaDataType = {
+  ENV: string;
   BUILD_DATE: number;
   BUILD_VERSION?: string;
 };

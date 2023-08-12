@@ -20,6 +20,7 @@ export async function Audios(
 
   const state: InitialDataType = {
     ...(await bg.BuildInfoRepository.extract()),
+    ENV: infra.Env.type,
     language: request.language,
     translations,
     url: request.url,
