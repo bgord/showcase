@@ -94,14 +94,18 @@ export function Newsletter(_props: RoutableProps) {
         <button
           type="button"
           class="c-button"
-          onClick={bg.exec([statusFilter.clear])}
-          disabled={statusFilter.unchanged}
+          onClick={bg.exec([statusFilter.clear, search.clear])}
+          disabled={statusFilter.unchanged && search.unchanged}
           data-variant="bare"
         >
           {t("app.clear")}
         </button>
 
-        <UI.Text data-mb="6" data-ml="24">
+        <UI.Text
+          data-mb="6"
+          data-ml="24"
+          {...bg.Rhythm().times(15).style.minWidth}
+        >
           {t("newsletter.signups.count", {
             count: signups.length,
             noun: pluralize({
