@@ -59,7 +59,7 @@ export function Video(props: types.VideoType) {
             data-display="flex"
             data-main="end"
             data-mx="auto"
-            data-bg="gray-300"
+            data-bg="black"
             {...hover.attach}
             {...bg.Rhythm().times(13).style.square}
           >
