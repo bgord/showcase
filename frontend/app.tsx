@@ -5,6 +5,8 @@ import * as bg from "@bgord/frontend";
 import type { Schema, TranslationsType } from "@bgord/node";
 import { SkipNavLink, SkipNavContent } from "@reach/skip-nav";
 
+import { DevTools } from "./dev-tools";
+
 import { Toasts } from "./toasts";
 import { Navigation } from "./navigation";
 import { BuildMetaDataType } from "./build-meta";
@@ -49,6 +51,8 @@ export function App(props: InitialDataType) {
             <Videos path="/videos" />
             <Newsletter path="/newsletter" />
           </Router>
+
+          {props.ENV === "local" && <DevTools />}
 
           <Toasts />
         </bg.ToastsContextProvider>
