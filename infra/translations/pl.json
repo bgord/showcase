@@ -168,6 +168,7 @@
   "newsletter.signups": "Zapisy do newslettera",
   "newsletter.signups.loading": "Ładowanie zapisów do newslettera",
   "newsletter.signups.error": "Błąd ładowania zapisów do newslettera",
+  "newsletter.signups.empty": "Brak zapisów na newsletter spełniających kryteria filtrów",
   "newsletter.signups.updated_at": "{{when}}",
   "newsletter.signups.count": "Znaleziono {{count}} {{noun}}",
   "newsletter.signup.singular": "zapis do newslettera",

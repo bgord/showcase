@@ -168,6 +168,7 @@
   "newsletter.signups": "Newsletter signups",
   "newsletter.signups.loading": "Newsletter signups loading",
   "newsletter.signups.error": "Newsletter signups error",
+  "newsletter.signups.empty": "No newsletter signups matching your filter",
   "newsletter.signups.updated_at": "{{when}}",
   "newsletter.signups.count": "Showing {{count}} {{noun}}",
   "newsletter.signup.singular": "newsletter signup",

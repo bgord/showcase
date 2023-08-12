@@ -118,6 +118,10 @@ export function Newsletter(_props: RoutableProps) {
         </UI.Text>
       </div>
 
+      {signupsQuery.isSuccess && signups.length === 0 && (
+        <UI.Text data-mx="auto">{t("newsletter.signups.empty")}</UI.Text>
+      )}
+
       <ul
         data-display="flex"
         data-direction="column"
