@@ -66,7 +66,7 @@ export function Video(props: types.VideoType) {
             {bg.getSafeWindow() && (
               <video
                 data-max-width="100%"
-                style={{ maxHeight: "100%" }}
+                data-max-height="100%"
                 {...video.props.video}
               />
             )}
