@@ -171,9 +171,9 @@
   "newsletter.signups.empty": "No newsletter signups matching your filter",
   "newsletter.signups.updated_at": "{{when}}",
   "newsletter.signups.count": "Showing {{count}} {{noun}}",
-  "newsletter.signup.singular": "newsletter signup",
-  "newsletter.signup.plural": "newsletter signups",
-  "newsletter.signup.genitive": "newsletter signups",
+  "newsletter.signup.singular": "signup",
+  "newsletter.signup.plural": "signups",
+  "newsletter.signup.genitive": "signups",
   "newsletter.signup.status": "status",
   "newsletter.signup.status.all": "all",
   "newsletter.signup.status.active": "active",
@@ -183,5 +183,12 @@
   "newsletter.unsubscribe.success": "Unsubscribed from newsletter",
   "newsletter.confirmation-email.resend.success": "Confirmation email resent",
   "newsletter.confirmation-email.resend": "Resend confirmation email",
-  "newsletter.confirmation-email.resend.confirm": "Are you sure you want to resend confirmation email?"
+  "newsletter.confirmation-email.resend.confirm": "Are you sure you want to resend confirmation email?",
+
+  "newsletter.signup.created_at": "Created at",
+  "newsletter.signup.created_at.filter.today": "today",
+  "newsletter.signup.created_at.filter.last_3_days": "last 3 days",
+  "newsletter.signup.created_at.filter.last_week": "last week",
+  "newsletter.signup.created_at.filter.last_30_days": "last 30 days",
+  "newsletter.signup.created_at.filter.all": "all"
 }

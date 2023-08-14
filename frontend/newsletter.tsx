@@ -20,11 +20,22 @@ export function Newsletter(_props: RoutableProps) {
   const pluralize = bg.usePluralize();
 
   const search = bg.useClientSearch();
+
   const statusFilter = bg.useUrlFilter({
     enum: types.NewsletterSignupStatusEnum,
     name: "status",
   });
-  const filters = { status: statusFilter.query };
+
+  const createdAtFilter = bg.useUrlFilter({
+    enum: types.TimestampFiltersEnum,
+    defaultQuery: types.TimestampFiltersEnum.all,
+    name: "created-at",
+  });
+
+  const filters = {
+    status: statusFilter.query,
+    createdAt: createdAtFilter.query,
+  };
 
   const signupsQuery = useQuery(["newsletter-signups", filters], () =>
     api.NewsletterSignup.list(filters)
@@ -69,7 +80,12 @@ export function Newsletter(_props: RoutableProps) {
         {t("newsletter.signups")}
       </div>
 
-      <div data-display="flex" data-gap="24" data-cross="end">
+      <div
+        data-display="flex"
+        data-gap="24"
+        data-cross="end"
+        data-wrap="nowrap"
+      >
         <UI.Search {...search} placeholder={t("audios.search.placeholder")} />
 
         <div data-display="flex" data-direction="column">
@@ -92,21 +108,43 @@ export function Newsletter(_props: RoutableProps) {
           </UI.Select>
         </div>
 
+        <div data-display="flex" data-direction="column">
+          <label class="c-label" {...createdAtFilter.label.props}>
+            {t("newsletter.signup.created_at")}
+          </label>
+
+          <UI.Select
+            value={createdAtFilter.query}
+            onInput={createdAtFilter.onChange}
+            {...createdAtFilter.input.props}
+          >
+            {createdAtFilter.options.map((status) => (
+              <option value={status}>
+                {t(`newsletter.signup.created_at.filter.${String(status)}`)}
+              </option>
+            ))}
+          </UI.Select>
+        </div>
+
         <button
           type="button"
           class="c-button"
-          onClick={bg.exec([statusFilter.clear, search.clear])}
-          disabled={statusFilter.unchanged && search.unchanged}
+          onClick={bg.exec([
+            statusFilter.clear,
+            createdAtFilter.clear,
+            search.clear,
+          ])}
+          disabled={
+            statusFilter.unchanged &&
+            createdAtFilter.unchanged &&
+            search.unchanged
+          }
           data-variant="bare"
         >
           {t("app.clear")}
         </button>
 
-        <UI.Text
-          data-mb="6"
-          data-ml="24"
-          {...bg.Rhythm().times(15).style.minWidth}
-        >
+        <UI.Text data-mb="6">
           {t("newsletter.signups.count", {
             count: signups.length,
             noun: pluralize({

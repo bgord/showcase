@@ -27,6 +27,8 @@ export type NewsletterSignupType = AsyncReturnType<
 >[0];
 export { NewsletterSignupStatusEnum } from "../modules/newsletter/value-objects/newsletter-signup-status-enum";
 
+export { TimestampFiltersEnum } from "../infra/timestamp-filters-enum";
+
 // Constants ======
 
 export * from "../modules/showcase/services/audio-file-constants";

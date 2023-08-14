@@ -6,6 +6,8 @@ export * from "./html";
 export * from "./jobs";
 export * from "./supported-languages";
 export * from "./mailer";
+export * from "./timestamp-filters-enum";
+export * from "./timestamp-filters";
 
 import * as bg from "@bgord/node";
 
