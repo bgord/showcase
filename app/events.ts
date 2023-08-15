@@ -9,8 +9,6 @@ import * as Newsletter from "../modules/newsletter";
 
 import * as infra from "../infra";
 
-export const SERVER_STARTED_EVENT = "SERVER_STARTED_EVENT";
-
 const EventLogger = new bg.EventLogger(infra.logger);
 
 export const emittery = new Emittery<{
