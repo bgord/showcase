@@ -7,5 +7,3 @@ export const AudioTitle = z
   .min(1)
   .max(AUDIO_TITLE_MAX_LENGTH)
   .brand<"audio-title">();
-
-export type AudioTitleType = z.infer<typeof AudioTitle>;

@@ -11,5 +11,3 @@ export const HistoryPayload = z
     }
   })
   .transform((value) => JSON.stringify(value));
-
-export type HistoryPayloadType = z.infer<typeof HistoryPayload>;

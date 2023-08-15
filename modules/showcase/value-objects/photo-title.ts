@@ -7,5 +7,3 @@ export const PhotoTitle = z
   .min(1)
   .max(PHOTO_LOCATION_MAX_LENGTH)
   .brand<"photo-title">();
-
-export type PhotoTitleType = z.infer<typeof PhotoTitle>;
