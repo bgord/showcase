@@ -6,7 +6,7 @@ import * as infra from "../../../infra";
 type HistoryPayloadType = Pick<
   VO.HistoryType,
   "createdAt" | "correlationId" | "operation"
-> & { payload: Record<string, any> };
+> & { payload: Record<string, unknown> };
 
 export class HistoryRepository {
   static async append(payload: HistoryPayloadType) {

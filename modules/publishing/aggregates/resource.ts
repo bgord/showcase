@@ -1,3 +1,4 @@
+/* eslint-disable consistent-return */
 import * as bg from "@bgord/node";
 
 import * as Publishing from "../";

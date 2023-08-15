@@ -20,7 +20,9 @@ export type ResourceType = AudioType["Resource"];
 export type HistoryType = AsyncReturnType<
   typeof HistoryRepository["pagedList"]
 >["result"][0];
-export type HistoryViewType = HistoryType & { payload: Record<string, any> };
+export type HistoryViewType = HistoryType & {
+  payload: Record<string, unknown>;
+};
 
 export type NewsletterSignupType = AsyncReturnType<
   typeof NewsletterSignupRepository["list"]
