@@ -8,7 +8,6 @@ import { SkipNavLink, SkipNavContent } from "@reach/skip-nav";
 import * as types from "./types";
 import { Toasts } from "./toasts";
 import { Navigation } from "./navigation";
-import { BuildMetaDataType } from "./build-meta";
 
 import { Photos, InitialPhotosDataType } from "./photos";
 import { Audios, InitialAudiosDataType } from "./audios";
@@ -19,7 +18,7 @@ export type InitialDataType = InitialPhotosDataType &
   InitialAudiosDataType &
   InitialVideosDataType &
   InitialNewsletterDataType &
-  BuildMetaDataType & {
+  types.BuildMetaDataType & {
     url: string;
     language: Schema.LanguageType;
     translations: TranslationsType;

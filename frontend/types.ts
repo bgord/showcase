@@ -38,3 +38,9 @@ export * from "../modules/showcase/value-objects/audio-title-max-length";
 export * from "../modules/showcase/value-objects/photo-location-max-length";
 export * from "../modules/showcase/value-objects/photo-title-max-length";
 export * from "../modules/showcase/value-objects/video-title-max-length";
+
+export type BuildMetaDataType = {
+  ENV: string;
+  BUILD_DATE: number;
+  BUILD_VERSION?: string;
+};
