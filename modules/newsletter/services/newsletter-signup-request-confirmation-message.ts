@@ -31,7 +31,7 @@ export class NewsletterSignupRequestConfirmationMessage {
 
         <p>
           You requested for access to the SHOWCASE newsletter, which is sent
-          every time a new resource is uploaded
+          every time a new resource is uploaded.
         </p>
 
         <p>
@@ -39,6 +39,8 @@ export class NewsletterSignupRequestConfirmationMessage {
           <a href="${confirmationLink}">this link</a>
           to confirm the newsletter access.
         </p>
+
+        <p>The link will be active for 3 days.</p>
 
         <p>If you received this email by accident, you can safely ignore it.</p>
 
