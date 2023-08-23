@@ -24,9 +24,7 @@ export type InitialDataType = InitialPhotosDataType &
     translations: TranslationsType;
   };
 
-const queryClient = new QueryClient({
-  defaultOptions: { queries: { refetchOnMount: false } },
-});
+const queryClient = new QueryClient();
 
 export function App(props: InitialDataType) {
   queryClient.setQueryData(["photos", { status: undefined }], props.photos);
