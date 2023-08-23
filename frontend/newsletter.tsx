@@ -144,7 +144,7 @@ export function Newsletter(_props: RoutableProps) {
           {t("app.clear")}
         </button>
 
-        <UI.Text data-mb="6">
+        <UI.Text data-mb="6" {...bg.Rhythm().times(9).style.minWidth}>
           {t("newsletter.signups.count", {
             count: signups.length,
             noun: pluralize({
