@@ -45,6 +45,7 @@
     data-direction="column"
     data-cross="center"
     data-py="24"
+    data-md-px="12"
     data-gap="72"
   >
     {{#each showcase}}
@@ -55,7 +56,6 @@
           data-gap="12"
           data-direction="column"
           data-mb="24"
-          data-md-px="6"
           style="max-width: {{../SHOWCASE_PHOTO_WIDTH}}px;"
         >
           <a target="_blank" rel="noreferer noopener" href="/{{this.name}}">
@@ -89,7 +89,6 @@
           data-gap="12"
           data-width="100%"
           style="max-width: {{../SHOWCASE_PHOTO_WIDTH}}px;"
-          data-md-px="6"
         >
           <audio src="{{this.name}}" url="{{this.name}}" controls="true" data-width="100%"></audio>
 
@@ -111,7 +110,6 @@
           data-gap="12"
           data-width="100%"
           style="max-width: {{../SHOWCASE_PHOTO_WIDTH}}px;"
-          data-md-px="6"
         >
           <video
             controls
@@ -141,8 +139,9 @@
     data-display="flex"
     data-direction="column"
     data-gap="12"
+    data-md-gap="6"
     data-mx="auto"
-    data-md-px="6"
+    data-md-px="12"
     data-my="72"
     data-pt="24"
     data-pb="72"
@@ -154,7 +153,7 @@
       Sign up for the newsletter to receive all updates
     </legend>
 
-    <div data-display="flex" data-gap="12">
+    <div data-display="flex" data-gap="12" data-md-gap="6">
       <label class="c-label" data-my="auto" data-color="gray-400" for="email">Email</label>
 
       <input
