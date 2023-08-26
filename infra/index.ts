@@ -10,6 +10,7 @@ export * from "./timestamp-filters-enum";
 export * from "./timestamp-filters";
 
 import * as bg from "@bgord/node";
+import { jobs } from "./jobs";
 
 import { db } from "./db";
 import { Env } from "./env";
@@ -90,6 +91,12 @@ export const prerequisites = [
   new bg.Prerequisite({
     label: "migrations",
     strategy: bg.PrerequisiteStrategyEnum.migrations,
+  }),
+
+  new bg.Prerequisite({
+    label: "nodemailer",
+    strategy: bg.PrerequisiteStrategyEnum.jobs,
+    jobs,
   }),
 
   new bg.Prerequisite({
