@@ -100,6 +100,12 @@ export const prerequisites = [
   }),
 
   new bg.Prerequisite({
+    label: "memory-consumption",
+    strategy: bg.PrerequisiteStrategyEnum.memory,
+    maximum: new bg.Size({ value: 500, unit: bg.SizeUnit.MB }),
+  }),
+
+  new bg.Prerequisite({
     label: "nodemailer",
     strategy: bg.PrerequisiteStrategyEnum.mailer,
     mailer: Mailer,
