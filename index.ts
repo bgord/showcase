@@ -206,11 +206,11 @@ app.get("*", (_, response) => response.redirect("/"));
 app.use(App.Routes.ErrorHandler.handle);
 
 (async function main() {
-  await bg.Prerequisites.check(infra.prerequisites);
   await bg.Sitemap.save({
     BASE_URL: infra.Env.BASE_URL,
     entries: await App.Repos.SitemapRepository.getEntries(),
   });
+  await bg.Prerequisites.check(infra.prerequisites);
 
   const server = app.listen(infra.Env.PORT, async () => {
     infra.logger.info({

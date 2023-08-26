@@ -82,6 +82,12 @@ export const prerequisites = [
   }),
 
   new bg.Prerequisite({
+    label: "sitemap",
+    strategy: bg.PrerequisiteStrategyEnum.path,
+    path: bg.Sitemap.DEFAULT_PATH,
+  }),
+
+  new bg.Prerequisite({
     label: "nodemailer",
     strategy: bg.PrerequisiteStrategyEnum.mailer,
     mailer: Mailer,
