@@ -1,7 +1,9 @@
+import { Mime } from "@bgord/node/src/mime";
+
 export const VIDEO_MAX_SIZE_IN_BYTES = 50_000_000; // 50 MB
 
 export class VideoMimeTypes {
-  static value = ["video/mp4"];
+  static value = [Mime.mp4];
 
   static form() {
     return VideoMimeTypes.value.join(", ");
