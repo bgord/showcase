@@ -1,8 +1,7 @@
 import type { Schema } from "@bgord/node";
-import { Mime } from "@bgord/node/src/mime";
 
 export class PhotoMimeTypes {
-  static value = [Mime.png];
+  static value = ["image/png"];
 
   static form() {
     return PhotoMimeTypes.value.join(", ");

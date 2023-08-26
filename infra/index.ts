@@ -94,7 +94,7 @@ export const prerequisites = [
   }),
 
   new bg.Prerequisite({
-    label: "jobs",
+    label: "nodemailer",
     strategy: bg.PrerequisiteStrategyEnum.jobs,
     jobs,
   }),
