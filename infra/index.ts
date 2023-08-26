@@ -88,6 +88,11 @@ export const prerequisites = [
   }),
 
   new bg.Prerequisite({
+    label: "migrations",
+    strategy: bg.PrerequisiteStrategyEnum.migrations,
+  }),
+
+  new bg.Prerequisite({
     label: "nodemailer",
     strategy: bg.PrerequisiteStrategyEnum.mailer,
     mailer: Mailer,
