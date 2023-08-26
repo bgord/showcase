@@ -15,7 +15,6 @@ import { jobs } from "./jobs";
 import { db } from "./db";
 import { Env } from "./env";
 import { SupportedLanguages } from "./supported-languages";
-import { Mailer } from "./mailer";
 
 export const AuthShield = new bg.EnvUserAuthShield({
   ADMIN_USERNAME: Env.ADMIN_USERNAME,
@@ -103,12 +102,6 @@ export const prerequisites = [
     label: "memory-consumption",
     strategy: bg.PrerequisiteStrategyEnum.memory,
     maximum: new bg.Size({ value: 500, unit: bg.SizeUnit.MB }),
-  }),
-
-  new bg.Prerequisite({
-    label: "nodemailer",
-    strategy: bg.PrerequisiteStrategyEnum.mailer,
-    mailer: Mailer,
   }),
 ];
 
