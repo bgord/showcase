@@ -22,7 +22,7 @@
   "dependencies": {
     "@bgord/design": "^0.27.66",
     "@bgord/frontend": "github:bgord/bgord-frontend",
-    "@bgord/node": "^0.58.199",
+    "@bgord/node": "^0.58.200",
     "@prisma/client": "^3.7.0",
     "@reach/skip-nav": "^0.17.0",
     "croner": "6.0.3",
