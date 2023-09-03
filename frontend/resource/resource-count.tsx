@@ -19,7 +19,7 @@ export function Count(props: ResourceCountPropsType) {
     <UI.Text
       data-mb="6"
       data-ml="24"
-      {...bg.Rhythm().times(8).style.width}
+      {...bg.Rhythm().times(9).style.width}
       {...rest}
     >
       {t("resource.count", {
