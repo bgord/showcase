@@ -46,11 +46,7 @@ app.get(
 app.post(
   "/audio/upload",
   infra.AuthShield.verify,
-  ...bg.FileUploader.handle({
-    maxFilesSize: Showcase.Services.AudioFile.MAX_SIZE_IN_BYTES,
-    uploadDir: Showcase.Services.AudioFile.UPLOAD_DIRECTORY,
-    mimeTypes: Showcase.Services.AudioFile.MimeTypes.value,
-  }),
+  ...bg.FileUploader.handle(Showcase.Services.AudioFile.config),
   bg.Route(Showcase.Routes.AudioUpload)
 );
 app.patch(
@@ -75,11 +71,7 @@ app.get(
 app.post(
   "/video/upload",
   infra.AuthShield.verify,
-  ...bg.FileUploader.handle({
-    maxFilesSize: Showcase.Services.VideoFile.MAX_SIZE_IN_BYTES,
-    uploadDir: Showcase.Services.VideoFile.UPLOAD_DIRECTORY,
-    mimeTypes: Showcase.Services.VideoFile.MimeTypes.value,
-  }),
+  ...bg.FileUploader.handle(Showcase.Services.VideoFile.config),
   bg.Route(Showcase.Routes.VideoUpload)
 );
 app.patch(
@@ -104,11 +96,7 @@ app.get(
 app.post(
   "/photo/upload",
   infra.AuthShield.verify,
-  ...bg.FileUploader.handle({
-    maxFilesSize: Showcase.Services.PhotoFile.MAX_SIZE_IN_BYTES,
-    uploadDir: Showcase.Services.PhotoFile.UPLOAD_DIRECTORY,
-    mimeTypes: Showcase.Services.PhotoFile.MimeTypes.value,
-  }),
+  ...bg.FileUploader.handle(Showcase.Services.PhotoFile.config),
   bg.Route(Showcase.Routes.PhotoUpload)
 );
 app.get(

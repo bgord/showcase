@@ -6,15 +6,15 @@ import * as constants from "./photo-file-constants";
 import * as VO from "../value-objects";
 
 export class PhotoFile {
-  static MimeTypes = constants.PhotoMimeTypes;
-
-  static MAX_SIZE_IN_BYTES = constants.PHOTO_MAX_SIZE_IN_BYTES;
-
-  static UPLOAD_DIRECTORY = constants.PHOTO_UPLOAD_DIRECTORY;
-
   static PHOTO_MINIMUM_WIDTH = constants.PHOTO_MINIMUM_WIDTH;
 
   static SHOWCASE_PHOTO_WIDTH = constants.SHOWCASE_PHOTO_WIDTH;
+
+  static config = {
+    maxFilesSize: constants.PHOTO_MAX_SIZE_IN_BYTES,
+    uploadDir: constants.PHOTO_UPLOAD_DIRECTORY,
+    mimeTypes: constants.PhotoMimeTypes.value,
+  };
 
   private originalPath: bg.Schema.UploadedFileType["path"];
 

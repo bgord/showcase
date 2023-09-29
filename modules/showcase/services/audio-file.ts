@@ -6,11 +6,11 @@ import * as VO from "../value-objects";
 import * as constants from "./audio-file-constants";
 
 export class AudioFile {
-  static MimeTypes = constants.AudioMimeTypes;
-
-  static MAX_SIZE_IN_BYTES = constants.AUDIO_MAX_SIZE_IN_BYTES;
-
-  static UPLOAD_DIRECTORY = constants.AUDIO_FILE_UPLOAD_DIRECTORY;
+  static config = {
+    maxFilesSize: constants.AUDIO_MAX_SIZE_IN_BYTES,
+    uploadDir: constants.AUDIO_FILE_UPLOAD_DIRECTORY,
+    mimeTypes: constants.AudioMimeTypes.value,
+  };
 
   private originalPath: bg.Schema.UploadedFileType["path"];
 

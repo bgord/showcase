@@ -6,11 +6,11 @@ import * as VO from "../value-objects";
 import * as constants from "./video-file-constants";
 
 export class VideoFile {
-  static MimeTypes = constants.VideoMimeTypes;
-
-  static MAX_SIZE_IN_BYTES = constants.VIDEO_MAX_SIZE_IN_BYTES;
-
-  static UPLOAD_DIRECTORY = constants.VIDEO_FILE_UPLOAD_DIRECTORY;
+  static config = {
+    maxFilesSize: constants.VIDEO_MAX_SIZE_IN_BYTES,
+    uploadDir: constants.VIDEO_FILE_UPLOAD_DIRECTORY,
+    mimeTypes: constants.VideoMimeTypes.value,
+  };
 
   private originalPath: bg.Schema.UploadedFileType["path"];
 
