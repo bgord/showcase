@@ -22,9 +22,16 @@ export async function AudioUpload(
   );
 
   const audioFile = new Services.AudioFile(resourceId, file);
-  await audioFile.move();
+  await audioFile.process();
 
-  await Aggregates.Audio.upload({ title, date, resourceId, ...audioFile });
+  await Aggregates.Audio.upload({
+    title,
+    date,
+    resourceId,
+    path: audioFile.upload.handle.getPath() as bg.Schema.PathType,
+    name: audioFile.upload.handle.getFilename(),
+    sizeInBytes: audioFile.upload.size.toBytes(),
+  });
 
   return response.status(200).send();
 }

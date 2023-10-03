@@ -1,9 +1,9 @@
 import * as bg from "@bgord/node";
-import * as Path from "path";
-import * as fs from "fs/promises";
 
 import * as VO from "../value-objects";
 import * as constants from "./audio-file-constants";
+
+import { UploadedFile, FileLocation } from "../../../uploaded-file";
 
 export class AudioFile {
   static config = {
@@ -12,33 +12,31 @@ export class AudioFile {
     mimeTypes: constants.AudioMimeTypes.value,
   };
 
-  private originalPath: bg.Schema.UploadedFileType["path"];
+  upload: UploadedFile;
 
-  path: VO.AudioType["path"];
-
-  name: VO.AudioType["name"];
-
-  sizeInBytes: VO.AudioType["sizeInBytes"];
-
-  constructor(id: VO.AudioIdType, file: bg.Schema.UploadedFileType) {
-    const extension = Path.parse(file.path).ext;
-
-    this.originalPath = file.path;
-
-    this.name = VO.AudioName.parse(`${id}${extension}`);
-
-    this.path = VO.AudioPath.parse(
-      Path.join(constants.AUDIO_FILE_UPLOAD_DIRECTORY, this.name)
+  constructor(
+    private id: VO.AudioIdType,
+    private file: bg.Schema.UploadedFileType
+  ) {
+    this.upload = new UploadedFile(
+      this.file,
+      constants.AUDIO_FILE_UPLOAD_DIRECTORY
     );
 
-    this.sizeInBytes = VO.AudioSizeInBytes.parse(file.size);
+    this.upload.handle.setBasename(this.id);
   }
 
-  async move() {
-    await fs.rename(this.originalPath, this.path);
+  async process() {
+    await this.upload.transfer();
   }
 
   static async delete(id: VO.AudioIdType) {
-    await fs.unlink(`${constants.AUDIO_FILE_UPLOAD_DIRECTORY}/${id}.wav`);
+    const handle = new FileLocation({
+      parent: constants.AUDIO_FILE_UPLOAD_DIRECTORY,
+      basename: id,
+      extension: ".wav",
+    });
+
+    await handle.delete();
   }
 }
