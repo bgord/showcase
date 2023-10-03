@@ -14,16 +14,9 @@ export class AudioFile {
 
   upload: UploadedFile;
 
-  constructor(
-    private id: VO.AudioIdType,
-    private file: bg.Schema.UploadedFileType
-  ) {
-    this.upload = new UploadedFile(
-      this.file,
-      constants.AUDIO_FILE_UPLOAD_DIRECTORY
-    );
-
-    this.upload.handle.setBasename(this.id);
+  constructor(id: VO.AudioIdType, file: bg.Schema.UploadedFileType) {
+    this.upload = new UploadedFile(file, constants.AUDIO_FILE_UPLOAD_DIRECTORY);
+    this.upload.handle.setBasename(id);
   }
 
   async process() {

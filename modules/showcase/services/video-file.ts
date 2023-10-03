@@ -13,16 +13,9 @@ export class VideoFile {
 
   upload: UploadedFile;
 
-  constructor(
-    private id: VO.VideoIdType,
-    private file: bg.Schema.UploadedFileType
-  ) {
-    this.upload = new UploadedFile(
-      this.file,
-      constants.VIDEO_FILE_UPLOAD_DIRECTORY
-    );
-
-    this.upload.handle.setBasename(this.id);
+  constructor(id: VO.VideoIdType, file: bg.Schema.UploadedFileType) {
+    this.upload = new UploadedFile(file, VideoFile.config.uploadDir);
+    this.upload.handle.setBasename(id);
   }
 
   async process() {
@@ -31,7 +24,7 @@ export class VideoFile {
 
   static async delete(id: VO.VideoIdType) {
     const handle = new FileLocation({
-      parent: constants.VIDEO_FILE_UPLOAD_DIRECTORY,
+      parent: VideoFile.config.uploadDir,
       basename: id,
       extension: ".mp4",
     });

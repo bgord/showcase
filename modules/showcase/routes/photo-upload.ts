@@ -23,7 +23,7 @@ export async function PhotoUpload(
   );
 
   const photoFile = new Services.PhotoFile(resourceId, file);
-  await photoFile.prepare();
+  await photoFile.process();
 
   const metadata = await photoFile.getMetadata();
 
