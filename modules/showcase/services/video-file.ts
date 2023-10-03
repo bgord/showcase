@@ -1,9 +1,8 @@
 import * as bg from "@bgord/node";
-import * as Path from "path";
-import * as fs from "fs/promises";
 
 import * as VO from "../value-objects";
 import * as constants from "./video-file-constants";
+import { UploadedFile, FileLocation } from "../../../uploaded-file";
 
 export class VideoFile {
   static config = {
@@ -12,33 +11,31 @@ export class VideoFile {
     mimeTypes: constants.VideoMimeTypes.value,
   };
 
-  private originalPath: bg.Schema.UploadedFileType["path"];
+  upload: UploadedFile;
 
-  path: VO.VideoType["path"];
-
-  name: VO.VideoType["name"];
-
-  sizeInBytes: VO.VideoType["sizeInBytes"];
-
-  constructor(id: VO.VideoIdType, file: bg.Schema.UploadedFileType) {
-    const extension = Path.parse(file.path).ext;
-
-    this.originalPath = file.path;
-
-    this.name = VO.VideoName.parse(`${id}${extension}`);
-
-    this.path = VO.VideoPath.parse(
-      Path.join(constants.VIDEO_FILE_UPLOAD_DIRECTORY, this.name)
+  constructor(
+    private id: VO.VideoIdType,
+    private file: bg.Schema.UploadedFileType
+  ) {
+    this.upload = new UploadedFile(
+      this.file,
+      constants.VIDEO_FILE_UPLOAD_DIRECTORY
     );
 
-    this.sizeInBytes = VO.VideoSizeInBytes.parse(file.size);
+    this.upload.handle.setBasename(this.id);
   }
 
-  async move() {
-    await fs.rename(this.originalPath, this.path);
+  async process() {
+    await this.upload.transfer();
   }
 
   static async delete(id: VO.VideoIdType) {
-    await fs.unlink(`${constants.VIDEO_FILE_UPLOAD_DIRECTORY}/${id}.mp4`);
+    const handle = new FileLocation({
+      parent: constants.VIDEO_FILE_UPLOAD_DIRECTORY,
+      basename: id,
+      extension: ".mp4",
+    });
+
+    await handle.delete();
   }
 }

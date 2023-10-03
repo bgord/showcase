@@ -22,9 +22,16 @@ export async function VideoUpload(
   );
 
   const videoFile = new Services.VideoFile(resourceId, file);
-  await videoFile.move();
+  await videoFile.process();
 
-  await Aggregates.Video.upload({ title, date, resourceId, ...videoFile });
+  await Aggregates.Video.upload({
+    title,
+    date,
+    resourceId,
+    path: videoFile.upload.handle.getPath() as bg.Schema.PathType,
+    name: videoFile.upload.handle.getFilename(),
+    sizeInBytes: videoFile.upload.size.toBytes(),
+  });
 
   return response.status(200).send();
 }
