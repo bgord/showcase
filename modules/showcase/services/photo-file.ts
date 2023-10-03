@@ -40,29 +40,27 @@ export class PhotoFile {
 
     await bg.ImageEXIF.clear({
       input: this.upload.temporary,
-      output: this.upload.handle.getPath() as bg.Schema.PathType,
+      output: this.upload.handle.getPath(),
     });
     await bg.ImageResizer.resizeToWidth({
-      input: this.upload.handle.getPath() as bg.Schema.PathType,
-      output: thumbnailUnconverted.getPath() as bg.Schema.PathType,
+      input: this.upload.handle.getPath(),
+      output: thumbnailUnconverted.getPath(),
       width: PhotoFile.PHOTO_MINIMUM_WIDTH,
     });
     await bg.ImageConverter.convert({
       format: "webp",
-      input: thumbnailUnconverted.getPath() as bg.Schema.PathType,
-      output: this.thumbnail.getPath() as bg.Schema.PathType,
+      input: thumbnailUnconverted.getPath(),
+      output: this.thumbnail.getPath(),
     });
     await thumbnailUnconverted.delete();
   }
 
   async getMetadata() {
-    const metadata = await bg.ImageEXIF.read(
-      this.upload.handle.getPath() as bg.Schema.PathType
-    );
+    const metadata = await bg.ImageEXIF.read(this.upload.handle.getPath());
 
     return {
-      path: this.upload.handle.getPath() as bg.Schema.PathType,
-      thumbnailPath: this.thumbnail.getPath() as bg.Schema.PathType,
+      path: this.upload.handle.getPath(),
+      thumbnailPath: this.thumbnail.getPath(),
       name: this.upload.handle.getFilename(),
       thumbnailName: this.thumbnail.getFilename(),
       sizeInBytes: this.upload.size.toBytes(),

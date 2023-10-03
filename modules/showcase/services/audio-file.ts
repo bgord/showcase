@@ -23,6 +23,14 @@ export class AudioFile {
     await this.upload.transfer();
   }
 
+  public getMetadata() {
+    return {
+      path: this.upload.handle.getPath(),
+      name: this.upload.handle.getFilename(),
+      sizeInBytes: this.upload.size.toBytes(),
+    };
+  }
+
   static async delete(id: VO.AudioIdType) {
     const handle = new FileLocation({
       parent: constants.AUDIO_FILE_UPLOAD_DIRECTORY,

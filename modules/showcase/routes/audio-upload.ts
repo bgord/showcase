@@ -24,14 +24,8 @@ export async function AudioUpload(
   const audioFile = new Services.AudioFile(resourceId, file);
   await audioFile.process();
 
-  await Aggregates.Audio.upload({
-    title,
-    date,
-    resourceId,
-    path: audioFile.upload.handle.getPath() as bg.Schema.PathType,
-    name: audioFile.upload.handle.getFilename(),
-    sizeInBytes: audioFile.upload.size.toBytes(),
-  });
+  const metadata = audioFile.getMetadata();
+  await Aggregates.Audio.upload({ title, date, resourceId, ...metadata });
 
   return response.status(200).send();
 }

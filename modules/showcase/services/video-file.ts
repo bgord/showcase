@@ -22,6 +22,14 @@ export class VideoFile {
     await this.upload.transfer();
   }
 
+  public getMetadata() {
+    return {
+      path: this.upload.handle.getPath(),
+      name: this.upload.handle.getFilename(),
+      sizeInBytes: this.upload.size.toBytes(),
+    };
+  }
+
   static async delete(id: VO.VideoIdType) {
     const handle = new FileLocation({
       parent: VideoFile.config.uploadDir,
