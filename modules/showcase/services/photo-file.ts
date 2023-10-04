@@ -3,8 +3,6 @@ import * as bg from "@bgord/node";
 import * as constants from "./photo-file-constants";
 import * as VO from "../value-objects";
 
-import { FileLocation, UploadedFile } from "../../../uploaded-file";
-
 export class PhotoFile {
   static PHOTO_MINIMUM_WIDTH = constants.PHOTO_MINIMUM_WIDTH;
 
@@ -16,23 +14,23 @@ export class PhotoFile {
     mimeTypes: constants.PhotoMimeTypes.value,
   };
 
-  private thumbnail: FileLocation;
+  private thumbnail: bg.FileLocation;
 
-  private upload: UploadedFile;
+  private upload: bg.UploadedFileLocation;
 
   constructor(id: VO.PhotoIdType, file: bg.Schema.UploadedFileType) {
-    this.thumbnail = new FileLocation({
+    this.thumbnail = new bg.FileLocation({
       parent: PhotoFile.config.uploadDir,
       extension: ".webp",
       basename: `${id}-thumbnail`,
     });
 
-    this.upload = new UploadedFile(file, PhotoFile.config.uploadDir);
+    this.upload = new bg.UploadedFileLocation(file, PhotoFile.config.uploadDir);
     this.upload.handle.setBasename(id);
   }
 
   async process() {
-    const thumbnailUnconverted = new FileLocation({
+    const thumbnailUnconverted = new bg.FileLocation({
       parent: PhotoFile.config.uploadDir,
       basename: `${this.thumbnail.getBasename()}-unconverted`,
       extension: this.upload.handle.getExtension(),
@@ -70,14 +68,14 @@ export class PhotoFile {
   }
 
   static async delete(id: VO.PhotoIdType) {
-    const photo = new FileLocation({
+    const photo = new bg.FileLocation({
       parent: PhotoFile.config.uploadDir,
       basename: id,
       extension: ".png",
     });
     await photo.delete();
 
-    const thumbnail = new FileLocation({
+    const thumbnail = new bg.FileLocation({
       parent: PhotoFile.config.uploadDir,
       basename: `${id}-thumbnail`,
       extension: ".webp",

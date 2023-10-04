@@ -3,8 +3,6 @@ import * as bg from "@bgord/node";
 import * as VO from "../value-objects";
 import * as constants from "./audio-file-constants";
 
-import { UploadedFile, FileLocation } from "../../../uploaded-file";
-
 export class AudioFile {
   static config = {
     maxFilesSize: constants.AUDIO_MAX_SIZE_IN_BYTES,
@@ -12,10 +10,13 @@ export class AudioFile {
     mimeTypes: constants.AudioMimeTypes.value,
   };
 
-  upload: UploadedFile;
+  upload: bg.UploadedFileLocation;
 
   constructor(id: VO.AudioIdType, file: bg.Schema.UploadedFileType) {
-    this.upload = new UploadedFile(file, constants.AUDIO_FILE_UPLOAD_DIRECTORY);
+    this.upload = new bg.UploadedFileLocation(
+      file,
+      constants.AUDIO_FILE_UPLOAD_DIRECTORY
+    );
     this.upload.handle.setBasename(id);
   }
 
@@ -32,7 +33,7 @@ export class AudioFile {
   }
 
   static async delete(id: VO.AudioIdType) {
-    const handle = new FileLocation({
+    const handle = new bg.FileLocation({
       parent: constants.AUDIO_FILE_UPLOAD_DIRECTORY,
       basename: id,
       extension: ".wav",

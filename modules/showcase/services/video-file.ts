@@ -2,7 +2,6 @@ import * as bg from "@bgord/node";
 
 import * as VO from "../value-objects";
 import * as constants from "./video-file-constants";
-import { UploadedFile, FileLocation } from "../../../uploaded-file";
 
 export class VideoFile {
   static config = {
@@ -11,10 +10,10 @@ export class VideoFile {
     mimeTypes: constants.VideoMimeTypes.value,
   };
 
-  upload: UploadedFile;
+  upload: bg.UploadedFileLocation;
 
   constructor(id: VO.VideoIdType, file: bg.Schema.UploadedFileType) {
-    this.upload = new UploadedFile(file, VideoFile.config.uploadDir);
+    this.upload = new bg.UploadedFileLocation(file, VideoFile.config.uploadDir);
     this.upload.handle.setBasename(id);
   }
 
@@ -31,7 +30,7 @@ export class VideoFile {
   }
 
   static async delete(id: VO.VideoIdType) {
-    const handle = new FileLocation({
+    const handle = new bg.FileLocation({
       parent: VideoFile.config.uploadDir,
       basename: id,
       extension: ".mp4",
