@@ -8,7 +8,7 @@ CURRENT_TIME=$(date +%F-%H-%M-%S)
 BACKUPS_PATH="/var/backups/$PROJECT_NAME"
 
 DATABASE_PATH="/var/www/$PROJECT_NAME/sqlite.db"
-DATABASE_BACKUP_PATH="$BACKUPS_PATH/$CURRENT_TIME.sqlite.backup.gz"
+DATABASE_BACKUP_PATH="$BACKUPS_PATH/$CURRENT_TIME.sqlite.backup"
 
 STATIC_PATH="/var/www/$PROJECT_NAME/static/"
 STATIC_BACKUP_PATH="$BACKUPS_PATH/$CURRENT_TIME.static.tar.gz"
@@ -17,9 +17,9 @@ echo "Creating a database backup: $DATABASE_PATH."
 sqlite3 $DATABASE_PATH ".backup $DATABASE_BACKUP_PATH"
 echo "Database backup created to: $DATABASE_BACKUP_PATH."
 
-tar -czf "$BACKUP_PATH.tar.gz" "$BACKUP_PATH"
+tar -czf "$DATABASE_BACKUP_PATH.tar.gz" "$DATABASE_BACKUP_PATH"
 echo "Database backup compressed."
-rm "$BACKUP_PATH"
+rm "$DATABASE_BACKUP_PATH"
 
 echo "Creating a static backup: $STATIC_PATH."
 tar -czf $STATIC_BACKUP_PATH $STATIC_PATH
