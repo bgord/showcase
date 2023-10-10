@@ -77,6 +77,6 @@ export const NewsletterScheduledEvent = bg.EventDraft.merge(
     payload: z.object({ resourceId: ResourceId }),
   })
 );
-export type NewsletteScheduledEventType = z.infer<
+export type NewsletterScheduledEventType = z.infer<
   typeof NewsletterScheduledEvent
 >;

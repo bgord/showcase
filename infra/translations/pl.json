@@ -163,7 +163,7 @@
   "video.player.progress": "{{current}} / {{total}}",
   "video.player.unmute": "Odcisz film",
   "video.player.reset": "Restart",
-  "video.player.fullscreen": "Pełny ekran",
+  "video.player.full-screen": "Pełny ekran",
 
   "newsletter.signups": "Zapisy do newslettera",
   "newsletter.signups.loading": "Ładowanie zapisów do newslettera",

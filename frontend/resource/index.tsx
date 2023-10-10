@@ -13,6 +13,6 @@ export * from "./resource-schedule";
 export * from "./resource-scheduled-for";
 export * from "./resource-status";
 export * from "./resource-unpublish";
-export * from "./resource-uplaoded-at";
+export * from "./resource-uploaded-at";
 export * from "./resource-title";
 export * from "./resource-showcase-link";

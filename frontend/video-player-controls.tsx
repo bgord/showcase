@@ -113,7 +113,7 @@ export function VideoPlayerControls(props: bg.UseVideoReturnType) {
           type="button"
           class="c-button"
           data-variant="with-icon"
-          title={t("video.player.fullscreen")}
+          title={t("video.player.full-screen")}
           onClick={props.actions.triggerFullscreen}
         >
           <Icons.Movie />

@@ -38,7 +38,7 @@ export const emittery = new Emittery<{
   NEWSLETTER_SIGNUP_CONFIRMED: Newsletter.Events.NewsletterSignupConfirmedEventType;
   NEWSLETTER_SIGNUP_UNSUBSCRIBED: Newsletter.Events.NewsletterSignupUnsubscribedEventType;
   NEWSLETTER_SIGNUP_EXPIRED: Newsletter.Events.NewsletterSignupExpiredEventType;
-  NEWSLETTER_SCHEDULED: Newsletter.Events.NewsletteScheduledEventType;
+  NEWSLETTER_SCHEDULED: Newsletter.Events.NewsletterScheduledEventType;
 }>({
   debug: { enabled: true, name: "infra/logger", logger: EventLogger.handle },
 });
