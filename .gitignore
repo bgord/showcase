@@ -27,3 +27,4 @@ static/*.webp
 static/*.mp4
 !static/og-image.png
 tmp/
+tsconfig.tsbuildinfo
