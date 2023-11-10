@@ -15,7 +15,7 @@ export class NewsletterSignupExpirerProcessor {
     });
 
     for (const given of signups) {
-      const signup = await new Aggregates.NewsletterSignup(given.id).build();
+      const signup = await Aggregates.NewsletterSignup.build(given.id);
       await signup.tryToExpire();
     }
   }

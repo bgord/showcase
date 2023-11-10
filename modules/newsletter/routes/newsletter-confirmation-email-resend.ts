@@ -9,10 +9,9 @@ export async function NewsletterConfirmationEmailResend(
 ) {
   const id = Newsletter.VO.NewsletterSignupId.parse(request.params.id);
 
-  const newsletterSignup = await new Newsletter.Aggregates.NewsletterSignup(
+  const newsletterSignup = await Newsletter.Aggregates.NewsletterSignup.build(
     id
-  ).build();
-
+  );
   await newsletterSignup.resendConfirmationEmail();
 
   return response.status(200).send();

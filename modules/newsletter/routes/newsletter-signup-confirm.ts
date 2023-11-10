@@ -12,9 +12,9 @@ export async function NewsletterSignupConfirm(
     request.params.requestToken
   );
 
-  const newsletterSignup = await new Newsletter.Aggregates.NewsletterSignup(
+  const newsletterSignup = await Newsletter.Aggregates.NewsletterSignup.build(
     id
-  ).build();
+  );
 
   try {
     await newsletterSignup.confirm(requestToken);

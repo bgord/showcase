@@ -12,10 +12,9 @@ export async function NewsletterUnsubscribe(
     request.params.requestToken
   );
 
-  const newsletterSignup = await new Newsletter.Aggregates.NewsletterSignup(
+  const newsletterSignup = await Newsletter.Aggregates.NewsletterSignup.build(
     id
-  ).build();
-
+  );
   await newsletterSignup.unsubscribe(requestToken);
 
   return response.status(200).send();
