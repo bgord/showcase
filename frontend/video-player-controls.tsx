@@ -25,7 +25,7 @@ export function VideoPlayerControls(props: bg.UseVideoReturnType) {
           onClick={props.actions.play}
           title={t("video.player.play")}
         >
-          <Icons.PlayOutline />
+          <Icons.Play />
         </button>
       )}
 
@@ -37,7 +37,7 @@ export function VideoPlayerControls(props: bg.UseVideoReturnType) {
           onClick={props.actions.pause}
           title={t("video.player.pause")}
         >
-          <Icons.PauseOutline />
+          <Icons.Pause />
         </button>
       )}
 
@@ -146,7 +146,7 @@ export function VideoMiniPlayerControls(props: bg.UseVideoReturnType) {
           onClick={props.actions.play}
           title={t("video.player.play")}
         >
-          <Icons.PlayOutline data-color="white" />
+          <Icons.Play data-color="white" />
         </button>
       )}
 
@@ -158,7 +158,7 @@ export function VideoMiniPlayerControls(props: bg.UseVideoReturnType) {
           onClick={props.actions.pause}
           title={t("video.player.pause")}
         >
-          <Icons.PauseOutline data-color="white" />
+          <Icons.Pause data-color="white" />
         </button>
       )}
 

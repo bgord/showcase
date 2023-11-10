@@ -62,7 +62,7 @@ export function History(
               history.remove,
             ])}
           >
-            <Icons.Cancel width="20" height="20" />
+            <Icons.Xmark width="20" height="20" />
           </button>
         </div>
 

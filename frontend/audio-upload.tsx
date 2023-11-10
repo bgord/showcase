@@ -158,7 +158,7 @@ export function AudioUpload() {
           data-gap="12"
           data-max-width="100%"
         >
-          <Icons.Music1
+          <Icons.MusicDoubleNote
             height="20"
             {...bg.Rhythm(20).times(1).style.minWidth}
           />
@@ -176,7 +176,7 @@ export function AudioUpload() {
 
       {audio.isError && (
         <UI.Text>
-          <Icons.InfoEmpty height="20" width="20" data-mr="6" />
+          <Icons.InfoCircle height="20" width="20" data-mr="6" />
 
           {t("audio.size.error", {
             size: prettyBytes(types.AUDIO_MAX_SIZE_IN_BYTES),

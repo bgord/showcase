@@ -15,7 +15,7 @@ export function ScheduledFor(props: types.ResourceType) {
       data-gap="6"
       title={bg.DateFormatter.datetime(props.scheduledFor?.raw)}
     >
-      <Icons.ClockOutline height="14" width="14" />
+      <Icons.Clock height="14" width="14" />
       {t("resource.scheduled_for", {
         when: String(props.scheduledFor?.relative),
       })}

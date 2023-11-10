@@ -212,7 +212,7 @@ export function Newsletter(_props: RoutableProps) {
               data-wrap="nowrap"
               title={bg.DateFormatter.datetime(signup.updatedAt.raw)}
             >
-              <Icons.ClockOutline height="14" width="14" />
+              <Icons.Clock height="14" width="14" />
               {t("newsletter.signups.updated_at", {
                 when: signup.updatedAt.relative,
               })}

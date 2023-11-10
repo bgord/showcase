@@ -32,7 +32,7 @@ export function AudioPlayer(
             onClick={audio.actions.play}
             title={t("audio.player.play")}
           >
-            <Icons.PlayOutline />
+            <Icons.Play />
           </button>
         )}
 
@@ -44,7 +44,7 @@ export function AudioPlayer(
             onClick={audio.actions.pause}
             title={t("audio.player.pause")}
           >
-            <Icons.PauseOutline />
+            <Icons.Pause />
           </button>
         )}
 

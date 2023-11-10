@@ -15,7 +15,7 @@ export function ShowcaseLink(props: Pick<types.ResourceType, "id">) {
         data-variant="with-icon"
         title={t("resource.showcase.link")}
       >
-        <Icons.EyeAlt width="20" height="20" data-color="gray-700" />
+        <Icons.Eye width="20" height="20" data-color="gray-700" />
       </button>
     </bg.OutboundLink>
   );

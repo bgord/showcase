@@ -173,7 +173,7 @@ export function VideoUpload() {
 
       {video.isError && (
         <UI.Text>
-          <Icons.InfoEmpty height="20" width="20" data-mr="6" />
+          <Icons.InfoCircle height="20" width="20" data-mr="6" />
 
           {t("video.size.error", {
             size: prettyBytes(types.VIDEO_MAX_SIZE_IN_BYTES),

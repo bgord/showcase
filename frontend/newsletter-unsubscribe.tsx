@@ -32,7 +32,7 @@ export function NewsletterUnsubscribe(props: types.NewsletterSignupType) {
         disabled={newsletterUnsubscribe.isLoading}
         title={t("newsletter.unsubscribe")}
       >
-        <Icons.Cancel height="20" width="20" />
+        <Icons.Xmark height="20" width="20" />
       </button>
 
       <bg.Dialog

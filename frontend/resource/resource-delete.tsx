@@ -36,11 +36,7 @@ export function Delete(props: ResourceDeletePropsType) {
         disabled={deleteResource.isLoading}
         title={t("resource.delete")}
       >
-        <Icons.DeleteCircledOutline
-          width="20"
-          height="20"
-          data-color="red-600"
-        />
+        <Icons.XmarkCircle width="20" height="20" data-color="red-600" />
       </button>
 
       <bg.Dialog

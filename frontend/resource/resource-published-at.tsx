@@ -15,7 +15,7 @@ export function PublishedAt(props: types.ResourceType) {
       data-gap="6"
       title={bg.DateFormatter.datetime(props.updatedAt.raw)}
     >
-      <Icons.ClockOutline height="14" width="14" />
+      <Icons.Clock height="14" width="14" />
       {t("resource.published_at", { when: props.updatedAt.relative })}
     </UI.Text>
   );
