@@ -12,7 +12,7 @@ export async function VideoEdit(
   const title = VO.VideoTitle.parse(request.body.title);
   const date = VO.VideoDate.parse(request.body.date);
 
-  const video = await new Aggregates.Video(id).build();
+  const video = await Aggregates.Video.build(id)
   await video.edit({ title, date });
 
   return response.status(200).send();

@@ -7,31 +7,31 @@ import * as infra from "../../../infra";
 export class Video {
   stream: bg.EventType["stream"];
 
-  id: Showcase.VO.VideoIdType;
+  entity: Showcase.VO.VideoType;
 
-  entity: Showcase.VO.VideoType | null = null;
-
-  constructor(id: Showcase.VO.VideoIdType) {
-    this.id = id;
-    this.stream = Video.getStream(id);
+  private constructor(entity: Showcase.VO.VideoType) {
+    this.entity = entity;
+    this.stream = Video.getStream(entity.id);
   }
 
-  async build() {
+  static async build(id: Showcase.VO.VideoIdType) {
+    let entity: Showcase.VO.VideoType | null = null;
+
     const events = await infra.EventStore.find(
       [Showcase.Events.VideoUploadedEvent, Showcase.Events.VideoEditedEvent],
-      Video.getStream(this.id)
+      Video.getStream(id)
     );
 
     for (const event of events) {
       switch (event.name) {
         case Showcase.Events.VIDEO_UPLOADED_EVENT:
-          this.entity = event.payload;
+          entity = event.payload;
           break;
 
         case Showcase.Events.VIDEO_EDITED_EVENT:
-          if (!this.entity) continue;
-          this.entity.title = event.payload.title;
-          this.entity.date = event.payload.date;
+          if (!entity) continue;
+          entity.title = event.payload.title;
+          entity.date = event.payload.date;
 
           break;
 
@@ -40,7 +40,7 @@ export class Video {
       }
     }
 
-    return this;
+    return new Video(entity as Showcase.VO.VideoType);
   }
 
   static async upload(payload: Omit<Showcase.VO.VideoType, "id">) {
@@ -52,7 +52,7 @@ export class Video {
         name: Showcase.Events.VIDEO_UPLOADED_EVENT,
         version: 1,
         payload: { id, ...payload },
-      })
+      } satisfies Showcase.Events.VideoUploadedEventType)
     );
   }
 
@@ -70,7 +70,7 @@ export class Video {
         name: Showcase.Events.VIDEO_EDITED_EVENT,
         version: 1,
         payload: { id: this.entity.id, ...payload },
-      })
+      } satisfies Showcase.Events.VideoEditedEventType)
     );
   }
 
