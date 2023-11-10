@@ -76,7 +76,7 @@ export const onPhotoEditedEventHandler =
 export const onPhotoRejectedEventHandler =
   EventHandler.handle<Showcase.Events.PhotoRejectedEventType>(async (event) => {
     const id = event.payload.id;
-    const resource = await new Publishing.Aggregates.Resource(id).build();
+    const resource = await Publishing.Aggregates.Resource.build(id);
     await resource.delete();
   });
 

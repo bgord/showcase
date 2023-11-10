@@ -13,7 +13,7 @@ export async function ResourceSchedule(
     Number(request.body.scheduledFor)
   );
 
-  const resource = await new Publishing.Aggregates.Resource(id).build();
+  const resource = await Publishing.Aggregates.Resource.build(id)
   await resource.schedule(scheduledFor);
 
   return response.status(200).send();

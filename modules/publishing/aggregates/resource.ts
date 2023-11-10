@@ -5,20 +5,28 @@ import * as Publishing from "../";
 import * as infra from "../../../infra";
 
 export class Resource {
-  id: Publishing.VO.ResourceType["id"];
+  private id: Publishing.VO.ResourceType["id"];
 
   stream: bg.EventType["stream"];
 
-  entity: Publishing.VO.ResourceType | null = null;
+  entity: Publishing.VO.ResourceType;
 
-  hasEverBeenPublished = false;
+  private hasEverBeenPublished = false;
 
-  constructor(id: Publishing.VO.ResourceType["id"]) {
-    this.id = id;
-    this.stream = Resource.getStream(id);
+  private constructor(
+    entity: Publishing.VO.ResourceType,
+    hasEverBeenPublished: boolean
+  ) {
+    this.id = entity.id;
+    this.entity = entity;
+    this.hasEverBeenPublished = hasEverBeenPublished;
+    this.stream = Resource.getStream(entity.id);
   }
 
-  async build() {
+  static async build(id: Publishing.VO.ResourceType["id"]) {
+    let entity: Publishing.VO.ResourceType | null = null;
+    let hasEverBeenPublished = false;
+
     const events = await infra.EventStore.find(
       [
         Publishing.Events.ResourceCreatedEvent,
@@ -29,44 +37,44 @@ export class Resource {
         Publishing.Events.PublicationScheduledEvent,
         Publishing.Events.PublicationCanceledEvent,
       ],
-      Resource.getStream(this.id)
+      Resource.getStream(id)
     );
 
     for (const event of events) {
       switch (event.name) {
         case Publishing.Events.RESOURCE_CREATED_EVENT:
-          this.entity = event.payload;
+          entity = event.payload;
           break;
 
         case Publishing.Events.RESOURCE_PUBLISHED_EVENT:
         case Publishing.Events.RESOURCE_REPUBLISHED_EVENT:
-          if (!this.entity) continue;
-          this.entity.status = Publishing.VO.ResourceStatusEnum.published;
-          this.entity.updatedAt = event.payload.updatedAt;
-          this.hasEverBeenPublished = true;
+          if (!entity) continue;
+          entity.status = Publishing.VO.ResourceStatusEnum.published;
+          entity.updatedAt = event.payload.updatedAt;
+          hasEverBeenPublished = true;
           break;
 
         case Publishing.Events.RESOURCE_UNPUBLISHED_EVENT:
-          if (!this.entity) continue;
-          this.entity.status = Publishing.VO.ResourceStatusEnum.draft;
-          this.entity.updatedAt = event.payload.updatedAt;
+          if (!entity) continue;
+          entity.status = Publishing.VO.ResourceStatusEnum.draft;
+          entity.updatedAt = event.payload.updatedAt;
           break;
 
         case Publishing.Events.PUBLICATION_SCHEDULED_EVENT:
-          if (!this.entity) continue;
-          this.entity.status = Publishing.VO.ResourceStatusEnum.scheduled;
-          this.entity.scheduledFor = event.payload.scheduledFor;
-          this.entity.updatedAt = event.payload.scheduledAt;
+          if (!entity) continue;
+          entity.status = Publishing.VO.ResourceStatusEnum.scheduled;
+          entity.scheduledFor = event.payload.scheduledFor;
+          entity.updatedAt = event.payload.scheduledAt;
           break;
 
         case Publishing.Events.PUBLICATION_CANCELED_EVENT:
-          if (!this.entity) continue;
-          this.entity.status = Publishing.VO.ResourceStatusEnum.draft;
-          this.entity.updatedAt = event.payload.canceledAt;
+          if (!entity) continue;
+          entity.status = Publishing.VO.ResourceStatusEnum.draft;
+          entity.updatedAt = event.payload.canceledAt;
           break;
 
         case Publishing.Events.RESOURCE_DELETED_EVENT:
-          this.entity = null;
+          entity = null;
           break;
 
         default:
@@ -74,21 +82,31 @@ export class Resource {
       }
     }
 
-    return this;
+    return new Resource(
+      entity as Publishing.VO.ResourceType,
+      hasEverBeenPublished
+    );
   }
 
   static async create(
     kind: Publishing.VO.ResourceKindEnum
   ): Promise<Publishing.VO.ResourceIdType> {
     const id = bg.NewUUID.generate();
+    const now = Date.now();
 
     await infra.EventStore.save(
       Publishing.Events.ResourceCreatedEvent.parse({
         name: Publishing.Events.RESOURCE_CREATED_EVENT,
         stream: Resource.getStream(id),
         version: 1,
-        payload: { id, kind },
-      })
+        payload: {
+          id,
+          kind,
+          createdAt: now,
+          updatedAt: now,
+          status: Publishing.VO.ResourceStatusEnum.draft,
+        },
+      } satisfies Publishing.Events.ResourceCreatedEventType)
     );
 
     return id;
@@ -117,8 +135,8 @@ export class Resource {
           name: Publishing.Events.RESOURCE_PUBLISHED_EVENT,
           stream: Resource.getStream(this.id),
           version: 1,
-          payload: { id: this.id },
-        })
+          payload: { id: this.id, updatedAt: Date.now() },
+        } satisfies Publishing.Events.ResourcePublishedEventType)
       );
     }
 
@@ -127,8 +145,8 @@ export class Resource {
         name: Publishing.Events.RESOURCE_REPUBLISHED_EVENT,
         stream: Resource.getStream(this.id),
         version: 1,
-        payload: { id: this.id },
-      })
+        payload: { id: this.id, updatedAt: Date.now() },
+      } satisfies Publishing.Events.ResourceRepublishedEventType)
     );
   }
 
@@ -143,8 +161,8 @@ export class Resource {
         name: Publishing.Events.RESOURCE_UNPUBLISHED_EVENT,
         stream: Resource.getStream(this.id),
         version: 1,
-        payload: { id: this.id },
-      })
+        payload: { id: this.id, updatedAt: Date.now() },
+      } satisfies Publishing.Events.ResourceUnpublishedEventType)
     );
   }
 
@@ -161,8 +179,8 @@ export class Resource {
         name: Publishing.Events.PUBLICATION_SCHEDULED_EVENT,
         stream: Resource.getStream(this.id),
         version: 1,
-        payload: { id: this.id, scheduledFor },
-      })
+        payload: { id: this.id, scheduledFor, scheduledAt: Date.now() },
+      } satisfies Publishing.Events.PublicationScheduledEventType)
     );
   }
 
@@ -176,8 +194,8 @@ export class Resource {
         name: Publishing.Events.PUBLICATION_CANCELED_EVENT,
         stream: Resource.getStream(this.id),
         version: 1,
-        payload: { id: this.id },
-      })
+        payload: { id: this.id, canceledAt: Date.now() },
+      } satisfies Publishing.Events.PublicationCanceledEventType)
     );
   }
 
@@ -191,7 +209,7 @@ export class Resource {
         stream: Resource.getStream(this.id),
         version: 1,
         payload: { id: this.id, kind: this.entity?.kind },
-      })
+      } satisfies Publishing.Events.ResourceDeletedEventType)
     );
   }
 

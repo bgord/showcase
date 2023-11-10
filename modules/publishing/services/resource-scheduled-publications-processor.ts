@@ -13,10 +13,7 @@ export class ResourceScheduledPublicationsProcessor {
       await Repos.ResourceRepository.getScheduledResources();
 
     for (const scheduledResource of scheduledResources) {
-      const resource = await new Aggregates.Resource(
-        scheduledResource.id
-      ).build();
-
+      const resource = await Aggregates.Resource.build(scheduledResource.id);
       await resource.publish();
     }
   }

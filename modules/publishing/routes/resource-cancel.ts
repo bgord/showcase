@@ -9,7 +9,7 @@ export async function ResourceCancel(
 ) {
   const id = Publishing.VO.ResourceId.parse(request.params.id);
 
-  const resource = await new Publishing.Aggregates.Resource(id).build();
+  const resource = await Publishing.Aggregates.Resource.build(id)
   await resource.cancel();
 
   return response.status(200).send();
