@@ -13,7 +13,7 @@ export async function PhotoEdit(
   const date = VO.PhotoDate.parse(request.body.date);
   const location = VO.PhotoLocation.parse(request.body.location);
 
-  const photo = await new Aggregates.Photo(id).build();
+  const photo = await Aggregates.Photo.build(id)
   await photo.edit({ title, date, location });
 
   return response.status(200).send();

@@ -7,32 +7,32 @@ import * as infra from "../../../infra";
 export class Photo {
   stream: bg.EventType["stream"];
 
-  id: Showcase.VO.PhotoIdType;
+  entity: Showcase.VO.PhotoType;
 
-  entity: Showcase.VO.PhotoType | null = null;
-
-  constructor(id: Showcase.VO.PhotoIdType) {
-    this.id = id;
-    this.stream = Photo.getStream(id);
+  constructor(entity: Showcase.VO.PhotoType) {
+    this.entity = entity;
+    this.stream = Photo.getStream(entity.id);
   }
 
-  async build() {
+  static async build(id: Showcase.VO.PhotoIdType) {
+    let entity: Showcase.VO.PhotoType | null = null;
+
     const events = await infra.EventStore.find(
       [Showcase.Events.PhotoUploadedEvent, Showcase.Events.PhotoEditedEvent],
-      Photo.getStream(this.id)
+      Photo.getStream(id)
     );
 
     for (const event of events) {
       switch (event.name) {
         case Showcase.Events.PHOTO_UPLOADED_EVENT:
-          this.entity = event.payload;
+          entity = event.payload;
           break;
 
         case Showcase.Events.PHOTO_EDITED_EVENT:
-          if (!this.entity) continue;
-          this.entity.title = event.payload.title;
-          this.entity.date = event.payload.date;
-          this.entity.location = event.payload.location;
+          if (!entity) continue;
+          entity.title = event.payload.title;
+          entity.date = event.payload.date;
+          entity.location = event.payload.location;
           break;
 
         default:
@@ -40,7 +40,7 @@ export class Photo {
       }
     }
 
-    return this;
+    return new Photo(entity as Showcase.VO.PhotoType);
   }
 
   static async upload(payload: Omit<Showcase.VO.PhotoType, "id">) {
@@ -54,8 +54,8 @@ export class Photo {
           stream: Photo.getStream(id),
           name: Showcase.Events.PHOTO_REJECTED_EVENT,
           version: 1,
-          payload: { id },
-        })
+          payload: { id, rejectedAt: Date.now() },
+        } satisfies Showcase.Events.PhotoRejectedEventType)
       );
 
       return Showcase.Policies.PhotoResolution.throw();
@@ -67,7 +67,7 @@ export class Photo {
         name: Showcase.Events.PHOTO_UPLOADED_EVENT,
         version: 1,
         payload: { id, ...payload },
-      })
+      } satisfies Showcase.Events.PhotoUploadedEventType)
     );
   }
 
@@ -87,7 +87,7 @@ export class Photo {
         name: Showcase.Events.PHOTO_EDITED_EVENT,
         version: 1,
         payload: { id: this.entity.id, ...payload },
-      })
+      } satisfies Showcase.Events.PhotoEditedEventType)
     );
   }
 
