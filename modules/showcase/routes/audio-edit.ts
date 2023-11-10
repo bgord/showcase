@@ -12,7 +12,7 @@ export async function AudioEdit(
   const title = VO.AudioTitle.parse(request.body.title);
   const date = VO.AudioDate.parse(request.body.date);
 
-  const audio = await new Aggregates.Audio(id).build();
+  const audio = await Aggregates.Audio.build(id);
   await audio.edit({ title, date });
 
   return response.status(200).send();
