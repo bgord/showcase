@@ -21,7 +21,7 @@ export class VideoFile {
     await this.upload.transfer();
   }
 
-  public getMetadata() {
+  getMetadata() {
     return {
       path: this.upload.handle.getPath(),
       name: this.upload.handle.getFilename(),

@@ -24,7 +24,7 @@ export class AudioFile {
     await this.upload.transfer();
   }
 
-  public getMetadata() {
+  getMetadata() {
     return {
       path: this.upload.handle.getPath(),
       name: this.upload.handle.getFilename(),
