@@ -4,17 +4,7 @@ import * as Newsletter from "../";
 import * as infra from "../../../infra";
 
 export class NewsletterSignup {
-  id: Newsletter.VO.NewsletterSignupType["id"];
-
-  stream: bg.EventType["stream"];
-
-  entity: Newsletter.VO.NewsletterSignupType;
-
-  private constructor(entity: Newsletter.VO.NewsletterSignupType) {
-    this.id = entity.id;
-    this.entity = entity;
-    this.stream = NewsletterSignup.getStream(entity.id);
-  }
+  private constructor(readonly entity: Newsletter.VO.NewsletterSignupType) {}
 
   static async build(id: Newsletter.VO.NewsletterSignupType["id"]) {
     let entity: Newsletter.VO.NewsletterSignupType | null = null;
@@ -100,11 +90,11 @@ export class NewsletterSignup {
 
     await infra.EventStore.save(
       Newsletter.Events.NewsletterConfirmationEmailSentEvent.parse({
-        stream: NewsletterSignup.getStream(this.id),
+        stream: NewsletterSignup.getStream(this.entity.id),
         name: Newsletter.Events.NEWSLETTER_CONFIRMATION_EMAIL_SENT,
         version: 1,
         payload: {
-          id: this.id,
+          id: this.entity.id,
           email: this.entity?.email,
           requestToken: this.entity?.requestToken,
         },
@@ -129,10 +119,10 @@ export class NewsletterSignup {
 
     await infra.EventStore.save(
       Newsletter.Events.NewsletterSignupConfirmedEvent.parse({
-        stream: NewsletterSignup.getStream(this.id),
+        stream: NewsletterSignup.getStream(this.entity.id),
         name: Newsletter.Events.NEWSLETTER_SIGNUP_CONFIRMED,
         version: 1,
-        payload: { id: this.id, updatedAt: Date.now() },
+        payload: { id: this.entity.id, updatedAt: Date.now() },
       } satisfies Newsletter.Events.NewsletterSignupConfirmedEventType)
     );
   }
@@ -153,10 +143,10 @@ export class NewsletterSignup {
 
     await infra.EventStore.save(
       Newsletter.Events.NewsletterSignupUnsubscribedEvent.parse({
-        stream: NewsletterSignup.getStream(this.id),
+        stream: NewsletterSignup.getStream(this.entity.id),
         name: Newsletter.Events.NEWSLETTER_SIGNUP_UNSUBSCRIBED,
         version: 1,
-        payload: { id: this.id, updatedAt: Date.now() },
+        payload: { id: this.entity.id, updatedAt: Date.now() },
       } satisfies Newsletter.Events.NewsletterSignupUnsubscribedEventType)
     );
   }
@@ -178,10 +168,10 @@ export class NewsletterSignup {
 
     await infra.EventStore.save(
       Newsletter.Events.NewsletterSignupExpiredEvent.parse({
-        stream: NewsletterSignup.getStream(this.id),
+        stream: NewsletterSignup.getStream(this.entity.id),
         name: Newsletter.Events.NEWSLETTER_SIGNUP_EXPIRED,
         version: 1,
-        payload: { id: this.id, updatedAt: Date.now() },
+        payload: { id: this.entity.id, updatedAt: Date.now() },
       } satisfies Newsletter.Events.NewsletterSignupExpiredEventType)
     );
   }

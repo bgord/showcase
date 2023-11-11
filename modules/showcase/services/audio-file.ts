@@ -4,13 +4,13 @@ import * as VO from "../value-objects";
 import * as constants from "./audio-file-constants";
 
 export class AudioFile {
-  static config = {
+  static readonly config = {
     maxFilesSize: constants.AUDIO_MAX_SIZE_IN_BYTES,
     uploadDir: constants.AUDIO_FILE_UPLOAD_DIRECTORY,
     mimeTypes: constants.AudioMimeTypes.value,
   };
 
-  upload: bg.UploadedFileLocation;
+  private readonly upload: bg.UploadedFileLocation;
 
   constructor(id: VO.AudioIdType, file: bg.Schema.UploadedFileType) {
     this.upload = new bg.UploadedFileLocation(

@@ -4,13 +4,13 @@ import * as VO from "../value-objects";
 import * as constants from "./video-file-constants";
 
 export class VideoFile {
-  static config = {
+  static readonly config = {
     maxFilesSize: constants.VIDEO_MAX_SIZE_IN_BYTES,
     uploadDir: constants.VIDEO_FILE_UPLOAD_DIRECTORY,
     mimeTypes: constants.VideoMimeTypes.value,
   };
 
-  upload: bg.UploadedFileLocation;
+  private readonly upload: bg.UploadedFileLocation;
 
   constructor(id: VO.VideoIdType, file: bg.Schema.UploadedFileType) {
     this.upload = new bg.UploadedFileLocation(file, VideoFile.config.uploadDir);

@@ -14,7 +14,7 @@ type NewsletterSignupRequestConfirmationMessageConfigType = Pick<
 >;
 
 export class NewsletterSignupRequestConfirmationMessage {
-  message: NewsletterSignupConfirmationMessageType;
+  private readonly message: NewsletterSignupConfirmationMessageType;
 
   constructor(payload: NewsletterSignupRequestConfirmationMessageConfigType) {
     const year = new Date().getFullYear();

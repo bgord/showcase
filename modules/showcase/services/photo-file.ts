@@ -4,19 +4,19 @@ import * as constants from "./photo-file-constants";
 import * as VO from "../value-objects";
 
 export class PhotoFile {
-  static PHOTO_MINIMUM_WIDTH = constants.PHOTO_MINIMUM_WIDTH;
+  static readonly PHOTO_MINIMUM_WIDTH = constants.PHOTO_MINIMUM_WIDTH;
 
-  static SHOWCASE_PHOTO_WIDTH = constants.SHOWCASE_PHOTO_WIDTH;
+  static readonly SHOWCASE_PHOTO_WIDTH = constants.SHOWCASE_PHOTO_WIDTH;
 
-  static config = {
+  static readonly config = {
     maxFilesSize: constants.PHOTO_MAX_SIZE_IN_BYTES,
     uploadDir: constants.PHOTO_UPLOAD_DIRECTORY,
     mimeTypes: constants.PhotoMimeTypes.value,
   };
 
-  private thumbnail: bg.FileLocation;
+  private readonly thumbnail: bg.FileLocation;
 
-  private upload: bg.UploadedFileLocation;
+  private readonly upload: bg.UploadedFileLocation;
 
   constructor(id: VO.PhotoIdType, file: bg.Schema.UploadedFileType) {
     this.thumbnail = new bg.FileLocation({

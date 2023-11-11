@@ -5,12 +5,9 @@ import * as Showcase from "../";
 import * as infra from "../../../infra";
 
 export class Photo {
-  stream: bg.EventType["stream"];
+  private readonly stream: bg.EventType["stream"];
 
-  entity: Showcase.VO.PhotoType;
-
-  constructor(entity: Showcase.VO.PhotoType) {
-    this.entity = entity;
+  private constructor(private readonly entity: Showcase.VO.PhotoType) {
     this.stream = Photo.getStream(entity.id);
   }
 
