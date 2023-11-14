@@ -2,6 +2,28 @@ import * as bg from "@bgord/frontend";
 
 import * as types from "./types";
 
+export const keys = {
+  history: (
+    correlationId: types.HistoryType["correlationId"],
+    page: number
+  ) => ["history", correlationId, page],
+
+  videos: (filters: Record<string, unknown>) => ["videos", filters],
+  photos: (filters: Record<string, unknown>) => ["photos", filters],
+  audios: (filters: Record<string, unknown>) => ["audios", filters],
+
+  allVideos: ["videos"],
+  allPhotos: ["photos"],
+  allAudios: ["audios"],
+
+  newsletterSignups: (filters: Record<string, unknown>) => [
+    "newsletter-signups",
+    filters,
+  ],
+
+  allNewsletterSignups: ["newsletter-signups"],
+};
+
 export class Photo {
   static async upload(form: FormData) {
     return fetch("/photo/upload", {

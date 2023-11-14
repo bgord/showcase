@@ -26,7 +26,7 @@ export function AudioEdit(props: types.AudioType) {
     onSuccess: () => {
       dialog.disable();
       notify({ message: "audio.edit.success" });
-      queryClient.invalidateQueries("audios");
+      queryClient.invalidateQueries(api.keys.allAudios);
     },
     onError: (error: bg.ServerError) => notify({ message: error.message }),
   });

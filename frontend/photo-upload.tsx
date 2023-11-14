@@ -32,7 +32,7 @@ export function PhotoUpload() {
 
   const uploadPhoto = useMutation(api.Photo.upload, {
     onSuccess: () => {
-      queryClient.invalidateQueries("photos");
+      queryClient.invalidateQueries(api.keys.allPhotos);
       notify({ message: "photo.upload.success" });
       photo.actions.clearFile();
       photoTitle.clear();

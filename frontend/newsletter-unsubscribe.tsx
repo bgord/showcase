@@ -16,7 +16,7 @@ export function NewsletterUnsubscribe(props: types.NewsletterSignupType) {
   const newsletterUnsubscribe = useMutation(api.NewsletterSignup.unsubscribe, {
     onSuccess: () => {
       dialog.disable();
-      queryClient.invalidateQueries("newsletter-signups");
+      queryClient.invalidateQueries(api.keys.allNewsletterSignups);
       notify({ message: "newsletter.unsubscribe.success" });
     },
     onError: (error: bg.ServerError) => notify({ message: error.message }),

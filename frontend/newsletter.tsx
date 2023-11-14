@@ -37,7 +37,7 @@ export function Newsletter(_props: RoutableProps) {
     createdAt: createdAtFilter.query,
   };
 
-  const signupsQuery = useQuery(["newsletter-signups", filters], () =>
+  const signupsQuery = useQuery(api.keys.newsletterSignups(filters), () =>
     api.NewsletterSignup.list(filters)
   );
 

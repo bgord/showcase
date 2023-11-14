@@ -19,7 +19,7 @@ export function AudioList() {
   });
   const filters = { status: statusFilter.query };
 
-  const audiosQuery = useQuery(["audios", filters], () =>
+  const audiosQuery = useQuery(api.keys.audios(filters), () =>
     api.Audio.list(filters)
   );
 

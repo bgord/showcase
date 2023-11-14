@@ -3,6 +3,7 @@ import prettyBytes from "pretty-bytes-es5";
 import { h } from "preact";
 import { useQueryClient } from "react-query";
 
+import * as api from "./api";
 import * as types from "./types";
 import * as UI from "./ui";
 import * as Resource from "./resource";
@@ -87,34 +88,44 @@ export function Video(props: types.VideoType) {
               {props.Resource.status === types.ResourceStatusEnum.draft && (
                 <Resource.Publish
                   id={props.id as types.ResourceType["id"]}
-                  callback={() => queryClient.invalidateQueries("videos")}
+                  callback={() =>
+                    queryClient.invalidateQueries(api.keys.allVideos)
+                  }
                 />
               )}
 
               {props.Resource.status === types.ResourceStatusEnum.draft && (
                 <Resource.Schedule
                   id={props.id as types.ResourceType["id"]}
-                  callback={() => queryClient.invalidateQueries("videos")}
+                  callback={() =>
+                    queryClient.invalidateQueries(api.keys.allVideos)
+                  }
                 />
               )}
 
               {props.Resource.status === types.ResourceStatusEnum.scheduled && (
                 <Resource.Cancel
                   id={props.id as types.ResourceType["id"]}
-                  callback={() => queryClient.invalidateQueries("videos")}
+                  callback={() =>
+                    queryClient.invalidateQueries(api.keys.allVideos)
+                  }
                 />
               )}
 
               {props.Resource.status === types.ResourceStatusEnum.scheduled && (
                 <Resource.Refresh
-                  callback={() => queryClient.invalidateQueries("videos")}
+                  callback={() =>
+                    queryClient.invalidateQueries(api.keys.allVideos)
+                  }
                 />
               )}
 
               {props.Resource.status === types.ResourceStatusEnum.published && (
                 <Resource.Unpublish
                   id={props.id as types.ResourceType["id"]}
-                  callback={() => queryClient.invalidateQueries("videos")}
+                  callback={() =>
+                    queryClient.invalidateQueries(api.keys.allVideos)
+                  }
                 />
               )}
 
@@ -153,7 +164,9 @@ export function Video(props: types.VideoType) {
               {props.Resource.status === types.ResourceStatusEnum.draft && (
                 <Resource.Delete
                   id={props.id as types.ResourceType["id"]}
-                  callback={() => queryClient.invalidateQueries("videos")}
+                  callback={() =>
+                    queryClient.invalidateQueries(api.keys.allVideos)
+                  }
                 />
               )}
 

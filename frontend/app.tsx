@@ -5,6 +5,7 @@ import * as bg from "@bgord/frontend";
 import type { Schema, TranslationsType } from "@bgord/node";
 import { SkipNavLink, SkipNavContent } from "@reach/skip-nav";
 
+import * as api from "./api";
 import * as types from "./types";
 import { Toasts } from "./toasts";
 import { Navigation } from "./navigation";
@@ -27,14 +28,16 @@ export type InitialDataType = InitialPhotosDataType &
 const queryClient = new QueryClient();
 
 export function App(props: InitialDataType) {
-  queryClient.setQueryData(["photos", { status: undefined }], props.photos);
-  queryClient.setQueryData(["audios", { status: undefined }], props.audios);
-  queryClient.setQueryData(["videos", { status: undefined }], props.videos);
+  const emptyFilter = { status: undefined };
+
+  queryClient.setQueryData(api.keys.photos(emptyFilter), props.photos);
+  queryClient.setQueryData(api.keys.audios(emptyFilter), props.audios);
+  queryClient.setQueryData(api.keys.videos(emptyFilter), props.videos);
   queryClient.setQueryData(
-    [
-      "newsletter-signups",
-      { status: undefined, createdAt: types.TimestampFiltersEnum.all },
-    ],
+    api.keys.newsletterSignups({
+      ...emptyFilter,
+      createdAt: types.TimestampFiltersEnum.all,
+    }),
     props.newsletterSignups
   );
 

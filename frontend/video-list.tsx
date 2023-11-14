@@ -19,7 +19,7 @@ export function VideoList() {
   });
   const filters = { status: statusFilter.query };
 
-  const videosQuery = useQuery(["videos", filters], () =>
+  const videosQuery = useQuery(api.keys.videos(filters), () =>
     api.Video.list(filters)
   );
 

@@ -18,7 +18,7 @@ export function History(
   const pagination = bg.usePagination();
 
   const history = useQuery(
-    ["history", id, pagination.current],
+    api.keys.history(id, pagination.current),
     () => api.History.list(id, pagination.current),
     { onSuccess: (data) => pagination.update(data.meta), enabled: dialog.on }
   );

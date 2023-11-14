@@ -26,7 +26,7 @@ export function AudioUpload() {
 
   const uploadAudio = useMutation(api.Audio.upload, {
     onSuccess: () => {
-      queryClient.invalidateQueries("audios");
+      queryClient.invalidateQueries(api.keys.allAudios);
       notify({ message: "audio.upload.success" });
       bg.exec([audio.actions.clearFile, audioTitle.clear, audioDate.clear])();
     },

@@ -26,7 +26,7 @@ export function VideoUpload() {
 
   const uploadVideo = useMutation(api.Video.upload, {
     onSuccess: () => {
-      queryClient.invalidateQueries("videos");
+      queryClient.invalidateQueries(api.keys.allVideos);
       notify({ message: "video.upload.success" });
       bg.exec([video.actions.clearFile, videoTitle.clear, videoDate.clear])();
     },

@@ -26,7 +26,7 @@ export function VideoEdit(props: types.VideoType) {
     onSuccess: () => {
       dialog.disable();
       notify({ message: "video.edit.success" });
-      queryClient.invalidateQueries("videos");
+      queryClient.invalidateQueries(api.keys.allVideos);
     },
     onError: (error: bg.ServerError) => notify({ message: error.message }),
   });

@@ -30,7 +30,7 @@ export function PhotoEdit(props: types.PhotoType) {
     onSuccess: () => {
       dialog.disable();
       notify({ message: "photo.edit.success" });
-      queryClient.invalidateQueries("photos");
+      queryClient.invalidateQueries(api.keys.allPhotos);
     },
     onError: (error: bg.ServerError) => notify({ message: error.message }),
   });

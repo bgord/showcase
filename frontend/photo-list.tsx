@@ -19,7 +19,7 @@ export function PhotoList() {
   });
   const filters = { status: statusFilter.query };
 
-  const photosQuery = useQuery(["photos", filters], () =>
+  const photosQuery = useQuery(api.keys.photos(filters), () =>
     api.Photo.list(filters)
   );
 
