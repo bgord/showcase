@@ -1,3 +1,3 @@
 import { z } from "zod";
 
-export const VideoDate = z.string().brand<"video-date">();
+export const VideoDate = z.string().trim().brand<"video-date">();
