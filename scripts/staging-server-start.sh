@@ -5,7 +5,7 @@ echo "Starting project..."
 
 export NODE_ENV="staging"
 
-cd /var/www/showcase/
+cd /var/www/showcase/ || exit
 npx prisma migrate deploy
 npx prisma generate
 node index.js
