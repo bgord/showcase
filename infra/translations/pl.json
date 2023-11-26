@@ -189,5 +189,6 @@
   "newsletter.signup.created_at.filter.last_3_days": "ostatnie 3 dni",
   "newsletter.signup.created_at.filter.last_week": "ostatni tydzień",
   "newsletter.signup.created_at.filter.last_30_days": "ostatnie 30 dni",
-  "newsletter.signup.created_at.filter.all": "wszystkie"
+  "newsletter.signup.created_at.filter.all": "wszystkie",
+  "newsletter.signups.search.placeholder": "Wyszukaj zapis do newslettera..."
 }

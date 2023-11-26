@@ -86,7 +86,10 @@ export function Newsletter(_props: RoutableProps) {
         data-cross="end"
         data-wrap="nowrap"
       >
-        <UI.Search {...search} placeholder={t("audios.search.placeholder")} />
+        <UI.Search
+          {...search}
+          placeholder={t("newsletter.signups.search.placeholder")}
+        />
 
         <div data-display="flex" data-direction="column">
           <label class="c-label" {...statusFilter.label.props}>

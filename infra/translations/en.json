@@ -190,5 +190,6 @@
   "newsletter.signup.created_at.filter.last_3_days": "last 3 days",
   "newsletter.signup.created_at.filter.last_week": "last week",
   "newsletter.signup.created_at.filter.last_30_days": "last 30 days",
-  "newsletter.signup.created_at.filter.all": "all"
+  "newsletter.signup.created_at.filter.all": "all",
+  "newsletter.signups.search.placeholder": "Search for a signup..."
 }
