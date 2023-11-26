@@ -38,7 +38,7 @@ export function History(
       <bg.Dialog
         {...dialog}
         data-wrap="nowrap"
-        data-gap="24"
+        data-gap="12"
         data-mt="48"
         data-max-width="768"
         data-width="100%"
@@ -78,7 +78,15 @@ export function History(
           </div>
         )}
 
-        <ul data-display="flex" data-direction="column" data-md-gap="6">
+        <ul
+          data-display="flex"
+          data-direction="column"
+          data-wrap="nowrap"
+          data-md-gap="6"
+          data-height="100%"
+          data-overflow="scroll"
+          {...bg.Rhythm().times(40).style.maxHeight}
+        >
           {history.data?.result.map((item) => {
             if (item.operation === "history.resource.scheduled") {
               return (
@@ -86,6 +94,7 @@ export function History(
                   data-display="flex"
                   data-main="between"
                   data-wrap="nowrap"
+                  data-gap="3"
                   key={item.id}
                 >
                   <div data-fs="14" data-color="gray-600">
