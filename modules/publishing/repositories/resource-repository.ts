@@ -15,6 +15,7 @@ export class ResourceRepository {
       data: {
         updatedAt: payload.updatedAt,
         status: Publishing.VO.ResourceStatusEnum.published,
+        scheduledFor: null,
       },
     });
   }

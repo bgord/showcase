@@ -51,6 +51,7 @@ export class Resource {
           if (!entity) continue;
           entity.status = Publishing.VO.ResourceStatusEnum.published;
           entity.updatedAt = event.payload.updatedAt;
+          entity.scheduledFor = undefined;
           hasEverBeenPublished = true;
           break;
 
