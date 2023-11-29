@@ -186,10 +186,6 @@ export class Resource {
   }
 
   async cancel() {
-    await Publishing.Policies.ResourceShouldBeScheduled.perform({
-      resource: this,
-    });
-
     await infra.EventStore.save(
       Publishing.Events.PublicationCanceledEvent.parse({
         name: Publishing.Events.PUBLICATION_CANCELED_EVENT,

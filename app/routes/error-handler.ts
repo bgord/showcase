@@ -79,19 +79,6 @@ export class ErrorHandler {
       });
     }
 
-    if (error instanceof Publishing.Policies.ResourceShouldBeScheduledError) {
-      infra.logger.error({
-        message: "Publishing:Resource is not scheduled",
-        operation: Publishing.Policies.ResourceShouldBeScheduled.message,
-        correlationId: request.requestId,
-      });
-
-      return response.status(400).send({
-        message: Publishing.Policies.ResourceShouldBeScheduled.message,
-        _known: true,
-      });
-    }
-
     if (
       error instanceof Publishing.Policies.ResourceShouldNotBePublishedError
     ) {
