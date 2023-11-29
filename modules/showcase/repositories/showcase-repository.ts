@@ -39,6 +39,6 @@ export class ShowcaseRepository {
       ...photos.map((photo) => ({ isPhoto: true, ...photo })),
       ...audios.map((audio) => ({ isAudio: true, ...audio })),
       ...videos.map((video) => ({ isVideo: true, ...video })),
-    ].sort((a, b) => b.date.localeCompare(a.date));
+    ].toSorted((a, b) => b.date.localeCompare(a.date));
   }
 }
