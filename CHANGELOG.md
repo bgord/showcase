@@ -1,9 +1,12 @@
 # Changelog
+- 2023-12-07 16:28 281548a **Merge pull request #13 from bgord/dependabot/npm_and_yarn/commitlint/cli-18.4.3**
+## 2023-12-07 16:28 
 - 2023-12-07 16:13 652c189 **step: bump bgord/node**
-## 2023-12-07 16:13 
 - 2023-12-07 15:57 636f1df **step: bump bgord/node**
+- 2023-12-07 15:14 60b7514 **docs: generate CHANGELOG**
 - 2023-12-07 14:58 b7de000 **docs: generate CHANGELOG**
 - 2023-12-07 14:02 76f18c1 **Create dependabot.yml**
+- 2023-12-07 13:04 443d237 **build(deps-dev): bump @commitlint/cli from 18.4.0 to 18.4.3**
 - 2023-12-07 13:02 b416354 **docs: generate CHANGELOG**
 - 2023-12-07 11:03 25b0ae1 **step: add changelog workflow**
 - 2023-12-07 11:02 2561557 **step: bump bgord/scripts**
