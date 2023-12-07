@@ -1,11 +1,14 @@
 # Changelog
+- 2023-12-07 16:30 02f53f8 **Merge pull request #10 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-18.4.3**
+## 2023-12-07 16:30 
 - 2023-12-07 16:29 b10b379 **Merge pull request #12 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.3.1**
 - 2023-12-07 16:29 7cbc3b6 **Merge pull request #11 from bgord/dependabot/npm_and_yarn/iconoir-react-7.1.0**
-## 2023-12-07 16:29 
 - 2023-12-07 16:28 281548a **Merge pull request #13 from bgord/dependabot/npm_and_yarn/commitlint/cli-18.4.3**
 - 2023-12-07 16:13 652c189 **step: bump bgord/node**
 - 2023-12-07 15:57 636f1df **step: bump bgord/node**
+- 2023-12-07 15:29 97c80e6 **build(deps-dev): bump @commitlint/config-conventional**
 - 2023-12-07 15:29 5d9c4e4 **docs: generate CHANGELOG**
+- 2023-12-07 15:29 434c294 **docs: generate CHANGELOG**
 - 2023-12-07 15:14 60b7514 **docs: generate CHANGELOG**
 - 2023-12-07 14:58 b7de000 **docs: generate CHANGELOG**
 - 2023-12-07 14:02 76f18c1 **Create dependabot.yml**
