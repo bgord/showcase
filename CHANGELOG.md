@@ -1,6 +1,8 @@
 # Changelog
+- 2023-12-07 15:57 636f1df **step: bump bgord/node**
+## 2023-12-07 15:57 
 - 2023-12-07 14:02 76f18c1 **Create dependabot.yml**
-## 2023-12-07 14:02 
+- 2023-12-07 13:02 b416354 **docs: generate CHANGELOG**
 - 2023-12-07 11:03 25b0ae1 **step: add changelog workflow**
 - 2023-12-07 11:02 2561557 **step: bump bgord/scripts**
 - 2023-12-07 10:03 f0a7f8d **docs: generate CHANGELOG**
