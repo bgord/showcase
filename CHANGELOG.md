@@ -1,7 +1,9 @@
 # Changelog
+- 2023-12-07 14:02 76f18c1 **Create dependabot.yml**
+## 2023-12-07 14:02 
 - 2023-12-07 11:03 25b0ae1 **step: add changelog workflow**
-## 2023-12-07 11:03 
 - 2023-12-07 11:02 2561557 **step: bump bgord/scripts**
+- 2023-12-07 10:03 f0a7f8d **docs: generate CHANGELOG**
 - 2023-12-03 10:45 bfcbc40 **step: bump bgord/frontend**
 - 2023-12-02 12:48 f253a17 **feature: create index on event stream**
 - 2023-11-30 15:24 efb76b2 **refactor: update node version**
