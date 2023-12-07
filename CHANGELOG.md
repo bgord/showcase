@@ -1,0 +1,666 @@
+# Changelog
+- 2023-12-07 11:03 25b0ae1 **step: add changelog workflow**
+## 2023-12-07 11:03 
+- 2023-12-07 11:02 2561557 **step: bump bgord/scripts**
+- 2023-12-03 10:45 bfcbc40 **step: bump bgord/frontend**
+- 2023-12-02 12:48 f253a17 **feature: create index on event stream**
+- 2023-11-30 15:24 efb76b2 **refactor: update node version**
+- 2023-11-29 16:39 b20a116 **fix: resource count wrapping**
+- 2023-11-29 16:32 5eb146f **fix: showcase bottom padding background**
+- 2023-11-29 16:30 cf7a374 **refactor: always allow cancelling**
+- 2023-11-29 16:26 3eda358 **fix: clear scheduled for on publish**
+- 2023-11-29 09:29 f65df0d **refactor: use non-mutable array method**
+- 2023-11-26 19:21 7565ce5 **fix: newsletter.signups.search.placeholder**
+- 2023-11-26 19:17 a208693 **fix: resource history dialog**
+- 2023-11-26 18:04 20954c8 **step: bump bgord/node**
+- 2023-11-26 18:01 85b5954 **step: bump bgord/node**
+- 2023-11-26 13:39 13d41b3 **step: bump bgord/node**
+- 2023-11-26 12:20 72fdf2e **fix: healthcheck rate limit/timeout**
+- 2023-11-25 14:05 dcd2e23 **step: bump bgord/node**
+- 2023-11-25 13:54 b8cdc40 **fix: shellcheck errors**
+- 2023-11-25 13:52 69c5477 **step: bump bgord/scripts**
+- 2023-11-21 16:06 2a69d91 **refactor: add field trimming**
+- 2023-11-14 19:53 8180349 **refactor: api keys**
+- 2023-11-11 18:14 96ac704 **step: bump bgord/node**
+- 2023-11-11 17:55 459d217 **refactor: improve types cohesion**
+- 2023-11-11 13:51 ef9cce1 **refactor: remove unnecessary public identifiers**
+- 2023-11-10 18:58 1fd24d7 **step: dont install husky in build**
+- 2023-11-10 16:39 d71a520 **fix: login black background**
+- 2023-11-10 16:35 5e91b24 **refactor: photo aggregate**
+- 2023-11-10 16:33 a44c13c **refactor: video aggregate**
+- 2023-11-10 16:30 65bf274 **refactor: audio aggregate**
+- 2023-11-10 16:27 5143909 **refactor: refactor resource aggregate**
+- 2023-11-10 16:19 8a60e70 **refactor: newsletter signup aggregate**
+- 2023-11-10 14:15 dea647c **step: bump bgord/scripts**
+- 2023-11-10 14:15 c177c1c **refactor: update iconoir**
+- 2023-11-10 14:09 754ba83 **step: update deps**
+- 2023-11-10 14:08 89e6198 **step: update dev deps**
+- 2023-11-10 14:07 6578044 **step: update commitlint**
+- 2023-11-10 14:07 3863b3c **step: update zod**
+- 2023-11-10 14:06 e249fb2 **step: update pretty bytes**
+- 2023-11-10 14:06 2274479 **step: update postcss**
+- 2023-11-10 14:04 ee0754d **step: update prisma**
+- 2023-11-10 14:04 bd73d68 **step: update react-query**
+- 2023-11-10 14:03 f19f8bd **step: update preact**
+- 2023-11-10 14:02 979d1ed **step: update types**
+- 2023-11-10 14:01 ed6ba2c **step: update express**
+- 2023-11-10 14:01 057b951 **step: update express**
+- 2023-11-10 13:59 e9d3f58 **step: bump bgord/frontend**
+- 2023-11-10 13:59 9dacdb7 **step: update node**
+- 2023-11-10 13:58 c95dcad **step: update design**
+- 2023-11-06 18:28 017cdcb **refactor: bump bgord/node**
+- 2023-11-06 16:49 95a942e **refactor: update eslint**
+- 2023-11-06 16:27 7bd4078 **step: bump typescript version**
+- 2023-11-06 16:23 507baa1 **step: bump bgord/node**
+- 2023-11-06 16:01 62f30dc **step: bump bgord/design**
+- 2023-11-06 15:25 bfa82a2 **step: bump bgord/frontend**
+- 2023-11-06 15:21 3d7c055 **step: enable incremental compiler option**
+- 2023-11-04 11:38 0591526 **step: bump bgord/frontend**
+- 2023-10-12 15:58 7b35835 **step: bump eslint-config-bgord**
+- 2023-10-10 21:10 6d427fd **step: bump bgord/scripts**
+- 2023-10-10 16:20 ae44417 **step: bump bgord/scripts**
+- 2023-10-10 16:10 f1ec181 **step: update gitignore**
+- 2023-10-10 15:43 caae117 **fix: typos**
+- 2023-10-10 14:17 b883c8c **step: wip**
+- 2023-10-10 14:12 867872f **step: bump bgord/node**
+- 2023-10-08 16:29 ea39fc3 **step: update backup scripts**
+- 2023-10-08 15:59 fdf3add **feature: perform a full backup**
+- 2023-10-08 15:44 63b6527 **refactor: update backup script**
+- 2023-10-05 19:06 d342cb7 **step: bump bgord/node**
+- 2023-10-04 10:30 370634f **step: bump bgord/node**
+- 2023-10-04 10:16 49c1f05 **refactor: uploaded file location**
+- 2023-10-04 10:15 629db04 **step: bump bgord/node**
+- 2023-10-03 23:33 b9b3f5e **refactor: add proper types**
+- 2023-10-03 17:45 410147b **refactor: photo file**
+- 2023-10-03 17:32 3b1f964 **refactor: refactor video file**
+- 2023-10-03 17:27 e3d8cf8 **step: setup uploaded file**
+- 2023-10-03 17:27 a47dce5 **refactor: use uploaded file for audio upload**
+- 2023-10-01 20:46 bc55c76 **refactor: node 20**
+- 2023-09-29 17:08 b96955c **refactor: improve file upload config**
+- 2023-09-15 14:21 3035aac **step: bump bgord/scripts**
+- 2023-09-15 14:19 9f189b8 **step: bump bgord/scripts**
+- 2023-09-03 23:25 04afeae **fix: spelling**
+- 2023-09-03 23:10 70c461c **step: install packages only on cache miss**
+- 2023-09-03 23:06 263e7d2 **fix: spelling**
+- 2023-09-03 23:03 11b6cb4 **feature: use actions/cache**
+- 2023-09-03 22:57 b777315 **fix: spelling**
+- 2023-09-03 22:53 ea00861 **feature: add npm deps caching in gh actions**
+- 2023-09-03 22:30 33b99d7 **fix: cicd sharp installation**
+- 2023-09-03 09:39 34cf62c **step: add ssl-certificate-expiry prereq**
+- 2023-09-03 08:56 8c643fd **fix: wrap resource count later**
+- 2023-09-02 16:46 3b67bbc **step: bump bgord/node**
+- 2023-08-26 23:13 19527a2 **step: add outside-connecvitity prereq**
+- 2023-08-26 20:03 559ec5c **fix: newsletter on mobile**
+- 2023-08-26 18:09 4b2c06b **step: bump bgord/node**
+- 2023-08-26 16:40 e157d11 **fix: temporarily disable nodemailer prereq**
+- 2023-08-26 16:25 e133625 **fix: jobs prereq label**
+- 2023-08-26 16:25 a539493 **Revert "refactor: use predefined mime types"**
+- 2023-08-26 16:23 6a9db49 **feature: add memory consumption prereq**
+- 2023-08-26 16:22 1eaf688 **step: bump bgord/node**
+- 2023-08-26 15:48 e590bc8 **refactor: use predefined mime types**
+- 2023-08-26 15:15 80c5e19 **feature: add jobs prereq**
+- 2023-08-26 14:21 7f15c06 **feature: add migrations prereq**
+- 2023-08-26 14:02 9f1b9bb **feature: add sitemap prereq**
+- 2023-08-23 19:20 e86220a **refactor: change newsletter legend**
+- 2023-08-23 19:19 fba6693 **fix: mobile showcase horizontal padding**
+- 2023-08-23 18:59 0580e5b **fix: newsletter count flickering**
+- 2023-08-23 18:56 95d9680 **fix: leave refetch on mount**
+- 2023-08-23 18:55 8f4340f **fix: content of NewsletterSignupRequestConfirmationMessage**
+- 2023-08-23 18:33 b8f111a **step: add missing preinstall**
+- 2023-08-15 22:58 a1c37bb **step: bump bgord/scripts**
+- 2023-08-15 22:55 33ce81c **fix: eslint warnings**
+- 2023-08-15 22:53 6b3c668 **refactor: remove unused types**
+- 2023-08-15 22:40 0fe60ac **fix: remove unused SERVER_STARTED_EVENT**
+- 2023-08-15 22:39 7105af8 **refactor: remove unused build-meta**
+- 2023-08-15 22:38 743895d **refactor: remove unused js-cookie**
+- 2023-08-15 10:13 7a3ce90 **fix: newsletter signups ssr**
+- 2023-08-14 14:32 f58b152 **step: setup timestamp filter**
+- 2023-08-12 13:50 a528993 **refactor: use job handler**
+- 2023-08-12 13:49 913ceea **step: bump bgord/node**
+- 2023-08-12 13:32 885ea69 **fix: simplify new uuid generation**
+- 2023-08-12 12:51 fb2605a **feature: add newsletter confirmation email resend**
+- 2023-08-12 12:46 529b1bd **refactor: change newsletter unsubscribe icon**
+- 2023-08-12 12:44 3d15ceb **feature: add separate newsletter confirmation email sent event**
+- 2023-08-12 11:23 706ce8f **step: setup basic dev tools**
+- 2023-08-12 11:22 7451e16 **step: add ENV variable to frontend state**
+- 2023-08-12 11:13 8cfc8dc **step: bump bgord/frontend**
+- 2023-08-12 10:43 92601d9 **step: bump bgord/design**
+- 2023-08-12 10:33 ff0bbea **fix: add newsletter signups empty**
+- 2023-08-12 10:22 f6f8361 **fix: video player bg**
+- 2023-08-12 10:21 78d93ef **fix: invalidate newsletter signups query on newsletter unsubscribe**
+- 2023-08-12 10:18 5bc5ec5 **step: include search in clear button**
+- 2023-08-11 23:37 e79f9c9 **step: bump bgord/frontend**
+- 2023-08-11 23:30 d6bec95 **feature: add search bar to the newsletter page**
+- 2023-08-11 23:12 b6560ef **step: add newsletter filter clear button**
+- 2023-08-11 22:55 a4ffc7d **feature: add newsletter unsubscribe button**
+- 2023-08-11 22:38 f8571e4 **refactor: rename NewsletterUnsubscribePage**
+- 2023-08-11 22:05 0820dcc **feature: add link to newsletter  publication message**
+- 2023-08-11 21:24 fb7eda6 **step: bump bgord/node**
+- 2023-08-11 21:15 bab7f52 **refactor: extract photo upload preview component**
+- 2023-08-11 20:58 39c611d **step: APPLY**
+- 2023-08-11 20:32 42346e5 **step: add frontend/views/newsletter-unsubscribed.hbs**
+- 2023-08-11 20:28 e67cc68 **step: apply frontend changes**
+- 2023-08-10 21:37 b162b6d **fix: hcaptcha mode**
+- 2023-08-08 20:30 5c4a392 **feature: add newsletter signup status filter**
+- 2023-08-08 19:54 d7979be **feature: implement newsletter page**
+- 2023-08-08 19:38 94df6f5 **step: setup newsletter view**
+- 2023-08-08 19:21 b32e296 **feature: add newsletter signup list route**
+- 2023-08-08 18:56 eaf72a4 **feature: implement NewsletterSignup#confirm**
+- 2023-08-08 18:48 4c1ca99 **step: add newsletter signup updated at vo**
+- 2023-08-08 18:45 56ad0f5 **feature: add NewsletterSignupRequestTokenShouldBeActive policy**
+- 2023-08-08 18:36 120a1c9 **feature: add NewsletterSignupShouldBeUnconfirmed policy**
+- 2023-08-08 18:24 52afc2c **step: add NewsletterSignupShouldExist policy**
+- 2023-08-08 18:20 4421e7a **feature: add newsletter email is unused policy**
+- 2023-08-08 18:12 efc2fa1 **step: create valid NewsletterSignupRequestConfirmationMessage link**
+- 2023-08-08 18:08 5dad972 **step: add newsletter-signup-confirm route**
+- 2023-08-08 17:59 b5d36dc **step: generate NewsletterSignupRequestToken**
+- 2023-08-08 14:54 a2aca4c **feature: add NewsletterSignupConfirmationMessage**
+- 2023-08-08 14:46 92fcdb1 **step: bump bgord/frontend**
+- 2023-08-08 13:50 aa4a7e3 **feature: clear newsletter signup success after 5s**
+- 2023-08-08 12:34 8ab36ee **step: bump bgord/frontend**
+- 2023-08-08 12:17 c055015 **step: bump bgord/node**
+- 2023-08-08 12:04 cd57eed **fix: showcase link component**
+- 2023-08-08 12:00 200013d **feature: add newsletter signup request form script**
+- 2023-08-07 23:56 b71784e **fix: add email placeholder**
+- 2023-08-07 23:53 a2eaa2b **step: bump bgord/node**
+- 2023-08-07 23:48 cc031b3 **refactor: switch to invisible hcaptcha**
+- 2023-08-07 23:33 322af8b **refactor: improve newsletter singup request form**
+- 2023-08-07 23:25 4676565 **step: handle Events.NewsletterSignupRequestedEvent**
+- 2023-08-07 23:21 bf909b1 **step: add newsletter signup schema**
+- 2023-08-07 23:19 95c00c0 **feature: add newsletter signup requested event**
+- 2023-08-07 23:10 6cd3da5 **step: add basic newsletter signup request form**
+- 2023-08-07 22:56 014315a **feature: laod recatpcha**
+- 2023-08-07 22:55 d1204c2 **step: bump bgord/node**
+- 2023-08-07 22:55 47b0b33 **step: add HCAPTCHA_SITE_KEY**
+- 2023-08-07 22:32 82f97d5 **step: add HCAPTCHA_SECRET_KEY secret key**
+- 2023-08-07 22:25 c4f8db7 **step: add newsletter signup request route**
+- 2023-08-07 22:20 15c0548 **step: setup newsletter signup aggregate**
+- 2023-08-07 22:15 091d3e1 **feature: add newsletter vos**
+- 2023-08-07 18:34 8cdc49f **refactor: resource components**
+- 2023-08-07 18:21 2ac5ac7 **fix: node prereq**
+- 2023-08-07 18:14 57bf860 **fix: missing translation**
+- 2023-08-07 18:14 2247eab **step: bump bgord/node**
+- 2023-08-07 18:03 0043539 **step: bump bgord/node**
+- 2023-08-07 17:53 affdd48 **step: bump bgord/node**
+- 2023-08-07 15:01 3ad158e **feature: add workflow_dispatch to the deploy workflow**
+- 2023-08-07 14:55 d0d11b4 **refactor: update node lts**
+- 2023-08-02 19:33 4e7340f **fix: relative date any type issue**
+- 2023-08-02 16:23 782002e **refactor: port prereq**
+- 2023-08-02 14:16 97ae20f **fix: video min width**
+- 2023-08-02 14:13 41e7e47 **feature: distinguish between published/republished**
+- 2023-08-02 14:02 a0bdbaf **feature: add resource hasEverBeenPublished**
+- 2023-08-02 14:00 76ea012 **step: bump bgord/frontend**
+- 2023-08-02 13:58 7f44d30 **refactor: resource count**
+- 2023-08-02 13:55 69bd3d5 **feature: add video searchbar**
+- 2023-08-02 13:52 b8a4aa6 **feature: add photo searchbar**
+- 2023-08-02 13:49 74ced2e **feature: add searchbar to audios**
+- 2023-08-02 13:29 d998310 **fix: video size in bytes alignment**
+- 2023-08-02 12:26 a997fd5 **refactor: extract photo thumbnail**
+- 2023-08-02 12:22 a1da558 **refactor: use ui.text**
+- 2023-08-02 12:12 f8f14dd **refactor: extract resource showcase link**
+- 2023-08-02 12:05 45a05b3 **refactor: extract resource title**
+- 2023-08-02 11:57 545238d **refactor: extract ui/resource**
+- 2023-08-02 11:40 c62de78 **refactor: extract resoruce link copy component**
+- 2023-08-02 11:32 b05a960 **refactor: extract resource download component**
+- 2023-08-01 20:18 258f6ce **step: bump bgord/design**
+- 2023-08-01 20:12 9bca023 **fix: video controls props type**
+- 2023-08-01 20:11 68c91ef **step: bump bgord/frontend**
+- 2023-08-01 00:06 87afe23 **feature: add audio restart button**
+- 2023-08-01 00:05 ad075fc **feature: add video fullscreen button**
+- 2023-08-01 00:05 1fbf3c8 **feature: add video restart buttons**
+- 2023-08-01 00:02 cc4117a **feature: add mini video player on hover**
+- 2023-07-31 23:50 e051226 **fix: video icon**
+- 2023-07-31 22:06 2c7fc99 **feature: add video player**
+- 2023-07-31 21:47 12bd424 **step: bump bgord/frontend**
+- 2023-07-31 19:10 f4dd409 **feature: display videos in showcase page**
+- 2023-07-31 16:34 0899b88 **step: add missing video translations**
+- 2023-07-31 16:23 92d84bc **feature: add video component**
+- 2023-07-31 16:12 3d0842e **feature: implement video routes**
+- 2023-07-31 16:10 b2cd3b4 **feature: implement video aggregate**
+- 2023-07-31 16:07 2f433d0 **feature: add video events and handlers**
+- 2023-07-31 15:58 2b24b28 **feature: add video file**
+- 2023-07-31 15:55 49c6f6d **step: add video vos**
+- 2023-07-31 15:48 be694ae **feature: add video upload form**
+- 2023-07-31 15:36 db82630 **feature: add video list**
+- 2023-07-31 15:26 7a97ace **refactor: audios route**
+- 2023-07-31 15:23 73fcdbe **step: setup videos page**
+- 2023-07-31 15:18 c72a003 **feature: add video schema**
+- 2023-07-29 23:40 e27bc77 **feature: add translations prereq**
+- 2023-07-29 22:38 f1fb9e1 **fix: label to name**
+- 2023-07-29 22:36 62548cc **step: bump bgord/frontend**
+- 2023-07-29 22:11 c465772 **fix: align navigation items**
+- 2023-07-29 22:10 8d6c500 **refactor: extract langauge selector**
+- 2023-07-29 21:57 d263408 **refactor: adjust photo upload for polish translations**
+- 2023-07-29 21:54 1955844 **feature: add language selector**
+- 2023-07-29 21:50 1553ccb **step: bump bgord/frontend**
+- 2023-07-29 19:59 c7f2095 **step: bump bgord/frontend**
+- 2023-07-29 19:29 d3d137e **refactor: bump bgord/node**
+- 2023-07-29 17:52 feec134 **feature: add polish translations**
+- 2023-07-29 17:41 4a8ff84 **step: bump bgord/frontend**
+- 2023-07-29 17:23 9d8ba51 **step: bump bgord/frontend**
+- 2023-07-29 17:05 3753a68 **fix: resource history text overflows**
+- 2023-07-29 16:53 77b38ed **refactor: audio resource dates**
+- 2023-07-29 16:53 46ee627 **step: bump bgord/frontend**
+- 2023-07-29 16:53 2746b59 **refactor: audio status**
+- 2023-07-29 13:21 d6f8c35 **refactor: change scheduled resource badge colors**
+- 2023-07-29 13:18 91eb1ac **refactor: extract resource count component**
+- 2023-07-29 12:59 fe1df04 **feature: add resource date icon**
+- 2023-07-29 12:59 5e19812 **refactor: change resource schedule icon  to calendar**
+- 2023-07-29 12:53 6d21d80 **fix: photo dates**
+- 2023-07-29 12:48 c23b831 **fix: zoom-in**
+- 2023-07-28 17:49 bbce31c **fix: photo thumbnail**
+- 2023-07-28 17:47 aed0e3a **step: bump bgord/design**
+- 2023-07-28 17:14 6f9ecde **fix: resource history dialog title**
+- 2023-07-28 17:11 c34917d **refactor: display status first, then actions**
+- 2023-07-28 17:10 7bbe0c2 **fix: add missing formatted date title for resource history item**
+- 2023-07-28 17:09 0b33a59 **fix: disappearing resource filters on empty results**
+- 2023-07-28 17:05 dee35ce **refactor: allow editing all the time**
+- 2023-07-28 17:03 359e662 **refactor: make open new window icon smaller**
+- 2023-07-28 17:02 e867152 **fix: showcase width for audio**
+- 2023-07-28 17:02 662dd20 **refactor: improve showcase title brightness**
+- 2023-07-26 22:09 28e4f28 **refactor: adjust photo min width to 750**
+- 2023-07-26 22:00 5b64193 **fix: add separate SHOWCASE_PHOTO_WIDTH**
+- 2023-07-26 19:11 78eab2a **feature: add resoruce refresh button**
+- 2023-07-26 19:09 12f28a1 **step: add resource cancel for audios**
+- 2023-07-26 18:54 9c16a1a **feature: add resource schedule/cancel history**
+- 2023-07-26 18:28 ad268a1 **feature: resource cancel policy**
+- 2023-07-26 18:02 9a82720 **step: add ResourceScheduledTimeArrived policy**
+- 2023-07-26 18:01 388694a **refactor: bump bgord/node**
+- 2023-07-26 15:00 b7f5b0b **feature: add ResourceScheduledPublicationsProcessorTask**
+- 2023-07-26 13:05 57df348 **feature: add resource cancel publication dialog**
+- 2023-07-26 12:47 a3420b6 **step: add publication canceled event**
+- 2023-07-25 23:21 afc644b **feature: add schedule publication dialog**
+- 2023-07-25 21:56 3affddc **feature: publication scheduled event**
+- 2023-07-25 20:57 509d8b8 **refactor: bump min node version**
+- 2023-07-25 16:32 93abd03 **refactor: no longer use image magick**
+- 2023-07-25 16:11 1e05e0a **refactor: bump bgord/node**
+- 2023-07-25 15:19 6185505 **feature: generate thumbnail in webp**
+- 2023-07-25 15:06 5fcd3d4 **refactor: improve photo file**
+- 2023-07-25 14:52 5f1b214 **step: bump bgord/node**
+- 2023-07-24 23:06 dde3957 **step: add pb for lists**
+- 2023-07-24 22:59 37d47c8 **fix: photo width error message**
+- 2023-07-24 22:54 d725821 **fix: missing resource status filter translations**
+- 2023-07-24 22:51 66340f3 **fix: ssr**
+- 2023-07-24 20:56 a3a265a **refactor: disable photo upload buttons**
+- 2023-07-24 20:46 01c1c2f **refactor: extract resource filters**
+- 2023-07-24 20:28 c4d7204 **step: bump bgord/frontend**
+- 2023-07-24 20:20 92674ee **feature: add photo resource status filters**
+- 2023-07-24 19:59 b9837b2 **feature: add audio resource status filter**
+- 2023-07-24 19:58 a5e9255 **step: add ui.select**
+- 2023-07-24 19:57 3a294e4 **step: bump bgord/frontend**
+- 2023-07-24 19:53 4892a61 **step: add resource filter**
+- 2023-07-24 19:50 2be6fa2 **step: bump bgord/frontend**
+- 2023-07-24 19:18 0cf7c82 **step: bump bgord/frontend**
+- 2023-07-24 18:59 df75066 **refactor: use file helpers**
+- 2023-07-24 18:49 83812b6 **step: bump bgord/frontend**
+- 2023-07-24 12:44 8d5f349 **fix: audio title row**
+- 2023-07-24 12:41 6b3373e **fix: photo title row**
+- 2023-07-24 01:06 552208d **refactor: data-rotate**
+- 2023-07-24 01:05 dc91966 **step: bump bgord/design**
+- 2023-07-23 20:04 97b4933 **feature: mobile photo upload**
+- 2023-07-23 19:54 c90421e **refactor: photo mobile**
+- 2023-07-23 17:14 65aa85d **refactor: change published badge color**
+- 2023-07-23 17:08 3c95cb9 **feature: add space prereq**
+- 2023-07-23 16:56 e3ec819 **feature: add ram prereq**
+- 2023-07-23 16:52 fa768ac **refactor: bump bgord/node**
+- 2023-07-23 14:25 643de0e **refactor: mobile photo**
+- 2023-07-23 14:20 94aeb1b **refactor: audio spacing**
+- 2023-07-23 14:03 3793179 **refactor: mobile photo**
+- 2023-07-23 14:01 e7ca99e **refactor: remove photo delete component**
+- 2023-07-23 13:25 07f3903 **step: bump bgord/frontend**
+- 2023-07-23 12:26 3cee881 **refactor: mobile audio upload**
+- 2023-07-23 12:12 a05b9c4 **refactor: add borders to resource list items**
+- 2023-07-23 11:56 fbef1f4 **refactor: remove spacer component**
+- 2023-07-23 11:51 0a1352b **refactor: improve audio player volume slider**
+- 2023-07-23 00:00 f54ef13 **refactor: form upload**
+- 2023-07-22 23:07 84055d6 **refactor: adjust audio layout**
+- 2023-07-22 22:59 9437938 **fix: add missing translations**
+- 2023-07-22 20:29 23d33b4 **refactor: photo history**
+- 2023-07-22 20:15 2dc5839 **step: populate history with audio edited**
+- 2023-07-22 20:12 1976fa5 **refactor: populate history with audio uploaded**
+- 2023-07-22 20:05 d1372db **feature: add resource history modal**
+- 2023-07-22 17:43 0830a2f **feature: add history module**
+- 2023-07-22 17:42 967063a **step: format prisma file**
+- 2023-07-22 17:08 dc1b16d **feature: add photo rejected error**
+- 2023-07-22 17:02 5d0a7ec **refactor: handle photo resolution error**
+- 2023-07-22 17:00 b1bb511 **fix: add missing translations**
+- 2023-07-22 16:38 b4d5366 **refactor: rhythm**
+- 2023-07-22 16:33 6648cbc **step: bump bgord/frontend**
+- 2023-07-22 16:24 0004aa5 **refactor: bump bgord/design**
+- 2023-07-22 16:09 d3cc2d9 **step: bump bgord/frontend**
+- 2023-07-22 15:59 4c51646 **refactor: extract audio title max length**
+- 2023-07-22 15:57 71e6932 **refactor: photo title max length**
+- 2023-07-22 15:53 5d17528 **refactor: extract maximum photo length**
+- 2023-07-22 15:49 47e0c86 **refactor: rename .PHOTO_MINIMUM_WIDTH**
+- 2023-07-22 15:34 a9e77df **refactor: handle photo edit policy error**
+- 2023-07-22 15:22 a928f46 **refactor: cleanup build script**
+- 2023-07-22 15:10 2f04d3e **refactor: move views to frontend**
+- 2023-07-22 15:09 616bd73 **step: bump bgord/node**
+- 2023-07-22 13:52 5d7570c **refactor: unify tscconfig**
+- 2023-07-22 13:45 06bfb8a **refactor: use data-fit from design**
+- 2023-07-22 13:43 b6962ff **step: bump bgord/design**
+- 2023-07-22 13:02 be6fa03 **refactor: use file**
+- 2023-07-22 12:59 8dbe3e1 **step: bump bgord/frontend**
+- 2023-07-22 12:54 32d4350 **refactor: audio upload file explorer**
+- 2023-07-22 12:42 cd788e9 **step: bump bgord/design**
+- 2023-07-22 12:32 791b472 **refactor: simplify photo download**
+- 2023-07-22 12:17 1787f90 **refactor: use open graph image generator from bg**
+- 2023-07-22 12:15 3c2ca94 **refactor: bump bgord/node**
+- 2023-07-22 12:04 bdaef3d **refactor: remove execa**
+- 2023-07-22 12:03 46d56e5 **refactor: use image exif from bg**
+- 2023-07-22 12:01 36dd8c0 **refactor: bump bgord/node**
+- 2023-07-22 11:44 ccfa86d **refactor: image exif**
+- 2023-07-22 11:43 2d1f2ac **refactor: bump bgord/node**
+- 2023-07-22 11:32 23d75f9 **refactor: bump bgord/node**
+- 2023-07-22 11:17 98889bc **refactor: use app directory**
+- 2023-07-22 11:16 103203f **refactor: delete server started event**
+- 2023-07-22 10:42 1fe05a3 **feature: add node prereq**
+- 2023-07-22 10:41 bbce8a8 **refactor: bump bgord/node**
+- 2023-07-22 10:29 0b40e6c **refactor: bump bgord/node**
+- 2023-07-20 22:57 8848735 **refactor: disable inputs while uploading**
+- 2023-07-20 21:14 b005a5c **refactor: photo delete**
+- 2023-07-20 20:25 e338b25 **fix: showcase page**
+- 2023-07-20 20:21 b323adc **refactor: implement photo file service**
+- 2023-07-20 19:43 e5d7fd9 **step: implement basic photo file**
+- 2023-07-20 19:01 063c4cd **refactor: photos schema**
+- 2023-07-20 00:30 5a31e2b **refactor: setup photo file service**
+- 2023-07-20 00:10 51a6999 **refactor: use consts from audio file**
+- 2023-07-20 00:03 358b4fb **refactor: migrate photos to showcase**
+- 2023-07-19 23:52 2fabf1c **refactor: migrate routes**
+- 2023-07-19 23:51 64871ca **refactor: migrate repositories**
+- 2023-07-19 23:50 d65ccd2 **refactor: migrate services**
+- 2023-07-19 23:46 f8d7a0c **step: migrate vos**
+- 2023-07-19 23:46 818782e **refactor: migrate policies**
+- 2023-07-19 20:46 1dac934 **refactor: on audio deleted event handler**
+- 2023-07-19 20:19 eaf23d8 **refactor: move audio to showcase**
+- 2023-07-19 20:06 bd36eda **refactor: move audio aggregate**
+- 2023-07-19 20:04 ed6c5d4 **refactor: remove audio deleted event**
+- 2023-07-19 19:58 4b3093b **refactor: extract renaming uploaded audio file to a service**
+- 2023-07-19 19:57 b87e6eb **step: add audio file service**
+- 2023-07-19 19:54 cc5a833 **refactor: make audio value object non-brand**
+- 2023-07-15 14:38 1176760 **refactor: use resource components in photos**
+- 2023-07-15 14:36 f1a8a0d **refactor: extract resource status**
+- 2023-07-15 14:32 43a967f **refactor: extract resource-uplaoded-at**
+- 2023-07-15 14:30 fc6dc77 **refactor: resource published at component**
+- 2023-07-15 14:22 526672e **refactor: extract resource preview component**
+- 2023-07-15 14:18 e78087a **refactor: tidy up translations**
+- 2023-07-15 14:06 df6ce74 **feature: cleanup audio files**
+- 2023-07-15 13:39 21fbc40 **refactor: rename audio file to id.ext**
+- 2023-07-15 13:24 4c24d4c **step: add audio resource cleanup handler**
+- 2023-07-15 13:23 c681d3e **refactor: add kind to resource deleted event payload**
+- 2023-07-15 12:29 07277a6 **refactor: use resource-delete**
+- 2023-07-15 12:28 18b3d91 **refactor: remove uplaoded at**
+- 2023-07-15 11:50 afdca5b **refactor: remove photo uploaded at**
+- 2023-07-15 11:48 c1f2719 **refactor: remove audio uploaded at**
+- 2023-07-15 11:39 5b16045 **refactor: photo status**
+- 2023-07-15 11:33 577b49c **refactor: remove audio status**
+- 2023-07-15 11:01 4164fcb **refactor: photo unpublished**
+- 2023-07-15 10:56 78626ef **refactor: photo publish**
+- 2023-07-15 10:45 b2d35e8 **refactor: photo upload**
+- 2023-07-15 10:34 ef19c7c **refactor: migrate photos to publishing**
+- 2023-07-15 10:25 945c234 **refactor: resource unpublish**
+- 2023-07-15 10:11 63fd9e3 **feature: add working resource publish**
+- 2023-07-15 09:32 c8c5b2e **step: add publishing routes**
+- 2023-07-15 08:44 49aee1c **refactor: connect resource and audios**
+- 2023-07-15 00:08 f4a0fbf **refactor: setup resource aggregate for audios**
+- 2023-07-14 23:32 8d788d2 **refactor: implement event handlers**
+- 2023-07-14 23:23 05ecbbc **feature: add resource kind**
+- 2023-07-13 23:52 b34a322 **step: handle publishing.policies errors**
+- 2023-07-13 23:39 cfdf78e **step: add resource policies**
+- 2023-07-13 23:33 f449c57 **feature: implement resource aggregate**
+- 2023-07-13 23:18 6f34cd3 **step: setup publishing event handlers**
+- 2023-07-13 23:15 c025880 **step: add resource events**
+- 2023-07-13 21:00 f4aa659 **step: add resource updated at**
+- 2023-07-13 20:56 293240a **step: add updatedAt resource**
+- 2023-07-13 00:16 4db707f **step: setup resource aggregate**
+- 2023-07-13 00:03 cf84ea6 **step: add resource schema**
+- 2023-07-13 00:00 2e6f64b **feature: add publishing vos**
+- 2023-07-12 22:50 590199e **refactor: c-file-explorer component**
+- 2023-07-12 22:49 1e04814 **step: bump bgord/design**
+- 2023-07-12 22:46 b54010a **refactor: remove unnecessary translation calls**
+- 2023-07-12 19:52 21acdb8 **refactor: by bgord**
+- 2023-07-11 22:30 641609b **fix: clear buttons**
+- 2023-07-11 22:14 c12c311 **refactor: login page**
+- 2023-07-11 21:31 b24fa1b **step: add prerequisites**
+- 2023-07-09 18:05 0bd38f9 **refactor: build script**
+- 2023-07-09 18:02 537b9bd **fix: deploy github workflow**
+- 2023-07-09 17:59 c968747 **refactor: staging-server-start script**
+- 2023-07-09 17:55 d909e83 **refactor: group routes**
+- 2023-07-09 17:50 10ba42c **step: add static dir prerequisite**
+- 2023-07-09 17:49 035046d **fix: navigation logo**
+- 2023-07-09 17:43 23aefbe **refactor: build info repo**
+- 2023-07-09 17:39 771e402 **refactor: html to infra**
+- 2023-07-09 17:35 c6e2b8d **refactor: remove readme**
+- 2023-07-09 17:34 341f6cf **refactor: add event logger**
+- 2023-07-09 17:33 9a532b5 **refactor: translations to infra**
+- 2023-07-09 17:32 c18da48 **refactor: event store to infra**
+- 2023-07-09 17:30 e44e32d **refactor: error handler to infra**
+- 2023-07-09 17:29 b92497f **refactor: db to infra**
+- 2023-07-09 17:28 f933ec4 **refactor: policies**
+- 2023-07-09 17:26 e62c324 **refactor: relative date**
+- 2023-07-09 17:24 e8dbe14 **feature: add logger**
+- 2023-07-09 17:19 b0d105d **refactor: env to infra**
+- 2023-07-09 17:16 62d9883 **refactor: session to infra**
+- 2023-07-09 17:14 da68014 **refactor: cache static files**
+- 2023-07-09 17:13 0cefaee **refactor: healthcheck endpoint**
+- 2023-07-09 17:12 7668f49 **refactor: server startup**
+- 2023-07-09 17:06 de33797 **refactor: language -> i18n**
+- 2023-07-09 17:05 1834360 **step: bump bgord/node**
+- 2023-07-09 17:04 0c7d23c **refactor: audio/photo name**
+- 2023-07-09 17:03 54bb3b8 **refactor: inject dates into translations**
+- 2023-07-09 16:58 d4681b1 **refactor: use badge component**
+- 2023-07-09 16:54 7637ca8 **fix: button titles**
+- 2023-07-09 16:44 388fde6 **fix: button types**
+- 2023-07-09 16:42 9bb54ab **refactor: raw styles**
+- 2023-07-09 16:39 c2cc4a9 **refactor: photo-edit validation**
+- 2023-07-09 16:38 2885b45 **refactor: audio-edit validation**
+- 2023-07-09 16:34 d4a6f5e **refactor: api**
+- 2023-07-09 16:28 d0c43b0 **refactor: extract photo component**
+- 2023-07-09 16:27 552a582 **refactor: extract audio**
+- 2023-07-09 16:24 08e1439 **refactor: rename audios**
+- 2023-07-09 16:17 dbb8646 **refactor: with-icon buttons**
+- 2023-07-09 16:17 9cc9b4f **refactor: audio-delete**
+- 2023-07-09 16:16 05f51fe **refactor: audio-edit**
+- 2023-07-09 16:15 6ac1f6c **refactor: audio-list**
+- 2023-07-09 16:14 4390e4c **refactor: audio-publish**
+- 2023-07-09 16:14 0ef9ca2 **refactor: audio-unpublish**
+- 2023-07-09 16:13 27f8287 **refactor: audio-upload**
+- 2023-07-09 16:11 40eca5d **refactor: photo-delete**
+- 2023-07-09 16:11 33a84d9 **refactor: navigation**
+- 2023-07-09 16:10 c845007 **refactor: photo-edit**
+- 2023-07-09 16:09 38517e0 **refactor: photo-list**
+- 2023-07-09 16:07 15c9d18 **refactor: photo publish**
+- 2023-07-09 16:06 f8c4aad **refactor: photo unpublish**
+- 2023-07-09 16:05 8dd05c2 **refactor: toasts**
+- 2023-07-09 16:03 4ee83c9 **refactor: photo-upload**
+- 2023-07-09 15:56 0de5377 **refactor: remove server error**
+- 2023-07-09 15:55 2305bb1 **refactor: extract photo components**
+- 2023-07-09 15:53 e515990 **refactor: extract audio components**
+- 2023-07-09 15:47 6acebbd **refactor: bg.API**
+- 2023-07-09 15:46 ad581bc **refactor: useField**
+- 2023-07-09 15:37 551e3a6 **step: bump bgord/frontend**
+- 2023-07-09 15:35 fc758c1 **step: bump bgord/scripts**
+- 2023-07-09 15:35 633aff1 **refactor: remove local-server-start script**
+- 2022-12-24 14:09 5ca44fa **refactor: bump bgord/node**
+- 2022-12-16 00:46 b8557dc **refactor: add prerequisites file**
+- 2022-12-16 00:46 86a319c **step: add healthcheck prerequisite**
+- 2022-12-16 00:45 f4c10fb **step: bump bgord/node**
+- 2022-12-16 00:35 d2a2f68 **feature: add healthcheck endpoint**
+- 2022-12-14 16:48 af48aea **refactor: use prerequisites for image-magick**
+- 2022-12-14 16:46 d451356 **step: bump bgord/node**
+- 2022-12-13 23:57 9575fcd **feature: bump bgord/node**
+- 2022-11-14 00:01 74a4bfb **step: bump bgord/frontend**
+- 2022-11-13 13:55 98bb9c4 **fix: lowercase output photo file extension**
+- 2022-11-04 01:38 3a934c4 **fix: bump bgord/node**
+- 2022-11-04 01:35 944dc3c **fix: don't copy sitemap to the build dir**
+- 2022-11-04 01:29 e50355c **fix: attempt to fix magick compatibility**
+- 2022-11-04 00:46 d1228e6 **refactor: reorder audio upload form**
+- 2022-10-30 17:07 2115a5f **feature: make showcase high contrast**
+- 2022-10-30 16:36 d05447d **refactor: don't display raw published/uploaded dates**
+- 2022-10-30 16:33 47a787c **refactor: switch location and date in photos**
+- 2022-10-30 13:08 a61abcb **feature: improve showcase responsiveness**
+- 2022-10-30 13:04 2dcffd9 **feature: increase audio max size in bytes**
+- 2022-10-30 13:04 15efe4c **fix: display error about audio max size**
+- 2022-10-30 13:00 27a480f **fix: showcase repo sorting**
+- 2022-10-30 12:12 1715d78 **fix: prepared photo filenames**
+- 2022-10-30 12:07 4f4fbd7 **refactor: use dialogs in (un)publish audio**
+- 2022-10-29 22:35 1907180 **fix: add download audio link**
+- 2022-10-29 22:32 2af9797 **feature: add link to the showcase in /audio**
+- 2022-10-28 16:11 12863fb **refactor: remove photo prepared status**
+- 2022-10-28 00:50 8e00e6d **refactor: simplify session handling**
+- 2022-10-27 22:15 b15038c **refactor: remove spotlights**
+- 2022-10-27 21:58 40d3d3f **feature: add audios to showcase hbs**
+- 2022-10-27 21:07 90f9c03 **feature: add showcase repository**
+- 2022-10-26 14:32 0ef3947 **step: bump bgord/frontend**
+- 2022-10-26 14:28 21e160c **step: bump bgord/frontend**
+- 2022-10-26 14:09 e8c7349 **step: bump bgord/frontend**
+- 2022-10-26 13:22 35951ff **step: bump bgord/frontend**
+- 2022-10-24 23:46 f9af8a2 **fix: avoid deleting a file that may not exist**
+- 2022-10-24 23:38 8ad4af2 **fix: don't gitignore og-image**
+- 2022-10-24 23:36 4008832 **refactor: use .pick for zod in events**
+- 2022-10-24 23:31 ff578bc **refactor: use _.pick in aggregates**
+- 2022-10-24 23:15 19feb62 **feature: delete photo file**
+- 2022-10-24 23:08 1ee662b **feature: delete audio file**
+- 2022-10-24 22:34 32e4a83 **refactor: extract c-range css component**
+- 2022-10-24 22:31 bb55bb4 **step: bump bgord/design**
+- 2022-10-24 22:16 dc75edc **step: bump bgord/frontend**
+- 2022-10-24 22:08 a76c83b **step: bump bgord/frontend**
+- 2022-10-24 21:54 73b44f4 **step: bump bgord/frontend**
+- 2022-10-24 19:30 c61ed77 **refactor: inline audio player**
+- 2022-10-24 19:26 fa4888e **refactor: reorder audio upload form fields**
+- 2022-10-24 19:21 b8fd347 **step: bump bgord/scripts**
+- 2022-10-24 19:21 3a300bb **feature: setup robots.txt file**
+- 2022-10-24 18:28 a1bc3ee **feature: add audio edit dialog**
+- 2022-10-20 23:13 a4f29b8 **feature: style input range**
+- 2022-10-20 16:59 e80b52c **step: bump bgord/frontend**
+- 2022-10-19 22:41 d0e5f3a **step: bump bgord/frontend**
+- 2022-10-19 19:08 74d63e9 **refactor: remove original audio attrs**
+- 2022-10-19 18:57 fe56556 **step: bump bgord/frontend**
+- 2022-10-19 18:57 51027cd **fix: audio player layout**
+- 2022-10-19 18:46 6de1205 **feature: add audio#delete**
+- 2022-10-19 18:27 a6deb66 **feature: add photo#unpublish**
+- 2022-10-19 18:05 24c2bc8 **feature: add audio#publish**
+- 2022-10-19 17:52 b3f1adc **fix: linting issues**
+- 2022-10-18 21:56 7786748 **feature: add use audio hook**
+- 2022-10-18 21:15 62b2c6a **step: setup audio player**
+- 2022-10-13 13:13 b947bfa **refactor: music -> audio**
+- 2022-10-13 02:26 086c17c **feature: add musics list**
+- 2022-10-13 01:37 7875965 **feature: add music upload route**
+- 2022-10-13 01:03 4a1e928 **feature: add music upload form**
+- 2022-10-13 00:51 25fe6fd **refactor: photo max size in bytes**
+- 2022-10-04 18:53 78b987a **refactor: split dashboard into photos and music**
+- 2022-10-04 18:47 00573c9 **feature: setup music route**
+- 2022-10-04 18:31 5541d22 **feature: sort by spotlight desc and date desc**
+- 2022-10-04 18:19 4faf2d3 **feature: use backend translations for og**
+- 2022-10-04 18:07 9d1bb8d **feature: add open-graph-image**
+- 2022-10-04 17:42 57e488d **step: add mime type to exif metadata**
+- 2022-10-04 14:35 a01eb7b **feature: add og for showcase**
+- 2022-10-04 00:32 da757b1 **feature: add sitemap**
+- 2022-10-03 23:31 ad15c01 **step: add BASE_URL to env**
+- 2022-10-01 00:05 6878b5b **step: change dashboard window title**
+- 2022-09-30 23:49 4dec6a1 **refactor: use image compressor and resizer from bg**
+- 2022-09-30 14:04 91828b2 **refactor: currentStatus to current in photo status policy**
+- 2022-09-30 13:51 3befe0d **feature: add spotlight/unspotlight**
+- 2022-09-30 13:19 67ab634 **fix: dialog alignnment**
+- 2022-09-30 00:44 75996c6 **feature: add a preview link for published photos**
+- 2022-09-30 00:03 634f0f1 **fix: remove slower calls**
+- 2022-09-29 23:45 1f428d8 **fix: simplify migrations**
+- 2022-09-29 23:29 c55fa69 **feature: package image in preparation**
+- 2022-09-29 23:25 cacebbe **fix: use only known static files in staging build**
+- 2022-09-29 22:57 dd4ef14 **refactor: sort by date in showcase**
+- 2022-09-29 21:08 abf188a **feature: add a link to dashboard for admin**
+- 2022-09-29 20:53 02e3317 **feature: make clicking an image open an original name**
+- 2022-09-29 20:49 300f11b **feature: make images responsive**
+- 2022-09-29 20:31 1bf54ac **refactor: handle long titles in dashboard**
+- 2022-09-29 19:59 20cc6ef **fix: add location.clear to photo upload**
+- 2022-09-29 19:17 6270c03 **feature: add basic showcase**
+- 2022-09-29 18:12 2f3e5e4 **step: align list and form**
+- 2022-09-29 18:11 bc3ebda **feature: add showcase dashboard link**
+- 2022-09-29 18:02 0fd567e **refactor: move icon actions to the bottom row**
+- 2022-09-29 17:54 023514d **refactor: inline resolution and size**
+- 2022-09-29 17:50 aad350a **step: add be width validation**
+- 2022-09-29 17:47 3ebf08e **step: add fe width validation**
+- 2022-09-29 17:40 378a9f5 **fix: rename photo showcase width**
+- 2022-09-29 17:39 c837386 **refactor: simplify resolutions in photo upload**
+- 2022-09-29 17:24 a784536 **feature: validate photo extension**
+- 2022-09-29 14:30 2a93c9b **refactor: add photo mime types vo**
+- 2022-09-29 14:20 5935fad **fix: missing input navigation**
+- 2022-09-29 14:16 9a9a263 **fix: consecutive photo upload missing preview**
+- 2022-09-29 14:04 f70a589 **feature: add photo download button**
+- 2022-09-29 13:46 93a4f0e **fix: remove -adaptive-resize**
+- 2022-09-29 13:40 554dc00 **feature: add photo.location**
+- 2022-09-29 02:43 eae27dd **refactor: make uploaded/published dates more readable**
+- 2022-09-29 02:37 264d75e **feature: add copy published photo link**
+- 2022-09-29 02:31 4379ba4 **step: don't allow deleting published photos**
+- 2022-09-29 02:28 ca6d700 **refactor: translate everything**
+- 2022-09-29 02:18 ea08552 **feature: implement edit photo backend**
+- 2022-09-29 01:46 7d36dca **feature: add edit photo form**
+- 2022-09-29 01:03 18e9b09 **feature: add photo.date**
+- 2022-09-28 23:55 8ecb232 **refactor: createdAt -> uploadedAt**
+- 2022-09-28 23:43 4392bd4 **fix: uploaded image link**
+- 2022-09-28 23:31 cc69cea **step: improve image alignnment**
+- 2022-09-28 23:07 8d3ca85 **feature: add Photo#delete**
+- 2022-09-28 22:57 64cc72d **refactor: use slower from bgord/node**
+- 2022-09-28 22:33 0437300 **feature: add dialogs to (un)publish buttons**
+- 2022-09-28 22:23 76cd88f **step: apply slower middleware**
+- 2022-09-28 22:00 8d3fd63 **feature: add Photo#unpublish**
+- 2022-09-28 21:18 646f18d **feature: add Photo#publish**
+- 2022-09-27 01:17 0ced1f1 **feature: add image compressor**
+- 2022-09-27 00:45 5a33bea **feature: add open new window function**
+- 2022-09-27 00:21 b72d37d **step: bump bgord/node**
+- 2022-09-27 00:04 ad5d906 **step: display new prepared photo info**
+- 2022-09-26 23:53 ae50f69 **step: add photo status transition policy**
+- 2022-09-26 19:56 d6fc302 **feature: handle Photo#prepare**
+- 2022-09-26 19:37 a037e34 **refactor: get file size in exif service**
+- 2022-09-26 18:59 d2e01bd **feature: add photo prepared event**
+- 2022-09-26 18:57 daacde6 **step: add prepared photo's fields**
+- 2022-09-26 18:52 8c5d3a7 **step: add prepared photo status**
+- 2022-09-26 18:16 8954027 **refactor: adjust photo read model structure**
+- 2022-09-26 17:47 ad3ce18 **step: add basic Photo#prepare method**
+- 2022-09-26 17:40 22e8278 **feature: add photo prepare button**
+- 2022-09-26 17:35 d871bf0 **refactor: use PathType in image resizer**
+- 2022-09-26 17:31 9354d27 **step: bump bgord/node**
+- 2022-09-26 17:19 9bc0a3f **step: setup photo-prepare route**
+- 2022-09-26 17:07 8a12281 **feature: add image resizer**
+- 2022-09-26 16:57 6d58039 **step: bump bgord/scripts**
+- 2022-09-26 14:09 27b623a **step: add prepare button**
+- 2022-09-23 22:21 8fee90c **fix: merge migrations**
+- 2022-09-21 15:19 b96cf19 **step: add photo showcase height**
+- 2022-09-21 15:01 a28a9f1 **step: check if imagemagick binaries exist**
+- 2022-09-21 14:59 9450807 **feature: clear exif metadata on upload**
+- 2022-09-21 14:38 5365a5f **refactor: original resolution**
+- 2022-09-21 14:17 a6bc679 **feature: add photo status**
+- 2022-09-21 13:43 3259852 **feature: add original file size**
+- 2022-09-21 13:31 85a184d **feature: read resolution**
+- 2022-09-21 13:29 edc97cc **step: add exif service**
+- 2022-09-21 12:34 3acefc2 **step: add photo height and width**
+- 2022-09-20 22:41 a8d4317 **step: install execa**
+- 2022-09-20 22:03 7ecb26e **feature: setup photo aggregate**
+- 2022-09-20 21:49 be7fe44 **feature: display photo in the photo list**
+- 2022-09-20 20:40 14b10bb **feature: add photo title field**
+- 2022-09-20 20:23 86fd20e **step: copy uploaded photo to static/**
+- 2022-09-20 19:58 141f28f **refactor: ssr photos**
+- 2022-09-20 19:44 405ee4c **refactor: extract photo upload component**
+- 2022-09-20 02:28 f38d910 **feature: display basic list of photos**
+- 2022-09-20 02:21 abb69e9 **feature: add /photo/list endpoint**
+- 2022-09-20 02:10 afe3cd6 **feature: create a photo entry**
+- 2022-09-20 02:00 a0c4cb9 **step: add photo repository**
+- 2022-09-20 01:59 3375af8 **step: add photo migration**
+- 2022-09-20 01:47 d13dfed **step: add photo vos**
+- 2022-09-19 20:18 6286ab1 **refactor: use data-pointer-events from design**
+- 2022-09-19 20:03 f028a73 **fix: remove codeql-analysis workflow for this private repo**
+- 2022-09-19 19:56 de20be5 **fix: add prisma to the staging build script**
+- 2022-09-19 19:50 ff6f1f2 **feature: add upload photo ui**
+- 2022-09-19 19:29 ad786db **feature: add basic photo upload API**
+- 2022-09-19 19:14 4ecc779 **feature: display photo resolution**
+- 2022-09-19 19:12 33e2828 **step: bump bgord/frontend**
+- 2022-09-19 16:39 62c0a2e **feature: add photo upload form with thumbnail preview**
+- 2022-09-19 14:23 6d47751 **feature: setup events**
+- 2022-09-19 14:11 c18bf02 **step: bump bgord/scripts**
+- 2022-09-19 03:37 2053e58 **feature: add gh workflows**
+- 2022-09-19 03:26 7211d69 **feature: add favicon**
+- 2022-09-19 03:24 77f73c7 **feature: setup frontend**
+- 2022-09-19 03:22 9bba479 **step: translations**
+- 2022-09-19 02:46 fffad74 **feature: add login page**
+- 2022-09-19 01:37 ea9cb95 **feature: run basic server**
+- 2022-09-19 01:11 ddb5847 **feature: setup project**
