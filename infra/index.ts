@@ -32,91 +32,45 @@ export const BasicAuthShield = new bg.BasicAuthShield({
 });
 
 export const prerequisites = [
-  new bg.Prerequisite({
-    label: "port",
-    strategy: bg.PrerequisiteStrategyEnum.port,
-    port: Env.PORT,
-  }),
-
-  new bg.Prerequisite({
-    label: "timezone",
-    strategy: bg.PrerequisiteStrategyEnum.timezoneUTC,
-    timezone: Env.TZ,
-  }),
-
-  new bg.Prerequisite({
-    label: "prisma-sqlite",
-    strategy: bg.PrerequisiteStrategyEnum.prisma,
-    client: db,
-  }),
-
-  new bg.Prerequisite({
+  new bg.PrerequisitePort({ label: "port", port: Env.PORT }),
+  new bg.PrerequisiteTimezoneUTC({ label: "timezone", timezone: Env.TZ }),
+  new bg.PrerequisitePrisma({ label: "prisma-sqlite", client: db }),
+  new bg.PrerequisitePath({
     label: "static",
-    strategy: bg.PrerequisiteStrategyEnum.path,
     path: "static",
     access: { write: true },
   }),
-
-  new bg.Prerequisite({
+  new bg.PrerequisiteNode({
     label: "node",
-    strategy: bg.PrerequisiteStrategyEnum.node,
     version: bg.PackageVersion.fromStringWithV("v20.5.1"),
   }),
-
-  new bg.Prerequisite({
+  new bg.PrerequisiteRAM({
     label: "RAM",
-    strategy: bg.PrerequisiteStrategyEnum.RAM,
+    enabled: Env.type === bg.Schema.NodeEnvironmentEnum.production,
     minimum: new bg.Size({ unit: bg.SizeUnit.MB, value: 128 }),
   }),
-
-  new bg.Prerequisite({
+  new bg.PrerequisiteSpace({
     label: "disk space",
-    strategy: bg.PrerequisiteStrategyEnum.space,
     minimum: new bg.Size({ unit: bg.SizeUnit.MB, value: 512 }),
   }),
-
-  new bg.Prerequisite({
+  new bg.PrerequisiteTranslations({
     label: "translations",
-    strategy: bg.PrerequisiteStrategyEnum.translations,
     supportedLanguages: SupportedLanguages,
   }),
-
-  new bg.Prerequisite({
-    label: "sitemap",
-    strategy: bg.PrerequisiteStrategyEnum.path,
-    path: bg.Sitemap.DEFAULT_PATH,
-  }),
-
-  new bg.Prerequisite({
-    label: "migrations",
-    strategy: bg.PrerequisiteStrategyEnum.migrations,
-  }),
-
-  new bg.Prerequisite({
-    label: "jobs",
-    strategy: bg.PrerequisiteStrategyEnum.jobs,
-    jobs,
-  }),
-
-  new bg.Prerequisite({
+  new bg.PrerequisitePath({ label: "sitemap", path: bg.Sitemap.DEFAULT_PATH }),
+  new bg.PrerequisiteMigrations({ label: "migrations" }),
+  new bg.PrerequisiteJobs({ label: "jobs", jobs }),
+  new bg.PrerequisiteMemory({
     label: "memory-consumption",
-    strategy: bg.PrerequisiteStrategyEnum.memory,
     maximum: new bg.Size({ value: 500, unit: bg.SizeUnit.MB }),
   }),
 ];
 
 export const healthcheck = [
-  new bg.Prerequisite({
-    label: "self",
-    strategy: bg.PrerequisiteStrategyEnum.self,
-  }),
-  new bg.Prerequisite({
-    label: "outside-connectivity",
-    strategy: bg.PrerequisiteStrategyEnum.outsideConnectivity,
-  }),
-  new bg.Prerequisite({
+  new bg.PrerequisiteSelf({ label: "self" }),
+  new bg.PrerequisiteOutsideConnectivity({ label: "outside-connectivity" }),
+  new bg.PrerequisiteSSLCertificateExpiry({
     label: "ssl-certificate-expiry",
-    strategy: bg.PrerequisiteStrategyEnum.sslCertificateExpiry,
     host: "showcase.bgord.me",
     validDaysMinimum: 7,
   }),
