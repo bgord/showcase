@@ -1,6 +1,13 @@
 # Changelog
+- 2023-12-11 17:22 c93ca88 **Merge pull request #16 from bgord/dependabot/npm_and_yarn/eslint-config-bgord-3.4.1**
+- 2023-12-11 17:22 963ec87 **Merge pull request #17 from bgord/dependabot/npm_and_yarn/types/passport-1.0.16**
+- 2023-12-11 17:22 2bd8984 **Merge pull request #15 from bgord/dependabot/npm_and_yarn/bgord/design-0.27.70**
+## 2023-12-11 17:22 
 - 2023-12-11 16:56 40a85ad **step: bump bgord/node**
-## 2023-12-11 16:56 
+- 2023-12-11 15:58 bb03024 **build(deps): bump @bgord/design from 0.27.69 to 0.27.70**
+- 2023-12-11 15:57 43c0119 **docs: generate CHANGELOG**
+- 2023-12-11 00:27 8daa46f **build(deps-dev): bump @types/passport from 1.0.15 to 1.0.16**
+- 2023-12-11 00:26 08c0d24 **build(deps-dev): bump eslint-config-bgord from 3.4.0 to 3.4.1**
 - 2023-12-09 14:36 2aeeb9b **refactor: prereqs**
 - 2023-12-09 13:37 3e78c1b **docs: generate CHANGELOG**
 - 2023-12-07 16:30 02f53f8 **Merge pull request #10 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-18.4.3**
