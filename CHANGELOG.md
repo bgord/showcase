@@ -1,6 +1,8 @@
 # Changelog
+- 2023-12-11 16:56 40a85ad **step: bump bgord/node**
+## 2023-12-11 16:56 
 - 2023-12-09 14:36 2aeeb9b **refactor: prereqs**
-## 2023-12-09 14:36 
+- 2023-12-09 13:37 3e78c1b **docs: generate CHANGELOG**
 - 2023-12-07 16:30 02f53f8 **Merge pull request #10 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-18.4.3**
 - 2023-12-07 16:29 b10b379 **Merge pull request #12 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.3.1**
 - 2023-12-07 16:29 7cbc3b6 **Merge pull request #11 from bgord/dependabot/npm_and_yarn/iconoir-react-7.1.0**
