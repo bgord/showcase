@@ -1,9 +1,12 @@
 # Changelog
+- 2023-12-11 17:23 315aae1 **Merge pull request #14 from bgord/dependabot/npm_and_yarn/types/lodash-4.14.202**
+## 2023-12-11 17:23 
 - 2023-12-11 17:22 c93ca88 **Merge pull request #16 from bgord/dependabot/npm_and_yarn/eslint-config-bgord-3.4.1**
 - 2023-12-11 17:22 963ec87 **Merge pull request #17 from bgord/dependabot/npm_and_yarn/types/passport-1.0.16**
 - 2023-12-11 17:22 2bd8984 **Merge pull request #15 from bgord/dependabot/npm_and_yarn/bgord/design-0.27.70**
-## 2023-12-11 17:22 
 - 2023-12-11 16:56 40a85ad **step: bump bgord/node**
+- 2023-12-11 16:23 c411e5c **build(deps-dev): bump @types/lodash from 4.14.201 to 4.14.202**
+- 2023-12-11 16:22 a448efe **docs: generate CHANGELOG**
 - 2023-12-11 15:58 bb03024 **build(deps): bump @bgord/design from 0.27.69 to 0.27.70**
 - 2023-12-11 15:57 43c0119 **docs: generate CHANGELOG**
 - 2023-12-11 00:27 8daa46f **build(deps-dev): bump @types/passport from 1.0.15 to 1.0.16**
