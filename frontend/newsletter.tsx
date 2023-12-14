@@ -104,7 +104,7 @@ export function Newsletter(_props: RoutableProps) {
             <option selected>{t("newsletter.signup.status.all")}</option>
 
             {statusFilter.options.map((status) => (
-              <option value={status}>
+              <option key={status} value={status}>
                 {t(`newsletter.signup.status.${String(status)}`)}
               </option>
             ))}
@@ -122,7 +122,7 @@ export function Newsletter(_props: RoutableProps) {
             {...createdAtFilter.input.props}
           >
             {createdAtFilter.options.map((status) => (
-              <option value={status}>
+              <option key={status} value={status}>
                 {t(`newsletter.signup.created_at.filter.${String(status)}`)}
               </option>
             ))}

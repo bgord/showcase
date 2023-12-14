@@ -23,7 +23,7 @@ export function Filters(
           <option selected>{t("resource.status.all")}</option>
 
           {props.options.map((status) => (
-            <option value={status}>
+            <option key={status} value={status}>
               {t(`resource.status.${String(status)}`)}
             </option>
           ))}

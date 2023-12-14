@@ -14,7 +14,11 @@ export function LanguageSelector() {
       onChange={languageSelector.onChange}
     >
       {languageSelector.options.map((option) => (
-        <option value={option} selected={option === languageSelector.query}>
+        <option
+          key={option}
+          value={option}
+          selected={option === languageSelector.query}
+        >
           {option}
         </option>
       ))}
