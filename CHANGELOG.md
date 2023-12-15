@@ -1,6 +1,9 @@
 # Changelog
+- 2023-12-15 16:57 5efafc0 **refactor: use field on change**
+## 2023-12-15 16:57 
+- 2023-12-15 16:55 6442054 **step: bump bgord/frontend**
+- 2023-12-14 13:49 1b18e20 **docs: generate CHANGELOG**
 - 2023-12-14 13:21 2f0c0cf **fix: oxlint errors**
-## 2023-12-14 13:21 
 - 2023-12-14 13:19 fb210dc **step: install oxlint**
 - 2023-12-14 13:19 d836af2 **step: bump bgord/scripts**
 - 2023-12-11 17:23 315aae1 **Merge pull request #14 from bgord/dependabot/npm_and_yarn/types/lodash-4.14.202**
