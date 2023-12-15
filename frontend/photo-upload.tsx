@@ -104,7 +104,7 @@ export function PhotoUpload() {
             placeholder={t("photo.title.placeholder")}
             value={photoTitle.value}
             disabled={uploadPhoto.isLoading}
-            onInput={(event) => photoTitle.set(event.currentTarget.value)}
+            onInput={photoTitle.onChange}
             {...photoTitle.input.props}
             {...bg.Rhythm().times(15).style.minWidth}
           />
@@ -141,7 +141,7 @@ export function PhotoUpload() {
               placeholder={t("photo.location.placeholder")}
               disabled={uploadPhoto.isLoading}
               value={photoLocation.value}
-              onInput={(event) => photoLocation.set(event.currentTarget.value)}
+              onInput={photoLocation.onChange}
               {...photoLocation.input.props}
               {...bg.Rhythm().times(11).style.minWidth}
             />

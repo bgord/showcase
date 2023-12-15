@@ -90,7 +90,7 @@ export function VideoUpload() {
             pattern={`.{1,${types.VIDEO_TITLE_MAX_LENGTH}}`}
             value={videoTitle.value}
             disabled={uploadVideo.isLoading}
-            onInput={(event) => videoTitle.set(event.currentTarget.value)}
+            onInput={videoTitle.onChange}
             {...videoTitle.input.props}
           />
         </div>

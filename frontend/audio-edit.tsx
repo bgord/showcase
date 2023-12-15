@@ -75,7 +75,7 @@ export function AudioEdit(props: types.AudioType) {
               placeholder={t("audio.title.placeholder")}
               pattern={`.{1,${types.AUDIO_TITLE_MAX_LENGTH}}`}
               value={audioTitle.value}
-              onInput={(event) => audioTitle.set(event.currentTarget.value)}
+              onInput={audioTitle.onChange}
               {...audioTitle.input.props}
               {...bg.Rhythm().times(25).style.minWidth}
             />

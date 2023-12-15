@@ -75,7 +75,7 @@ export function VideoEdit(props: types.VideoType) {
               placeholder={t("video.title.placeholder")}
               pattern={`.{1,${types.VIDEO_TITLE_MAX_LENGTH}}`}
               value={videoTitle.value}
-              onInput={(event) => videoTitle.set(event.currentTarget.value)}
+              onInput={videoTitle.onChange}
               {...videoTitle.input.props}
               {...bg.Rhythm().times(25).style.minWidth}
             />

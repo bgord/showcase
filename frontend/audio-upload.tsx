@@ -90,7 +90,7 @@ export function AudioUpload() {
             pattern={`.{1,${types.AUDIO_TITLE_MAX_LENGTH}}`}
             value={audioTitle.value}
             disabled={uploadAudio.isLoading}
-            onInput={(event) => audioTitle.set(event.currentTarget.value)}
+            onInput={audioTitle.onChange}
             {...audioTitle.input.props}
           />
         </div>
