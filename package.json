@@ -63,11 +63,11 @@
     "eslint-plugin-sonarjs": "0.23.0",
     "gzip-cli": "1.2.0",
     "husky": "8.0.3",
+    "oxlint": "0.0.20",
     "postcss": "8.4.31",
     "postcss-cli": "10.1.0",
     "prisma": "3.15.2",
     "ts-node-dev": "2.0.0",
-    "typescript": "5.2.2",
-    "oxlint": "0.0.20"
+    "typescript": "5.2.2"
   }
 }
