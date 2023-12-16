@@ -85,12 +85,11 @@ export function VideoUpload() {
           </label>
           <input
             class="c-input"
-            required
             placeholder={t("video.title.placeholder")}
-            pattern={`.{1,${types.VIDEO_TITLE_MAX_LENGTH}}`}
             value={videoTitle.value}
             disabled={uploadVideo.isLoading}
             onInput={videoTitle.onChange}
+            {...bg.Form.pattern(types.VideoTitleValidations)}
             {...videoTitle.input.props}
           />
         </div>

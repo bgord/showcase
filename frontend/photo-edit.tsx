@@ -76,11 +76,10 @@ export function PhotoEdit(props: types.PhotoType) {
             </label>
             <input
               class="c-input"
-              required
               placeholder={t("photo.title.placeholder")}
-              pattern={`.{1,${types.PHOTO_TITLE_MAX_LENGTH}}`}
               value={photoTitle.value}
               onInput={photoTitle.onChange}
+              {...bg.Form.pattern(types.PhotoTitleValidations)}
               {...photoTitle.input.props}
               {...bg.Rhythm().times(25).style.minWidth}
             />
@@ -110,12 +109,10 @@ export function PhotoEdit(props: types.PhotoType) {
             </label>
             <input
               class="c-input"
-              onInput={photoLocation.onChange}
-              pattern={`.{,${types.PHOTO_LOCATION_MAX_LENGTH}}`}
               placeholder={t("photo.location.placeholder")}
-              required
-              type="text"
+              onInput={photoLocation.onChange}
               value={photoLocation.value}
+              {...bg.Form.pattern(types.PhotoLocationValidations)}
               {...photoLocation.input.props}
             />
           </div>

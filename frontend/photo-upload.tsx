@@ -99,12 +99,11 @@ export function PhotoUpload() {
           </label>
           <input
             class="c-input"
-            required
-            pattern={`.{1,${types.PHOTO_TITLE_MAX_LENGTH}}`}
             placeholder={t("photo.title.placeholder")}
             value={photoTitle.value}
             disabled={uploadPhoto.isLoading}
             onInput={photoTitle.onChange}
+            {...bg.Form.pattern(types.PhotoTitleValidations)}
             {...photoTitle.input.props}
             {...bg.Rhythm().times(15).style.minWidth}
           />
@@ -136,12 +135,11 @@ export function PhotoUpload() {
             </label>
             <input
               class="c-input"
-              required
-              pattern={`.{,${types.PHOTO_LOCATION_MAX_LENGTH}}`}
               placeholder={t("photo.location.placeholder")}
               disabled={uploadPhoto.isLoading}
               value={photoLocation.value}
               onInput={photoLocation.onChange}
+              {...bg.Form.pattern(types.PhotoLocationValidations)}
               {...photoLocation.input.props}
               {...bg.Rhythm().times(11).style.minWidth}
             />

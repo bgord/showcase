@@ -5,7 +5,7 @@ import * as types from "../types";
 import * as UI from "../ui";
 
 export function Filters(
-  props: bg.UseFilterReturnType<types.ResourceStatusEnum>
+  props: bg.UseClientFilterReturnType<types.ResourceStatusEnum>
 ) {
   const t = bg.useTranslations();
 

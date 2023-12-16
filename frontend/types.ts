@@ -36,13 +36,33 @@ export { TimestampFiltersEnum } from "../infra/timestamp-filters-enum";
 export * from "../modules/showcase/services/audio-file-constants";
 export * from "../modules/showcase/services/photo-file-constants";
 export * from "../modules/showcase/services/video-file-constants";
-export * from "../modules/showcase/value-objects/audio-title-max-length";
-export * from "../modules/showcase/value-objects/photo-location-max-length";
-export * from "../modules/showcase/value-objects/photo-title-max-length";
-export * from "../modules/showcase/value-objects/video-title-max-length";
+import { AUDIO_TITLE_MAX_LENGTH } from "../modules/showcase/value-objects/audio-title-max-length";
+import { PHOTO_LOCATION_MAX_LENGTH } from "../modules/showcase/value-objects/photo-location-max-length";
+import { PHOTO_TITLE_MAX_LENGTH } from "../modules/showcase/value-objects/photo-title-max-length";
+import { VIDEO_TITLE_MAX_LENGTH } from "../modules/showcase/value-objects/video-title-max-length";
 
 export type BuildMetaDataType = {
   ENV: string;
   BUILD_DATE: number;
   BUILD_VERSION?: string;
+};
+
+export const AudioTitleValidations = {
+  min: 1,
+  max: AUDIO_TITLE_MAX_LENGTH,
+};
+
+export const PhotoTitleValidations = {
+  min: 1,
+  max: PHOTO_TITLE_MAX_LENGTH,
+};
+
+export const PhotoLocationValidations = {
+  min: 1,
+  max: PHOTO_LOCATION_MAX_LENGTH,
+};
+
+export const VideoTitleValidations = {
+  min: 1,
+  max: VIDEO_TITLE_MAX_LENGTH,
 };
