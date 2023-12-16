@@ -21,7 +21,7 @@ export function Filters(
           {...props.input.props}
         >
           <option selected>{t("resource.status.all")}</option>
-
+          <hr />
           {props.options.map((status) => (
             <option key={status} value={status}>
               {t(`resource.status.${String(status)}`)}
