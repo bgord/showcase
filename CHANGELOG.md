@@ -1,6 +1,9 @@
 # Changelog
+- 2023-12-16 16:20 edf06d8 **step: add hr in select**
+## 2023-12-16 16:20 
+- 2023-12-16 16:14 ffaae0b **step: bump bgord/frontend**
 - 2023-12-16 16:11 5681124 **step: bump bgord/node**
-## 2023-12-16 16:11 
+- 2023-12-16 15:11 4d5934b **docs: generate CHANGELOG**
 - 2023-12-15 16:57 5efafc0 **refactor: use field on change**
 - 2023-12-15 16:55 6442054 **step: bump bgord/frontend**
 - 2023-12-15 15:58 40dfbe2 **docs: generate CHANGELOG**
