@@ -1,7 +1,9 @@
 # Changelog
+- 2023-12-16 16:11 5681124 **step: bump bgord/node**
+## 2023-12-16 16:11 
 - 2023-12-15 16:57 5efafc0 **refactor: use field on change**
-## 2023-12-15 16:57 
 - 2023-12-15 16:55 6442054 **step: bump bgord/frontend**
+- 2023-12-15 15:58 40dfbe2 **docs: generate CHANGELOG**
 - 2023-12-14 13:49 1b18e20 **docs: generate CHANGELOG**
 - 2023-12-14 13:21 2f0c0cf **fix: oxlint errors**
 - 2023-12-14 13:19 fb210dc **step: install oxlint**
