@@ -1,6 +1,15 @@
 # Changelog
+- 2023-12-18 18:59 ca710fb **Merge pull request #20 from bgord/dependabot/npm_and_yarn/postcss-cli-11.0.0**
+- 2023-12-18 18:59 c9254e7 **Merge pull request #22 from bgord/dependabot/npm_and_yarn/typescript-5.3.3**
+## 2023-12-18 18:59 
+- 2023-12-18 18:58 d1f0f87 **Merge pull request #19 from bgord/dependabot/npm_and_yarn/esbuild-0.19.9**
+- 2023-12-18 18:58 347091a **Merge pull request #23 from bgord/dependabot/npm_and_yarn/eslint-config-prettier-9.1.0**
 - 2023-12-18 17:46 93659bc **step: bump bgord/frontend**
-## 2023-12-18 17:46 
+- 2023-12-18 16:48 bd02099 **docs: generate CHANGELOG**
+- 2023-12-18 00:09 fc2b91d **build(deps-dev): bump typescript from 5.2.2 to 5.3.3**
+- 2023-12-18 00:09 4a8b163 **build(deps-dev): bump eslint-config-prettier from 9.0.0 to 9.1.0**
+- 2023-12-18 00:08 b77f57f **build(deps-dev): bump postcss-cli from 10.1.0 to 11.0.0**
+- 2023-12-18 00:07 e76daae **build(deps-dev): bump esbuild from 0.19.5 to 0.19.9**
 - 2023-12-16 23:16 a2dee53 **refactor: add missing form.ensure implementations**
 - 2023-12-16 23:09 bc37e89 **step: bump bgord/frontend**
 - 2023-12-16 22:16 36f25e1 **docs: generate CHANGELOG**
