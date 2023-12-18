@@ -73,7 +73,7 @@ export function VideoEdit(props: types.VideoType) {
               class="c-input"
               placeholder={t("video.title.placeholder")}
               value={videoTitle.value}
-              onInput={videoTitle.onChange}
+              onInput={videoTitle.handleChange}
               {...bg.Form.pattern(types.VideoTitleValidations)}
               {...videoTitle.input.props}
               {...bg.Rhythm().times(25).style.minWidth}

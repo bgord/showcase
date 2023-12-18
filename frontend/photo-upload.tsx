@@ -102,7 +102,7 @@ export function PhotoUpload() {
             placeholder={t("photo.title.placeholder")}
             value={photoTitle.value}
             disabled={uploadPhoto.isLoading}
-            onInput={photoTitle.onChange}
+            onInput={photoTitle.handleChange}
             {...bg.Form.pattern(types.PhotoTitleValidations)}
             {...photoTitle.input.props}
             {...bg.Rhythm().times(15).style.minWidth}
@@ -138,7 +138,7 @@ export function PhotoUpload() {
               placeholder={t("photo.location.placeholder")}
               disabled={uploadPhoto.isLoading}
               value={photoLocation.value}
-              onInput={photoLocation.onChange}
+              onInput={photoLocation.handleChange}
               {...bg.Form.pattern(types.PhotoLocationValidations)}
               {...photoLocation.input.props}
               {...bg.Rhythm().times(11).style.minWidth}

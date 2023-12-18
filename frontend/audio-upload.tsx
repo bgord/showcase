@@ -88,7 +88,7 @@ export function AudioUpload() {
             placeholder={t("audio.title.placeholder")}
             value={audioTitle.value}
             disabled={uploadAudio.isLoading}
-            onInput={audioTitle.onChange}
+            onInput={audioTitle.handleChange}
             {...bg.Form.pattern(types.AudioTitleValidations)}
             {...audioTitle.input.props}
           />

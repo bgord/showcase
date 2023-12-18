@@ -88,7 +88,7 @@ export function VideoUpload() {
             placeholder={t("video.title.placeholder")}
             value={videoTitle.value}
             disabled={uploadVideo.isLoading}
-            onInput={videoTitle.onChange}
+            onInput={videoTitle.handleChange}
             {...bg.Form.pattern(types.VideoTitleValidations)}
             {...videoTitle.input.props}
           />

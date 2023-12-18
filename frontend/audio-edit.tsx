@@ -73,7 +73,7 @@ export function AudioEdit(props: types.AudioType) {
               class="c-input"
               placeholder={t("audio.title.placeholder")}
               value={audioTitle.value}
-              onInput={audioTitle.onChange}
+              onInput={audioTitle.handleChange}
               {...bg.Form.pattern(types.AudioTitleValidations)}
               {...audioTitle.input.props}
               {...bg.Rhythm().times(25).style.minWidth}
