@@ -1,7 +1,9 @@
 # Changelog
+- 2023-12-18 17:46 93659bc **step: bump bgord/frontend**
+## 2023-12-18 17:46 
 - 2023-12-16 23:16 a2dee53 **refactor: add missing form.ensure implementations**
-## 2023-12-16 23:16 
 - 2023-12-16 23:09 bc37e89 **step: bump bgord/frontend**
+- 2023-12-16 22:16 36f25e1 **docs: generate CHANGELOG**
 - 2023-12-16 16:20 edf06d8 **step: add hr in select**
 - 2023-12-16 16:14 ffaae0b **step: bump bgord/frontend**
 - 2023-12-16 16:11 5681124 **step: bump bgord/node**
