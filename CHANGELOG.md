@@ -1,9 +1,12 @@
 # Changelog
+- 2023-12-23 23:10 4c81550 **step: bump bgord/scripts**
+## 2023-12-23 23:10 
+- 2023-12-23 20:42 794bfa8 **fix: ram prereq**
 - 2023-12-18 18:59 ca710fb **Merge pull request #20 from bgord/dependabot/npm_and_yarn/postcss-cli-11.0.0**
 - 2023-12-18 18:59 c9254e7 **Merge pull request #22 from bgord/dependabot/npm_and_yarn/typescript-5.3.3**
-## 2023-12-18 18:59 
 - 2023-12-18 18:58 d1f0f87 **Merge pull request #19 from bgord/dependabot/npm_and_yarn/esbuild-0.19.9**
 - 2023-12-18 18:58 347091a **Merge pull request #23 from bgord/dependabot/npm_and_yarn/eslint-config-prettier-9.1.0**
+- 2023-12-18 17:59 3a47801 **docs: generate CHANGELOG**
 - 2023-12-18 17:46 93659bc **step: bump bgord/frontend**
 - 2023-12-18 16:48 bd02099 **docs: generate CHANGELOG**
 - 2023-12-18 00:09 fc2b91d **build(deps-dev): bump typescript from 5.2.2 to 5.3.3**
