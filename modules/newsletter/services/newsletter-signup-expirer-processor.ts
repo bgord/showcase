@@ -7,8 +7,14 @@ import * as VO from "../value-objects";
 export class NewsletterSignupExpirerProcessor {
   static cron = bg.Jobs.SCHEDULES.EVERY_MINUTE;
 
+  /**
+   * @public
+   */
   static label = "NewsletterSignupExpirerProcessor";
 
+  /**
+   * @public
+   */
   static async process() {
     const signups = await Repos.NewsletterSignupRepository.list({
       status: VO.NewsletterSignupStatusEnum.unconfirmed,

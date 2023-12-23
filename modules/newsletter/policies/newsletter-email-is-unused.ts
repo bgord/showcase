@@ -3,7 +3,7 @@ import * as bg from "@bgord/node";
 import * as Repos from "../repositories";
 import * as VO from "../value-objects";
 
-export class NewsletterEmailIsUnusedError extends Error {
+class NewsletterEmailIsUnusedError extends Error {
   constructor() {
     super();
     Object.setPrototypeOf(this, NewsletterEmailIsUnusedError.prototype);

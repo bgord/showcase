@@ -2,7 +2,7 @@ import * as bg from "@bgord/node";
 
 import * as Newsletter from "../";
 
-export class NewsletterSignupShouldBeActiveError extends Error {
+class NewsletterSignupShouldBeActiveError extends Error {
   constructor() {
     super();
     Object.setPrototypeOf(this, NewsletterSignupShouldBeActiveError.prototype);

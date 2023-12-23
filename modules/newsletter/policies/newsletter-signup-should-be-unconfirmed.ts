@@ -2,7 +2,7 @@ import * as bg from "@bgord/node";
 
 import * as Newsletter from "../";
 
-export class NewsletterSignupShouldBeUnconfirmedError extends Error {
+class NewsletterSignupShouldBeUnconfirmedError extends Error {
   constructor() {
     super();
     Object.setPrototypeOf(

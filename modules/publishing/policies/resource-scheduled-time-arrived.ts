@@ -2,7 +2,7 @@ import * as bg from "@bgord/node";
 
 import * as Publishing from "../";
 
-export class ResourceScheduledTimeArrivedError extends Error {
+class ResourceScheduledTimeArrivedError extends Error {
   constructor() {
     super();
     Object.setPrototypeOf(this, ResourceScheduledTimeArrivedError.prototype);

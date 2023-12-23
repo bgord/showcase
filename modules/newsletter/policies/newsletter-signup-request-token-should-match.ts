@@ -2,7 +2,7 @@ import * as bg from "@bgord/node";
 
 import * as Newsletter from "../";
 
-export class NewsletterSignupRequestTokenShouldMatchError extends Error {
+class NewsletterSignupRequestTokenShouldMatchError extends Error {
   constructor() {
     super();
     Object.setPrototypeOf(
