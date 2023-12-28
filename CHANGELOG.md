@@ -1,6 +1,9 @@
 # Changelog
+- 2023-12-28 13:15 a4ced35 **Merge pull request #28 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-6.15.0**
+## 2023-12-28 13:15 
 - 2023-12-28 13:14 60bb37c **Merge pull request #27 from bgord/dependabot/npm_and_yarn/vitest-1.1.0**
-## 2023-12-28 13:14 
+- 2023-12-28 12:14 8ec90a7 **docs: generate CHANGELOG**
+- 2023-12-25 00:45 b7e727b **build(deps-dev): bump @typescript-eslint/parser from 6.10.0 to 6.15.0**
 - 2023-12-25 00:44 0ff62f3 **build(deps-dev): bump vitest from 1.0.4 to 1.1.0**
 - 2023-12-23 23:10 4c81550 **step: bump bgord/scripts**
 - 2023-12-23 22:33 f61f887 **docs: generate CHANGELOG**
