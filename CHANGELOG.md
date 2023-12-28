@@ -1,6 +1,9 @@
 # Changelog
+- 2023-12-28 13:14 60bb37c **Merge pull request #27 from bgord/dependabot/npm_and_yarn/vitest-1.1.0**
+## 2023-12-28 13:14 
+- 2023-12-25 00:44 0ff62f3 **build(deps-dev): bump vitest from 1.0.4 to 1.1.0**
 - 2023-12-23 23:10 4c81550 **step: bump bgord/scripts**
-## 2023-12-23 23:10 
+- 2023-12-23 22:33 f61f887 **docs: generate CHANGELOG**
 - 2023-12-23 20:42 794bfa8 **fix: ram prereq**
 - 2023-12-18 18:59 ca710fb **Merge pull request #20 from bgord/dependabot/npm_and_yarn/postcss-cli-11.0.0**
 - 2023-12-18 18:59 c9254e7 **Merge pull request #22 from bgord/dependabot/npm_and_yarn/typescript-5.3.3**
