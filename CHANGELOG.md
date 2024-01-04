@@ -1,15 +1,18 @@
 # Changelog
+- 2024-01-04 18:33 528673a **step: bump eslint-bgord**
+## 2024-01-04 18:33 
 - 2023-12-28 13:16 c9cb93b **Merge pull request #24 from bgord/dependabot/npm_and_yarn/iconoir-react-7.2.0**
 - 2023-12-28 13:16 4727652 **Merge pull request #26 from bgord/dependabot/npm_and_yarn/typescript-5.3.3**
-## 2023-12-28 13:16 
 - 2023-12-28 13:15 a4ced35 **Merge pull request #28 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-6.15.0**
 - 2023-12-28 13:15 3555b36 **Merge pull request #25 from bgord/dependabot/npm_and_yarn/bgord/frontend-aa44bb2**
 - 2023-12-28 13:14 60bb37c **Merge pull request #27 from bgord/dependabot/npm_and_yarn/vitest-1.1.0**
 - 2023-12-28 12:16 c984c20 **docs: generate CHANGELOG**
+- 2023-12-28 12:16 30e2861 **docs: generate CHANGELOG**
 - 2023-12-28 12:16 2f70607 **build(deps-dev): bump typescript from 5.2.2 to 5.3.3**
 - 2023-12-28 12:15 d2300c0 **docs: generate CHANGELOG**
 - 2023-12-28 12:15 7aa1142 **docs: generate CHANGELOG**
 - 2023-12-28 12:14 8ec90a7 **docs: generate CHANGELOG**
+- 2023-12-25 22:23 3bba4f5 **step: bump bgord/scripts**
 - 2023-12-25 00:45 b7e727b **build(deps-dev): bump @typescript-eslint/parser from 6.10.0 to 6.15.0**
 - 2023-12-25 00:44 ee0f574 **build(deps): bump @bgord/frontend from `74a23f3` to `aa44bb2`**
 - 2023-12-25 00:44 0ff62f3 **build(deps-dev): bump vitest from 1.0.4 to 1.1.0**
