@@ -1,10 +1,13 @@
 # Changelog
+- 2024-01-05 13:11 1741908 **Merge pull request #29 from bgord/dependabot/npm_and_yarn/esbuild-0.19.11**
+## 2024-01-05 13:11 
 - 2024-01-05 13:10 d61a545 **Merge pull request #31 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-6.16.0**
 - 2024-01-05 13:10 b089a3f **Merge pull request #30 from bgord/dependabot/npm_and_yarn/postcss-8.4.32**
-## 2024-01-05 13:10 
 - 2024-01-05 13:09 e485b9a **Merge pull request #32 from bgord/dependabot/npm_and_yarn/iconoir-react-7.3.0**
 - 2024-01-05 13:09 1501c6c **Merge pull request #33 from bgord/dependabot/npm_and_yarn/vitest-1.1.1**
+- 2024-01-05 12:10 3b1d0c4 **build(deps-dev): bump esbuild from 0.19.9 to 0.19.11**
 - 2024-01-05 12:10 21f2b8f **docs: generate CHANGELOG**
+- 2024-01-05 12:10 19f409c **docs: generate CHANGELOG**
 - 2024-01-05 12:09 e62ae8c **docs: generate CHANGELOG**
 - 2024-01-04 18:33 528673a **step: bump eslint-bgord**
 - 2024-01-04 17:33 63b31bd **docs: generate CHANGELOG**
