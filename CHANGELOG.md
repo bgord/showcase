@@ -1,6 +1,9 @@
 # Changelog
+- 2024-01-05 13:09 1501c6c **Merge pull request #33 from bgord/dependabot/npm_and_yarn/vitest-1.1.1**
+## 2024-01-05 13:09 
 - 2024-01-04 18:33 528673a **step: bump eslint-bgord**
-## 2024-01-04 18:33 
+- 2024-01-04 17:33 63b31bd **docs: generate CHANGELOG**
+- 2024-01-01 01:11 c4ce26c **build(deps-dev): bump vitest from 1.1.0 to 1.1.1**
 - 2023-12-28 13:16 c9cb93b **Merge pull request #24 from bgord/dependabot/npm_and_yarn/iconoir-react-7.2.0**
 - 2023-12-28 13:16 4727652 **Merge pull request #26 from bgord/dependabot/npm_and_yarn/typescript-5.3.3**
 - 2023-12-28 13:15 a4ced35 **Merge pull request #28 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-6.15.0**
