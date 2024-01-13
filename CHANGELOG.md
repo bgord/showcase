@@ -1,13 +1,16 @@
 # Changelog
+- 2024-01-13 15:24 56dc59c **refactor: add concurrency constraints to github actions**
+## 2024-01-13 15:24 
 - 2024-01-11 22:11 47c20da **Merge pull request #38 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-18.4.4**
-## 2024-01-11 22:11 
 - 2024-01-11 22:10 4312deb **Merge pull request #36 from bgord/dependabot/npm_and_yarn/preact-10.19.3**
 - 2024-01-11 22:09 7a0c46f **Merge pull request #35 from bgord/dependabot/npm_and_yarn/commitlint/cli-18.4.4**
 - 2024-01-11 22:09 52715b7 **Merge pull request #34 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.254**
 - 2024-01-11 21:11 1ae756f **build(deps-dev): bump @commitlint/config-conventional**
+- 2024-01-11 21:11 02f7fcd **docs: generate CHANGELOG**
 - 2024-01-11 21:10 3176f30 **docs: generate CHANGELOG**
 - 2024-01-11 21:10 05c71df **docs: generate CHANGELOG**
 - 2024-01-11 21:09 b2c3ed8 **docs: generate CHANGELOG**
+- 2024-01-08 15:30 d5d56ff **refactor: extract array type by number**
 - 2024-01-08 00:49 f867593 **build(deps-dev): bump @commitlint/cli from 18.4.3 to 18.4.4**
 - 2024-01-08 00:49 df7a75c **build(deps): bump preact from 10.18.2 to 10.19.3**
 - 2024-01-08 00:48 e77a12c **build(deps): bump @bgord/node from 0.58.252 to 0.58.254**
