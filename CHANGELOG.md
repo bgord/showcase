@@ -1,6 +1,8 @@
 # Changelog
+- 2024-01-15 13:04 234b4f5 **step: bump bgord/node**
+## 2024-01-15 13:04 
 - 2024-01-13 15:24 56dc59c **refactor: add concurrency constraints to github actions**
-## 2024-01-13 15:24 
+- 2024-01-13 14:31 49b4494 **docs: generate CHANGELOG**
 - 2024-01-11 22:11 47c20da **Merge pull request #38 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-18.4.4**
 - 2024-01-11 22:10 4312deb **Merge pull request #36 from bgord/dependabot/npm_and_yarn/preact-10.19.3**
 - 2024-01-11 22:09 7a0c46f **Merge pull request #35 from bgord/dependabot/npm_and_yarn/commitlint/cli-18.4.4**
