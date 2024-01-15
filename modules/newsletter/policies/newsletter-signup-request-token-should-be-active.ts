@@ -22,9 +22,10 @@ class NewsletterSignupRequestTokenShouldBeActiveFactory extends bg.Policy<Newsle
   ): Promise<boolean> {
     if (!config.newsletterSignup.entity) return true;
 
-    const threeDaysAgoInMs = Date.now() - bg.Time.Days(3).ms;
-
-    return threeDaysAgoInMs > config.newsletterSignup.entity.createdAt;
+    return (
+      bg.Time.Now().Minus(bg.Time.Days(3)).ms >
+      config.newsletterSignup.entity.createdAt
+    );
   }
 
   message = "newsletter.signup.request.token.active.error";
