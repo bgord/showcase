@@ -1,9 +1,11 @@
 # Changelog
+- 2024-01-18 13:23 22399a9 **step: bump bgord/node**
+## 2024-01-18 13:23 
 - 2024-01-18 08:46 bba399e **Merge pull request #43 from bgord/dependabot/npm_and_yarn/postcss-8.4.33**
 - 2024-01-18 08:46 7dc6b5d **Merge pull request #44 from bgord/dependabot/npm_and_yarn/serialize-javascript-6.0.2**
 - 2024-01-18 08:46 443a5a1 **Merge pull request #45 from bgord/dependabot/npm_and_yarn/bgord/frontend-d389135**
-## 2024-01-18 08:46 
 - 2024-01-18 08:45 efe9751 **Merge pull request #41 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-6.18.1**
+- 2024-01-18 07:46 b24192d **docs: generate CHANGELOG**
 - 2024-01-15 13:11 a32d2a2 **step: bump bgord/node**
 - 2024-01-15 13:04 234b4f5 **step: bump bgord/node**
 - 2024-01-15 12:26 d3f2921 **build(deps): bump @bgord/frontend from `aa44bb2` to `d389135`**
