@@ -21,8 +21,6 @@ class NewsletterSignupRequestTokenShouldMatchFactory extends bg.Policy<Newslette
   async fails(
     config: NewsletterSignupRequestTokenShouldMatchConfigType
   ): Promise<boolean> {
-    if (!config.newsletterSignup.entity) return true;
-
     return config.newsletterSignup.entity.requestToken !== config.requestToken;
   }
 

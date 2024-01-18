@@ -20,12 +20,9 @@ class NewsletterSignupRequestTokenShouldBeActiveFactory extends bg.Policy<Newsle
   async fails(
     config: NewsletterSignupRequestTokenShouldBeActiveConfigType
   ): Promise<boolean> {
-    if (!config.newsletterSignup.entity) return true;
-
-    return (
-      bg.Time.Now().Minus(bg.Time.Days(3)).ms >
-      config.newsletterSignup.entity.createdAt
-    );
+    return bg.Time.Now()
+      .Minus(bg.Time.Days(3))
+      .isAfter(bg.Time.Ms(config.newsletterSignup.entity.createdAt));
   }
 
   message = "newsletter.signup.request.token.active.error";
