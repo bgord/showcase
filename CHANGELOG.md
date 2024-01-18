@@ -1,8 +1,17 @@
 # Changelog
+- 2024-01-18 08:46 bba399e **Merge pull request #43 from bgord/dependabot/npm_and_yarn/postcss-8.4.33**
+- 2024-01-18 08:46 7dc6b5d **Merge pull request #44 from bgord/dependabot/npm_and_yarn/serialize-javascript-6.0.2**
+- 2024-01-18 08:46 443a5a1 **Merge pull request #45 from bgord/dependabot/npm_and_yarn/bgord/frontend-d389135**
+## 2024-01-18 08:46 
+- 2024-01-18 08:45 efe9751 **Merge pull request #41 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-6.18.1**
 - 2024-01-15 13:11 a32d2a2 **step: bump bgord/node**
-## 2024-01-15 13:11 
 - 2024-01-15 13:04 234b4f5 **step: bump bgord/node**
+- 2024-01-15 12:26 d3f2921 **build(deps): bump @bgord/frontend from `aa44bb2` to `d389135`**
+- 2024-01-15 12:25 93812c7 **docs: generate CHANGELOG**
 - 2024-01-15 12:04 7e931ab **docs: generate CHANGELOG**
+- 2024-01-15 00:40 8492243 **build(deps-dev): bump postcss from 8.4.32 to 8.4.33**
+- 2024-01-15 00:40 7e98c25 **build(deps): bump serialize-javascript from 6.0.1 to 6.0.2**
+- 2024-01-15 00:39 97a81a8 **build(deps-dev): bump @typescript-eslint/eslint-plugin**
 - 2024-01-13 15:24 56dc59c **refactor: add concurrency constraints to github actions**
 - 2024-01-13 14:31 49b4494 **docs: generate CHANGELOG**
 - 2024-01-11 22:11 47c20da **Merge pull request #38 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-18.4.4**
