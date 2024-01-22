@@ -23,7 +23,7 @@
     "@bgord/design": "0.27.70",
     "@bgord/frontend": "github:bgord/bgord-frontend",
     "@bgord/node": "0.58.258",
-    "@prisma/client": "3.15.2",
+    "@prisma/client": "5.8.1",
     "@reach/skip-nav": "0.18.0",
     "croner": "7.0.4",
     "date-fns": "2.30.0",
