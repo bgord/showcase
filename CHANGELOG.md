@@ -1,8 +1,10 @@
 # Changelog
+- 2024-01-24 12:03 ccdcbfd **step: bump bgord/node**
+## 2024-01-24 12:03 
 - 2024-01-22 14:04 f6ebd05 **Merge pull request #50 from bgord/dependabot/npm_and_yarn/vitest-1.2.1**
 - 2024-01-22 14:04 dd179e5 **Merge pull request #46 from bgord/dependabot/npm_and_yarn/vite-5.0.12**
 - 2024-01-22 14:04 9d5ddaf **Merge pull request #48 from bgord/dependabot/npm_and_yarn/bgord/frontend-210e5b2**
-## 2024-01-22 14:04 
+- 2024-01-22 13:05 8ff3401 **docs: generate CHANGELOG**
 - 2024-01-22 01:10 1b48a6a **build(deps-dev): bump vitest from 1.1.1 to 1.2.1**
 - 2024-01-22 01:09 4d79486 **build(deps): bump @bgord/frontend from `d389135` to `210e5b2`**
 - 2024-01-19 22:13 b95b38d **build(deps-dev): bump vite from 5.0.10 to 5.0.12**
