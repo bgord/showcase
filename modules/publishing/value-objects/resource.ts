@@ -15,4 +15,5 @@ export const Resource = z.object({
   updatedAt: ResourceUpdatedAt,
   scheduledFor: ResourceScheduledFor.optional(),
 });
+/** @public */
 export type ResourceType = z.infer<typeof Resource>;

@@ -4,6 +4,7 @@ import * as Publishing from "../../publishing";
 
 import * as infra from "../../../infra";
 
+/** @public */
 export class ShowcaseRepository {
   static async get() {
     const resourceIsPublished = {
