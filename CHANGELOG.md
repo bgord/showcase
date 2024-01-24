@@ -1,6 +1,8 @@
 # Changelog
+- 2024-01-24 16:08 73ca025 **fix: backup script**
+## 2024-01-24 16:08 
 - 2024-01-24 12:03 ccdcbfd **step: bump bgord/node**
-## 2024-01-24 12:03 
+- 2024-01-24 11:08 9b64dbd **docs: generate CHANGELOG**
 - 2024-01-22 14:04 f6ebd05 **Merge pull request #50 from bgord/dependabot/npm_and_yarn/vitest-1.2.1**
 - 2024-01-22 14:04 dd179e5 **Merge pull request #46 from bgord/dependabot/npm_and_yarn/vite-5.0.12**
 - 2024-01-22 14:04 9d5ddaf **Merge pull request #48 from bgord/dependabot/npm_and_yarn/bgord/frontend-210e5b2**
