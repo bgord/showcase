@@ -1,6 +1,9 @@
 # Changelog
+- 2024-01-24 17:21 d9d60bc **fix: knip issues**
+## 2024-01-24 17:21 
+- 2024-01-24 17:05 e7239ab **step: bump bgord/scripts**
 - 2024-01-24 16:08 73ca025 **fix: backup script**
-## 2024-01-24 16:08 
+- 2024-01-24 15:09 5daee57 **docs: generate CHANGELOG**
 - 2024-01-24 12:03 ccdcbfd **step: bump bgord/node**
 - 2024-01-24 11:08 9b64dbd **docs: generate CHANGELOG**
 - 2024-01-22 14:04 f6ebd05 **Merge pull request #50 from bgord/dependabot/npm_and_yarn/vitest-1.2.1**
