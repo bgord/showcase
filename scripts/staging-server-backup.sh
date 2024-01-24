@@ -13,17 +13,17 @@ DATABASE_BACKUP_PATH="$BACKUPS_PATH/$CURRENT_TIME.sqlite.backup"
 STATIC_PATH="/var/www/$PROJECT_NAME/static/"
 STATIC_BACKUP_PATH="$BACKUPS_PATH/$CURRENT_TIME.static.tar.gz"
 
-echo "Creating a database backup: $DATABASE_PATH."
+echo "Creating a database backup: $DATABASE_PATH"
 sqlite3 "$DATABASE_PATH" ".backup $DATABASE_BACKUP_PATH"
-echo "Database backup created to: $DATABASE_BACKUP_PATH."
+echo "Database backup created to: $DATABASE_BACKUP_PATH"
 
 tar -czf "$DATABASE_BACKUP_PATH.tar.gz" "$DATABASE_BACKUP_PATH"
-echo "Database backup compressed."
+echo "Database backup compressed"
 rm "$DATABASE_BACKUP_PATH"
 
-echo "Creating a static backup: $STATIC_PATH."
-tar -czf "$STATIC_BACKUP_PATH $STATIC_PATH"
-echo "Database backup created and compressed to: $STATIC_BACKUP_PATH."
+echo "Creating a static backup: $STATIC_PATH"
+tar -czf "$STATIC_BACKUP_PATH" "$STATIC_PATH"
+echo "Database backup created and compressed to: $STATIC_BACKUP_PATH"
 
-find "$BACKUPS_PATH/*" -mtime +7 -exec rm {} \;
+find "$BACKUPS_PATH" -mtime +7 -exec rm {} \;
 echo "Backups older than 7 days deleted"
