@@ -10,7 +10,7 @@ export class VideoRepository {
   }
 
   static async edit(
-    payload: Pick<Showcase.VO.VideoType, "id" | "title" | "date">
+    payload: Pick<Showcase.VO.VideoType, "id" | "title" | "date">,
   ) {
     const { id, ...data } = payload;
 
@@ -28,9 +28,11 @@ export class VideoRepository {
       ...video,
       Resource: {
         ...video.Resource,
-        createdAt: bg.RelativeDate.truthy(video.Resource.createdAt),
-        updatedAt: bg.RelativeDate.truthy(video.Resource.updatedAt),
-        scheduledFor: bg.RelativeDate.falsy(video.Resource.scheduledFor),
+        createdAt: bg.RelativeDate.truthy(Number(video.Resource.createdAt)),
+        updatedAt: bg.RelativeDate.truthy(Number(video.Resource.updatedAt)),
+        scheduledFor: bg.RelativeDate.falsy(
+          Number(video.Resource.scheduledFor),
+        ),
       },
     }));
   }

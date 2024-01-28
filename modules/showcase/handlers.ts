@@ -13,7 +13,7 @@ export const onAudioUploadedEventHandler =
     await Showcase.Repos.AudioRepository.create(event.payload);
 
     await History.Services.HistoryPopulator.populate({
-      createdAt: Date.now(),
+      createdAt: BigInt(Date.now()),
       operation: "history.audio.uploaded",
       correlationId: event.payload.resourceId,
       payload: { title: event.payload.title },
@@ -25,7 +25,7 @@ export const onAudioEditedEventHandler =
     await Showcase.Repos.AudioRepository.edit(event.payload);
 
     await History.Services.HistoryPopulator.populate({
-      createdAt: Date.now(),
+      createdAt: BigInt(Date.now()),
       operation: "history.audio.edited",
       correlationId: event.payload.id,
       payload: { title: event.payload.title, date: event.payload.date },
@@ -42,7 +42,7 @@ export const onAudioDeletedEventHandler =
           correlationId: event.payload.id,
         });
       }
-    }
+    },
   );
 
 export const onPhotoUploadedEventHandler =
@@ -50,7 +50,7 @@ export const onPhotoUploadedEventHandler =
     await Showcase.Repos.PhotoRepository.create(event.payload);
 
     await History.Services.HistoryPopulator.populate({
-      createdAt: Date.now(),
+      createdAt: BigInt(Date.now()),
       operation: "history.photo.uploaded",
       correlationId: event.payload.resourceId,
       payload: { title: event.payload.title },
@@ -62,7 +62,7 @@ export const onPhotoEditedEventHandler =
     await Showcase.Repos.PhotoRepository.edit(event.payload);
 
     await History.Services.HistoryPopulator.populate({
-      createdAt: Date.now(),
+      createdAt: BigInt(Date.now()),
       operation: "history.photo.edited",
       correlationId: event.payload.id,
       payload: {
@@ -89,7 +89,7 @@ export const onPhotoDeletedEventHandler =
           correlationId: event.payload.id,
         });
       }
-    }
+    },
   );
 
 export const onVideoUploadedEventHandler =
@@ -97,7 +97,7 @@ export const onVideoUploadedEventHandler =
     await Showcase.Repos.VideoRepository.create(event.payload);
 
     await History.Services.HistoryPopulator.populate({
-      createdAt: Date.now(),
+      createdAt: BigInt(Date.now()),
       operation: "history.video.uploaded",
       correlationId: event.payload.resourceId,
       payload: { title: event.payload.title },
@@ -109,7 +109,7 @@ export const onVideoEditedEventHandler =
     await Showcase.Repos.VideoRepository.edit(event.payload);
 
     await History.Services.HistoryPopulator.populate({
-      createdAt: Date.now(),
+      createdAt: BigInt(Date.now()),
       operation: "history.video.edited",
       correlationId: event.payload.id,
       payload: { title: event.payload.title, date: event.payload.date },
@@ -126,5 +126,5 @@ export const onVideoDeletedEventHandler =
           correlationId: event.payload.id,
         });
       }
-    }
+    },
   );

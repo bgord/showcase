@@ -11,7 +11,7 @@ export class AudioRepository {
   }
 
   static async edit(
-    payload: Pick<Showcase.VO.AudioType, "id" | "title" | "date">
+    payload: Pick<Showcase.VO.AudioType, "id" | "title" | "date">,
   ) {
     const { id, ...data } = payload;
 
@@ -29,9 +29,11 @@ export class AudioRepository {
       ...audio,
       Resource: {
         ...audio.Resource,
-        createdAt: bg.RelativeDate.truthy(audio.Resource.createdAt),
-        updatedAt: bg.RelativeDate.truthy(audio.Resource.updatedAt),
-        scheduledFor: bg.RelativeDate.falsy(audio.Resource.scheduledFor),
+        createdAt: bg.RelativeDate.truthy(Number(audio.Resource.createdAt)),
+        updatedAt: bg.RelativeDate.truthy(Number(audio.Resource.updatedAt)),
+        scheduledFor: bg.RelativeDate.falsy(
+          Number(audio.Resource.scheduledFor),
+        ),
       },
     }));
   }

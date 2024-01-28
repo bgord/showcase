@@ -16,7 +16,7 @@ export class NewsletterSignup {
         Newsletter.Events.NewsletterSignupUnsubscribedEvent,
         Newsletter.Events.NewsletterSignupExpiredEvent,
       ],
-      NewsletterSignup.getStream(id)
+      NewsletterSignup.getStream(id),
     );
 
     for (const event of events) {
@@ -46,7 +46,7 @@ export class NewsletterSignup {
 
   static async request(email: Newsletter.VO.NewsletterSignupType["email"]) {
     const id = bg.NewUUID.generate();
-    const now = Date.now();
+    const now = BigInt(Date.now());
     const requestToken = bg.NewUUID.generate();
 
     await Newsletter.Policies.NewsletterEmailIsUnused.perform({ email });
@@ -64,7 +64,7 @@ export class NewsletterSignup {
           updatedAt: now,
           status: Newsletter.VO.NewsletterSignupStatusEnum.unconfirmed,
         },
-      } satisfies Newsletter.Events.NewsletterSignupRequestedEventType)
+      } satisfies Newsletter.Events.NewsletterSignupRequestedEventType),
     );
 
     await infra.EventStore.save(
@@ -73,7 +73,7 @@ export class NewsletterSignup {
         name: Newsletter.Events.NEWSLETTER_CONFIRMATION_EMAIL_SENT,
         version: 1,
         payload: { id, email, requestToken },
-      } satisfies Newsletter.Events.NewsletterConfirmationEmailSentEventType)
+      } satisfies Newsletter.Events.NewsletterConfirmationEmailSentEventType),
     );
   }
 
@@ -85,7 +85,7 @@ export class NewsletterSignup {
       newsletterSignup: this,
     });
     await Newsletter.Policies.NewsletterSignupRequestTokenShouldBeActive.perform(
-      { newsletterSignup: this }
+      { newsletterSignup: this },
     );
 
     await infra.EventStore.save(
@@ -98,7 +98,7 @@ export class NewsletterSignup {
           email: this.entity?.email,
           requestToken: this.entity?.requestToken,
         },
-      } satisfies Newsletter.Events.NewsletterConfirmationEmailSentEventType)
+      } satisfies Newsletter.Events.NewsletterConfirmationEmailSentEventType),
     );
   }
 
@@ -114,7 +114,7 @@ export class NewsletterSignup {
       requestToken,
     });
     await Newsletter.Policies.NewsletterSignupRequestTokenShouldBeActive.perform(
-      { newsletterSignup: this }
+      { newsletterSignup: this },
     );
 
     await infra.EventStore.save(
@@ -122,13 +122,13 @@ export class NewsletterSignup {
         stream: NewsletterSignup.getStream(this.entity.id),
         name: Newsletter.Events.NEWSLETTER_SIGNUP_CONFIRMED,
         version: 1,
-        payload: { id: this.entity.id, updatedAt: Date.now() },
-      } satisfies Newsletter.Events.NewsletterSignupConfirmedEventType)
+        payload: { id: this.entity.id, updatedAt: BigInt(Date.now()) },
+      } satisfies Newsletter.Events.NewsletterSignupConfirmedEventType),
     );
   }
 
   async unsubscribe(
-    requestToken: Newsletter.VO.NewsletterSignupRequestTokenType
+    requestToken: Newsletter.VO.NewsletterSignupRequestTokenType,
   ) {
     await Newsletter.Policies.NewsletterSignupShouldExist.perform({
       newsletterSignup: this,
@@ -146,8 +146,8 @@ export class NewsletterSignup {
         stream: NewsletterSignup.getStream(this.entity.id),
         name: Newsletter.Events.NEWSLETTER_SIGNUP_UNSUBSCRIBED,
         version: 1,
-        payload: { id: this.entity.id, updatedAt: Date.now() },
-      } satisfies Newsletter.Events.NewsletterSignupUnsubscribedEventType)
+        payload: { id: this.entity.id, updatedAt: BigInt(Date.now()) },
+      } satisfies Newsletter.Events.NewsletterSignupUnsubscribedEventType),
     );
   }
 
@@ -161,7 +161,7 @@ export class NewsletterSignup {
 
     const expirable =
       await Newsletter.Policies.NewsletterSignupRequestTokenShouldBeActive.fails(
-        { newsletterSignup: this }
+        { newsletterSignup: this },
       );
 
     if (!expirable) return;
@@ -171,8 +171,8 @@ export class NewsletterSignup {
         stream: NewsletterSignup.getStream(this.entity.id),
         name: Newsletter.Events.NEWSLETTER_SIGNUP_EXPIRED,
         version: 1,
-        payload: { id: this.entity.id, updatedAt: Date.now() },
-      } satisfies Newsletter.Events.NewsletterSignupExpiredEventType)
+        payload: { id: this.entity.id, updatedAt: BigInt(Date.now()) },
+      } satisfies Newsletter.Events.NewsletterSignupExpiredEventType),
     );
   }
 
