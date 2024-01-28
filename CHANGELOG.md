@@ -1,7 +1,13 @@
 # Changelog
+- 2024-01-28 14:10 0cc3f7d **Merge pull request #51 from bgord/prisma-v5**
+## 2024-01-28 14:10 
+- 2024-01-28 13:53 e1ec183 **refactor: upgrade code to prisma v5**
+- 2024-01-28 13:46 8550abc **step: add bigint toJson polyfill**
+- 2024-01-28 13:45 6f79ba6 **step: add prisma v5 migration**
+- 2024-01-28 13:44 64cc7a3 **step: bump prisma version to v5**
 - 2024-01-24 17:21 d9d60bc **fix: knip issues**
-## 2024-01-24 17:21 
 - 2024-01-24 17:05 e7239ab **step: bump bgord/scripts**
+- 2024-01-24 16:22 1ef87d3 **docs: generate CHANGELOG**
 - 2024-01-24 16:08 73ca025 **fix: backup script**
 - 2024-01-24 15:09 5daee57 **docs: generate CHANGELOG**
 - 2024-01-24 12:03 ccdcbfd **step: bump bgord/node**
