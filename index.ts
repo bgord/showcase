@@ -1,3 +1,4 @@
+import "./app/polyfills";
 import * as bg from "@bgord/node";
 import express from "express";
 
@@ -30,10 +31,10 @@ app.post(
   "/login",
   bg.CsrfShield.verify,
   infra.AuthShield.attach,
-  (_request, response) => response.redirect("/photos")
+  (_request, response) => response.redirect("/photos"),
 );
 app.get("/logout", infra.AuthShield.detach, (_request, response) =>
-  response.redirect("/showcase")
+  response.redirect("/showcase"),
 );
 // =============================
 
@@ -42,23 +43,23 @@ app.get(
   "/audios",
   infra.AuthShield.verify,
   bg.CacheStaticFiles.handle(bg.CacheStaticFilesStrategy.never),
-  bg.Route(Showcase.Routes.Audios)
+  bg.Route(Showcase.Routes.Audios),
 );
 app.post(
   "/audio/upload",
   infra.AuthShield.verify,
   ...bg.FileUploader.handle(Showcase.Services.AudioFile.config),
-  bg.Route(Showcase.Routes.AudioUpload)
+  bg.Route(Showcase.Routes.AudioUpload),
 );
 app.patch(
   "/audio/:id/edit",
   infra.AuthShield.verify,
-  bg.Route(Showcase.Routes.AudioEdit)
+  bg.Route(Showcase.Routes.AudioEdit),
 );
 app.get(
   "/audio/list",
   infra.AuthShield.verify,
-  bg.Route(Showcase.Routes.AudioList)
+  bg.Route(Showcase.Routes.AudioList),
 );
 // =============================
 
@@ -67,23 +68,23 @@ app.get(
   "/videos",
   infra.AuthShield.verify,
   bg.CacheStaticFiles.handle(bg.CacheStaticFilesStrategy.never),
-  bg.Route(Showcase.Routes.Videos)
+  bg.Route(Showcase.Routes.Videos),
 );
 app.post(
   "/video/upload",
   infra.AuthShield.verify,
   ...bg.FileUploader.handle(Showcase.Services.VideoFile.config),
-  bg.Route(Showcase.Routes.VideoUpload)
+  bg.Route(Showcase.Routes.VideoUpload),
 );
 app.patch(
   "/video/:id/edit",
   infra.AuthShield.verify,
-  bg.Route(Showcase.Routes.VideoEdit)
+  bg.Route(Showcase.Routes.VideoEdit),
 );
 app.get(
   "/video/list",
   infra.AuthShield.verify,
-  bg.Route(Showcase.Routes.VideoList)
+  bg.Route(Showcase.Routes.VideoList),
 );
 // =============================
 
@@ -92,23 +93,23 @@ app.get(
   "/photos",
   infra.AuthShield.verify,
   bg.CacheStaticFiles.handle(bg.CacheStaticFilesStrategy.never),
-  bg.Route(Showcase.Routes.Photos)
+  bg.Route(Showcase.Routes.Photos),
 );
 app.post(
   "/photo/upload",
   infra.AuthShield.verify,
   ...bg.FileUploader.handle(Showcase.Services.PhotoFile.config),
-  bg.Route(Showcase.Routes.PhotoUpload)
+  bg.Route(Showcase.Routes.PhotoUpload),
 );
 app.get(
   "/photo/list",
   infra.AuthShield.verify,
-  bg.Route(Showcase.Routes.PhotoList)
+  bg.Route(Showcase.Routes.PhotoList),
 );
 app.patch(
   "/photo/:id/edit",
   infra.AuthShield.verify,
-  bg.Route(Showcase.Routes.PhotoEdit)
+  bg.Route(Showcase.Routes.PhotoEdit),
 );
 // =============================
 
@@ -116,22 +117,22 @@ app.patch(
 app.post(
   "/resource/:id/publish",
   infra.AuthShield.verify,
-  bg.Route(Publishing.Routes.ResourcePublish)
+  bg.Route(Publishing.Routes.ResourcePublish),
 );
 app.post(
   "/resource/:id/unpublish",
   infra.AuthShield.verify,
-  bg.Route(Publishing.Routes.ResourceUnpublish)
+  bg.Route(Publishing.Routes.ResourceUnpublish),
 );
 app.post(
   "/resource/:id/schedule",
-  bg.Route(Publishing.Routes.ResourceSchedule)
+  bg.Route(Publishing.Routes.ResourceSchedule),
 );
 app.post("/resource/:id/cancel", bg.Route(Publishing.Routes.ResourceCancel));
 app.delete(
   "/resource/:id",
   infra.AuthShield.verify,
-  bg.Route(Publishing.Routes.ResourceDelete)
+  bg.Route(Publishing.Routes.ResourceDelete),
 );
 // =============================
 
@@ -139,7 +140,7 @@ app.delete(
 app.get(
   "/history/:correlationId/list",
   infra.AuthShield.verify,
-  bg.Route(History.Routes.HistoryList)
+  bg.Route(History.Routes.HistoryList),
 );
 // =============================
 
@@ -147,37 +148,37 @@ app.get(
 app.post(
   "/newsletter-signup/request",
   infra.hCaptchaShield.verify,
-  bg.Route(Newsletter.Routes.NewsletterSignupRequest)
+  bg.Route(Newsletter.Routes.NewsletterSignupRequest),
 );
 app.get(
   "/newsletter-signup/:id/confirm/:requestToken",
   infra.AuthShield.verify,
-  bg.Route(Newsletter.Routes.NewsletterSignupConfirm)
+  bg.Route(Newsletter.Routes.NewsletterSignupConfirm),
 );
 app.get(
   "/newsletter-signup/list",
   infra.AuthShield.verify,
-  bg.Route(Newsletter.Routes.NewsletterSignupList)
+  bg.Route(Newsletter.Routes.NewsletterSignupList),
 );
 app.get(
   "/newsletter",
   infra.AuthShield.verify,
-  bg.Route(Newsletter.Routes.Newsletter)
+  bg.Route(Newsletter.Routes.Newsletter),
 );
 app.get(
   "/newsletter-signup/:id/unsubscribe/:requestToken",
   infra.AuthShield.verify,
-  bg.Route(Newsletter.Routes.NewsletterUnsubscribePage)
+  bg.Route(Newsletter.Routes.NewsletterUnsubscribePage),
 );
 app.post(
   "/newsletter-signup/:id/unsubscribe/:requestToken",
   infra.AuthShield.verify,
-  bg.Route(Newsletter.Routes.NewsletterUnsubscribe)
+  bg.Route(Newsletter.Routes.NewsletterUnsubscribe),
 );
 app.post(
   "/newsletter-signup/:id/confirmation-email/resend",
   infra.AuthShield.verify,
-  bg.Route(Newsletter.Routes.NewsletterConfirmationEmailResend)
+  bg.Route(Newsletter.Routes.NewsletterConfirmationEmailResend),
 );
 // =============================
 
@@ -187,7 +188,7 @@ app.get(
   bg.RateLimitShield.build(bg.Time.Seconds(15)),
   bg.Timeout.build(bg.Time.Seconds(15)),
   infra.BasicAuthShield.verify,
-  bg.Healthcheck.build(infra.healthcheck)
+  bg.Healthcheck.build(infra.healthcheck),
 );
 // =============================
 
