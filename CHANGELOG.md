@@ -1,7 +1,10 @@
 # Changelog
+- 2024-01-28 16:36 ec5c195 **feature: add codeql workflow**
+- 2024-01-28 16:36 cb3d93d **step: bump bgord/scripts**
+## 2024-01-28 16:36 
 - 2024-01-28 16:20 799f077 **step: bump bgord/node**
-## 2024-01-28 16:20 
 - 2024-01-28 16:12 6cd4945 **step: bump bgord/scripts**
+- 2024-01-28 15:20 c934dcb **docs: generate CHANGELOG**
 - 2024-01-28 15:13 cff7a62 **docs: generate CHANGELOG**
 - 2024-01-28 14:10 0cc3f7d **Merge pull request #51 from bgord/prisma-v5**
 - 2024-01-28 13:53 e1ec183 **refactor: upgrade code to prisma v5**
