@@ -1,7 +1,9 @@
 # Changelog
+- 2024-01-28 17:05 6d745fd **Merge pull request #62 from bgord/dependabot/npm_and_yarn/bgord/frontend-8fb0a4e**
+- 2024-01-28 17:05 18f66cd **Merge pull request #61 from bgord/dependabot/npm_and_yarn/husky-9.0.6**
+## 2024-01-28 17:05 
 - 2024-01-28 17:04 716ab0f **Merge pull request #53 from bgord/dependabot/npm_and_yarn/oxlint-0.2.6**
 - 2024-01-28 17:04 4bc9338 **Merge pull request #54 from bgord/dependabot/npm_and_yarn/bgord/frontend-95a9f82**
-## 2024-01-28 17:04 
 - 2024-01-28 17:03 0f877ff **Merge pull request #52 from bgord/dependabot/npm_and_yarn/bgord/design-0.27.74**
 - 2024-01-28 16:46 c4acc94 **feature: add dependabot config [skip ci]**
 - 2024-01-28 16:45 9023312 **step: bump bgord/scripts**
@@ -9,7 +11,10 @@
 - 2024-01-28 16:36 cb3d93d **step: bump bgord/scripts**
 - 2024-01-28 16:20 799f077 **step: bump bgord/node**
 - 2024-01-28 16:12 6cd4945 **step: bump bgord/scripts**
+- 2024-01-28 16:04 8fa5a7d **build(deps-dev): bump husky from 8.0.3 to 9.0.6**
 - 2024-01-28 16:04 81a0216 **docs: generate CHANGELOG**
+- 2024-01-28 16:04 7ea004f **build(deps): bump @bgord/frontend from `95a9f82` to `8fb0a4e`**
+- 2024-01-28 16:04 17ec95e **docs: generate CHANGELOG**
 - 2024-01-28 15:47 fe1ba9e **build(deps-dev): bump oxlint from 0.0.20 to 0.2.6**
 - 2024-01-28 15:47 d2f3bc4 **build(deps): bump @bgord/frontend from `210e5b2` to `95a9f82`**
 - 2024-01-28 15:47 0de4bfc **build(deps): bump @bgord/design from 0.27.70 to 0.27.74**
