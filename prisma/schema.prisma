@@ -15,7 +15,7 @@ model Event {
   version   Int
   payload   String
 
-  @@index(stream)
+  @@index([stream])
 }
 
 model Audio {
@@ -42,7 +42,7 @@ model Photo {
   thumbnailName String
   thumbnailPath String
   resourceId    String   @unique
-  scheduledFor  Int?
+  scheduledFor  BigInt?
   Resource      Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
 }
 
@@ -58,19 +58,19 @@ model Video {
 }
 
 model Resource {
-  createdAt    Int
-  id           String @id @default(uuid())
+  createdAt    BigInt
+  id           String  @id @default(uuid())
   kind         String
   status       String
-  updatedAt    Int
-  scheduledFor Int?
+  updatedAt    BigInt
+  scheduledFor BigInt?
   audio        Audio?
   photo        Photo?
   video        Video?
 }
 
 model History {
-  createdAt     Int
+  createdAt     BigInt
   id            String  @id @default(uuid())
   correlationId String
   operation     String
@@ -78,10 +78,10 @@ model History {
 }
 
 model NewsletterSignup {
-  createdAt    Int
+  createdAt    BigInt
   id           String @id @default(uuid())
   status       String
   email        String
   requestToken String
-  updatedAt    Int
+  updatedAt    BigInt
 }
