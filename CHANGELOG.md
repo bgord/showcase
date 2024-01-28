@@ -1,9 +1,14 @@
 # Changelog
+- 2024-01-28 17:03 0f877ff **Merge pull request #52 from bgord/dependabot/npm_and_yarn/bgord/design-0.27.74**
+## 2024-01-28 17:03 
+- 2024-01-28 16:46 c4acc94 **feature: add dependabot config [skip ci]**
+- 2024-01-28 16:45 9023312 **step: bump bgord/scripts**
 - 2024-01-28 16:36 ec5c195 **feature: add codeql workflow**
 - 2024-01-28 16:36 cb3d93d **step: bump bgord/scripts**
-## 2024-01-28 16:36 
 - 2024-01-28 16:20 799f077 **step: bump bgord/node**
 - 2024-01-28 16:12 6cd4945 **step: bump bgord/scripts**
+- 2024-01-28 15:47 0de4bfc **build(deps): bump @bgord/design from 0.27.70 to 0.27.74**
+- 2024-01-28 15:37 c8e6359 **docs: generate CHANGELOG**
 - 2024-01-28 15:20 c934dcb **docs: generate CHANGELOG**
 - 2024-01-28 15:13 cff7a62 **docs: generate CHANGELOG**
 - 2024-01-28 14:10 0cc3f7d **Merge pull request #51 from bgord/prisma-v5**
