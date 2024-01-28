@@ -10,7 +10,7 @@ export class NewsletterSignupRepository {
   }
 
   static async confirm(
-    data: Pick<Newsletter.VO.NewsletterSignupType, "id" | "updatedAt">
+    data: Pick<Newsletter.VO.NewsletterSignupType, "id" | "updatedAt">,
   ) {
     return infra.db.newsletterSignup.update({
       where: { id: data.id },
@@ -26,7 +26,7 @@ export class NewsletterSignupRepository {
   }
 
   static async countByEmail(
-    where: Pick<Newsletter.VO.NewsletterSignupType, "email">
+    where: Pick<Newsletter.VO.NewsletterSignupType, "email">,
   ) {
     return infra.db.newsletterSignup.count({ where });
   }
@@ -44,12 +44,12 @@ export class NewsletterSignupRepository {
 
     return newsletterSignups
       .map((newsletterSignup) =>
-        Newsletter.VO.NewsletterSignup.parse(newsletterSignup)
+        Newsletter.VO.NewsletterSignup.parse(newsletterSignup),
       )
       .map((newsletterSignup) => ({
         ...newsletterSignup,
-        createdAt: bg.RelativeDate.truthy(newsletterSignup.createdAt),
-        updatedAt: bg.RelativeDate.truthy(newsletterSignup.updatedAt),
+        createdAt: bg.RelativeDate.truthy(Number(newsletterSignup.createdAt)),
+        updatedAt: bg.RelativeDate.truthy(Number(newsletterSignup.updatedAt)),
       }));
   }
 }

@@ -21,7 +21,7 @@ export const onResourcePublishedEventHandler =
       await Publishing.Repos.ResourceRepository.publish(event.payload);
 
       await History.Services.HistoryPopulator.populate({
-        createdAt: Date.now(),
+        createdAt: BigInt(Date.now()),
         operation: "history.resource.published",
         correlationId: event.payload.id,
         payload: {},
@@ -44,7 +44,7 @@ export const onResourceRepublishedEventHandler =
       await Publishing.Repos.ResourceRepository.publish(event.payload);
 
       await History.Services.HistoryPopulator.populate({
-        createdAt: Date.now(),
+        createdAt: BigInt(Date.now()),
         operation: "history.resource.republished",
         correlationId: event.payload.id,
         payload: {},
@@ -57,7 +57,7 @@ export const onResourceUnpublishedEventHandler =
     async (event) => {
       await Publishing.Repos.ResourceRepository.unpublish(event.payload);
       await History.Services.HistoryPopulator.populate({
-        createdAt: Date.now(),
+        createdAt: BigInt(Date.now()),
         operation: "history.resource.unpublished",
         correlationId: event.payload.id,
         payload: {},
@@ -81,7 +81,7 @@ export const onPublicationScheduledEventHandler =
         updatedAt: event.payload.scheduledAt,
       });
       await History.Services.HistoryPopulator.populate({
-        createdAt: Date.now(),
+        createdAt: BigInt(Date.now()),
         operation: "history.resource.scheduled",
         correlationId: event.payload.id,
         payload: { when: event.payload.scheduledFor },
@@ -94,10 +94,10 @@ export const onPublicationCanceledEventHandler =
     async (event) => {
       await Publishing.Repos.ResourceRepository.cancel({
         id: event.payload.id,
-        updatedAt: event.payload.canceledAt,
+        updatedAt: (event.payload.canceledAt),
       });
       await History.Services.HistoryPopulator.populate({
-        createdAt: Date.now(),
+        createdAt: BigInt(Date.now()),
         operation: "history.resource.canceled",
         correlationId: event.payload.id,
         payload: {},

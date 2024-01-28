@@ -180,7 +180,11 @@ export class Resource {
         name: Publishing.Events.PUBLICATION_SCHEDULED_EVENT,
         stream: Resource.getStream(this.id),
         version: 1,
-        payload: { id: this.id, scheduledFor, scheduledAt: Date.now() },
+        payload: {
+          id: this.id,
+          scheduledFor: Number(scheduledFor),
+          scheduledAt: Date.now(),
+        },
       } satisfies Publishing.Events.PublicationScheduledEventType)
     );
   }

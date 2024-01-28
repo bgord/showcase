@@ -7,7 +7,7 @@ class NewsletterSignupRequestTokenShouldBeActiveError extends Error {
     super();
     Object.setPrototypeOf(
       this,
-      NewsletterSignupRequestTokenShouldBeActiveError.prototype
+      NewsletterSignupRequestTokenShouldBeActiveError.prototype,
     );
   }
 }
@@ -18,11 +18,11 @@ type NewsletterSignupRequestTokenShouldBeActiveConfigType = {
 
 class NewsletterSignupRequestTokenShouldBeActiveFactory extends bg.Policy<NewsletterSignupRequestTokenShouldBeActiveConfigType> {
   async fails(
-    config: NewsletterSignupRequestTokenShouldBeActiveConfigType
+    config: NewsletterSignupRequestTokenShouldBeActiveConfigType,
   ): Promise<boolean> {
     return bg.Time.Now()
       .Minus(bg.Time.Days(3))
-      .isAfter(bg.Time.Ms(config.newsletterSignup.entity.createdAt));
+      .isAfter(bg.Time.Ms(Number(config.newsletterSignup.entity.createdAt)));
   }
 
   message = "newsletter.signup.request.token.active.error";

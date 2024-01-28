@@ -16,7 +16,7 @@ export class HistoryRepository {
 
   static async pagedList(
     where: Pick<VO.HistoryType, "correlationId">,
-    pagination: bg.PaginationType
+    pagination: bg.PaginationType,
   ) {
     const [total, histories] = await infra.db.$transaction([
       infra.db.history.count({ where }),
@@ -30,7 +30,7 @@ export class HistoryRepository {
     const result = histories.map((item) => ({
       ...item,
       payload: item.payload ? JSON.parse(item.payload) : {},
-      createdAt: bg.RelativeDate.truthy(item.createdAt),
+      createdAt: bg.RelativeDate.truthy(Number(item.createdAt)),
     }));
 
     return bg.Pagination.prepare({ total, pagination, result });
