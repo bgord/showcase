@@ -1,7 +1,13 @@
 # Changelog
+- 2024-01-28 17:06 7e491f7 **Merge pull request #57 from bgord/dependabot/npm_and_yarn/esbuild-0.20.0**
+- 2024-01-28 17:06 63723e3 **Merge pull request #58 from bgord/dependabot/npm_and_yarn/commitlint/cli-18.6.0**
+- 2024-01-28 17:06 3d3e279 **Merge pull request #56 from bgord/dependabot/npm_and_yarn/vitest-1.2.2**
+- 2024-01-28 17:06 03380a8 **Merge pull request #55 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-18.6.0**
+## 2024-01-28 17:06 
 - 2024-01-28 17:05 6d745fd **Merge pull request #62 from bgord/dependabot/npm_and_yarn/bgord/frontend-8fb0a4e**
+- 2024-01-28 17:05 5013499 **Merge pull request #60 from bgord/dependabot/npm_and_yarn/date-fns-3.3.1**
+- 2024-01-28 17:05 1d3b85f **Merge pull request #59 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-6.19.1**
 - 2024-01-28 17:05 18f66cd **Merge pull request #61 from bgord/dependabot/npm_and_yarn/husky-9.0.6**
-## 2024-01-28 17:05 
 - 2024-01-28 17:04 716ab0f **Merge pull request #53 from bgord/dependabot/npm_and_yarn/oxlint-0.2.6**
 - 2024-01-28 17:04 4bc9338 **Merge pull request #54 from bgord/dependabot/npm_and_yarn/bgord/frontend-95a9f82**
 - 2024-01-28 17:03 0f877ff **Merge pull request #52 from bgord/dependabot/npm_and_yarn/bgord/design-0.27.74**
@@ -11,10 +17,17 @@
 - 2024-01-28 16:36 cb3d93d **step: bump bgord/scripts**
 - 2024-01-28 16:20 799f077 **step: bump bgord/node**
 - 2024-01-28 16:12 6cd4945 **step: bump bgord/scripts**
+- 2024-01-28 16:06 ad958d4 **build(deps-dev): bump @commitlint/config-conventional**
+- 2024-01-28 16:05 21af445 **docs: generate CHANGELOG**
 - 2024-01-28 16:04 8fa5a7d **build(deps-dev): bump husky from 8.0.3 to 9.0.6**
 - 2024-01-28 16:04 81a0216 **docs: generate CHANGELOG**
 - 2024-01-28 16:04 7ea004f **build(deps): bump @bgord/frontend from `95a9f82` to `8fb0a4e`**
 - 2024-01-28 16:04 17ec95e **docs: generate CHANGELOG**
+- 2024-01-28 15:49 c78808d **build(deps-dev): bump @typescript-eslint/eslint-plugin**
+- 2024-01-28 15:49 7176470 **build(deps): bump date-fns from 2.30.0 to 3.3.1**
+- 2024-01-28 15:48 bedb20d **build(deps-dev): bump vitest from 1.2.1 to 1.2.2**
+- 2024-01-28 15:48 6361a48 **build(deps-dev): bump @commitlint/cli from 18.4.4 to 18.6.0**
+- 2024-01-28 15:48 0634653 **build(deps-dev): bump esbuild from 0.19.11 to 0.20.0**
 - 2024-01-28 15:47 fe1ba9e **build(deps-dev): bump oxlint from 0.0.20 to 0.2.6**
 - 2024-01-28 15:47 d2f3bc4 **build(deps): bump @bgord/frontend from `210e5b2` to `95a9f82`**
 - 2024-01-28 15:47 0de4bfc **build(deps): bump @bgord/design from 0.27.70 to 0.27.74**
