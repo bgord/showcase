@@ -1,4 +1,3 @@
-import "./app/polyfills";
 import * as bg from "@bgord/node";
 import express from "express";
 
