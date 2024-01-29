@@ -1,9 +1,15 @@
 # Changelog
+- 2024-01-29 08:44 b7a1b2a **Merge pull request #64 from bgord/dependabot/npm_and_yarn/eslint-8.56.0**
+- 2024-01-29 08:44 922bb3a **Merge pull request #63 from bgord/dependabot/npm_and_yarn/bgord/frontend-9b8301a**
+- 2024-01-29 08:44 15a6463 **Merge pull request #65 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-6.19.1**
+## 2024-01-29 08:44 
+- 2024-01-29 00:27 f0a6cae **build(deps-dev): bump @typescript-eslint/parser from 6.15.0 to 6.19.1**
+- 2024-01-29 00:27 5d1c5cc **build(deps-dev): bump eslint from 8.53.0 to 8.56.0**
+- 2024-01-29 00:26 fb7eb86 **build(deps): bump @bgord/frontend from `8fb0a4e` to `9b8301a`**
 - 2024-01-28 17:06 7e491f7 **Merge pull request #57 from bgord/dependabot/npm_and_yarn/esbuild-0.20.0**
 - 2024-01-28 17:06 63723e3 **Merge pull request #58 from bgord/dependabot/npm_and_yarn/commitlint/cli-18.6.0**
 - 2024-01-28 17:06 3d3e279 **Merge pull request #56 from bgord/dependabot/npm_and_yarn/vitest-1.2.2**
 - 2024-01-28 17:06 03380a8 **Merge pull request #55 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-18.6.0**
-## 2024-01-28 17:06 
 - 2024-01-28 17:05 6d745fd **Merge pull request #62 from bgord/dependabot/npm_and_yarn/bgord/frontend-8fb0a4e**
 - 2024-01-28 17:05 5013499 **Merge pull request #60 from bgord/dependabot/npm_and_yarn/date-fns-3.3.1**
 - 2024-01-28 17:05 1d3b85f **Merge pull request #59 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-6.19.1**
@@ -17,6 +23,7 @@
 - 2024-01-28 16:36 cb3d93d **step: bump bgord/scripts**
 - 2024-01-28 16:20 799f077 **step: bump bgord/node**
 - 2024-01-28 16:12 6cd4945 **step: bump bgord/scripts**
+- 2024-01-28 16:07 d71a52b **docs: generate CHANGELOG**
 - 2024-01-28 16:06 ad958d4 **build(deps-dev): bump @commitlint/config-conventional**
 - 2024-01-28 16:05 21af445 **docs: generate CHANGELOG**
 - 2024-01-28 16:04 8fa5a7d **build(deps-dev): bump husky from 8.0.3 to 9.0.6**
