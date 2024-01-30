@@ -1,8 +1,13 @@
 # Changelog
+- 2024-01-30 09:08 ffd7deb **Merge pull request #68 from bgord/dependabot/npm_and_yarn/husky-9.0.7**
+- 2024-01-30 09:08 0c976c1 **Merge pull request #67 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-6.20.0**
+## 2024-01-30 09:08 
+- 2024-01-30 00:41 38d0041 **build(deps-dev): bump husky from 9.0.6 to 9.0.7**
+- 2024-01-30 00:40 56e93c9 **build(deps-dev): bump @typescript-eslint/parser from 6.19.1 to 6.20.0**
 - 2024-01-29 08:44 b7a1b2a **Merge pull request #64 from bgord/dependabot/npm_and_yarn/eslint-8.56.0**
 - 2024-01-29 08:44 922bb3a **Merge pull request #63 from bgord/dependabot/npm_and_yarn/bgord/frontend-9b8301a**
 - 2024-01-29 08:44 15a6463 **Merge pull request #65 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-6.19.1**
-## 2024-01-29 08:44 
+- 2024-01-29 07:45 f048bd2 **docs: generate CHANGELOG**
 - 2024-01-29 00:27 f0a6cae **build(deps-dev): bump @typescript-eslint/parser from 6.15.0 to 6.19.1**
 - 2024-01-29 00:27 5d1c5cc **build(deps-dev): bump eslint from 8.53.0 to 8.56.0**
 - 2024-01-29 00:26 fb7eb86 **build(deps): bump @bgord/frontend from `8fb0a4e` to `9b8301a`**
