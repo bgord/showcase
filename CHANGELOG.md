@@ -1,6 +1,8 @@
 # Changelog
+- 2024-02-01 13:09 8bcdb3d **step: bump bgord/node**
+## 2024-02-01 13:09 
+- 2024-02-01 13:00 09c6d7b **refactor: update packages**
 - 2024-02-01 12:18 6bc3f5f **refactor: update emittery**
-## 2024-02-01 12:18 
 - 2024-02-01 12:09 f71f796 **step: bump bgord/scripts**
 - 2024-02-01 12:09 79d6b28 **fix: knip issues**
 - 2024-02-01 12:06 9c0a2a5 **fix: esmodules errors**
@@ -14,6 +16,7 @@
 - 2024-02-01 11:25 ea4e5f0 **step: bump bgord/node**
 - 2024-02-01 11:24 9c6566f **step: add user schema**
 - 2024-02-01 11:22 9d97610 **step: install packages**
+- 2024-02-01 11:18 3b32fbe **docs: generate CHANGELOG**
 - 2024-02-01 11:09 9b09855 **docs: generate CHANGELOG**
 - 2024-02-01 10:52 f2e3ea9 **Merge pull request #71 from bgord/dependabot/npm_and_yarn/prisma/client-5.9.0**
 - 2024-02-01 10:52 e8fdac1 **Merge pull request #72 from bgord/dependabot/npm_and_yarn/bgord/frontend-f6a2776**
