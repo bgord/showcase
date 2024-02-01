@@ -2,7 +2,7 @@ import * as bg from "@bgord/node";
 import _ from "lodash";
 
 import * as Showcase from "../";
-import * as infra from "../../../infra";
+import { EventStore } from "../../../infra";
 
 export class Photo {
   private readonly stream: bg.EventType["stream"];
@@ -14,9 +14,9 @@ export class Photo {
   static async build(id: Showcase.VO.PhotoIdType) {
     let entity: Showcase.VO.PhotoType | null = null;
 
-    const events = await infra.EventStore.find(
+    const events = await EventStore.find(
       [Showcase.Events.PhotoUploadedEvent, Showcase.Events.PhotoEditedEvent],
-      Photo.getStream(id)
+      Photo.getStream(id),
     );
 
     for (const event of events) {
@@ -46,30 +46,30 @@ export class Photo {
     if (
       await Showcase.Policies.PhotoResolution.fails({ width: payload.width })
     ) {
-      await infra.EventStore.save(
+      await EventStore.save(
         Showcase.Events.PhotoRejectedEvent.parse({
           stream: Photo.getStream(id),
           name: Showcase.Events.PHOTO_REJECTED_EVENT,
           version: 1,
           payload: { id, rejectedAt: Date.now() },
-        } satisfies Showcase.Events.PhotoRejectedEventType)
+        } satisfies Showcase.Events.PhotoRejectedEventType),
       );
 
       return Showcase.Policies.PhotoResolution.throw();
     }
 
-    return infra.EventStore.save(
+    return EventStore.save(
       Showcase.Events.PhotoUploadedEvent.parse({
         stream: Photo.getStream(id),
         name: Showcase.Events.PHOTO_UPLOADED_EVENT,
         version: 1,
         payload: { id, ...payload },
-      } satisfies Showcase.Events.PhotoUploadedEventType)
+      } satisfies Showcase.Events.PhotoUploadedEventType),
     );
   }
 
   async edit(
-    payload: Pick<Showcase.VO.PhotoType, "title" | "date" | "location">
+    payload: Pick<Showcase.VO.PhotoType, "title" | "date" | "location">,
   ) {
     if (!this.entity) return;
 
@@ -78,13 +78,13 @@ export class Photo {
       after: payload,
     });
 
-    await infra.EventStore.save(
+    await EventStore.save(
       Showcase.Events.PhotoEditedEvent.parse({
         stream: this.stream,
         name: Showcase.Events.PHOTO_EDITED_EVENT,
         version: 1,
         payload: { id: this.entity.id, ...payload },
-      } satisfies Showcase.Events.PhotoEditedEventType)
+      } satisfies Showcase.Events.PhotoEditedEventType),
     );
   }
 

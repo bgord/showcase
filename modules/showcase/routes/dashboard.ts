@@ -5,17 +5,18 @@ import * as bg from "@bgord/node";
 import * as Showcase from "../";
 
 import * as infra from "../../../infra";
+import { Html } from "../../../infra";
 
 import { App, InitialDataType } from "../../../frontend/app";
 
 export async function Photos(
   request: express.Request,
   response: express.Response,
-  _next: express.NextFunction
+  _next: express.NextFunction,
 ) {
   const translations = await bg.I18n.getTranslations(
     request.language,
-    request.translationsPath
+    request.translationsPath,
   );
 
   const state: InitialDataType = {
@@ -25,19 +26,19 @@ export async function Photos(
     translations,
     url: request.url,
     photos: await Showcase.Repos.PhotoRepository.list(
-      Showcase.Repos.ResourceFilter.parse(request.query)
+      Showcase.Repos.ResourceFilter.parse(request.query),
     ),
     audios: await Showcase.Repos.AudioRepository.list(
-      Showcase.Repos.ResourceFilter.parse(request.query)
+      Showcase.Repos.ResourceFilter.parse(request.query),
     ),
     videos: await Showcase.Repos.VideoRepository.list(
-      Showcase.Repos.ResourceFilter.parse(request.query)
+      Showcase.Repos.ResourceFilter.parse(request.query),
     ),
     newsletterSignups: [],
   };
 
   const frontend = render(App(state));
-  const html = infra.Html.process({
+  const html = Html.process({
     frontend,
     state,
     language: request.language,

@@ -2,7 +2,7 @@ import * as bg from "@bgord/node";
 import _ from "lodash";
 
 import * as Showcase from "../";
-import * as infra from "../../../infra";
+import { EventStore } from "../../../infra";
 
 export class Video {
   private readonly stream: bg.EventType["stream"];
@@ -14,9 +14,9 @@ export class Video {
   static async build(id: Showcase.VO.VideoIdType) {
     let entity: Showcase.VO.VideoType | null = null;
 
-    const events = await infra.EventStore.find(
+    const events = await EventStore.find(
       [Showcase.Events.VideoUploadedEvent, Showcase.Events.VideoEditedEvent],
-      Video.getStream(id)
+      Video.getStream(id),
     );
 
     for (const event of events) {
@@ -43,13 +43,13 @@ export class Video {
   static async upload(payload: Omit<Showcase.VO.VideoType, "id">) {
     const id = Showcase.VO.VideoId.parse(payload.resourceId);
 
-    await infra.EventStore.save(
+    await EventStore.save(
       Showcase.Events.VideoUploadedEvent.parse({
         stream: Video.getStream(id),
         name: Showcase.Events.VIDEO_UPLOADED_EVENT,
         version: 1,
         payload: { id, ...payload },
-      } satisfies Showcase.Events.VideoUploadedEventType)
+      } satisfies Showcase.Events.VideoUploadedEventType),
     );
   }
 
@@ -61,13 +61,13 @@ export class Video {
       after: payload,
     });
 
-    await infra.EventStore.save(
+    await EventStore.save(
       Showcase.Events.VideoEditedEvent.parse({
         stream: this.stream,
         name: Showcase.Events.VIDEO_EDITED_EVENT,
         version: 1,
         payload: { id: this.entity.id, ...payload },
-      } satisfies Showcase.Events.VideoEditedEventType)
+      } satisfies Showcase.Events.VideoEditedEventType),
     );
   }
 

@@ -2,7 +2,7 @@
 import * as bg from "@bgord/node";
 
 import * as Publishing from "../";
-import * as infra from "../../../infra";
+import { EventStore } from "../../../infra";
 
 export class Resource {
   private id: Publishing.VO.ResourceType["id"];
@@ -15,7 +15,7 @@ export class Resource {
 
   private constructor(
     entity: Publishing.VO.ResourceType,
-    hasEverBeenPublished: boolean
+    hasEverBeenPublished: boolean,
   ) {
     this.id = entity.id;
     this.entity = entity;
@@ -27,7 +27,7 @@ export class Resource {
     let entity: Publishing.VO.ResourceType | null = null;
     let hasEverBeenPublished = false;
 
-    const events = await infra.EventStore.find(
+    const events = await EventStore.find(
       [
         Publishing.Events.ResourceCreatedEvent,
         Publishing.Events.ResourcePublishedEvent,
@@ -37,7 +37,7 @@ export class Resource {
         Publishing.Events.PublicationScheduledEvent,
         Publishing.Events.PublicationCanceledEvent,
       ],
-      Resource.getStream(id)
+      Resource.getStream(id),
     );
 
     for (const event of events) {
@@ -85,17 +85,17 @@ export class Resource {
 
     return new Resource(
       entity as Publishing.VO.ResourceType,
-      hasEverBeenPublished
+      hasEverBeenPublished,
     );
   }
 
   static async create(
-    kind: Publishing.VO.ResourceKindEnum
+    kind: Publishing.VO.ResourceKindEnum,
   ): Promise<Publishing.VO.ResourceIdType> {
     const id = bg.NewUUID.generate();
     const now = Date.now();
 
-    await infra.EventStore.save(
+    await EventStore.save(
       Publishing.Events.ResourceCreatedEvent.parse({
         name: Publishing.Events.RESOURCE_CREATED_EVENT,
         stream: Resource.getStream(id),
@@ -107,7 +107,7 @@ export class Resource {
           updatedAt: now,
           status: Publishing.VO.ResourceStatusEnum.draft,
         },
-      } satisfies Publishing.Events.ResourceCreatedEventType)
+      } satisfies Publishing.Events.ResourceCreatedEventType),
     );
 
     return id;
@@ -131,23 +131,23 @@ export class Resource {
     if (!isDraft && !hasPublicationScheduledTimeArrived) return;
 
     if (!this.hasEverBeenPublished) {
-      return infra.EventStore.save(
+      return EventStore.save(
         Publishing.Events.ResourcePublishedEvent.parse({
           name: Publishing.Events.RESOURCE_PUBLISHED_EVENT,
           stream: Resource.getStream(this.id),
           version: 1,
           payload: { id: this.id, updatedAt: Date.now() },
-        } satisfies Publishing.Events.ResourcePublishedEventType)
+        } satisfies Publishing.Events.ResourcePublishedEventType),
       );
     }
 
-    return infra.EventStore.save(
+    return EventStore.save(
       Publishing.Events.ResourceRepublishedEvent.parse({
         name: Publishing.Events.RESOURCE_REPUBLISHED_EVENT,
         stream: Resource.getStream(this.id),
         version: 1,
         payload: { id: this.id, updatedAt: Date.now() },
-      } satisfies Publishing.Events.ResourceRepublishedEventType)
+      } satisfies Publishing.Events.ResourceRepublishedEventType),
     );
   }
 
@@ -157,13 +157,13 @@ export class Resource {
       resource: this,
     });
 
-    await infra.EventStore.save(
+    await EventStore.save(
       Publishing.Events.ResourceUnpublishedEvent.parse({
         name: Publishing.Events.RESOURCE_UNPUBLISHED_EVENT,
         stream: Resource.getStream(this.id),
         version: 1,
         payload: { id: this.id, updatedAt: Date.now() },
-      } satisfies Publishing.Events.ResourceUnpublishedEventType)
+      } satisfies Publishing.Events.ResourceUnpublishedEventType),
     );
   }
 
@@ -175,7 +175,7 @@ export class Resource {
       scheduledFor,
     });
 
-    await infra.EventStore.save(
+    await EventStore.save(
       Publishing.Events.PublicationScheduledEvent.parse({
         name: Publishing.Events.PUBLICATION_SCHEDULED_EVENT,
         stream: Resource.getStream(this.id),
@@ -185,18 +185,18 @@ export class Resource {
           scheduledFor: Number(scheduledFor),
           scheduledAt: Date.now(),
         },
-      } satisfies Publishing.Events.PublicationScheduledEventType)
+      } satisfies Publishing.Events.PublicationScheduledEventType),
     );
   }
 
   async cancel() {
-    await infra.EventStore.save(
+    await EventStore.save(
       Publishing.Events.PublicationCanceledEvent.parse({
         name: Publishing.Events.PUBLICATION_CANCELED_EVENT,
         stream: Resource.getStream(this.id),
         version: 1,
         payload: { id: this.id, canceledAt: Date.now() },
-      } satisfies Publishing.Events.PublicationCanceledEventType)
+      } satisfies Publishing.Events.PublicationCanceledEventType),
     );
   }
 
@@ -204,13 +204,13 @@ export class Resource {
     await Publishing.Policies.ResourceShouldExist.perform({ resource: this });
     await Publishing.Policies.ResourceShouldBeDraft.perform({ resource: this });
 
-    await infra.EventStore.save(
+    await EventStore.save(
       Publishing.Events.ResourceDeletedEvent.parse({
         name: Publishing.Events.RESOURCE_DELETED_EVENT,
         stream: Resource.getStream(this.id),
         version: 1,
         payload: { id: this.id, kind: this.entity?.kind },
-      } satisfies Publishing.Events.ResourceDeletedEventType)
+      } satisfies Publishing.Events.ResourceDeletedEventType),
     );
   }
 

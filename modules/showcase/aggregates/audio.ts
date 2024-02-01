@@ -2,7 +2,7 @@ import * as bg from "@bgord/node";
 import _ from "lodash";
 
 import * as Showcase from "../";
-import * as infra from "../../../infra";
+import { EventStore } from "../../../infra";
 
 export class Audio {
   stream: bg.EventType["stream"];
@@ -17,9 +17,9 @@ export class Audio {
   static async build(id: Showcase.VO.AudioType["id"]) {
     let entity: Showcase.VO.AudioType | null = null;
 
-    const events = await infra.EventStore.find(
+    const events = await EventStore.find(
       [Showcase.Events.AudioUploadedEvent, Showcase.Events.AudioEditedEvent],
-      Audio.getStream(id)
+      Audio.getStream(id),
     );
 
     for (const event of events) {
@@ -46,13 +46,13 @@ export class Audio {
   static async upload(payload: Omit<Showcase.VO.AudioType, "id">) {
     const id = Showcase.VO.AudioId.parse(payload.resourceId);
 
-    await infra.EventStore.save(
+    await EventStore.save(
       Showcase.Events.AudioUploadedEvent.parse({
         stream: Audio.getStream(id),
         name: Showcase.Events.AUDIO_UPLOADED_EVENT,
         version: 1,
         payload: { id, ...payload },
-      } satisfies Showcase.Events.AudioUploadedEventType)
+      } satisfies Showcase.Events.AudioUploadedEventType),
     );
   }
 
@@ -64,13 +64,13 @@ export class Audio {
       after: payload,
     });
 
-    await infra.EventStore.save(
+    await EventStore.save(
       Showcase.Events.AudioEditedEvent.parse({
         stream: this.stream,
         name: Showcase.Events.AUDIO_EDITED_EVENT,
         version: 1,
         payload: { id: this.entity.id, ...payload },
-      } satisfies Showcase.Events.AudioEditedEventType)
+      } satisfies Showcase.Events.AudioEditedEventType),
     );
   }
 

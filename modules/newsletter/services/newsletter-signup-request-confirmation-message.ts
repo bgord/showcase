@@ -1,7 +1,7 @@
 import * as bg from "@bgord/node";
 
 import * as VO from "../value-objects";
-import * as infra from "../../../infra";
+import { Mailer, Env } from "../../../infra";
 
 type NewsletterSignupConfirmationMessageType = {
   subject: bg.Schema.EmailSubjectType;
@@ -24,7 +24,7 @@ export class NewsletterSignupRequestConfirmationMessage {
 
     this.message = {
       subject: bg.Schema.EmailSubject.parse(
-        "SHOWCASE newsletter signup confirmation"
+        "SHOWCASE newsletter signup confirmation",
       ),
       html: bg.Schema.EmailContentHtml.parse(/* HTML */ `
         <h1>Showcase</h1>
@@ -50,8 +50,8 @@ export class NewsletterSignupRequestConfirmationMessage {
   }
 
   send(to: bg.Schema.EmailToType) {
-    return infra.Mailer.send({
-      from: infra.Env.EMAIL_FROM,
+    return Mailer.send({
+      from: Env.EMAIL_FROM,
       to,
       subject: this.message.subject,
       text: this.message.html,
@@ -60,8 +60,8 @@ export class NewsletterSignupRequestConfirmationMessage {
   }
 
   static getConfirmationLink(
-    payload: NewsletterSignupRequestConfirmationMessageConfigType
+    payload: NewsletterSignupRequestConfirmationMessageConfigType,
   ) {
-    return `${infra.Env.BASE_URL}/newsletter-signup/${payload.id}/confirm/${payload.requestToken}`;
+    return `${Env.BASE_URL}/newsletter-signup/${payload.id}/confirm/${payload.requestToken}`;
   }
 }

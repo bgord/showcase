@@ -1,3 +1,3 @@
-import z from "zod";
+import * as bg from "@bgord/node";
 
-export const NewsletterSignupUpdatedAt = z.bigint();
+export const NewsletterSignupUpdatedAt = bg.Schema.Timestamp;

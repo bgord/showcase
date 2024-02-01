@@ -10,7 +10,7 @@ export class NewsletterSignupRepository {
   }
 
   static async confirm(
-    data: Pick<Newsletter.VO.NewsletterSignupType, "id" | "updatedAt">,
+    data: Pick<Newsletter.VO.NewsletterSignupType, "id" | "updatedAt">
   ) {
     return infra.db.newsletterSignup.update({
       where: { id: data.id },
@@ -26,7 +26,7 @@ export class NewsletterSignupRepository {
   }
 
   static async countByEmail(
-    where: Pick<Newsletter.VO.NewsletterSignupType, "email">,
+    where: Pick<Newsletter.VO.NewsletterSignupType, "email">
   ) {
     return infra.db.newsletterSignup.count({ where });
   }
@@ -42,14 +42,13 @@ export class NewsletterSignupRepository {
       where: { ...filters },
     });
 
-    return newsletterSignups
-      .map((newsletterSignup) =>
-        Newsletter.VO.NewsletterSignup.parse(newsletterSignup),
-      )
-      .map((newsletterSignup) => ({
-        ...newsletterSignup,
-        createdAt: bg.RelativeDate.truthy(Number(newsletterSignup.createdAt)),
-        updatedAt: bg.RelativeDate.truthy(Number(newsletterSignup.updatedAt)),
-      }));
+    return newsletterSignups.map((newsletterSignup) => ({
+      ...newsletterSignup,
+      createdAt: bg.RelativeDate.truthy(Number(newsletterSignup.createdAt)),
+      updatedAt: bg.RelativeDate.truthy(Number(newsletterSignup.updatedAt)),
+      status:
+        newsletterSignup.status as Newsletter.VO.NewsletterSignupStatusEnum,
+      email: newsletterSignup.email as bg.Schema.EmailToType,
+    }));
   }
 }

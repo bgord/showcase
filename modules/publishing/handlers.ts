@@ -4,15 +4,15 @@ import * as Publishing from "../publishing";
 import * as History from "../history";
 import * as Newsletter from "../newsletter";
 
-import * as infra from "../../infra";
+import { EventStore, logger } from "../../infra";
 
-const EventHandler = new bg.EventHandler(infra.logger);
+const EventHandler = new bg.EventHandler(logger);
 
 export const onResourceCreatedEventHandler =
   EventHandler.handle<Publishing.Events.ResourceCreatedEventType>(
     async (event) => {
       await Publishing.Repos.ResourceRepository.create(event.payload);
-    }
+    },
   );
 
 export const onResourcePublishedEventHandler =
@@ -27,15 +27,15 @@ export const onResourcePublishedEventHandler =
         payload: {},
       });
 
-      await infra.EventStore.save(
+      await EventStore.save(
         Newsletter.Events.NewsletterScheduledEvent.parse({
           stream: `newsletter_scheduled_${event.payload.id}`,
           name: Newsletter.Events.NEWSLETTER_SCHEDULED,
           version: 1,
           payload: { resourceId: event.payload.id },
-        })
+        }),
       );
-    }
+    },
   );
 
 export const onResourceRepublishedEventHandler =
@@ -49,7 +49,7 @@ export const onResourceRepublishedEventHandler =
         correlationId: event.payload.id,
         payload: {},
       });
-    }
+    },
   );
 
 export const onResourceUnpublishedEventHandler =
@@ -62,14 +62,14 @@ export const onResourceUnpublishedEventHandler =
         correlationId: event.payload.id,
         payload: {},
       });
-    }
+    },
   );
 
 export const onResourceDeletedEventHandler =
   EventHandler.handle<Publishing.Events.ResourceDeletedEventType>(
     async (event) => {
       await Publishing.Repos.ResourceRepository.delete(event.payload);
-    }
+    },
   );
 
 export const onPublicationScheduledEventHandler =
@@ -86,7 +86,7 @@ export const onPublicationScheduledEventHandler =
         correlationId: event.payload.id,
         payload: { when: event.payload.scheduledFor },
       });
-    }
+    },
   );
 
 export const onPublicationCanceledEventHandler =
@@ -94,7 +94,7 @@ export const onPublicationCanceledEventHandler =
     async (event) => {
       await Publishing.Repos.ResourceRepository.cancel({
         id: event.payload.id,
-        updatedAt: (event.payload.canceledAt),
+        updatedAt: event.payload.canceledAt,
       });
       await History.Services.HistoryPopulator.populate({
         createdAt: BigInt(Date.now()),
@@ -102,5 +102,5 @@ export const onPublicationCanceledEventHandler =
         correlationId: event.payload.id,
         payload: {},
       });
-    }
+    },
   );
