@@ -19,7 +19,7 @@ infra.AuthShield.applyTo(app);
 bg.HttpLogger.applyTo(app, infra.logger);
 
 // Showcase ====================
-app.get("/", (_request, response) => response.redirect("/showcase"));
+app.get("/", bg.Redirector.build("/showcase"));
 app.get("/showcase", bg.Route(Showcase.Routes.ShowcasePage));
 // =============================
 
@@ -29,11 +29,9 @@ app.post(
   "/login",
   infra.AuthShield.reverse,
   infra.AuthShield.attach,
-  (_request, response) => response.redirect("/photos")
+  bg.Redirector.build("/photos")
 );
-app.get("/logout", infra.AuthShield.detach, (_request, response) =>
-  response.redirect("/showcase")
-);
+app.get("/logout", infra.AuthShield.detach, bg.Redirector.build("/showcase"));
 // =============================
 
 // Audios ======================
@@ -190,7 +188,7 @@ app.get(
 );
 // =============================
 
-app.get("*", (_, response) => response.redirect("/"));
+app.get("*", bg.Redirector.build("/"));
 app.use(App.Routes.ErrorHandler.handle);
 
 (async function main() {
