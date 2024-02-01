@@ -1,11 +1,25 @@
 # Changelog
+- 2024-02-01 12:09 f71f796 **step: bump bgord/scripts**
+- 2024-02-01 12:09 79d6b28 **fix: knip issues**
+## 2024-02-01 12:09 
+- 2024-02-01 12:06 9c0a2a5 **fix: esmodules errors**
+- 2024-02-01 11:37 f46f152 **refactor: change admin username to email**
+- 2024-02-01 11:35 9050b1f **step: add auth-shield**
+- 2024-02-01 11:29 3e587b4 **refactor: update staging server start**
+- 2024-02-01 11:28 3274a14 **refactor: remove cookie secret form env**
+- 2024-02-01 11:27 5925c51 **refactor: remove session and auth shield**
+- 2024-02-01 11:27 362add9 **refactor: remove csrf**
+- 2024-02-01 11:26 16f8ba0 **step: add admin user creator script**
+- 2024-02-01 11:25 ea4e5f0 **step: bump bgord/node**
+- 2024-02-01 11:24 9c6566f **step: add user schema**
+- 2024-02-01 11:22 9d97610 **step: install packages**
 - 2024-02-01 10:52 f2e3ea9 **Merge pull request #71 from bgord/dependabot/npm_and_yarn/prisma/client-5.9.0**
 - 2024-02-01 10:52 e8fdac1 **Merge pull request #72 from bgord/dependabot/npm_and_yarn/bgord/frontend-f6a2776**
 - 2024-02-01 10:52 b86ccd6 **Merge pull request #70 from bgord/dependabot/npm_and_yarn/prisma-5.9.0**
+- 2024-02-01 10:19 43ebf5a **docs: generate CHANGELOG**
 - 2024-02-01 09:53 96c6708 **docs: generate CHANGELOG**
 - 2024-02-01 00:36 213a7cb **build(deps): bump @bgord/frontend from `9b8301a` to `f6a2776`**
 - 2024-02-01 00:15 6c6616b **step: bump bgord/scripts**
-## 2024-02-01 00:15 
 - 2024-01-31 17:36 9f2cb38 **step: bump bgord/scripts**
 - 2024-01-31 00:30 e9fd20b **build(deps): bump @prisma/client from 5.8.1 to 5.9.0**
 - 2024-01-31 00:30 d0fa3f2 **build(deps-dev): bump prisma from 5.8.1 to 5.9.0**
