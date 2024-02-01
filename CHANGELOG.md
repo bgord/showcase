@@ -1,9 +1,11 @@
 # Changelog
+- 2024-02-01 13:41 aa21cc7 **step: bump bgord/node**
+## 2024-02-01 13:41 
 - 2024-02-01 13:09 8bcdb3d **step: bump bgord/node**
-## 2024-02-01 13:09 
 - 2024-02-01 13:00 09c6d7b **refactor: update packages**
 - 2024-02-01 12:18 6bc3f5f **refactor: update emittery**
 - 2024-02-01 12:09 f71f796 **step: bump bgord/scripts**
+- 2024-02-01 12:09 e1c78e6 **docs: generate CHANGELOG**
 - 2024-02-01 12:09 79d6b28 **fix: knip issues**
 - 2024-02-01 12:06 9c0a2a5 **fix: esmodules errors**
 - 2024-02-01 11:37 f46f152 **refactor: change admin username to email**
