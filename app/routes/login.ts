@@ -1,5 +1,4 @@
 import express from "express";
-import * as bg from "@bgord/node";
 
 export async function Login(
   request: express.Request,
@@ -8,7 +7,5 @@ export async function Login(
 ): Promise<void> {
   if (request.isAuthenticated()) return response.redirect("/");
 
-  const vars = bg.CsrfShield.extract(request);
-
-  return response.render("login", vars);
+  return response.render("login");
 }

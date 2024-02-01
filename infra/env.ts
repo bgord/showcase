@@ -5,7 +5,6 @@ const EnvironmentSchema = z.object({
   PORT: bg.Schema.Port,
   ADMIN_USERNAME: bg.Schema.AdminUsername,
   ADMIN_PASSWORD: bg.Schema.AdminPassword,
-  COOKIE_SECRET: bg.Schema.CookieSecret,
   BASE_URL: bg.Schema.UrlWithoutTrailingSlash,
   BASIC_AUTH_USERNAME: bg.Schema.BasicAuthUsername,
   BASIC_AUTH_PASSWORD: bg.Schema.BasicAuthPassword,
