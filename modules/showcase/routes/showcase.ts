@@ -8,10 +8,10 @@ import * as infra from "../../../infra";
 export async function ShowcasePage(
   request: express.Request,
   response: express.Response,
-  _next: express.NextFunction
+  _next: express.NextFunction,
 ) {
   const t = bg.I18n.useTranslations(
-    await bg.I18n.getTranslations(request.language, request.translationsPath)
+    await bg.I18n.getTranslations(request.language, request.translationsPath),
   );
 
   const showcase = await Showcase.Repos.ShowcaseRepository.get();
@@ -31,7 +31,7 @@ export async function ShowcasePage(
     showcase,
     SHOWCASE_PHOTO_WIDTH: Showcase.Services.PhotoFile.SHOWCASE_PHOTO_WIDTH,
     HCAPTCHA_SITE_KEY: infra.Env.HCAPTCHA_SITE_KEY,
-    isAuthenticated: request.isAuthenticated(),
+    isAuthenticated: Boolean(response.locals.user),
     og,
   };
 

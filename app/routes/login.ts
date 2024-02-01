@@ -1,11 +1,11 @@
 import express from "express";
 
 export async function Login(
-  request: express.Request,
+  _request: express.Request,
   response: express.Response,
-  _next: express.NextFunction
+  _next: express.NextFunction,
 ): Promise<void> {
-  if (request.isAuthenticated()) return response.redirect("/");
+  if (response.locals.user) return response.redirect("/");
 
   return response.render("login");
 }

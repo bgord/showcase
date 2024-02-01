@@ -65,7 +65,7 @@ export const healthcheck = [
     validDaysMinimum: 7,
   }),
   ...prerequisites.filter(
-    (prerequisite) => prerequisite.config.label !== "port"
+    (prerequisite) => prerequisite.config.label !== "port",
   ),
 ];
 
@@ -74,3 +74,5 @@ export const hCaptchaShield = new bg.HCaptchaShield({
     Env.type === bg.Schema.NodeEnvironmentEnum.local ? "local" : "production",
   secretKey: Env.HCAPTCHA_SECRET_KEY,
 });
+
+export * from "./lucia";

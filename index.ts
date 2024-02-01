@@ -24,8 +24,11 @@ app.get("/showcase", bg.Route(Showcase.Routes.ShowcasePage));
 
 // Auth ========================
 app.get("/login", bg.Route(App.Routes.Login));
-app.post("/login", infra.AuthShield.attach, (_request, response) =>
-  response.redirect("/photos")
+app.post(
+  "/login",
+  infra.AuthShield.reverse,
+  infra.AuthShield.attach,
+  (_request, response) => response.redirect("/photos")
 );
 app.get("/logout", infra.AuthShield.detach, (_request, response) =>
   response.redirect("/showcase")
