@@ -15,6 +15,7 @@ const app = express();
 bg.addExpressEssentials(app);
 bg.Handlebars.applyTo(app);
 bg.I18n.applyTo(app, { supportedLanguages: infra.SupportedLanguages });
+infra.AuthShield.applyTo(app);
 bg.HttpLogger.applyTo(app, infra.logger);
 
 // Showcase ====================
