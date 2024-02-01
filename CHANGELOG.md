@@ -1,9 +1,16 @@
 # Changelog
+- 2024-02-01 10:52 f2e3ea9 **Merge pull request #71 from bgord/dependabot/npm_and_yarn/prisma/client-5.9.0**
+- 2024-02-01 10:52 e8fdac1 **Merge pull request #72 from bgord/dependabot/npm_and_yarn/bgord/frontend-f6a2776**
+- 2024-02-01 10:52 b86ccd6 **Merge pull request #70 from bgord/dependabot/npm_and_yarn/prisma-5.9.0**
+## 2024-02-01 10:52 
+- 2024-02-01 00:36 213a7cb **build(deps): bump @bgord/frontend from `9b8301a` to `f6a2776`**
+- 2024-01-31 00:30 e9fd20b **build(deps): bump @prisma/client from 5.8.1 to 5.9.0**
+- 2024-01-31 00:30 d0fa3f2 **build(deps-dev): bump prisma from 5.8.1 to 5.9.0**
 - 2024-01-30 09:09 57cf30a **Merge pull request #66 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-6.20.0**
-## 2024-01-30 09:09 
 - 2024-01-30 09:08 ffd7deb **Merge pull request #68 from bgord/dependabot/npm_and_yarn/husky-9.0.7**
 - 2024-01-30 09:08 0c976c1 **Merge pull request #67 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-6.20.0**
 - 2024-01-30 08:09 fd21696 **build(deps-dev): bump @typescript-eslint/eslint-plugin**
+- 2024-01-30 08:09 162379d **docs: generate CHANGELOG**
 - 2024-01-30 08:08 22ff3b1 **docs: generate CHANGELOG**
 - 2024-01-30 00:41 38d0041 **build(deps-dev): bump husky from 9.0.6 to 9.0.7**
 - 2024-01-30 00:40 56e93c9 **build(deps-dev): bump @typescript-eslint/parser from 6.19.1 to 6.20.0**
