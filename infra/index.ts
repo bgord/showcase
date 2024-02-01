@@ -16,16 +16,6 @@ import { db } from "./db";
 import { Env } from "./env";
 import { SupportedLanguages } from "./supported-languages";
 
-export const AuthShield = new bg.EnvUserAuthShield({
-  ADMIN_USERNAME: Env.ADMIN_USERNAME,
-  ADMIN_PASSWORD: Env.ADMIN_PASSWORD,
-});
-
-export const Session = new bg.Session({
-  secret: Env.COOKIE_SECRET,
-  store: bg.SessionFileStore.build({ ttl: bg.Time.Days(3).seconds }),
-});
-
 export const BasicAuthShield = new bg.BasicAuthShield({
   username: Env.BASIC_AUTH_USERNAME,
   password: Env.BASIC_AUTH_PASSWORD,

@@ -16,8 +16,6 @@ bg.addExpressEssentials(app);
 bg.Handlebars.applyTo(app);
 bg.I18n.applyTo(app, { supportedLanguages: infra.SupportedLanguages });
 bg.HttpLogger.applyTo(app, infra.logger);
-infra.Session.applyTo(app);
-infra.AuthShield.applyTo(app);
 
 // Showcase ====================
 app.get("/", (_request, response) => response.redirect("/showcase"));
@@ -25,12 +23,9 @@ app.get("/showcase", bg.Route(Showcase.Routes.ShowcasePage));
 // =============================
 
 // Auth ========================
-app.get("/login", bg.CsrfShield.attach, bg.Route(App.Routes.Login));
-app.post(
-  "/login",
-  bg.CsrfShield.verify,
-  infra.AuthShield.attach,
-  (_request, response) => response.redirect("/photos")
+app.get("/login", bg.Route(App.Routes.Login));
+app.post("/login", infra.AuthShield.attach, (_request, response) =>
+  response.redirect("/photos")
 );
 app.get("/logout", infra.AuthShield.detach, (_request, response) =>
   response.redirect("/showcase")
