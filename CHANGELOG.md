@@ -2,8 +2,11 @@
 - 2024-02-01 10:52 f2e3ea9 **Merge pull request #71 from bgord/dependabot/npm_and_yarn/prisma/client-5.9.0**
 - 2024-02-01 10:52 e8fdac1 **Merge pull request #72 from bgord/dependabot/npm_and_yarn/bgord/frontend-f6a2776**
 - 2024-02-01 10:52 b86ccd6 **Merge pull request #70 from bgord/dependabot/npm_and_yarn/prisma-5.9.0**
-## 2024-02-01 10:52 
+- 2024-02-01 09:53 96c6708 **docs: generate CHANGELOG**
 - 2024-02-01 00:36 213a7cb **build(deps): bump @bgord/frontend from `9b8301a` to `f6a2776`**
+- 2024-02-01 00:15 6c6616b **step: bump bgord/scripts**
+## 2024-02-01 00:15 
+- 2024-01-31 17:36 9f2cb38 **step: bump bgord/scripts**
 - 2024-01-31 00:30 e9fd20b **build(deps): bump @prisma/client from 5.8.1 to 5.9.0**
 - 2024-01-31 00:30 d0fa3f2 **build(deps-dev): bump prisma from 5.8.1 to 5.9.0**
 - 2024-01-30 09:09 57cf30a **Merge pull request #66 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-6.20.0**
