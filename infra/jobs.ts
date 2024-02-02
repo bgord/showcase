@@ -11,16 +11,19 @@ const JobHandler = new bg.JobHandler(logger);
 
 const ResourceScheduledPublicationsProcessorJob = Cron(
   ResourceScheduledPublicationsProcessor.cron,
+  { protect: JobHandler.protect },
   JobHandler.handle(ResourceScheduledPublicationsProcessor)
 );
 
 const NewsletterSignupExpirerProcessorJob = Cron(
   NewsletterSignupExpirerProcessor.cron,
+  { protect: JobHandler.protect },
   JobHandler.handle(NewsletterSignupExpirerProcessor)
 );
 
 const ExpiredSessionRemoverJob = Cron(
   ExpiredSessionRemover.cron,
+  { protect: JobHandler.protect },
   JobHandler.handle(ExpiredSessionRemover)
 );
 
