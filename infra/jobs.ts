@@ -3,6 +3,7 @@ import { Cron } from "croner";
 
 import { logger } from "./logger";
 
+import { ExpiredSessionRemover } from "../app/services/expired-session-remover";
 import { ResourceScheduledPublicationsProcessor } from "../modules/publishing/services/resource-scheduled-publications-processor";
 import { NewsletterSignupExpirerProcessor } from "../modules/newsletter/services/newsletter-signup-expirer-processor";
 
@@ -18,7 +19,13 @@ const NewsletterSignupExpirerProcessorJob = Cron(
   JobHandler.handle(NewsletterSignupExpirerProcessor)
 );
 
+const ExpiredSessionRemoverJob = Cron(
+  ExpiredSessionRemover.cron,
+  JobHandler.handle(ExpiredSessionRemover)
+);
+
 export const jobs = {
   ResourceScheduledPublicationsProcessorJob,
   NewsletterSignupExpirerProcessorJob,
+  ExpiredSessionRemoverJob,
 };
