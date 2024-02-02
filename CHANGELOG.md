@@ -1,7 +1,9 @@
 # Changelog
+- 2024-02-02 13:13 00f60c5 **feature: add job handler protect**
+## 2024-02-02 13:13 
 - 2024-02-02 12:37 69d3dbc **feature: add ExpiredSessionRemoverJob**
-## 2024-02-02 12:37 
 - 2024-02-02 12:35 a92c9fb **refactor: bump eslint-config-bgord**
+- 2024-02-02 11:42 2560ad9 **docs: generate CHANGELOG**
 - 2024-02-02 00:09 4dfb9d9 **feature: add hcaptcha to login**
 - 2024-02-01 22:30 90bb459 **refactor: login username field**
 - 2024-02-01 13:41 aa21cc7 **step: bump bgord/node**
