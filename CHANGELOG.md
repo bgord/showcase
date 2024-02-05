@@ -1,8 +1,11 @@
 # Changelog
+- 2024-02-05 08:23 a9de9c1 **Merge pull request #77 from bgord/dependabot/npm_and_yarn/oxlint-0.2.7**
+## 2024-02-05 08:23 
+- 2024-02-05 00:36 bf2e640 **build(deps-dev): bump oxlint from 0.2.6 to 0.2.7**
 - 2024-02-02 13:13 00f60c5 **feature: add job handler protect**
-## 2024-02-02 13:13 
 - 2024-02-02 12:37 69d3dbc **feature: add ExpiredSessionRemoverJob**
 - 2024-02-02 12:35 a92c9fb **refactor: bump eslint-config-bgord**
+- 2024-02-02 12:13 c6bf4c0 **docs: generate CHANGELOG**
 - 2024-02-02 11:42 2560ad9 **docs: generate CHANGELOG**
 - 2024-02-02 00:09 4dfb9d9 **feature: add hcaptcha to login**
 - 2024-02-01 22:30 90bb459 **refactor: login username field**
