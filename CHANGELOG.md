@@ -1,10 +1,17 @@
 # Changelog
+- 2024-02-05 08:25 b6498da **Merge pull request #74 from bgord/dependabot/npm_and_yarn/prisma-5.9.1**
+- 2024-02-05 08:25 80ba904 **Merge pull request #76 from bgord/dependabot/npm_and_yarn/husky-9.0.10**
+- 2024-02-05 08:25 2c4c67c **Merge pull request #75 from bgord/dependabot/npm_and_yarn/prisma/client-5.9.1**
+## 2024-02-05 08:25 
 - 2024-02-05 08:23 a9de9c1 **Merge pull request #77 from bgord/dependabot/npm_and_yarn/oxlint-0.2.7**
-## 2024-02-05 08:23 
+- 2024-02-05 07:24 96d35df **build(deps-dev): bump prisma from 5.9.0 to 5.9.1**
+- 2024-02-05 07:24 6ece8d6 **build(deps-dev): bump husky from 9.0.7 to 9.0.10**
+- 2024-02-05 07:23 d136808 **docs: generate CHANGELOG**
 - 2024-02-05 00:36 bf2e640 **build(deps-dev): bump oxlint from 0.2.6 to 0.2.7**
 - 2024-02-02 13:13 00f60c5 **feature: add job handler protect**
 - 2024-02-02 12:37 69d3dbc **feature: add ExpiredSessionRemoverJob**
 - 2024-02-02 12:35 a92c9fb **refactor: bump eslint-config-bgord**
+- 2024-02-02 12:14 461ddac **build(deps): bump @prisma/client from 5.9.0 to 5.9.1**
 - 2024-02-02 12:13 c6bf4c0 **docs: generate CHANGELOG**
 - 2024-02-02 11:42 2560ad9 **docs: generate CHANGELOG**
 - 2024-02-02 00:09 4dfb9d9 **feature: add hcaptcha to login**
