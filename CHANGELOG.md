@@ -1,9 +1,12 @@
 # Changelog
+- 2024-02-06 11:44 37d91ed **Merge pull request #78 from bgord/dependabot/npm_and_yarn/postcss-8.4.34**
+## 2024-02-06 11:44 
+- 2024-02-06 00:11 b210747 **build(deps-dev): bump postcss from 8.4.33 to 8.4.34**
 - 2024-02-05 08:25 b6498da **Merge pull request #74 from bgord/dependabot/npm_and_yarn/prisma-5.9.1**
 - 2024-02-05 08:25 80ba904 **Merge pull request #76 from bgord/dependabot/npm_and_yarn/husky-9.0.10**
 - 2024-02-05 08:25 2c4c67c **Merge pull request #75 from bgord/dependabot/npm_and_yarn/prisma/client-5.9.1**
-## 2024-02-05 08:25 
 - 2024-02-05 08:23 a9de9c1 **Merge pull request #77 from bgord/dependabot/npm_and_yarn/oxlint-0.2.7**
+- 2024-02-05 07:25 acb5f99 **docs: generate CHANGELOG**
 - 2024-02-05 07:24 96d35df **build(deps-dev): bump prisma from 5.9.0 to 5.9.1**
 - 2024-02-05 07:24 6ece8d6 **build(deps-dev): bump husky from 9.0.7 to 9.0.10**
 - 2024-02-05 07:23 d136808 **docs: generate CHANGELOG**
