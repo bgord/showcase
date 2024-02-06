@@ -1,10 +1,13 @@
 # Changelog
+- 2024-02-06 22:40 c0c27f1 **feature: add staging server backup script trap**
+- 2024-02-06 22:40 bba64d6 **step: bump bgord/scripts**
+## 2024-02-06 22:40 
 - 2024-02-06 11:45 81b2315 **Merge pull request #80 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-6.21.0**
-## 2024-02-06 11:45 
 - 2024-02-06 11:44 37d91ed **Merge pull request #78 from bgord/dependabot/npm_and_yarn/postcss-8.4.34**
 - 2024-02-06 11:44 2ccd9cf **Merge pull request #81 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-6.21.0**
 - 2024-02-06 10:45 ca9c543 **build(deps-dev): bump @typescript-eslint/parser from 6.20.0 to 6.21.0**
 - 2024-02-06 10:45 0e5b74c **docs: generate CHANGELOG**
+- 2024-02-06 10:45 0a52c31 **docs: generate CHANGELOG**
 - 2024-02-06 10:44 95b1ea2 **docs: generate CHANGELOG**
 - 2024-02-06 00:12 fac1ec0 **build(deps-dev): bump @typescript-eslint/eslint-plugin**
 - 2024-02-06 00:11 b210747 **build(deps-dev): bump postcss from 8.4.33 to 8.4.34**
