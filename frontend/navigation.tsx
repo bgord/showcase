@@ -3,17 +3,20 @@ import * as Icons from "iconoir-react";
 import { Link } from "preact-router/match";
 import { h, Fragment } from "preact";
 
+import * as types from "./types";
 import { LanguageSelector } from "./language-selector";
 
-export function Navigation() {
+type NavigationPropsType = { email: types.EmailType };
+
+export function Navigation(props: NavigationPropsType) {
   const { width } = bg.useWindowDimensions();
 
   if (!width) return <NavigationShell />; // Don't SSR navigation
-  if (width <= 768) return <NavigationMobile />;
-  return <NavigationDesktop />;
+  if (width <= 768) return <NavigationMobile {...props} />;
+  return <NavigationDesktop {...props} />;
 }
 
-function NavigationDesktop() {
+function NavigationDesktop(props: NavigationPropsType) {
   const t = bg.useTranslations();
 
   return (
@@ -42,7 +45,7 @@ function NavigationDesktop() {
         <LanguageSelector />
 
         <strong data-my="auto" data-mx="12" data-color="white">
-          admin
+          {props.email}
         </strong>
 
         <NavigationLink href="/logout">{t("app.logout")}</NavigationLink>
@@ -51,7 +54,7 @@ function NavigationDesktop() {
   );
 }
 
-function NavigationMobile() {
+function NavigationMobile(props: NavigationPropsType) {
   const navigation = bg.useToggle();
   const t = bg.useTranslations();
 
@@ -130,7 +133,7 @@ function NavigationMobile() {
               {t("app.newsletter")}
             </NavigationLink>
 
-            <strong data-color="white">admin</strong>
+            <strong data-color="white">{props.email}</strong>
 
             <LanguageSelector />
 
