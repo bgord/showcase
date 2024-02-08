@@ -5,6 +5,8 @@ export function Toasts() {
   const [_toasts] = bg.useToastsContext();
   const toasts = bg.useAnimaList(_toasts, { direction: "tail" });
 
+  if (!toasts.items.filter((item) => item.props.visible).length) return null;
+
   return (
     <bg.AnimaList
       data-display="flex"
@@ -16,7 +18,10 @@ export function Toasts() {
       data-mb="12"
       data-pt="12"
       data-width="100%"
-      {...bg.Rhythm().times(24).style.square}
+      style={{
+        ...bg.Rhythm().times(24).maxHeight,
+        ...bg.Rhythm().times(24).maxWidth,
+      }}
     >
       {toasts.items.map((toast) => (
         <bg.Anima key={toast.item.id} effect="opacity" {...toast.props}>
