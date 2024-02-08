@@ -23,6 +23,7 @@ export type InitialDataType = InitialPhotosDataType &
     url: string;
     language: Schema.LanguageType;
     translations: TranslationsType;
+    email: types.EmailType;
   };
 
 const queryClient = new QueryClient();

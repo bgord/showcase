@@ -7,29 +7,36 @@ import type {
 import type { HistoryRepository } from "../modules/history/repositories";
 import type { NewsletterSignupRepository } from "../modules/newsletter/repositories";
 
-export type PhotoType = AsyncReturnType<typeof PhotoRepository["list"]>[number];
+export type PhotoType = AsyncReturnType<
+  (typeof PhotoRepository)["list"]
+>[number];
 
-export type AudioType = AsyncReturnType<typeof AudioRepository["list"]>[number];
+export type AudioType = AsyncReturnType<
+  (typeof AudioRepository)["list"]
+>[number];
 
-export type VideoType = AsyncReturnType<typeof VideoRepository["list"]>[number];
+export type VideoType = AsyncReturnType<
+  (typeof VideoRepository)["list"]
+>[number];
 
 export { ResourceStatusEnum } from "../modules/publishing/value-objects/resource-status-enum";
 
 export type ResourceType = AudioType["Resource"];
 
 export type HistoryType = AsyncReturnType<
-  typeof HistoryRepository["pagedList"]
+  (typeof HistoryRepository)["pagedList"]
 >["result"][number];
 export type HistoryViewType = HistoryType & {
   payload: Record<string, unknown>;
 };
 
 export type NewsletterSignupType = AsyncReturnType<
-  typeof NewsletterSignupRepository["list"]
+  (typeof NewsletterSignupRepository)["list"]
 >[number];
 export { NewsletterSignupStatusEnum } from "../modules/newsletter/value-objects/newsletter-signup-status-enum";
 
 export { TimestampFiltersEnum } from "../infra/timestamp-filters-enum";
+export type { EmailType } from "@bgord/node/dist/schema";
 
 // Constants ======
 

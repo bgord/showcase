@@ -23,6 +23,7 @@ export async function Photos(
     ...(await bg.BuildInfoRepository.extract()),
     ENV: infra.Env.type,
     language: request.language,
+    email: response.locals.user?.email as bg.Schema.EmailType,
     translations,
     url: request.url,
     photos: await Showcase.Repos.PhotoRepository.list(
