@@ -1,7 +1,9 @@
 # Changelog
+- 2024-02-08 09:58 0e23291 **fix: toasts size on mobile**
+## 2024-02-08 09:58 
 - 2024-02-06 22:40 c0c27f1 **feature: add staging server backup script trap**
 - 2024-02-06 22:40 bba64d6 **step: bump bgord/scripts**
-## 2024-02-06 22:40 
+- 2024-02-06 21:40 dc9cd43 **docs: generate CHANGELOG**
 - 2024-02-06 11:45 81b2315 **Merge pull request #80 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-6.21.0**
 - 2024-02-06 11:44 37d91ed **Merge pull request #78 from bgord/dependabot/npm_and_yarn/postcss-8.4.34**
 - 2024-02-06 11:44 2ccd9cf **Merge pull request #81 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-6.21.0**
