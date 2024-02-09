@@ -1,7 +1,9 @@
 # Changelog
+- 2024-02-09 12:42 b9d57a4 **refactor: improve navigation desktop spacing**
+## 2024-02-09 12:42 
 - 2024-02-08 12:48 f7414e0 **step: display email**
 - 2024-02-08 12:48 948fbed **step: pass email to frontend**
-## 2024-02-08 12:48 
+- 2024-02-08 11:49 24152ea **docs: generate CHANGELOG**
 - 2024-02-08 09:58 0e23291 **fix: toasts size on mobile**
 - 2024-02-08 08:59 cebc8b4 **docs: generate CHANGELOG**
 - 2024-02-06 22:40 c0c27f1 **feature: add staging server backup script trap**
