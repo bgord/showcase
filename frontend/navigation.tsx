@@ -31,23 +31,17 @@ function NavigationDesktop(props: NavigationPropsType) {
 
       <OfflineIndicator />
 
-      <div data-display="flex" data-gap="24">
+      <div data-display="flex" data-gap="12">
         <NavigationLink href="/photos">{t("app.photos")}</NavigationLink>
-
         <NavigationLink href="/audios">{t("app.audios")}</NavigationLink>
-
         <NavigationLink href="/videos">{t("app.videos")}</NavigationLink>
-
         <NavigationLink href="/newsletter">
           {t("app.newsletter")}
         </NavigationLink>
-
         <LanguageSelector />
-
-        <strong data-my="auto" data-mx="12" data-color="white">
+        <strong data-my="auto" data-mx="6" data-color="white">
           {props.email}
         </strong>
-
         <NavigationLink href="/logout">{t("app.logout")}</NavigationLink>
       </div>
     </nav>
