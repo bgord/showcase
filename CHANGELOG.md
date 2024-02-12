@@ -1,9 +1,11 @@
 # Changelog
 - 2024-02-12 08:16 bac6276 **Merge pull request #83 from bgord/dependabot/npm_and_yarn/postcss-8.4.35**
 - 2024-02-12 08:16 6dc9015 **Merge pull request #84 from bgord/dependabot/npm_and_yarn/preact-10.19.4**
+- 2024-02-12 08:16 1c7aa29 **Merge pull request #79 from bgord/dependabot/npm_and_yarn/bgord/frontend-f15ef76**
 ## 2024-02-12 08:16 
 - 2024-02-12 08:15 bd085ed **Merge pull request #85 from bgord/dependabot/npm_and_yarn/iconoir-react-7.4.0**
 - 2024-02-12 08:14 95b8a6d **Merge pull request #86 from bgord/dependabot/npm_and_yarn/tsx-4.7.1**
+- 2024-02-12 07:16 e7802b0 **docs: generate CHANGELOG**
 - 2024-02-12 07:16 420a7b0 **build(deps-dev): bump postcss from 8.4.34 to 8.4.35**
 - 2024-02-12 07:15 9403fe0 **docs: generate CHANGELOG**
 - 2024-02-12 07:15 38d38d8 **docs: generate CHANGELOG**
@@ -29,6 +31,7 @@
 - 2024-02-06 10:44 95b1ea2 **docs: generate CHANGELOG**
 - 2024-02-06 00:12 fac1ec0 **build(deps-dev): bump @typescript-eslint/eslint-plugin**
 - 2024-02-06 00:11 b210747 **build(deps-dev): bump postcss from 8.4.33 to 8.4.34**
+- 2024-02-06 00:11 23facbb **build(deps): bump @bgord/frontend from `f6a2776` to `f15ef76`**
 - 2024-02-05 08:25 b6498da **Merge pull request #74 from bgord/dependabot/npm_and_yarn/prisma-5.9.1**
 - 2024-02-05 08:25 80ba904 **Merge pull request #76 from bgord/dependabot/npm_and_yarn/husky-9.0.10**
 - 2024-02-05 08:25 2c4c67c **Merge pull request #75 from bgord/dependabot/npm_and_yarn/prisma/client-5.9.1**
