@@ -1,6 +1,9 @@
 # Changelog
+- 2024-02-12 08:14 95b8a6d **Merge pull request #86 from bgord/dependabot/npm_and_yarn/tsx-4.7.1**
+## 2024-02-12 08:14 
+- 2024-02-12 00:45 ddc75dc **build(deps-dev): bump tsx from 4.7.0 to 4.7.1**
 - 2024-02-09 12:42 b9d57a4 **refactor: improve navigation desktop spacing**
-## 2024-02-09 12:42 
+- 2024-02-09 11:42 8fca0f1 **docs: generate CHANGELOG**
 - 2024-02-08 12:48 f7414e0 **step: display email**
 - 2024-02-08 12:48 948fbed **step: pass email to frontend**
 - 2024-02-08 11:49 24152ea **docs: generate CHANGELOG**
