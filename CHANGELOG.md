@@ -1,12 +1,17 @@
 # Changelog
+- 2024-02-12 08:16 bac6276 **Merge pull request #83 from bgord/dependabot/npm_and_yarn/postcss-8.4.35**
+- 2024-02-12 08:16 6dc9015 **Merge pull request #84 from bgord/dependabot/npm_and_yarn/preact-10.19.4**
+## 2024-02-12 08:16 
 - 2024-02-12 08:15 bd085ed **Merge pull request #85 from bgord/dependabot/npm_and_yarn/iconoir-react-7.4.0**
-## 2024-02-12 08:15 
 - 2024-02-12 08:14 95b8a6d **Merge pull request #86 from bgord/dependabot/npm_and_yarn/tsx-4.7.1**
+- 2024-02-12 07:16 420a7b0 **build(deps-dev): bump postcss from 8.4.34 to 8.4.35**
+- 2024-02-12 07:15 9403fe0 **docs: generate CHANGELOG**
 - 2024-02-12 07:15 38d38d8 **docs: generate CHANGELOG**
 - 2024-02-12 00:45 ddc75dc **build(deps-dev): bump tsx from 4.7.0 to 4.7.1**
 - 2024-02-12 00:44 716fba8 **build(deps): bump iconoir-react from 7.3.0 to 7.4.0**
 - 2024-02-09 12:42 b9d57a4 **refactor: improve navigation desktop spacing**
 - 2024-02-09 11:42 8fca0f1 **docs: generate CHANGELOG**
+- 2024-02-09 00:36 7ca2ef3 **build(deps): bump preact from 10.19.3 to 10.19.4**
 - 2024-02-08 12:48 f7414e0 **step: display email**
 - 2024-02-08 12:48 948fbed **step: pass email to frontend**
 - 2024-02-08 11:49 24152ea **docs: generate CHANGELOG**
