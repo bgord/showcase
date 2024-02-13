@@ -1,6 +1,8 @@
 # Changelog
+- 2024-02-13 09:13 3748c34 **Merge pull request #90 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.0.0**
+## 2024-02-13 09:13 
+- 2024-02-13 00:59 71e0c19 **build(deps-dev): bump @typescript-eslint/eslint-plugin**
 - 2024-02-12 08:17 ae70d9e **Merge pull request #82 from bgord/dependabot/npm_and_yarn/oxlint-0.2.8**
-## 2024-02-12 08:17 
 - 2024-02-12 08:16 bac6276 **Merge pull request #83 from bgord/dependabot/npm_and_yarn/postcss-8.4.35**
 - 2024-02-12 08:16 6dc9015 **Merge pull request #84 from bgord/dependabot/npm_and_yarn/preact-10.19.4**
 - 2024-02-12 08:16 1c7aa29 **Merge pull request #79 from bgord/dependabot/npm_and_yarn/bgord/frontend-f15ef76**
@@ -8,6 +10,7 @@
 - 2024-02-12 08:14 95b8a6d **Merge pull request #86 from bgord/dependabot/npm_and_yarn/tsx-4.7.1**
 - 2024-02-12 07:17 f5cf6e5 **docs: generate CHANGELOG**
 - 2024-02-12 07:17 b5ed25f **build(deps-dev): bump oxlint from 0.2.7 to 0.2.8**
+- 2024-02-12 07:17 4c94d9a **docs: generate CHANGELOG**
 - 2024-02-12 07:16 e7802b0 **docs: generate CHANGELOG**
 - 2024-02-12 07:16 420a7b0 **build(deps-dev): bump postcss from 8.4.34 to 8.4.35**
 - 2024-02-12 07:15 9403fe0 **docs: generate CHANGELOG**
