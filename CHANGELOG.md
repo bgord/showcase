@@ -1,10 +1,13 @@
 # Changelog
+- 2024-02-15 08:32 eabab6c **Merge pull request #93 from bgord/dependabot/npm_and_yarn/commitlint/cli-18.6.1**
+## 2024-02-15 08:32 
 - 2024-02-15 08:31 79ad2a1 **Merge pull request #96 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-18.6.2**
 - 2024-02-15 08:31 6cfd414 **Merge pull request #95 from bgord/dependabot/npm_and_yarn/husky-9.0.11**
 - 2024-02-15 08:31 6a4fa20 **Merge pull request #92 from bgord/dependabot/npm_and_yarn/emittery-1.0.3**
 - 2024-02-15 08:31 676952c **Merge pull request #97 from bgord/dependabot/npm_and_yarn/eslint-plugin-security-2.1.1**
 - 2024-02-15 08:31 43e0046 **Merge pull request #91 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.0.1**
-## 2024-02-15 08:31 
+- 2024-02-15 07:32 b8bb733 **build(deps-dev): bump @commitlint/cli from 18.6.0 to 18.6.1**
+- 2024-02-15 07:32 9594e7f **docs: generate CHANGELOG**
 - 2024-02-15 07:31 dd87490 **docs: generate CHANGELOG**
 - 2024-02-15 00:29 e3e0c96 **build(deps-dev): bump eslint-plugin-security from 2.1.0 to 2.1.1**
 - 2024-02-15 00:28 e45a10c **build(deps-dev): bump @commitlint/config-conventional**
