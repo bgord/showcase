@@ -1,9 +1,18 @@
 # Changelog
+- 2024-02-15 08:31 79ad2a1 **Merge pull request #96 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-18.6.2**
+- 2024-02-15 08:31 6cfd414 **Merge pull request #95 from bgord/dependabot/npm_and_yarn/husky-9.0.11**
+- 2024-02-15 08:31 676952c **Merge pull request #97 from bgord/dependabot/npm_and_yarn/eslint-plugin-security-2.1.1**
+- 2024-02-15 08:31 43e0046 **Merge pull request #91 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.0.1**
+## 2024-02-15 08:31 
+- 2024-02-15 00:29 e3e0c96 **build(deps-dev): bump eslint-plugin-security from 2.1.0 to 2.1.1**
+- 2024-02-15 00:28 e45a10c **build(deps-dev): bump @commitlint/config-conventional**
+- 2024-02-14 01:00 bbd86d3 **build(deps-dev): bump husky from 9.0.10 to 9.0.11**
+- 2024-02-14 00:57 c31445a **build(deps-dev): bump @typescript-eslint/eslint-plugin**
 - 2024-02-13 09:15 3d76564 **Merge pull request #89 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.0.1**
 - 2024-02-13 09:15 3c33557 **Merge pull request #87 from bgord/dependabot/npm_and_yarn/eslint-plugin-sonarjs-0.24.0**
-## 2024-02-13 09:15 
 - 2024-02-13 09:14 987673e **Merge pull request #88 from bgord/dependabot/npm_and_yarn/bgord/frontend-63dfe62**
 - 2024-02-13 09:13 3748c34 **Merge pull request #90 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.0.0**
+- 2024-02-13 08:15 37f3f09 **docs: generate CHANGELOG**
 - 2024-02-13 08:14 5fc6414 **docs: generate CHANGELOG**
 - 2024-02-13 08:14 18799aa **build(deps-dev): bump @typescript-eslint/parser from 6.21.0 to 7.0.1**
 - 2024-02-13 00:59 bf2f390 **build(deps): bump @bgord/frontend from `f15ef76` to `63dfe62`**
