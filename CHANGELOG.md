@@ -1,6 +1,14 @@
 # Changelog
+- 2024-02-19 08:23 6a65f7f **Merge pull request #98 from bgord/dependabot/npm_and_yarn/croner-8.0.1**
+## 2024-02-19 08:23 
+- 2024-02-19 08:22 d5875e3 **Merge pull request #99 from bgord/dependabot/npm_and_yarn/preact-10.19.5**
+- 2024-02-19 08:22 b8065b8 **Merge pull request #100 from bgord/dependabot/npm_and_yarn/vitest-1.3.0**
+- 2024-02-19 08:22 3d3c745 **Merge pull request #101 from bgord/dependabot/npm_and_yarn/oxlint-0.2.9**
+- 2024-02-19 01:15 9bb4760 **build(deps-dev): bump oxlint from 0.2.8 to 0.2.9**
+- 2024-02-19 01:15 09a9d23 **build(deps-dev): bump vitest from 1.2.2 to 1.3.0**
+- 2024-02-19 01:14 b9e41ad **build(deps): bump croner from 8.0.0 to 8.0.1**
+- 2024-02-19 01:14 989a417 **build(deps): bump preact from 10.19.4 to 10.19.5**
 - 2024-02-15 08:32 eabab6c **Merge pull request #93 from bgord/dependabot/npm_and_yarn/commitlint/cli-18.6.1**
-## 2024-02-15 08:32 
 - 2024-02-15 08:31 79ad2a1 **Merge pull request #96 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-18.6.2**
 - 2024-02-15 08:31 6cfd414 **Merge pull request #95 from bgord/dependabot/npm_and_yarn/husky-9.0.11**
 - 2024-02-15 08:31 6a4fa20 **Merge pull request #92 from bgord/dependabot/npm_and_yarn/emittery-1.0.3**
@@ -8,6 +16,7 @@
 - 2024-02-15 08:31 43e0046 **Merge pull request #91 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.0.1**
 - 2024-02-15 07:32 b8bb733 **build(deps-dev): bump @commitlint/cli from 18.6.0 to 18.6.1**
 - 2024-02-15 07:32 9594e7f **docs: generate CHANGELOG**
+- 2024-02-15 07:32 3f45e62 **docs: generate CHANGELOG**
 - 2024-02-15 07:31 dd87490 **docs: generate CHANGELOG**
 - 2024-02-15 00:29 e3e0c96 **build(deps-dev): bump eslint-plugin-security from 2.1.0 to 2.1.1**
 - 2024-02-15 00:28 e45a10c **build(deps-dev): bump @commitlint/config-conventional**
