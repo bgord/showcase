@@ -1,10 +1,13 @@
 # Changelog
+- 2024-02-21 08:26 35f3e9b **Merge pull request #102 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.0.2**
+## 2024-02-21 08:26 
 - 2024-02-21 08:25 dbccf99 **Merge pull request #103 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.0.2**
 - 2024-02-21 08:25 518002e **Merge pull request #104 from bgord/dependabot/npm_and_yarn/esbuild-0.20.1**
-## 2024-02-21 08:25 
 - 2024-02-21 08:24 e9f5912 **Merge pull request #107 from bgord/dependabot/npm_and_yarn/vitest-1.3.1**
 - 2024-02-21 08:24 ab2fcb3 **Merge pull request #105 from bgord/dependabot/npm_and_yarn/prisma/client-5.10.1**
 - 2024-02-21 08:24 078c607 **Merge pull request #106 from bgord/dependabot/npm_and_yarn/prisma-5.10.1**
+- 2024-02-21 07:26 fb62cb5 **build(deps-dev): bump @typescript-eslint/parser from 7.0.1 to 7.0.2**
+- 2024-02-21 07:25 8b1da3f **docs: generate CHANGELOG**
 - 2024-02-21 00:38 367b6c4 **build(deps-dev): bump vitest from 1.3.0 to 1.3.1**
 - 2024-02-21 00:37 bb2bef4 **build(deps-dev): bump prisma from 5.9.1 to 5.10.1**
 - 2024-02-21 00:36 1365d51 **build(deps): bump @prisma/client from 5.9.1 to 5.10.1**
