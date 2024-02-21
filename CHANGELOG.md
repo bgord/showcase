@@ -1,9 +1,20 @@
 # Changelog
+- 2024-02-21 08:25 dbccf99 **Merge pull request #103 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.0.2**
+- 2024-02-21 08:25 518002e **Merge pull request #104 from bgord/dependabot/npm_and_yarn/esbuild-0.20.1**
+## 2024-02-21 08:25 
+- 2024-02-21 08:24 e9f5912 **Merge pull request #107 from bgord/dependabot/npm_and_yarn/vitest-1.3.1**
+- 2024-02-21 08:24 ab2fcb3 **Merge pull request #105 from bgord/dependabot/npm_and_yarn/prisma/client-5.10.1**
+- 2024-02-21 08:24 078c607 **Merge pull request #106 from bgord/dependabot/npm_and_yarn/prisma-5.10.1**
+- 2024-02-21 00:38 367b6c4 **build(deps-dev): bump vitest from 1.3.0 to 1.3.1**
+- 2024-02-21 00:37 bb2bef4 **build(deps-dev): bump prisma from 5.9.1 to 5.10.1**
+- 2024-02-21 00:36 1365d51 **build(deps): bump @prisma/client from 5.9.1 to 5.10.1**
+- 2024-02-20 00:55 bd32869 **build(deps-dev): bump esbuild from 0.20.0 to 0.20.1**
+- 2024-02-20 00:55 9d6621b **build(deps-dev): bump @typescript-eslint/eslint-plugin**
 - 2024-02-19 08:23 6a65f7f **Merge pull request #98 from bgord/dependabot/npm_and_yarn/croner-8.0.1**
-## 2024-02-19 08:23 
 - 2024-02-19 08:22 d5875e3 **Merge pull request #99 from bgord/dependabot/npm_and_yarn/preact-10.19.5**
 - 2024-02-19 08:22 b8065b8 **Merge pull request #100 from bgord/dependabot/npm_and_yarn/vitest-1.3.0**
 - 2024-02-19 08:22 3d3c745 **Merge pull request #101 from bgord/dependabot/npm_and_yarn/oxlint-0.2.9**
+- 2024-02-19 07:23 264a116 **docs: generate CHANGELOG**
 - 2024-02-19 01:15 9bb4760 **build(deps-dev): bump oxlint from 0.2.8 to 0.2.9**
 - 2024-02-19 01:15 09a9d23 **build(deps-dev): bump vitest from 1.2.2 to 1.3.0**
 - 2024-02-19 01:14 b9e41ad **build(deps): bump croner from 8.0.0 to 8.0.1**
