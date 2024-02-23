@@ -1,12 +1,14 @@
 # Changelog
+- 2024-02-23 12:08 10cc496 **fix: add missing knip install**
+## 2024-02-23 12:08 
 - 2024-02-23 08:39 43ef6c6 **Merge pull request #108 from bgord/dependabot/npm_and_yarn/prisma/client-5.10.2**
-## 2024-02-23 08:39 
 - 2024-02-23 08:38 78bcf86 **Merge pull request #109 from bgord/dependabot/npm_and_yarn/oxlint-0.2.10**
 - 2024-02-23 08:38 23b23dc **Merge pull request #110 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.4.0**
 - 2024-02-23 08:37 8cf75f0 **Merge pull request #111 from bgord/dependabot/npm_and_yarn/prisma-5.10.2**
 - 2024-02-23 08:37 765df5a **Merge pull request #113 from bgord/dependabot/npm_and_yarn/preact-10.19.6**
 - 2024-02-23 08:37 74d8246 **Merge pull request #114 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.272**
 - 2024-02-23 08:37 123e7e6 **Merge pull request #112 from bgord/dependabot/npm_and_yarn/bgord/frontend-f9a83c3**
+- 2024-02-23 07:39 ed600ca **docs: generate CHANGELOG**
 - 2024-02-23 07:39 74b1554 **docs: generate CHANGELOG**
 - 2024-02-23 07:38 84ca007 **docs: generate CHANGELOG**
 - 2024-02-23 07:38 8313d6c **build(deps): bump preact-render-to-string from 6.3.1 to 6.4.0**
