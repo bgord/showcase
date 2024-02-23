@@ -1,6 +1,8 @@
 # Changelog
+- 2024-02-23 12:36 580bf1a **refactor: bump node version**
+## 2024-02-23 12:36 
 - 2024-02-23 12:08 10cc496 **fix: add missing knip install**
-## 2024-02-23 12:08 
+- 2024-02-23 11:12 3366ab7 **docs: generate CHANGELOG**
 - 2024-02-23 08:39 43ef6c6 **Merge pull request #108 from bgord/dependabot/npm_and_yarn/prisma/client-5.10.2**
 - 2024-02-23 08:38 78bcf86 **Merge pull request #109 from bgord/dependabot/npm_and_yarn/oxlint-0.2.10**
 - 2024-02-23 08:38 23b23dc **Merge pull request #110 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.4.0**
