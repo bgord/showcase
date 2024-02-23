@@ -1,11 +1,13 @@
 # Changelog
+- 2024-02-23 08:39 43ef6c6 **Merge pull request #108 from bgord/dependabot/npm_and_yarn/prisma/client-5.10.2**
+## 2024-02-23 08:39 
 - 2024-02-23 08:38 78bcf86 **Merge pull request #109 from bgord/dependabot/npm_and_yarn/oxlint-0.2.10**
 - 2024-02-23 08:38 23b23dc **Merge pull request #110 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.4.0**
-## 2024-02-23 08:38 
 - 2024-02-23 08:37 8cf75f0 **Merge pull request #111 from bgord/dependabot/npm_and_yarn/prisma-5.10.2**
 - 2024-02-23 08:37 765df5a **Merge pull request #113 from bgord/dependabot/npm_and_yarn/preact-10.19.6**
 - 2024-02-23 08:37 74d8246 **Merge pull request #114 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.272**
 - 2024-02-23 08:37 123e7e6 **Merge pull request #112 from bgord/dependabot/npm_and_yarn/bgord/frontend-f9a83c3**
+- 2024-02-23 07:39 74b1554 **docs: generate CHANGELOG**
 - 2024-02-23 07:38 84ca007 **docs: generate CHANGELOG**
 - 2024-02-23 07:38 8313d6c **build(deps): bump preact-render-to-string from 6.3.1 to 6.4.0**
 - 2024-02-23 07:38 74388a2 **build(deps-dev): bump oxlint from 0.2.9 to 0.2.10**
@@ -14,6 +16,7 @@
 - 2024-02-23 01:01 59f43d9 **build(deps): bump preact from 10.19.5 to 10.19.6**
 - 2024-02-22 00:43 d968fe1 **build(deps-dev): bump prisma from 5.10.1 to 5.10.2**
 - 2024-02-22 00:43 856f6d8 **build(deps): bump @bgord/frontend from `63dfe62` to `f9a83c3`**
+- 2024-02-22 00:42 ddb0bd5 **build(deps): bump @prisma/client from 5.10.1 to 5.10.2**
 - 2024-02-21 08:26 35f3e9b **Merge pull request #102 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.0.2**
 - 2024-02-21 08:25 dbccf99 **Merge pull request #103 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.0.2**
 - 2024-02-21 08:25 518002e **Merge pull request #104 from bgord/dependabot/npm_and_yarn/esbuild-0.20.1**
