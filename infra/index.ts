@@ -32,7 +32,7 @@ export const prerequisites = [
   }),
   new bg.PrerequisiteNode({
     label: "node",
-    version: bg.PackageVersion.fromStringWithV("v20.5.1"),
+    version: bg.PackageVersion.fromStringWithV("v21.6.2"),
   }),
   new bg.PrerequisiteRAM({
     label: "RAM",
