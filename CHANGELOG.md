@@ -1,9 +1,12 @@
 # Changelog
+- 2024-02-23 08:38 23b23dc **Merge pull request #110 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.4.0**
+## 2024-02-23 08:38 
 - 2024-02-23 08:37 8cf75f0 **Merge pull request #111 from bgord/dependabot/npm_and_yarn/prisma-5.10.2**
 - 2024-02-23 08:37 765df5a **Merge pull request #113 from bgord/dependabot/npm_and_yarn/preact-10.19.6**
 - 2024-02-23 08:37 74d8246 **Merge pull request #114 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.272**
 - 2024-02-23 08:37 123e7e6 **Merge pull request #112 from bgord/dependabot/npm_and_yarn/bgord/frontend-f9a83c3**
-## 2024-02-23 08:37 
+- 2024-02-23 07:38 8313d6c **build(deps): bump preact-render-to-string from 6.3.1 to 6.4.0**
+- 2024-02-23 07:38 23deb61 **docs: generate CHANGELOG**
 - 2024-02-23 01:02 978ba85 **build(deps): bump @bgord/node from 0.58.271 to 0.58.272**
 - 2024-02-23 01:01 59f43d9 **build(deps): bump preact from 10.19.5 to 10.19.6**
 - 2024-02-22 00:43 d968fe1 **build(deps-dev): bump prisma from 5.10.1 to 5.10.2**
