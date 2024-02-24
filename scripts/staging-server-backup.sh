@@ -37,5 +37,5 @@ echo "Creating a static backup: $STATIC_PATH"
 tar -czf "$STATIC_BACKUP_PATH" "$STATIC_PATH"
 echo "Database backup created and compressed to: $STATIC_BACKUP_PATH"
 
-find "$BACKUPS_PATH" -mtime +7 -exec rm {} \;
-echo "Backups older than 7 days deleted"
+find "$BACKUPS_PATH" -mtime +3 -exec rm {} \;
+echo "Backups older than 3 days deleted"
