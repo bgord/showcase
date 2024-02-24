@@ -65,13 +65,15 @@ export const healthcheck = [
     validDaysMinimum: 7,
   }),
   ...prerequisites.filter(
-    (prerequisite) => prerequisite.config.label !== "port",
+    (prerequisite) => prerequisite.config.label !== "port"
   ),
 ];
 
 export const hCaptchaShield = new bg.HCaptchaShield({
   mode:
-    Env.type === bg.Schema.NodeEnvironmentEnum.local ? "local" : "production",
+    Env.type === bg.Schema.NodeEnvironmentEnum.production
+      ? bg.Schema.NodeEnvironmentEnum.production
+      : bg.Schema.NodeEnvironmentEnum.local,
   secretKey: Env.HCAPTCHA_SECRET_KEY,
 });
 
