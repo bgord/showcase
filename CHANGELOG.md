@@ -1,6 +1,8 @@
 # Changelog
+- 2024-02-24 14:47 6870982 **fix: use node env enum**
+## 2024-02-24 14:47 
 - 2024-02-24 08:35 0412c97 **refactor: change backup retention period to 3 days**
-## 2024-02-24 08:35 
+- 2024-02-24 07:36 49ae72b **docs: generate CHANGELOG**
 - 2024-02-23 12:36 580bf1a **refactor: bump node version**
 - 2024-02-23 12:08 10cc496 **fix: add missing knip install**
 - 2024-02-23 11:39 7ffa04e **docs: generate CHANGELOG**
