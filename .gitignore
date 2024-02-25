@@ -1,6 +1,7 @@
 .contributor
 .cspellcache
 .env.local
+.env.test
 .env.production
 .env.staging
 .eslintcache
@@ -28,3 +29,7 @@ static/*.mp4
 !static/og-image.png
 tmp/
 tsconfig.tsbuildinfo
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
