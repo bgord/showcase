@@ -1,6 +1,8 @@
 # Changelog
+- 2024-02-25 11:28 c28bf54 **feature: add e2e smoke test**
+## 2024-02-25 11:28 
 - 2024-02-24 14:47 6870982 **fix: use node env enum**
-## 2024-02-24 14:47 
+- 2024-02-24 13:48 a54a991 **docs: generate CHANGELOG**
 - 2024-02-24 08:35 0412c97 **refactor: change backup retention period to 3 days**
 - 2024-02-24 07:36 49ae72b **docs: generate CHANGELOG**
 - 2024-02-23 12:36 580bf1a **refactor: bump node version**
