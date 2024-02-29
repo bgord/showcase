@@ -1,8 +1,11 @@
 # Changelog
+- 2024-02-29 07:45 ad50474 **Merge pull request #126 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.0.3**
+## 2024-02-29 07:45 
+- 2024-02-29 00:54 7ebbfb5 **build(deps-dev): bump @commitlint/cli from 18.6.1 to 19.0.3**
 - 2024-02-26 21:20 3986656 **Merge pull request #115 from bgord/dependabot/npm_and_yarn/eslint-8.57.0**
-## 2024-02-26 21:20 
 - 2024-02-26 21:19 b6b3e4f **Merge pull request #116 from bgord/dependabot/npm_and_yarn/bgord/frontend-80dd3ab**
 - 2024-02-26 21:18 46ec43f **step: bump bgord/scripts**
+- 2024-02-26 20:20 53104b6 **docs: generate CHANGELOG**
 - 2024-02-26 20:19 602cb3c **docs: generate CHANGELOG**
 - 2024-02-26 13:20 0d509c3 **step: bump bgord/node**
 - 2024-02-26 12:22 f8f132b **build(deps): bump @bgord/frontend from `f6a2776` to `80dd3ab`**
