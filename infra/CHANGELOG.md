@@ -1,15 +1,18 @@
 # Changelog
 - 2024-02-29 07:47 2b62ce4 **Merge pull request #117 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.1.0**
+- 2024-02-29 07:47 04e6c61 **Merge pull request #120 from bgord/dependabot/npm_and_yarn/bgord/frontend-0ed3230**
 ## 2024-02-29 07:47 
 - 2024-02-29 07:46 76fef79 **Merge pull request #124 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-19.0.3**
 - 2024-02-29 07:45 fa63073 **Merge pull request #125 from bgord/dependabot/npm_and_yarn/oxlint-0.2.12**
 - 2024-02-29 07:45 ad50474 **Merge pull request #126 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.0.3**
+- 2024-02-29 06:47 a64049f **docs: generate CHANGELOG**
 - 2024-02-29 06:47 142e633 **docs: generate CHANGELOG**
 - 2024-02-29 06:46 97a1ec9 **build(deps-dev): bump @commitlint/config-conventional**
 - 2024-02-29 06:46 361bf85 **docs: generate CHANGELOG**
 - 2024-02-29 06:45 3f28292 **docs: generate CHANGELOG**
 - 2024-02-29 00:54 7ebbfb5 **build(deps-dev): bump @commitlint/cli from 18.6.1 to 19.0.3**
 - 2024-02-29 00:53 940c76b **build(deps-dev): bump oxlint from 0.2.10 to 0.2.12**
+- 2024-02-27 00:29 c0ffb94 **build(deps): bump @bgord/frontend from `80dd3ab` to `0ed3230`**
 - 2024-02-27 00:27 5f92a3f **build(deps-dev): bump @typescript-eslint/parser from 7.0.2 to 7.1.0**
 - 2024-02-26 21:20 3986656 **Merge pull request #115 from bgord/dependabot/npm_and_yarn/eslint-8.57.0**
 - 2024-02-26 21:19 b6b3e4f **Merge pull request #116 from bgord/dependabot/npm_and_yarn/bgord/frontend-80dd3ab**
