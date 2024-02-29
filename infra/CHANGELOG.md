@@ -1,10 +1,13 @@
 # Changelog
+- 2024-02-29 07:49 6cf91af **Merge pull request #122 from bgord/dependabot/npm_and_yarn/playwright/test-1.42.0**
+## 2024-02-29 07:49 
 - 2024-02-29 07:47 2b62ce4 **Merge pull request #117 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.1.0**
 - 2024-02-29 07:47 04e6c61 **Merge pull request #120 from bgord/dependabot/npm_and_yarn/bgord/frontend-0ed3230**
-## 2024-02-29 07:47 
 - 2024-02-29 07:46 76fef79 **Merge pull request #124 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-19.0.3**
 - 2024-02-29 07:45 fa63073 **Merge pull request #125 from bgord/dependabot/npm_and_yarn/oxlint-0.2.12**
 - 2024-02-29 07:45 ad50474 **Merge pull request #126 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.0.3**
+- 2024-02-29 06:48 41e84b1 **docs: generate CHANGELOG**
+- 2024-02-29 06:48 23b04a6 **build(deps-dev): bump @playwright/test from 1.41.2 to 1.42.0**
 - 2024-02-29 06:47 a64049f **docs: generate CHANGELOG**
 - 2024-02-29 06:47 142e633 **docs: generate CHANGELOG**
 - 2024-02-29 06:46 97a1ec9 **build(deps-dev): bump @commitlint/config-conventional**
