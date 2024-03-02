@@ -1,6 +1,9 @@
 # Changelog
+- 2024-03-02 11:42 2eecfc9 **Merge pull request #127 from bgord/dependabot/npm_and_yarn/express-4.18.3**
+## 2024-03-02 11:42 
+- 2024-03-01 00:26 46ab4fb **build(deps): bump express from 4.18.2 to 4.18.3**
 - 2024-02-29 23:33 5dff276 **fix: username autocomplete**
-## 2024-02-29 23:33 
+- 2024-02-29 22:33 bd48647 **docs: generate CHANGELOG**
 - 2024-02-29 07:49 ed6921e **Merge pull request #119 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.1.0**
 - 2024-02-29 07:49 6cf91af **Merge pull request #122 from bgord/dependabot/npm_and_yarn/playwright/test-1.42.0**
 - 2024-02-29 07:47 2b62ce4 **Merge pull request #117 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.1.0**
