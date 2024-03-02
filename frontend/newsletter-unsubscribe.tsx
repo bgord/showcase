@@ -31,12 +31,14 @@ export function NewsletterUnsubscribe(props: types.NewsletterSignupType) {
         onClick={dialog.enable}
         disabled={newsletterUnsubscribe.isLoading}
         title={t("newsletter.unsubscribe")}
+        {...dialog.props.controller}
       >
         <Icons.Xmark height="20" width="20" />
       </button>
 
       <bg.Dialog
         {...dialog}
+        {...dialog.props.target}
         data-gap="24"
         data-fs="14"
         data-mt="72"

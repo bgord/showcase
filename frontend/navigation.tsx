@@ -74,12 +74,17 @@ function NavigationMobile(props: NavigationPropsType) {
           data-variant="bare"
           onClick={navigation.enable}
           title={t("app.menu.show")}
+          {...navigation.props.controller}
         >
           <Icons.Menu data-color="white" height="24" width="24" />
         </button>
       </nav>
 
-      <bg.Anima visible={navigation.on} effect="opacity">
+      <bg.Anima
+        visible={navigation.on}
+        effect="opacity"
+        {...navigation.props.target}
+      >
         <nav
           data-display="flex"
           data-direction="column"

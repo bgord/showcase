@@ -40,12 +40,14 @@ export function AudioEdit(props: types.AudioType) {
         onClick={dialog.enable}
         disabled={editAudio.isLoading}
         title={t("audio.edit")}
+        {...dialog.props.controller}
       >
         <Icons.EditPencil width="20" height="20" data-color="gray-700" />
       </button>
 
       <bg.Dialog
         {...dialog}
+        {...dialog.props.target}
         data-fs="14"
         data-gap="24"
         data-mt="72"

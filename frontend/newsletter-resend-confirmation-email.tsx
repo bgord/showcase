@@ -34,12 +34,14 @@ export function NewsletterResendConfirmationEmail(
         onClick={dialog.enable}
         disabled={newsletterResendConfirmationEmail.isLoading}
         title={t("newsletter.confirmation-email.resend")}
+        {...dialog.props.controller}
       >
         <Icons.Redo height="20" width="20" />
       </button>
 
       <bg.Dialog
         {...dialog}
+        {...dialog.props.target}
         data-gap="24"
         data-fs="14"
         data-mt="72"

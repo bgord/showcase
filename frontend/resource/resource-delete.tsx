@@ -35,12 +35,14 @@ export function Delete(props: ResourceDeletePropsType) {
         onClick={dialog.enable}
         disabled={deleteResource.isLoading}
         title={t("resource.delete")}
+        {...dialog.props.controller}
       >
         <Icons.XmarkCircle width="20" height="20" data-color="red-600" />
       </button>
 
       <bg.Dialog
         {...dialog}
+        {...dialog.props.target}
         data-gap="24"
         data-fs="14"
         data-mt="72"

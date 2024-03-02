@@ -34,12 +34,14 @@ export function Cancel(props: ResourceCancelPropsType) {
         onClick={dialog.enable}
         disabled={cancelPublication.isLoading}
         title={t("resource.publication.cancel")}
+        {...dialog.props.controller}
       >
         {t("resource.publication.cancel")}
       </button>
 
       <bg.Dialog
         {...dialog}
+        {...dialog.props.target}
         data-gap="24"
         data-fs="14"
         data-mt="72"

@@ -40,12 +40,14 @@ export function VideoEdit(props: types.VideoType) {
         onClick={dialog.enable}
         disabled={editVideo.isLoading}
         title={t("video.edit")}
+        {...dialog.props.controller}
       >
         <Icons.EditPencil width="20" height="20" data-color="gray-700" />
       </button>
 
       <bg.Dialog
         {...dialog}
+        {...dialog.props.target}
         data-fs="14"
         data-gap="24"
         data-mt="72"

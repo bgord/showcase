@@ -33,6 +33,7 @@ export function Unpublish(props: ResourceUnpublishPropsType) {
         type="button"
         onClick={dialog.enable}
         disabled={unpublishResource.isLoading}
+        {...dialog.props.controller}
       >
         {unpublishResource.isIdle && t("resource.unpublish")}
         {unpublishResource.isLoading && t("resource.unpublishing")}
@@ -42,6 +43,7 @@ export function Unpublish(props: ResourceUnpublishPropsType) {
 
       <bg.Dialog
         {...dialog}
+        {...dialog.props.target}
         data-gap="24"
         data-fs="14"
         data-mt="72"

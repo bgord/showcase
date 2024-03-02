@@ -42,12 +42,14 @@ export function Schedule(props: ResourceSchedulePropsType) {
         onClick={dialog.enable}
         disabled={scheduleResource.isLoading}
         title={t("resource.schedule")}
+        {...dialog.props.controller}
       >
         <Icons.Calendar />
       </button>
 
       <bg.Dialog
         {...dialog}
+        {...dialog.props.target}
         data-gap="24"
         data-fs="14"
         data-mt="72"

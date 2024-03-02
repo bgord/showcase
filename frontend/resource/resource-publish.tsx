@@ -33,6 +33,7 @@ export function Publish(props: ResourcePublishPropsType) {
         type="button"
         onClick={dialog.enable}
         disabled={publishResource.isLoading}
+        {...dialog.props.controller}
       >
         {publishResource.isIdle && t("resource.publish")}
         {publishResource.isLoading && t("resource.publishing")}
@@ -42,6 +43,7 @@ export function Publish(props: ResourcePublishPropsType) {
 
       <bg.Dialog
         {...dialog}
+        {...dialog.props.target}
         data-gap="24"
         data-fs="14"
         data-mt="72"

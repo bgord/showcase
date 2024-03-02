@@ -44,12 +44,14 @@ export function PhotoEdit(props: types.PhotoType) {
         title={t("photo.edit")}
         onClick={dialog.enable}
         disabled={editPhoto.isLoading}
+        {...dialog.props.controller}
       >
         <Icons.EditPencil width="20" height="20" data-color="gray-700" />
       </button>
 
       <bg.Dialog
         {...dialog}
+        {...dialog.props.target}
         data-fs="14"
         data-gap="24"
         data-mt="72"

@@ -31,12 +31,14 @@ export function History(
         class="c-button"
         data-variant="bare"
         {...rest}
+        {...dialog.props.controller}
       >
         {t("resource.history")}
       </button>
 
       <bg.Dialog
         {...dialog}
+        {...dialog.props.target}
         data-wrap="nowrap"
         data-gap="12"
         data-mt="48"
