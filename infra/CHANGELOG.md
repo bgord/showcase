@@ -1,6 +1,11 @@
 # Changelog
+- 2024-03-04 08:03 5315800 **Merge pull request #128 from bgord/dependabot/npm_and_yarn/playwright/test-1.42.1**
+## 2024-03-04 08:03 
+- 2024-03-04 08:02 d876976 **Merge pull request #129 from bgord/dependabot/npm_and_yarn/iconoir-react-7.5.0**
+- 2024-03-04 00:42 03ebfc4 **build(deps): bump iconoir-react from 7.4.0 to 7.5.0**
+- 2024-03-04 00:41 0046b3a **build(deps-dev): bump @playwright/test from 1.42.0 to 1.42.1**
 - 2024-03-02 19:32 ca10dc7 **step: bump bgord/frontend**
-## 2024-03-02 19:32 
+- 2024-03-02 18:36 5a7c1a1 **docs: generate CHANGELOG**
 - 2024-03-02 11:42 2eecfc9 **Merge pull request #127 from bgord/dependabot/npm_and_yarn/express-4.18.3**
 - 2024-03-02 10:42 1d1cca5 **docs: generate CHANGELOG**
 - 2024-03-01 00:26 46ab4fb **build(deps): bump express from 4.18.2 to 4.18.3**
