@@ -1,13 +1,16 @@
 # Changelog
+- 2024-03-05 10:31 9025161 **Merge pull request #130 from bgord/dependabot/npm_and_yarn/knip-5.0.3**
+## 2024-03-05 10:31 
 - 2024-03-05 10:30 abe6b96 **Merge pull request #132 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.1.1**
 - 2024-03-05 10:30 62db4e6 **Merge pull request #131 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.1.1**
-## 2024-03-05 10:30 
 - 2024-03-05 10:29 c8ee2c1 **Merge pull request #133 from bgord/dependabot/npm_and_yarn/eslint-plugin-react-7.34.0**
+- 2024-03-05 09:31 884c678 **docs: generate CHANGELOG**
 - 2024-03-05 09:30 8bbae7e **docs: generate CHANGELOG**
 - 2024-03-05 09:30 2768273 **build(deps-dev): bump @typescript-eslint/parser from 7.1.0 to 7.1.1**
 - 2024-03-05 09:29 cd4b80d **docs: generate CHANGELOG**
 - 2024-03-05 01:32 48cb795 **build(deps-dev): bump eslint-plugin-react from 7.33.2 to 7.34.0**
 - 2024-03-05 01:32 3d2a3af **build(deps-dev): bump @typescript-eslint/eslint-plugin**
+- 2024-03-05 00:34 2b37c08 **build(deps-dev): bump knip from 5.0.2 to 5.0.3**
 - 2024-03-04 08:03 5315800 **Merge pull request #128 from bgord/dependabot/npm_and_yarn/playwright/test-1.42.1**
 - 2024-03-04 08:02 d876976 **Merge pull request #129 from bgord/dependabot/npm_and_yarn/iconoir-react-7.5.0**
 - 2024-03-04 07:03 811080f **docs: generate CHANGELOG**
