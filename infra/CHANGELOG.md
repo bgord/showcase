@@ -1,7 +1,10 @@
 # Changelog
+- 2024-03-05 10:29 c8ee2c1 **Merge pull request #133 from bgord/dependabot/npm_and_yarn/eslint-plugin-react-7.34.0**
+## 2024-03-05 10:29 
+- 2024-03-05 01:32 48cb795 **build(deps-dev): bump eslint-plugin-react from 7.33.2 to 7.34.0**
 - 2024-03-04 08:03 5315800 **Merge pull request #128 from bgord/dependabot/npm_and_yarn/playwright/test-1.42.1**
-## 2024-03-04 08:03 
 - 2024-03-04 08:02 d876976 **Merge pull request #129 from bgord/dependabot/npm_and_yarn/iconoir-react-7.5.0**
+- 2024-03-04 07:03 811080f **docs: generate CHANGELOG**
 - 2024-03-04 00:42 03ebfc4 **build(deps): bump iconoir-react from 7.4.0 to 7.5.0**
 - 2024-03-04 00:41 0046b3a **build(deps-dev): bump @playwright/test from 1.42.0 to 1.42.1**
 - 2024-03-02 19:32 ca10dc7 **step: bump bgord/frontend**
