@@ -1,7 +1,12 @@
 # Changelog
+- 2024-03-08 08:44 8e06529 **Merge pull request #135 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.274**
+- 2024-03-08 08:44 3637423 **Merge pull request #134 from bgord/dependabot/npm_and_yarn/oxlint-0.2.13**
+## 2024-03-08 08:44 
 - 2024-03-08 08:43 42b9f07 **Merge pull request #136 from bgord/dependabot/npm_and_yarn/typescript-5.4.2**
-## 2024-03-08 08:43 
+- 2024-03-08 07:43 04288e9 **docs: generate CHANGELOG**
 - 2024-03-07 00:23 54e7e42 **build(deps-dev): bump typescript from 5.3.3 to 5.4.2**
+- 2024-03-06 00:17 3b2c0cf **build(deps): bump @bgord/node from 0.58.273 to 0.58.274**
+- 2024-03-06 00:16 0205e28 **build(deps-dev): bump oxlint from 0.2.12 to 0.2.13**
 - 2024-03-05 10:31 9025161 **Merge pull request #130 from bgord/dependabot/npm_and_yarn/knip-5.0.3**
 - 2024-03-05 10:30 abe6b96 **Merge pull request #132 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.1.1**
 - 2024-03-05 10:30 62db4e6 **Merge pull request #131 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.1.1**
