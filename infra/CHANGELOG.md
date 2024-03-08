@@ -1,10 +1,13 @@
 # Changelog
+- 2024-03-08 08:43 42b9f07 **Merge pull request #136 from bgord/dependabot/npm_and_yarn/typescript-5.4.2**
+## 2024-03-08 08:43 
+- 2024-03-07 00:23 54e7e42 **build(deps-dev): bump typescript from 5.3.3 to 5.4.2**
 - 2024-03-05 10:31 9025161 **Merge pull request #130 from bgord/dependabot/npm_and_yarn/knip-5.0.3**
-## 2024-03-05 10:31 
 - 2024-03-05 10:30 abe6b96 **Merge pull request #132 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.1.1**
 - 2024-03-05 10:30 62db4e6 **Merge pull request #131 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.1.1**
 - 2024-03-05 10:29 c8ee2c1 **Merge pull request #133 from bgord/dependabot/npm_and_yarn/eslint-plugin-react-7.34.0**
 - 2024-03-05 09:31 884c678 **docs: generate CHANGELOG**
+- 2024-03-05 09:31 295d4e2 **docs: generate CHANGELOG**
 - 2024-03-05 09:30 8bbae7e **docs: generate CHANGELOG**
 - 2024-03-05 09:30 2768273 **build(deps-dev): bump @typescript-eslint/parser from 7.1.0 to 7.1.1**
 - 2024-03-05 09:29 cd4b80d **docs: generate CHANGELOG**
