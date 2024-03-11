@@ -1,7 +1,10 @@
 # Changelog
+- 2024-03-11 09:47 8b723e5 **Merge pull request #138 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.277**
+## 2024-03-11 09:47 
 - 2024-03-11 09:46 c4f861b **Merge pull request #140 from bgord/dependabot/npm_and_yarn/bgord/frontend-b4de34c**
 - 2024-03-11 09:46 90243d0 **Merge pull request #139 from bgord/dependabot/npm_and_yarn/lucia-auth/adapter-prisma-4.0.1**
-## 2024-03-11 09:46 
+- 2024-03-11 08:47 d3a43da **build(deps): bump @bgord/node from 0.58.274 to 0.58.277**
+- 2024-03-11 08:46 6a770a8 **docs: generate CHANGELOG**
 - 2024-03-11 08:46 01bfb53 **docs: generate CHANGELOG**
 - 2024-03-11 00:38 e816d52 **build(deps): bump @bgord/frontend from `17f64ef` to `b4de34c`**
 - 2024-03-11 00:36 92cf749 **build(deps): bump @lucia-auth/adapter-prisma from 4.0.0 to 4.0.1**
