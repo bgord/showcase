@@ -1,8 +1,11 @@
 # Changelog
+- 2024-03-11 09:46 c4f861b **Merge pull request #140 from bgord/dependabot/npm_and_yarn/bgord/frontend-b4de34c**
+## 2024-03-11 09:46 
+- 2024-03-11 00:38 e816d52 **build(deps): bump @bgord/frontend from `17f64ef` to `b4de34c`**
 - 2024-03-08 08:44 8e06529 **Merge pull request #135 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.274**
 - 2024-03-08 08:44 3637423 **Merge pull request #134 from bgord/dependabot/npm_and_yarn/oxlint-0.2.13**
-## 2024-03-08 08:44 
 - 2024-03-08 08:43 42b9f07 **Merge pull request #136 from bgord/dependabot/npm_and_yarn/typescript-5.4.2**
+- 2024-03-08 07:45 4caa11c **docs: generate CHANGELOG**
 - 2024-03-08 07:43 04288e9 **docs: generate CHANGELOG**
 - 2024-03-07 00:23 54e7e42 **build(deps-dev): bump typescript from 5.3.3 to 5.4.2**
 - 2024-03-06 00:17 3b2c0cf **build(deps): bump @bgord/node from 0.58.273 to 0.58.274**
