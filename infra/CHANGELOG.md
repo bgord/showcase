@@ -1,7 +1,10 @@
 # Changelog
 - 2024-03-11 09:46 c4f861b **Merge pull request #140 from bgord/dependabot/npm_and_yarn/bgord/frontend-b4de34c**
+- 2024-03-11 09:46 90243d0 **Merge pull request #139 from bgord/dependabot/npm_and_yarn/lucia-auth/adapter-prisma-4.0.1**
 ## 2024-03-11 09:46 
+- 2024-03-11 08:46 01bfb53 **docs: generate CHANGELOG**
 - 2024-03-11 00:38 e816d52 **build(deps): bump @bgord/frontend from `17f64ef` to `b4de34c`**
+- 2024-03-11 00:36 92cf749 **build(deps): bump @lucia-auth/adapter-prisma from 4.0.0 to 4.0.1**
 - 2024-03-08 08:44 8e06529 **Merge pull request #135 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.274**
 - 2024-03-08 08:44 3637423 **Merge pull request #134 from bgord/dependabot/npm_and_yarn/oxlint-0.2.13**
 - 2024-03-08 08:43 42b9f07 **Merge pull request #136 from bgord/dependabot/npm_and_yarn/typescript-5.4.2**
