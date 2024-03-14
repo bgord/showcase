@@ -1,8 +1,11 @@
 # Changelog
+- 2024-03-14 08:29 66daa7d **Merge pull request #147 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.1.0**
+## 2024-03-14 08:29 
 - 2024-03-14 08:28 a8947ac **Merge pull request #148 from bgord/dependabot/npm_and_yarn/knip-5.0.4**
 - 2024-03-14 08:28 95e60a3 **Merge pull request #149 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-19.1.0**
-## 2024-03-14 08:28 
 - 2024-03-14 08:27 2885177 **Merge pull request #150 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.278**
+- 2024-03-14 07:29 835ebc0 **docs: generate CHANGELOG**
+- 2024-03-14 07:29 322441b **build(deps-dev): bump @commitlint/cli from 19.0.3 to 19.1.0**
 - 2024-03-14 07:28 fadb673 **docs: generate CHANGELOG**
 - 2024-03-14 07:28 4f5314c **docs: generate CHANGELOG**
 - 2024-03-14 00:16 fa429f6 **build(deps): bump @bgord/node from 0.58.277 to 0.58.278**
