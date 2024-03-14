@@ -1,5 +1,6 @@
 # Changelog
 - 2024-03-14 08:31 a35ca7b **Merge pull request #144 from bgord/dependabot/npm_and_yarn/prisma/client-5.11.0**
+- 2024-03-14 08:31 55263bf **Merge pull request #143 from bgord/dependabot/npm_and_yarn/date-fns-3.4.0**
 ## 2024-03-14 08:31 
 - 2024-03-14 08:30 87dd25a **Merge pull request #146 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.0**
 - 2024-03-14 08:30 86d859d **Merge pull request #145 from bgord/dependabot/npm_and_yarn/prisma-5.11.0**
@@ -8,8 +9,10 @@
 - 2024-03-14 08:28 95e60a3 **Merge pull request #149 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-19.1.0**
 - 2024-03-14 08:27 2885177 **Merge pull request #150 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.278**
 - 2024-03-14 07:31 ba5b3b7 **docs: generate CHANGELOG**
+- 2024-03-14 07:31 95e1620 **docs: generate CHANGELOG**
 - 2024-03-14 07:30 dd885a3 **docs: generate CHANGELOG**
 - 2024-03-14 07:30 aff1249 **docs: generate CHANGELOG**
+- 2024-03-14 07:29 99acaf0 **build(deps): bump date-fns from 3.3.1 to 3.4.0**
 - 2024-03-14 07:29 835ebc0 **docs: generate CHANGELOG**
 - 2024-03-14 07:29 322441b **build(deps-dev): bump @commitlint/cli from 19.0.3 to 19.1.0**
 - 2024-03-14 07:28 fadb673 **docs: generate CHANGELOG**
