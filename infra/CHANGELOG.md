@@ -1,7 +1,10 @@
 # Changelog
+- 2024-03-14 08:28 95e60a3 **Merge pull request #149 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-19.1.0**
+## 2024-03-14 08:28 
 - 2024-03-14 08:27 2885177 **Merge pull request #150 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.278**
-## 2024-03-14 08:27 
+- 2024-03-14 07:28 fadb673 **docs: generate CHANGELOG**
 - 2024-03-14 00:16 fa429f6 **build(deps): bump @bgord/node from 0.58.277 to 0.58.278**
+- 2024-03-13 01:09 85b2e8e **build(deps-dev): bump @commitlint/config-conventional**
 - 2024-03-11 09:48 3cc4d9e **Merge pull request #137 from bgord/dependabot/npm_and_yarn/lucia-3.1.1**
 - 2024-03-11 09:47 8b723e5 **Merge pull request #138 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.277**
 - 2024-03-11 09:46 c4f861b **Merge pull request #140 from bgord/dependabot/npm_and_yarn/bgord/frontend-b4de34c**
