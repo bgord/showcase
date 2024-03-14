@@ -1,9 +1,11 @@
 # Changelog
+- 2024-03-14 08:30 87dd25a **Merge pull request #146 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.0**
+## 2024-03-14 08:30 
 - 2024-03-14 08:29 66daa7d **Merge pull request #147 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.1.0**
-## 2024-03-14 08:29 
 - 2024-03-14 08:28 a8947ac **Merge pull request #148 from bgord/dependabot/npm_and_yarn/knip-5.0.4**
 - 2024-03-14 08:28 95e60a3 **Merge pull request #149 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-19.1.0**
 - 2024-03-14 08:27 2885177 **Merge pull request #150 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.278**
+- 2024-03-14 07:30 dd885a3 **docs: generate CHANGELOG**
 - 2024-03-14 07:29 835ebc0 **docs: generate CHANGELOG**
 - 2024-03-14 07:29 322441b **build(deps-dev): bump @commitlint/cli from 19.0.3 to 19.1.0**
 - 2024-03-14 07:28 fadb673 **docs: generate CHANGELOG**
@@ -11,6 +13,7 @@
 - 2024-03-14 00:16 fa429f6 **build(deps): bump @bgord/node from 0.58.277 to 0.58.278**
 - 2024-03-13 01:09 85b2e8e **build(deps-dev): bump @commitlint/config-conventional**
 - 2024-03-13 01:09 00494d8 **build(deps-dev): bump knip from 5.0.3 to 5.0.4**
+- 2024-03-13 01:08 0d4d9cc **build(deps-dev): bump @types/lodash from 4.14.202 to 4.17.0**
 - 2024-03-11 09:48 3cc4d9e **Merge pull request #137 from bgord/dependabot/npm_and_yarn/lucia-3.1.1**
 - 2024-03-11 09:47 8b723e5 **Merge pull request #138 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.277**
 - 2024-03-11 09:46 c4f861b **Merge pull request #140 from bgord/dependabot/npm_and_yarn/bgord/frontend-b4de34c**
