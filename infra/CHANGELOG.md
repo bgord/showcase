@@ -1,6 +1,8 @@
 # Changelog
+- 2024-03-16 07:59 f89ab4c **Merge pull request #154 from bgord/dependabot/npm_and_yarn/esbuild-0.20.2**
+## 2024-03-16 07:59 
+- 2024-03-15 00:27 78b612b **build(deps-dev): bump esbuild from 0.20.1 to 0.20.2**
 - 2024-03-14 08:33 9645df2 **Merge pull request #141 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.2.0**
-## 2024-03-14 08:33 
 - 2024-03-14 08:32 30ca828 **Merge pull request #142 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.2.0**
 - 2024-03-14 08:31 a35ca7b **Merge pull request #144 from bgord/dependabot/npm_and_yarn/prisma/client-5.11.0**
 - 2024-03-14 08:31 55263bf **Merge pull request #143 from bgord/dependabot/npm_and_yarn/date-fns-3.4.0**
@@ -10,6 +12,7 @@
 - 2024-03-14 08:28 a8947ac **Merge pull request #148 from bgord/dependabot/npm_and_yarn/knip-5.0.4**
 - 2024-03-14 08:28 95e60a3 **Merge pull request #149 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-19.1.0**
 - 2024-03-14 08:27 2885177 **Merge pull request #150 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.278**
+- 2024-03-14 07:33 f3c1619 **docs: generate CHANGELOG**
 - 2024-03-14 07:33 603cdd1 **build(deps-dev): bump @typescript-eslint/parser from 7.1.1 to 7.2.0**
 - 2024-03-14 07:32 c83e70a **docs: generate CHANGELOG**
 - 2024-03-14 07:32 c5dbe1d **docs: generate CHANGELOG**
