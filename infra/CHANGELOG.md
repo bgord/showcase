@@ -1,6 +1,9 @@
 # Changelog
+- 2024-03-16 08:00 e9b6f04 **Merge pull request #153 from bgord/dependabot/npm_and_yarn/bgord/frontend-7dfc8b8**
+## 2024-03-16 08:00 
 - 2024-03-16 07:59 f89ab4c **Merge pull request #154 from bgord/dependabot/npm_and_yarn/esbuild-0.20.2**
-## 2024-03-16 07:59 
+- 2024-03-16 07:00 20b6f20 **docs: generate CHANGELOG**
+- 2024-03-15 00:27 7f84f5a **build(deps): bump @bgord/frontend from `b4de34c` to `7dfc8b8`**
 - 2024-03-15 00:27 78b612b **build(deps-dev): bump esbuild from 0.20.1 to 0.20.2**
 - 2024-03-14 08:33 9645df2 **Merge pull request #141 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.2.0**
 - 2024-03-14 08:32 30ca828 **Merge pull request #142 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.2.0**
