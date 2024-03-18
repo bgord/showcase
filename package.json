@@ -27,7 +27,7 @@
     "@prisma/client": "5.11.0",
     "@reach/skip-nav": "0.18.0",
     "croner": "8.0.1",
-    "date-fns": "3.4.0",
+    "date-fns": "3.5.0",
     "emittery": "1.0.3",
     "express": "4.18.3",
     "iconoir-react": "7.5.0",
