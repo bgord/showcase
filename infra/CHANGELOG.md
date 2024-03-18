@@ -1,7 +1,10 @@
 # Changelog
+- 2024-03-18 08:24 9e185d7 **Merge pull request #160 from bgord/dependabot/npm_and_yarn/vitest-1.4.0**
 - 2024-03-18 08:24 260507d **Merge pull request #161 from bgord/dependabot/npm_and_yarn/eslint-plugin-react-7.34.1**
 ## 2024-03-18 08:24 
+- 2024-03-18 07:24 9cf9bef **docs: generate CHANGELOG**
 - 2024-03-18 01:11 e1cb142 **build(deps-dev): bump eslint-plugin-react from 7.34.0 to 7.34.1**
+- 2024-03-18 01:10 ddd0eff **build(deps-dev): bump vitest from 1.3.1 to 1.4.0**
 - 2024-03-16 08:01 0318c7a **Merge pull request #151 from bgord/dependabot/npm_and_yarn/knip-5.1.0**
 - 2024-03-16 08:00 e9b6f04 **Merge pull request #153 from bgord/dependabot/npm_and_yarn/bgord/frontend-7dfc8b8**
 - 2024-03-16 08:00 9ad8309 **Merge pull request #152 from bgord/dependabot/npm_and_yarn/bgord/design-0.27.76**
