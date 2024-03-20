@@ -1,13 +1,16 @@
 # Changelog
+- 2024-03-20 08:22 4e5254d **Merge pull request #169 from bgord/dependabot/npm_and_yarn/knip-5.1.4**
+## 2024-03-20 08:22 
+- 2024-03-20 00:26 cb6906d **build(deps-dev): bump knip from 5.1.2 to 5.1.4**
 - 2024-03-18 08:26 d9447b4 **Merge pull request #156 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.2.0**
 - 2024-03-18 08:26 c65d165 **Merge pull request #157 from bgord/dependabot/npm_and_yarn/date-fns-3.5.0**
 - 2024-03-18 08:26 a939359 **Merge pull request #155 from bgord/dependabot/npm_and_yarn/bgord/frontend-e15a2a1**
-## 2024-03-18 08:26 
 - 2024-03-18 08:25 7102245 **Merge pull request #159 from bgord/dependabot/npm_and_yarn/knip-5.1.2**
 - 2024-03-18 08:25 3a0911d **Merge pull request #158 from bgord/dependabot/npm_and_yarn/postcss-8.4.36**
 - 2024-03-18 08:24 9e185d7 **Merge pull request #160 from bgord/dependabot/npm_and_yarn/vitest-1.4.0**
 - 2024-03-18 08:24 260507d **Merge pull request #161 from bgord/dependabot/npm_and_yarn/eslint-plugin-react-7.34.1**
 - 2024-03-18 07:26 c027ca4 **docs: generate CHANGELOG**
+- 2024-03-18 07:26 ab5e635 **docs: generate CHANGELOG**
 - 2024-03-18 07:26 a777134 **docs: generate CHANGELOG**
 - 2024-03-18 07:25 9c1b977 **docs: generate CHANGELOG**
 - 2024-03-18 07:24 b862133 **docs: generate CHANGELOG**
