@@ -1,7 +1,10 @@
 # Changelog
+- 2024-03-20 08:23 b067d78 **Merge pull request #167 from bgord/dependabot/npm_and_yarn/postcss-8.4.37**
+## 2024-03-20 08:23 
 - 2024-03-20 08:22 4e5254d **Merge pull request #169 from bgord/dependabot/npm_and_yarn/knip-5.1.4**
-## 2024-03-20 08:22 
+- 2024-03-20 07:22 95d0956 **docs: generate CHANGELOG**
 - 2024-03-20 00:26 cb6906d **build(deps-dev): bump knip from 5.1.2 to 5.1.4**
+- 2024-03-20 00:25 061b7d6 **build(deps-dev): bump postcss from 8.4.36 to 8.4.37**
 - 2024-03-18 08:26 d9447b4 **Merge pull request #156 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.2.0**
 - 2024-03-18 08:26 c65d165 **Merge pull request #157 from bgord/dependabot/npm_and_yarn/date-fns-3.5.0**
 - 2024-03-18 08:26 a939359 **Merge pull request #155 from bgord/dependabot/npm_and_yarn/bgord/frontend-e15a2a1**
