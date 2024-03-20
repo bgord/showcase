@@ -1,10 +1,15 @@
 # Changelog
+- 2024-03-20 08:27 daec6b1 **Merge pull request #164 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.3.1**
+- 2024-03-20 08:27 680d3dd **Merge pull request #163 from bgord/dependabot/npm_and_yarn/preact-10.19.7**
+- 2024-03-20 08:27 21e0733 **Merge pull request #162 from bgord/dependabot/npm_and_yarn/date-fns-3.6.0**
+## 2024-03-20 08:27 
 - 2024-03-20 08:25 cdc547f **Merge pull request #165 from bgord/dependabot/npm_and_yarn/oxlint-0.2.14**
-## 2024-03-20 08:25 
 - 2024-03-20 08:24 2cf11a2 **Merge pull request #166 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.3.1**
 - 2024-03-20 08:23 b067d78 **Merge pull request #167 from bgord/dependabot/npm_and_yarn/postcss-8.4.37**
 - 2024-03-20 08:23 5c7c089 **Merge pull request #168 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.2.1**
 - 2024-03-20 08:22 4e5254d **Merge pull request #169 from bgord/dependabot/npm_and_yarn/knip-5.1.4**
+- 2024-03-20 07:26 fcb686e **build(deps-dev): bump @typescript-eslint/eslint-plugin**
+- 2024-03-20 07:25 276d43c **docs: generate CHANGELOG**
 - 2024-03-20 07:24 d22ea43 **docs: generate CHANGELOG**
 - 2024-03-20 07:24 8e7a430 **build(deps-dev): bump oxlint from 0.2.13 to 0.2.14**
 - 2024-03-20 07:23 504b3e8 **docs: generate CHANGELOG**
@@ -14,6 +19,8 @@
 - 2024-03-20 00:26 cb6906d **build(deps-dev): bump knip from 5.1.2 to 5.1.4**
 - 2024-03-20 00:25 061b7d6 **build(deps-dev): bump postcss from 8.4.36 to 8.4.37**
 - 2024-03-19 00:43 02df7e5 **build(deps-dev): bump @typescript-eslint/parser from 7.2.0 to 7.3.1**
+- 2024-03-19 00:42 ebcccbb **build(deps): bump preact from 10.19.6 to 10.19.7**
+- 2024-03-19 00:42 10e6df7 **build(deps): bump date-fns from 3.5.0 to 3.6.0**
 - 2024-03-18 08:26 d9447b4 **Merge pull request #156 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.2.0**
 - 2024-03-18 08:26 c65d165 **Merge pull request #157 from bgord/dependabot/npm_and_yarn/date-fns-3.5.0**
 - 2024-03-18 08:26 a939359 **Merge pull request #155 from bgord/dependabot/npm_and_yarn/bgord/frontend-e15a2a1**
