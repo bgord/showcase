@@ -1,9 +1,12 @@
 # Changelog
+- 2024-03-20 08:25 cdc547f **Merge pull request #165 from bgord/dependabot/npm_and_yarn/oxlint-0.2.14**
+## 2024-03-20 08:25 
 - 2024-03-20 08:24 2cf11a2 **Merge pull request #166 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.3.1**
-## 2024-03-20 08:24 
 - 2024-03-20 08:23 b067d78 **Merge pull request #167 from bgord/dependabot/npm_and_yarn/postcss-8.4.37**
 - 2024-03-20 08:23 5c7c089 **Merge pull request #168 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.2.1**
 - 2024-03-20 08:22 4e5254d **Merge pull request #169 from bgord/dependabot/npm_and_yarn/knip-5.1.4**
+- 2024-03-20 07:24 d22ea43 **docs: generate CHANGELOG**
+- 2024-03-20 07:24 8e7a430 **build(deps-dev): bump oxlint from 0.2.13 to 0.2.14**
 - 2024-03-20 07:23 504b3e8 **docs: generate CHANGELOG**
 - 2024-03-20 07:23 042108c **docs: generate CHANGELOG**
 - 2024-03-20 07:22 95d0956 **docs: generate CHANGELOG**
