@@ -1,10 +1,13 @@
 # Changelog
 - 2024-03-22 08:15 e12f910 **Merge pull request #176 from bgord/dependabot/npm_and_yarn/express-4.19.1**
+- 2024-03-22 08:15 61103d0 **Merge pull request #175 from bgord/dependabot/npm_and_yarn/preact-10.20.0**
 ## 2024-03-22 08:15 
 - 2024-03-22 08:14 ee8612b **Merge pull request #177 from bgord/dependabot/npm_and_yarn/knip-5.2.2**
 - 2024-03-22 08:14 e48e53b **Merge pull request #178 from bgord/dependabot/npm_and_yarn/bgord/design-0.27.79**
 - 2024-03-22 08:13 7605f64 **Merge pull request #170 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.4.1**
+- 2024-03-22 07:15 2f27bd8 **docs: generate CHANGELOG**
 - 2024-03-22 07:14 953c15b **docs: generate CHANGELOG**
+- 2024-03-22 07:14 625b613 **build(deps): bump preact from 10.19.7 to 10.20.0**
 - 2024-03-22 07:14 0803b10 **docs: generate CHANGELOG**
 - 2024-03-22 07:13 64c3563 **docs: generate CHANGELOG**
 - 2024-03-22 00:59 5bc9b01 **build(deps): bump @bgord/design from 0.27.76 to 0.27.79**
