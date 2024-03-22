@@ -1,6 +1,9 @@
 # Changelog
+- 2024-03-22 08:14 e48e53b **Merge pull request #178 from bgord/dependabot/npm_and_yarn/bgord/design-0.27.79**
+## 2024-03-22 08:14 
 - 2024-03-22 08:13 7605f64 **Merge pull request #170 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.4.1**
-## 2024-03-22 08:13 
+- 2024-03-22 07:13 64c3563 **docs: generate CHANGELOG**
+- 2024-03-22 00:59 5bc9b01 **build(deps): bump @bgord/design from 0.27.76 to 0.27.79**
 - 2024-03-21 00:55 511f368 **build(deps): bump preact-render-to-string from 6.4.0 to 6.4.1**
 - 2024-03-20 08:27 daec6b1 **Merge pull request #164 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.3.1**
 - 2024-03-20 08:27 680d3dd **Merge pull request #163 from bgord/dependabot/npm_and_yarn/preact-10.19.7**
