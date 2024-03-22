@@ -1,13 +1,16 @@
 # Changelog
+- 2024-03-22 08:13 7605f64 **Merge pull request #170 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.4.1**
+## 2024-03-22 08:13 
+- 2024-03-21 00:55 511f368 **build(deps): bump preact-render-to-string from 6.4.0 to 6.4.1**
 - 2024-03-20 08:27 daec6b1 **Merge pull request #164 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.3.1**
 - 2024-03-20 08:27 680d3dd **Merge pull request #163 from bgord/dependabot/npm_and_yarn/preact-10.19.7**
 - 2024-03-20 08:27 21e0733 **Merge pull request #162 from bgord/dependabot/npm_and_yarn/date-fns-3.6.0**
-## 2024-03-20 08:27 
 - 2024-03-20 08:25 cdc547f **Merge pull request #165 from bgord/dependabot/npm_and_yarn/oxlint-0.2.14**
 - 2024-03-20 08:24 2cf11a2 **Merge pull request #166 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.3.1**
 - 2024-03-20 08:23 b067d78 **Merge pull request #167 from bgord/dependabot/npm_and_yarn/postcss-8.4.37**
 - 2024-03-20 08:23 5c7c089 **Merge pull request #168 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.2.1**
 - 2024-03-20 08:22 4e5254d **Merge pull request #169 from bgord/dependabot/npm_and_yarn/knip-5.1.4**
+- 2024-03-20 07:27 119bd9f **docs: generate CHANGELOG**
 - 2024-03-20 07:26 fcb686e **build(deps-dev): bump @typescript-eslint/eslint-plugin**
 - 2024-03-20 07:25 276d43c **docs: generate CHANGELOG**
 - 2024-03-20 07:24 d22ea43 **docs: generate CHANGELOG**
