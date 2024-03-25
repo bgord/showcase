@@ -20,7 +20,7 @@
   },
   "homepage": "https://github.com/bgord/showcase#readme",
   "dependencies": {
-    "@bgord/design": "0.27.79",
+    "@bgord/design": "0.27.80",
     "@bgord/frontend": "github:bgord/bgord-frontend",
     "@bgord/node": "0.58.279",
     "@lucia-auth/adapter-prisma": "4.0.1",
