@@ -1,8 +1,11 @@
 # Changelog
+- 2024-03-26 08:16 fddb847 **Merge pull request #184 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.4.0**
+## 2024-03-26 08:16 
 - 2024-03-26 08:15 f19f067 **Merge pull request #186 from bgord/dependabot/npm_and_yarn/express-4.19.2**
 - 2024-03-26 08:15 e484519 **Merge pull request #179 from bgord/dependabot/npm_and_yarn/bgord/design-0.27.80**
 - 2024-03-26 08:15 6a37b78 **Merge pull request #185 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.4.0**
-## 2024-03-26 08:15 
+- 2024-03-26 07:16 8934855 **build(deps-dev): bump @typescript-eslint/parser from 7.3.1 to 7.4.0**
+- 2024-03-26 07:16 46a0785 **docs: generate CHANGELOG**
 - 2024-03-26 07:15 a1e1a61 **docs: generate CHANGELOG**
 - 2024-03-26 07:15 6e8d190 **docs: generate CHANGELOG**
 - 2024-03-26 00:44 6cfeb54 **build(deps): bump express from 4.19.1 to 4.19.2**
