@@ -1,10 +1,12 @@
 # Changelog
+- 2024-03-26 08:17 37cc02a **Merge pull request #181 from bgord/dependabot/npm_and_yarn/preact-10.20.1**
 - 2024-03-26 08:17 21bca18 **Merge pull request #183 from bgord/dependabot/npm_and_yarn/knip-5.5.0**
 ## 2024-03-26 08:17 
 - 2024-03-26 08:16 fddb847 **Merge pull request #184 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.4.0**
 - 2024-03-26 08:15 f19f067 **Merge pull request #186 from bgord/dependabot/npm_and_yarn/express-4.19.2**
 - 2024-03-26 08:15 e484519 **Merge pull request #179 from bgord/dependabot/npm_and_yarn/bgord/design-0.27.80**
 - 2024-03-26 08:15 6a37b78 **Merge pull request #185 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.4.0**
+- 2024-03-26 07:17 f49d8ca **docs: generate CHANGELOG**
 - 2024-03-26 07:17 2409c42 **docs: generate CHANGELOG**
 - 2024-03-26 07:16 8934855 **build(deps-dev): bump @typescript-eslint/parser from 7.3.1 to 7.4.0**
 - 2024-03-26 07:16 46a0785 **docs: generate CHANGELOG**
@@ -13,6 +15,7 @@
 - 2024-03-26 00:44 6cfeb54 **build(deps): bump express from 4.19.1 to 4.19.2**
 - 2024-03-26 00:43 a48ab65 **build(deps-dev): bump knip from 5.2.2 to 5.5.0**
 - 2024-03-26 00:43 97144e4 **build(deps-dev): bump @typescript-eslint/eslint-plugin**
+- 2024-03-25 01:12 fe51e3d **build(deps): bump preact from 10.20.0 to 10.20.1**
 - 2024-03-25 01:09 f967ba4 **build(deps): bump @bgord/design from 0.27.79 to 0.27.80**
 - 2024-03-22 08:17 3d4b334 **Merge pull request #172 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.279**
 - 2024-03-22 08:16 8b8c965 **Merge pull request #173 from bgord/dependabot/npm_and_yarn/postcss-8.4.38**
