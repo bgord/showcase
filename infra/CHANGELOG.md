@@ -1,9 +1,12 @@
 # Changelog
 - 2024-03-26 08:15 f19f067 **Merge pull request #186 from bgord/dependabot/npm_and_yarn/express-4.19.2**
 - 2024-03-26 08:15 e484519 **Merge pull request #179 from bgord/dependabot/npm_and_yarn/bgord/design-0.27.80**
+- 2024-03-26 08:15 6a37b78 **Merge pull request #185 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.4.0**
 ## 2024-03-26 08:15 
+- 2024-03-26 07:15 a1e1a61 **docs: generate CHANGELOG**
 - 2024-03-26 07:15 6e8d190 **docs: generate CHANGELOG**
 - 2024-03-26 00:44 6cfeb54 **build(deps): bump express from 4.19.1 to 4.19.2**
+- 2024-03-26 00:43 97144e4 **build(deps-dev): bump @typescript-eslint/eslint-plugin**
 - 2024-03-25 01:09 f967ba4 **build(deps): bump @bgord/design from 0.27.79 to 0.27.80**
 - 2024-03-22 08:17 3d4b334 **Merge pull request #172 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.279**
 - 2024-03-22 08:16 8b8c965 **Merge pull request #173 from bgord/dependabot/npm_and_yarn/postcss-8.4.38**
