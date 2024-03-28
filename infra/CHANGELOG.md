@@ -1,12 +1,15 @@
 # Changelog
+- 2024-03-28 09:16 1d61deb **Merge pull request #188 from bgord/dependabot/npm_and_yarn/knip-5.6.1**
+## 2024-03-28 09:16 
+- 2024-03-28 00:31 0f2ba6e **build(deps-dev): bump knip from 5.5.0 to 5.6.1**
 - 2024-03-26 08:18 4748960 **Merge pull request #180 from bgord/dependabot/npm_and_yarn/bgord/frontend-d19aad7**
-## 2024-03-26 08:18 
 - 2024-03-26 08:17 37cc02a **Merge pull request #181 from bgord/dependabot/npm_and_yarn/preact-10.20.1**
 - 2024-03-26 08:17 21bca18 **Merge pull request #183 from bgord/dependabot/npm_and_yarn/knip-5.5.0**
 - 2024-03-26 08:16 fddb847 **Merge pull request #184 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.4.0**
 - 2024-03-26 08:15 f19f067 **Merge pull request #186 from bgord/dependabot/npm_and_yarn/express-4.19.2**
 - 2024-03-26 08:15 e484519 **Merge pull request #179 from bgord/dependabot/npm_and_yarn/bgord/design-0.27.80**
 - 2024-03-26 08:15 6a37b78 **Merge pull request #185 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.4.0**
+- 2024-03-26 07:18 f0a1fc3 **docs: generate CHANGELOG**
 - 2024-03-26 07:18 a1c9dc3 **docs: generate CHANGELOG**
 - 2024-03-26 07:17 f49d8ca **docs: generate CHANGELOG**
 - 2024-03-26 07:17 e804aa6 **build(deps): bump @bgord/frontend from `e15a2a1` to `d19aad7`**
