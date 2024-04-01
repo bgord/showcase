@@ -1,7 +1,10 @@
 # Changelog
+- 2024-04-01 10:51 f8e4588 **Merge pull request #191 from bgord/dependabot/npm_and_yarn/fullhuman/postcss-purgecss-6.0.0**
+## 2024-04-01 10:51 
 - 2024-04-01 10:50 4bac0ac **Merge pull request #192 from bgord/dependabot/npm_and_yarn/oxlint-0.2.15**
-## 2024-04-01 10:50 
+- 2024-04-01 08:51 a588943 **docs: generate CHANGELOG**
 - 2024-04-01 00:56 ae2bec9 **build(deps-dev): bump oxlint from 0.2.14 to 0.2.15**
+- 2024-04-01 00:55 a4344f6 **build(deps-dev): bump @fullhuman/postcss-purgecss from 5.0.0 to 6.0.0**
 - 2024-03-30 15:16 5271416 **Merge pull request #190 from bgord/dependabot/npm_and_yarn/knip-5.7.0**
 - 2024-03-30 15:16 108f042 **Merge pull request #189 from bgord/dependabot/npm_and_yarn/eslint-plugin-sonarjs-0.25.0**
 - 2024-03-30 14:16 495e3d7 **docs: generate CHANGELOG**
