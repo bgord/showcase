@@ -1,7 +1,10 @@
 # Changelog
+- 2024-04-01 10:50 4bac0ac **Merge pull request #192 from bgord/dependabot/npm_and_yarn/oxlint-0.2.15**
+## 2024-04-01 10:50 
+- 2024-04-01 00:56 ae2bec9 **build(deps-dev): bump oxlint from 0.2.14 to 0.2.15**
 - 2024-03-30 15:16 5271416 **Merge pull request #190 from bgord/dependabot/npm_and_yarn/knip-5.7.0**
 - 2024-03-30 15:16 108f042 **Merge pull request #189 from bgord/dependabot/npm_and_yarn/eslint-plugin-sonarjs-0.25.0**
-## 2024-03-30 15:16 
+- 2024-03-30 14:16 495e3d7 **docs: generate CHANGELOG**
 - 2024-03-30 14:16 2cc7752 **docs: generate CHANGELOG**
 - 2024-03-29 01:04 399bc05 **build(deps-dev): bump knip from 5.6.1 to 5.7.0**
 - 2024-03-29 01:04 18dc435 **build(deps-dev): bump eslint-plugin-sonarjs from 0.24.0 to 0.25.0**
