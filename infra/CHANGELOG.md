@@ -1,10 +1,13 @@
 # Changelog
 - 2024-04-03 08:38 ee6cc77 **Merge pull request #195 from bgord/dependabot/npm_and_yarn/prisma-5.12.0**
+- 2024-04-03 08:38 c722aab **Merge pull request #194 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.5.0**
 - 2024-04-03 08:38 beb295a **Merge pull request #196 from bgord/dependabot/npm_and_yarn/prisma/client-5.12.0**
 ## 2024-04-03 08:38 
+- 2024-04-03 06:38 aee2bdc **docs: generate CHANGELOG**
 - 2024-04-03 06:38 5d82015 **docs: generate CHANGELOG**
 - 2024-04-03 00:54 060eaff **build(deps): bump @prisma/client from 5.11.0 to 5.12.0**
 - 2024-04-03 00:53 965bb3c **build(deps-dev): bump prisma from 5.11.0 to 5.12.0**
+- 2024-04-02 00:49 84f69e7 **build(deps-dev): bump @typescript-eslint/eslint-plugin**
 - 2024-04-01 10:51 f8e4588 **Merge pull request #191 from bgord/dependabot/npm_and_yarn/fullhuman/postcss-purgecss-6.0.0**
 - 2024-04-01 10:50 4bac0ac **Merge pull request #192 from bgord/dependabot/npm_and_yarn/oxlint-0.2.15**
 - 2024-04-01 08:51 c73732e **docs: generate CHANGELOG**
