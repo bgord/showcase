@@ -1,6 +1,8 @@
 # Changelog
+- 2024-04-03 15:11 8d59567 **refactor: bump design**
+## 2024-04-03 15:11 
 - 2024-04-03 12:53 ec67737 **step: bump bgord/frontend**
-## 2024-04-03 12:53 
+- 2024-04-03 11:03 6326e1f **docs: generate CHANGELOG**
 - 2024-04-03 08:38 ee6cc77 **Merge pull request #195 from bgord/dependabot/npm_and_yarn/prisma-5.12.0**
 - 2024-04-03 08:38 c722aab **Merge pull request #194 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.5.0**
 - 2024-04-03 08:38 beb295a **Merge pull request #196 from bgord/dependabot/npm_and_yarn/prisma/client-5.12.0**
