@@ -132,16 +132,12 @@ export function Newsletter(_props: RoutableProps) {
         <button
           type="button"
           class="c-button"
-          onClick={bg.exec([
-            statusFilter.clear,
-            createdAtFilter.clear,
-            search.clear,
+          onClick={bg.Fields.clearAll([statusFilter, createdAtFilter, search])}
+          disabled={bg.Fields.allUnchanged([
+            statusFilter,
+            createdAtFilter,
+            search,
           ])}
-          disabled={
-            statusFilter.unchanged &&
-            createdAtFilter.unchanged &&
-            search.unchanged
-          }
           data-variant="bare"
         >
           {t("app.clear")}

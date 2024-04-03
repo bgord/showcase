@@ -126,9 +126,7 @@ export function PhotoEdit(props: types.PhotoType) {
               data-variant="primary"
               disabled={
                 editPhoto.isLoading ||
-                (photoLocation.unchanged &&
-                  photoDate.unchanged &&
-                  photoTitle.unchanged)
+                bg.Fields.allUnchanged([photoLocation, photoDate, photoTitle])
               }
             >
               {editPhoto.isIdle && t("photo.edit")}

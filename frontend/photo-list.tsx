@@ -42,8 +42,8 @@ export function PhotoList() {
         <button
           type="button"
           class="c-button"
-          onClick={bg.exec([statusFilter.clear, search.clear])}
-          disabled={statusFilter.unchanged && search.unchanged}
+          onClick={bg.Fields.clearAll([statusFilter, search])}
+          disabled={bg.Fields.allUnchanged([statusFilter, search])}
           data-variant="bare"
         >
           {t("app.clear")}

@@ -107,7 +107,7 @@ export function AudioEdit(props: types.AudioType) {
               data-variant="primary"
               disabled={
                 editAudio.isLoading ||
-                (audioTitle.unchanged && audioDate.unchanged)
+                bg.Fields.allUnchanged([audioTitle, audioDate])
               }
             >
               {editAudio.isIdle && t("audio.edit")}

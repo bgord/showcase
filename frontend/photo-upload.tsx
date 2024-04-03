@@ -177,7 +177,7 @@ export function PhotoUpload() {
             ])}
             disabled={
               uploadPhoto.isLoading ||
-              (photo.isIdle && photoTitle.unchanged && photoDate.unchanged)
+              (photo.isIdle && bg.Fields.allUnchanged([photoTitle, photoDate]))
             }
             data-variant="bare"
           >
