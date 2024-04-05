@@ -1,6 +1,17 @@
 # Changelog
+- 2024-04-05 08:17 3d394d2 **Merge pull request #200 from bgord/dependabot/npm_and_yarn/prisma-5.12.1**
+- 2024-04-05 08:17 0c8bcf9 **Merge pull request #201 from bgord/dependabot/npm_and_yarn/typescript-5.4.4**
+## 2024-04-05 08:17 
+- 2024-04-05 08:16 97f6df7 **Merge pull request #204 from bgord/dependabot/npm_and_yarn/playwright/test-1.43.0**
+- 2024-04-05 08:16 86e7efb **Merge pull request #202 from bgord/dependabot/npm_and_yarn/prisma/client-5.12.1**
+- 2024-04-05 08:16 3562e3d **Merge pull request #203 from bgord/dependabot/npm_and_yarn/knip-5.7.3**
+- 2024-04-05 01:01 068af0e **build(deps-dev): bump @playwright/test from 1.42.1 to 1.43.0**
+- 2024-04-05 01:00 d2fb79a **build(deps-dev): bump knip from 5.7.0 to 5.7.3**
+- 2024-04-05 01:00 6ecb7f4 **build(deps-dev): bump typescript from 5.4.3 to 5.4.4**
+- 2024-04-05 01:00 6999d38 **build(deps): bump @prisma/client from 5.12.0 to 5.12.1**
+- 2024-04-05 00:59 b459704 **build(deps-dev): bump prisma from 5.12.0 to 5.12.1**
 - 2024-04-03 15:11 8d59567 **refactor: bump design**
-## 2024-04-03 15:11 
+- 2024-04-03 13:12 9f33f65 **docs: generate CHANGELOG**
 - 2024-04-03 12:53 ec67737 **step: bump bgord/frontend**
 - 2024-04-03 11:03 6326e1f **docs: generate CHANGELOG**
 - 2024-04-03 08:38 ee6cc77 **Merge pull request #195 from bgord/dependabot/npm_and_yarn/prisma-5.12.0**
