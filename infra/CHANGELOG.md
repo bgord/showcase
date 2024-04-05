@@ -1,10 +1,15 @@
 # Changelog
+- 2024-04-05 08:17 8494661 **Merge pull request #199 from bgord/dependabot/npm_and_yarn/tsx-4.7.2**
 - 2024-04-05 08:17 3d394d2 **Merge pull request #200 from bgord/dependabot/npm_and_yarn/prisma-5.12.1**
 - 2024-04-05 08:17 0c8bcf9 **Merge pull request #201 from bgord/dependabot/npm_and_yarn/typescript-5.4.4**
+- 2024-04-05 08:17 0799620 **Merge pull request #197 from bgord/dependabot/npm_and_yarn/eslint-plugin-sonarjs-0.25.1**
 ## 2024-04-05 08:17 
 - 2024-04-05 08:16 97f6df7 **Merge pull request #204 from bgord/dependabot/npm_and_yarn/playwright/test-1.43.0**
 - 2024-04-05 08:16 86e7efb **Merge pull request #202 from bgord/dependabot/npm_and_yarn/prisma/client-5.12.1**
 - 2024-04-05 08:16 3562e3d **Merge pull request #203 from bgord/dependabot/npm_and_yarn/knip-5.7.3**
+- 2024-04-05 06:17 8152b5f **build(deps-dev): bump eslint-plugin-sonarjs from 0.25.0 to 0.25.1**
+- 2024-04-05 06:17 36a27cf **docs: generate CHANGELOG**
+- 2024-04-05 06:17 14749ba **build(deps-dev): bump tsx from 4.7.1 to 4.7.2**
 - 2024-04-05 01:01 068af0e **build(deps-dev): bump @playwright/test from 1.42.1 to 1.43.0**
 - 2024-04-05 01:00 d2fb79a **build(deps-dev): bump knip from 5.7.0 to 5.7.3**
 - 2024-04-05 01:00 6ecb7f4 **build(deps-dev): bump typescript from 5.4.3 to 5.4.4**
