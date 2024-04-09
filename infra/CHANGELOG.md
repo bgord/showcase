@@ -1,8 +1,11 @@
 # Changelog
+- 2024-04-09 08:17 747250a **Merge pull request #208 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.6.0**
+## 2024-04-09 08:17 
 - 2024-04-09 08:16 8226b75 **Merge pull request #212 from bgord/dependabot/npm_and_yarn/knip-5.9.2**
-## 2024-04-09 08:16 
 - 2024-04-09 08:15 c3b240f **Merge pull request #211 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.6.0**
 - 2024-04-09 08:15 82c4fb1 **Merge pull request #210 from bgord/dependabot/npm_and_yarn/oxlint-0.2.16**
+- 2024-04-09 06:17 c5d6217 **build(deps-dev): bump @typescript-eslint/eslint-plugin**
+- 2024-04-09 06:17 2c40092 **docs: generate CHANGELOG**
 - 2024-04-09 06:16 4e7ad39 **docs: generate CHANGELOG**
 - 2024-04-09 06:16 11c3f18 **build(deps-dev): bump knip from 5.7.3 to 5.9.2**
 - 2024-04-09 06:15 6ffddad **docs: generate CHANGELOG**
