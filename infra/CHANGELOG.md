@@ -1,6 +1,8 @@
 # Changelog
+- 2024-04-09 08:15 c3b240f **Merge pull request #211 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.6.0**
+## 2024-04-09 08:15 
+- 2024-04-09 00:07 acb3a59 **build(deps-dev): bump @typescript-eslint/parser from 7.5.0 to 7.6.0**
 - 2024-04-05 08:18 a49ccf1 **Merge pull request #193 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.5.0**
-## 2024-04-05 08:18 
 - 2024-04-05 08:17 8494661 **Merge pull request #199 from bgord/dependabot/npm_and_yarn/tsx-4.7.2**
 - 2024-04-05 08:17 3d394d2 **Merge pull request #200 from bgord/dependabot/npm_and_yarn/prisma-5.12.1**
 - 2024-04-05 08:17 0c8bcf9 **Merge pull request #201 from bgord/dependabot/npm_and_yarn/typescript-5.4.4**
@@ -9,6 +11,7 @@
 - 2024-04-05 08:16 86e7efb **Merge pull request #202 from bgord/dependabot/npm_and_yarn/prisma/client-5.12.1**
 - 2024-04-05 08:16 3562e3d **Merge pull request #203 from bgord/dependabot/npm_and_yarn/knip-5.7.3**
 - 2024-04-05 06:18 d428dca **docs: generate CHANGELOG**
+- 2024-04-05 06:18 5bbae15 **docs: generate CHANGELOG**
 - 2024-04-05 06:17 8152b5f **build(deps-dev): bump eslint-plugin-sonarjs from 0.25.0 to 0.25.1**
 - 2024-04-05 06:17 36a27cf **docs: generate CHANGELOG**
 - 2024-04-05 06:17 14749ba **build(deps-dev): bump tsx from 4.7.1 to 4.7.2**
