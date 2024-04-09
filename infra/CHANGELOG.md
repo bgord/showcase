@@ -1,11 +1,13 @@
 # Changelog
+- 2024-04-09 17:02 d174ee2 **refactor: bump design**
+## 2024-04-09 17:02 
 - 2024-04-09 08:18 f567a38 **Merge pull request #207 from bgord/dependabot/npm_and_yarn/iconoir-react-7.6.0**
-## 2024-04-09 08:18 
 - 2024-04-09 08:17 747250a **Merge pull request #208 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.6.0**
 - 2024-04-09 08:17 41ab166 **Merge pull request #205 from bgord/dependabot/npm_and_yarn/bgord/frontend-37dd2c2**
 - 2024-04-09 08:16 8226b75 **Merge pull request #212 from bgord/dependabot/npm_and_yarn/knip-5.9.2**
 - 2024-04-09 08:15 c3b240f **Merge pull request #211 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.6.0**
 - 2024-04-09 08:15 82c4fb1 **Merge pull request #210 from bgord/dependabot/npm_and_yarn/oxlint-0.2.16**
+- 2024-04-09 06:18 bd9f418 **docs: generate CHANGELOG**
 - 2024-04-09 06:18 50fd611 **docs: generate CHANGELOG**
 - 2024-04-09 06:17 c5d6217 **build(deps-dev): bump @typescript-eslint/eslint-plugin**
 - 2024-04-09 06:17 b0d4b26 **docs: generate CHANGELOG**
