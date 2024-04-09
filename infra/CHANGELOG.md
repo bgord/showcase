@@ -1,7 +1,10 @@
 # Changelog
 - 2024-04-09 08:15 c3b240f **Merge pull request #211 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.6.0**
+- 2024-04-09 08:15 82c4fb1 **Merge pull request #210 from bgord/dependabot/npm_and_yarn/oxlint-0.2.16**
 ## 2024-04-09 08:15 
+- 2024-04-09 06:15 6ffddad **docs: generate CHANGELOG**
 - 2024-04-09 00:07 acb3a59 **build(deps-dev): bump @typescript-eslint/parser from 7.5.0 to 7.6.0**
+- 2024-04-09 00:07 4f81c85 **build(deps-dev): bump oxlint from 0.2.15 to 0.2.16**
 - 2024-04-05 08:18 a49ccf1 **Merge pull request #193 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.5.0**
 - 2024-04-05 08:17 8494661 **Merge pull request #199 from bgord/dependabot/npm_and_yarn/tsx-4.7.2**
 - 2024-04-05 08:17 3d394d2 **Merge pull request #200 from bgord/dependabot/npm_and_yarn/prisma-5.12.1**
