@@ -1,7 +1,10 @@
 # Changelog
+- 2024-04-11 08:08 7df678e **Merge pull request #217 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.4.2**
+## 2024-04-11 08:08 
 - 2024-04-11 08:07 d34aa94 **Merge pull request #218 from bgord/dependabot/npm_and_yarn/eslint-plugin-security-3.0.0**
-## 2024-04-11 08:07 
+- 2024-04-11 06:07 a3d4bab **docs: generate CHANGELOG**
 - 2024-04-11 00:29 f388f6e **build(deps-dev): bump eslint-plugin-security from 2.1.1 to 3.0.0**
+- 2024-04-11 00:29 7bea79c **build(deps): bump preact-render-to-string from 6.4.1 to 6.4.2**
 - 2024-04-09 17:02 d174ee2 **refactor: bump design**
 - 2024-04-09 15:02 d39b6dc **docs: generate CHANGELOG**
 - 2024-04-09 08:18 f567a38 **Merge pull request #207 from bgord/dependabot/npm_and_yarn/iconoir-react-7.6.0**
