@@ -1,6 +1,9 @@
 # Changelog
+- 2024-04-11 08:07 d34aa94 **Merge pull request #218 from bgord/dependabot/npm_and_yarn/eslint-plugin-security-3.0.0**
+## 2024-04-11 08:07 
+- 2024-04-11 00:29 f388f6e **build(deps-dev): bump eslint-plugin-security from 2.1.1 to 3.0.0**
 - 2024-04-09 17:02 d174ee2 **refactor: bump design**
-## 2024-04-09 17:02 
+- 2024-04-09 15:02 d39b6dc **docs: generate CHANGELOG**
 - 2024-04-09 08:18 f567a38 **Merge pull request #207 from bgord/dependabot/npm_and_yarn/iconoir-react-7.6.0**
 - 2024-04-09 08:17 747250a **Merge pull request #208 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.6.0**
 - 2024-04-09 08:17 41ab166 **Merge pull request #205 from bgord/dependabot/npm_and_yarn/bgord/frontend-37dd2c2**
