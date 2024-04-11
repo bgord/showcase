@@ -1,13 +1,20 @@
 # Changelog
+- 2024-04-11 08:09 cbd7266 **Merge pull request #213 from bgord/dependabot/npm_and_yarn/knip-5.9.3**
+- 2024-04-11 08:09 b3a5bfd **Merge pull request #215 from bgord/dependabot/npm_and_yarn/preact-10.20.2**
+- 2024-04-11 08:09 347e408 **Merge pull request #214 from bgord/dependabot/npm_and_yarn/croner-8.0.2**
+## 2024-04-11 08:09 
 - 2024-04-11 08:08 7df678e **Merge pull request #217 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.4.2**
 - 2024-04-11 08:08 2568bd6 **Merge pull request #216 from bgord/dependabot/npm_and_yarn/typescript-5.4.5**
-## 2024-04-11 08:08 
 - 2024-04-11 08:07 d34aa94 **Merge pull request #218 from bgord/dependabot/npm_and_yarn/eslint-plugin-security-3.0.0**
+- 2024-04-11 06:09 56aa4c1 **build(deps): bump preact from 10.20.1 to 10.20.2**
+- 2024-04-11 06:08 e5decd8 **docs: generate CHANGELOG**
 - 2024-04-11 06:08 7dd8996 **docs: generate CHANGELOG**
 - 2024-04-11 06:07 a3d4bab **docs: generate CHANGELOG**
 - 2024-04-11 00:29 f388f6e **build(deps-dev): bump eslint-plugin-security from 2.1.1 to 3.0.0**
 - 2024-04-11 00:29 bea7dff **build(deps-dev): bump typescript from 5.4.4 to 5.4.5**
 - 2024-04-11 00:29 7bea79c **build(deps): bump preact-render-to-string from 6.4.1 to 6.4.2**
+- 2024-04-10 01:01 e713b58 **build(deps): bump croner from 8.0.1 to 8.0.2**
+- 2024-04-10 01:01 6087182 **build(deps-dev): bump knip from 5.9.2 to 5.9.3**
 - 2024-04-09 17:02 d174ee2 **refactor: bump design**
 - 2024-04-09 15:02 d39b6dc **docs: generate CHANGELOG**
 - 2024-04-09 08:18 f567a38 **Merge pull request #207 from bgord/dependabot/npm_and_yarn/iconoir-react-7.6.0**
