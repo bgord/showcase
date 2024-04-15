@@ -1,11 +1,14 @@
 # Changelog
+- 2024-04-15 08:30 aff706f **Merge pull request #219 from bgord/dependabot/npm_and_yarn/oxlint-0.2.17**
+## 2024-04-15 08:30 
 - 2024-04-15 08:29 60f4ef2 **Merge pull request #220 from bgord/dependabot/npm_and_yarn/vitest-1.5.0**
 - 2024-04-15 08:29 346df4a **Merge pull request #222 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-19.2.2**
 - 2024-04-15 08:29 2ea30d4 **Merge pull request #221 from bgord/dependabot/npm_and_yarn/knip-5.9.4**
-## 2024-04-15 08:29 
 - 2024-04-15 08:28 b28a5ea **Merge pull request #223 from bgord/dependabot/npm_and_yarn/playwright/test-1.43.1**
 - 2024-04-15 08:27 54190ac **Merge pull request #224 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.2.2**
+- 2024-04-15 06:30 c3d5f76 **build(deps-dev): bump oxlint from 0.2.16 to 0.2.17**
 - 2024-04-15 06:29 ef0a284 **docs: generate CHANGELOG**
+- 2024-04-15 06:29 3702a0c **docs: generate CHANGELOG**
 - 2024-04-15 06:28 d593d33 **build(deps-dev): bump @commitlint/config-conventional**
 - 2024-04-15 06:28 bf9a1a6 **docs: generate CHANGELOG**
 - 2024-04-15 06:27 34ec3aa **docs: generate CHANGELOG**
