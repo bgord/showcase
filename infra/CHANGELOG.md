@@ -1,13 +1,18 @@
 # Changelog
+- 2024-04-15 08:29 60f4ef2 **Merge pull request #220 from bgord/dependabot/npm_and_yarn/vitest-1.5.0**
 - 2024-04-15 08:29 346df4a **Merge pull request #222 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-19.2.2**
+- 2024-04-15 08:29 2ea30d4 **Merge pull request #221 from bgord/dependabot/npm_and_yarn/knip-5.9.4**
 ## 2024-04-15 08:29 
 - 2024-04-15 08:28 b28a5ea **Merge pull request #223 from bgord/dependabot/npm_and_yarn/playwright/test-1.43.1**
 - 2024-04-15 08:27 54190ac **Merge pull request #224 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.2.2**
+- 2024-04-15 06:29 ef0a284 **docs: generate CHANGELOG**
 - 2024-04-15 06:28 d593d33 **build(deps-dev): bump @commitlint/config-conventional**
 - 2024-04-15 06:28 bf9a1a6 **docs: generate CHANGELOG**
 - 2024-04-15 06:27 34ec3aa **docs: generate CHANGELOG**
 - 2024-04-15 01:04 5be1d6b **build(deps-dev): bump @commitlint/cli from 19.2.1 to 19.2.2**
 - 2024-04-15 01:03 5f083bc **build(deps-dev): bump @playwright/test from 1.43.0 to 1.43.1**
+- 2024-04-12 00:30 8520108 **build(deps-dev): bump knip from 5.9.3 to 5.9.4**
+- 2024-04-12 00:29 269f6bc **build(deps-dev): bump vitest from 1.4.0 to 1.5.0**
 - 2024-04-11 08:09 cbd7266 **Merge pull request #213 from bgord/dependabot/npm_and_yarn/knip-5.9.3**
 - 2024-04-11 08:09 b3a5bfd **Merge pull request #215 from bgord/dependabot/npm_and_yarn/preact-10.20.2**
 - 2024-04-11 08:09 347e408 **Merge pull request #214 from bgord/dependabot/npm_and_yarn/croner-8.0.2**
