@@ -1,7 +1,10 @@
 # Changelog
+- 2024-04-15 08:29 346df4a **Merge pull request #222 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-19.2.2**
+## 2024-04-15 08:29 
 - 2024-04-15 08:28 b28a5ea **Merge pull request #223 from bgord/dependabot/npm_and_yarn/playwright/test-1.43.1**
-## 2024-04-15 08:28 
 - 2024-04-15 08:27 54190ac **Merge pull request #224 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.2.2**
+- 2024-04-15 06:28 d593d33 **build(deps-dev): bump @commitlint/config-conventional**
+- 2024-04-15 06:28 bf9a1a6 **docs: generate CHANGELOG**
 - 2024-04-15 06:27 34ec3aa **docs: generate CHANGELOG**
 - 2024-04-15 01:04 5be1d6b **build(deps-dev): bump @commitlint/cli from 19.2.1 to 19.2.2**
 - 2024-04-15 01:03 5f083bc **build(deps-dev): bump @playwright/test from 1.43.0 to 1.43.1**
