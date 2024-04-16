@@ -1,7 +1,10 @@
 # Changelog
+- 2024-04-16 13:15 e5bcee5 **Merge pull request #225 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.7.0**
+## 2024-04-16 13:15 
 - 2024-04-16 13:13 c324fea **Merge pull request #227 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.7.0**
 - 2024-04-16 13:13 b3a129c **Merge pull request #226 from bgord/dependabot/npm_and_yarn/bgord/frontend-0ae7d33**
-## 2024-04-16 13:13 
+- 2024-04-16 11:14 e52a391 **build(deps-dev): bump @typescript-eslint/eslint-plugin**
+- 2024-04-16 11:13 f0165b9 **docs: generate CHANGELOG**
 - 2024-04-16 11:13 be58d66 **docs: generate CHANGELOG**
 - 2024-04-16 00:51 2c07901 **build(deps-dev): bump @typescript-eslint/parser from 7.6.0 to 7.7.0**
 - 2024-04-16 00:51 18bc4e9 **build(deps): bump @bgord/frontend from `37dd2c2` to `0ae7d33`**
