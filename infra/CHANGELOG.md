@@ -1,12 +1,15 @@
 # Changelog
+- 2024-04-16 13:13 c324fea **Merge pull request #227 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.7.0**
+## 2024-04-16 13:13 
+- 2024-04-16 00:51 2c07901 **build(deps-dev): bump @typescript-eslint/parser from 7.6.0 to 7.7.0**
 - 2024-04-15 08:30 aff706f **Merge pull request #219 from bgord/dependabot/npm_and_yarn/oxlint-0.2.17**
-## 2024-04-15 08:30 
 - 2024-04-15 08:29 60f4ef2 **Merge pull request #220 from bgord/dependabot/npm_and_yarn/vitest-1.5.0**
 - 2024-04-15 08:29 346df4a **Merge pull request #222 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-19.2.2**
 - 2024-04-15 08:29 2ea30d4 **Merge pull request #221 from bgord/dependabot/npm_and_yarn/knip-5.9.4**
 - 2024-04-15 08:28 b28a5ea **Merge pull request #223 from bgord/dependabot/npm_and_yarn/playwright/test-1.43.1**
 - 2024-04-15 08:27 54190ac **Merge pull request #224 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.2.2**
 - 2024-04-15 06:30 c3d5f76 **build(deps-dev): bump oxlint from 0.2.16 to 0.2.17**
+- 2024-04-15 06:30 1008a62 **docs: generate CHANGELOG**
 - 2024-04-15 06:29 ef0a284 **docs: generate CHANGELOG**
 - 2024-04-15 06:29 3702a0c **docs: generate CHANGELOG**
 - 2024-04-15 06:28 d593d33 **build(deps-dev): bump @commitlint/config-conventional**
