@@ -41,7 +41,7 @@
     "react-dom": "npm:@preact/compat@17.1.2",
     "react-query": "3.39.3",
     "serialize-javascript": "6.0.2",
-    "zod": "3.22.4"
+    "zod": "3.22.5"
   },
   "devDependencies": {
     "@commitlint/cli": "19.2.2",
