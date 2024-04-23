@@ -1,10 +1,13 @@
 # Changelog
+- 2024-04-23 08:12 80ff3f0 **Merge pull request #232 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.7.1**
 - 2024-04-23 08:12 3a636f9 **Merge pull request #233 from bgord/dependabot/npm_and_yarn/oxlint-0.3.1**
 ## 2024-04-23 08:12 
 - 2024-04-23 08:11 e064d42 **Merge pull request #234 from bgord/dependabot/npm_and_yarn/zod-3.23.3**
+- 2024-04-23 06:12 d37f46b **docs: generate CHANGELOG**
 - 2024-04-23 06:11 cfe897e **docs: generate CHANGELOG**
 - 2024-04-23 00:51 9b8ec84 **build(deps): bump zod from 3.22.5 to 3.23.3**
 - 2024-04-23 00:51 1b0250d **build(deps-dev): bump oxlint from 0.2.17 to 0.3.1**
+- 2024-04-23 00:50 743132e **build(deps-dev): bump @typescript-eslint/parser from 7.7.0 to 7.7.1**
 - 2024-04-21 18:13 eb1332e **Merge pull request #228 from bgord/dependabot/npm_and_yarn/zod-3.22.5**
 - 2024-04-21 16:13 9b30f49 **docs: generate CHANGELOG**
 - 2024-04-19 01:06 d90e478 **build(deps): bump zod from 3.22.4 to 3.22.5**
