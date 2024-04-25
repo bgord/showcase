@@ -32,7 +32,7 @@
     "express": "4.19.2",
     "iconoir-react": "7.6.0",
     "lodash": "4.17.21",
-    "lucia": "3.1.1",
+    "lucia": "3.2.0",
     "preact": "10.20.2",
     "preact-render-to-string": "6.4.2",
     "preact-router": "4.1.2",
