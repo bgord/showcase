@@ -1,8 +1,11 @@
 # Changelog
+- 2024-04-25 08:15 0d847c9 **Merge pull request #238 from bgord/dependabot/npm_and_yarn/prisma-5.13.0**
+## 2024-04-25 08:15 
 - 2024-04-25 08:14 f78275d **Merge pull request #241 from bgord/dependabot/npm_and_yarn/vitest-1.5.1**
 - 2024-04-25 08:14 775aeb7 **Merge pull request #239 from bgord/dependabot/npm_and_yarn/knip-5.10.0**
-## 2024-04-25 08:14 
 - 2024-04-25 08:13 4b51d11 **Merge pull request #240 from bgord/dependabot/npm_and_yarn/lucia-3.2.0**
+- 2024-04-25 06:15 347d4fa **build(deps-dev): bump prisma from 5.12.1 to 5.13.0**
+- 2024-04-25 06:15 0da93e6 **docs: generate CHANGELOG**
 - 2024-04-25 06:14 9c7007d **docs: generate CHANGELOG**
 - 2024-04-25 06:13 c3b4014 **docs: generate CHANGELOG**
 - 2024-04-25 00:47 9bf70e5 **build(deps): bump lucia from 3.1.1 to 3.2.0**
