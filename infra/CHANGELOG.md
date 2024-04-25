@@ -1,7 +1,10 @@
 # Changelog
+- 2024-04-25 08:14 f78275d **Merge pull request #241 from bgord/dependabot/npm_and_yarn/vitest-1.5.1**
+## 2024-04-25 08:14 
 - 2024-04-25 08:13 4b51d11 **Merge pull request #240 from bgord/dependabot/npm_and_yarn/lucia-3.2.0**
-## 2024-04-25 08:13 
+- 2024-04-25 06:13 c3b4014 **docs: generate CHANGELOG**
 - 2024-04-25 00:47 9bf70e5 **build(deps): bump lucia from 3.1.1 to 3.2.0**
+- 2024-04-25 00:47 220b1c2 **build(deps-dev): bump vitest from 1.5.0 to 1.5.1**
 - 2024-04-23 08:13 a12843f **Merge pull request #231 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.7.1**
 - 2024-04-23 08:12 80ff3f0 **Merge pull request #232 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.7.1**
 - 2024-04-23 08:12 3a636f9 **Merge pull request #233 from bgord/dependabot/npm_and_yarn/oxlint-0.3.1**
