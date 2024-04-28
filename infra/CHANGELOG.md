@@ -1,9 +1,12 @@
 # Changelog
+- 2024-04-28 09:12 9d045e1 **Merge pull request #244 from bgord/dependabot/npm_and_yarn/eslint-plugin-react-hooks-4.6.1**
+## 2024-04-28 09:12 
 - 2024-04-28 09:11 e09785c **Merge pull request #245 from bgord/dependabot/npm_and_yarn/iconoir-react-7.7.0**
 - 2024-04-28 09:11 280702c **Merge pull request #246 from bgord/dependabot/npm_and_yarn/vitest-1.5.2**
-## 2024-04-28 09:11 
+- 2024-04-28 07:12 4ccd220 **docs: generate CHANGELOG**
 - 2024-04-28 07:11 3f668b8 **docs: generate CHANGELOG**
 - 2024-04-26 00:18 e508a94 **build(deps-dev): bump vitest from 1.5.1 to 1.5.2**
+- 2024-04-26 00:17 b8eb588 **build(deps-dev): bump eslint-plugin-react-hooks from 4.6.0 to 4.6.1**
 - 2024-04-26 00:17 1b444d4 **build(deps): bump iconoir-react from 7.6.0 to 7.7.0**
 - 2024-04-25 08:16 d2d47d3 **Merge pull request #236 from bgord/dependabot/npm_and_yarn/prisma/client-5.13.0**
 - 2024-04-25 08:16 3a7a0e8 **Merge pull request #237 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.3.0**
