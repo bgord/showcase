@@ -1,10 +1,12 @@
 # Changelog
+- 2024-04-30 08:22 83ccf0d **Merge pull request #242 from bgord/dependabot/npm_and_yarn/tsx-4.7.3**
+## 2024-04-30 08:22 
 - 2024-04-30 08:21 d7a29d2 **Merge pull request #249 from bgord/dependabot/npm_and_yarn/bgord/frontend-34b9c76**
 - 2024-04-30 08:21 873ad25 **Merge pull request #248 from bgord/dependabot/npm_and_yarn/knip-5.11.0**
 - 2024-04-30 08:21 55acc65 **Merge pull request #247 from bgord/dependabot/npm_and_yarn/eslint-plugin-react-hooks-4.6.2**
-## 2024-04-30 08:21 
 - 2024-04-30 08:20 b2ed728 **Merge pull request #251 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.8.0**
 - 2024-04-30 08:19 15ce524 **Merge pull request #252 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.8.0**
+- 2024-04-30 06:21 52f25a5 **docs: generate CHANGELOG**
 - 2024-04-30 06:21 0512ed7 **docs: generate CHANGELOG**
 - 2024-04-30 06:20 ca55b37 **docs: generate CHANGELOG**
 - 2024-04-30 06:20 1927aa2 **build(deps-dev): bump @typescript-eslint/parser from 7.7.1 to 7.8.0**
@@ -20,6 +22,7 @@
 - 2024-04-28 07:13 2722ad8 **docs: generate CHANGELOG**
 - 2024-04-28 07:12 4ccd220 **docs: generate CHANGELOG**
 - 2024-04-28 07:12 43f6078 **docs: generate CHANGELOG**
+- 2024-04-28 07:12 0df05b3 **build(deps-dev): bump tsx from 4.7.2 to 4.7.3**
 - 2024-04-28 07:11 3f668b8 **docs: generate CHANGELOG**
 - 2024-04-26 00:18 e508a94 **build(deps-dev): bump vitest from 1.5.1 to 1.5.2**
 - 2024-04-26 00:17 b8eb588 **build(deps-dev): bump eslint-plugin-react-hooks from 4.6.0 to 4.6.1**
