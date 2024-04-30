@@ -1,6 +1,9 @@
 # Changelog
+- 2024-04-30 08:20 b2ed728 **Merge pull request #251 from bgord/dependabot/npm_and_yarn/typescript-eslint/parser-7.8.0**
+## 2024-04-30 08:20 
 - 2024-04-30 08:19 15ce524 **Merge pull request #252 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.8.0**
-## 2024-04-30 08:19 
+- 2024-04-30 06:20 1927aa2 **build(deps-dev): bump @typescript-eslint/parser from 7.7.1 to 7.8.0**
+- 2024-04-30 06:19 a4f9aee **docs: generate CHANGELOG**
 - 2024-04-30 00:39 c6dd765 **build(deps-dev): bump @typescript-eslint/eslint-plugin**
 - 2024-04-28 09:12 9d045e1 **Merge pull request #244 from bgord/dependabot/npm_and_yarn/eslint-plugin-react-hooks-4.6.1**
 - 2024-04-28 09:12 4fcf4ba **Merge pull request #243 from bgord/dependabot/npm_and_yarn/bgord/frontend-60e0d3c**
