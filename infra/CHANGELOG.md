@@ -1,9 +1,12 @@
 # Changelog
+- 2024-04-30 08:19 15ce524 **Merge pull request #252 from bgord/dependabot/npm_and_yarn/typescript-eslint/eslint-plugin-7.8.0**
+## 2024-04-30 08:19 
+- 2024-04-30 00:39 c6dd765 **build(deps-dev): bump @typescript-eslint/eslint-plugin**
 - 2024-04-28 09:12 9d045e1 **Merge pull request #244 from bgord/dependabot/npm_and_yarn/eslint-plugin-react-hooks-4.6.1**
 - 2024-04-28 09:12 4fcf4ba **Merge pull request #243 from bgord/dependabot/npm_and_yarn/bgord/frontend-60e0d3c**
-## 2024-04-28 09:12 
 - 2024-04-28 09:11 e09785c **Merge pull request #245 from bgord/dependabot/npm_and_yarn/iconoir-react-7.7.0**
 - 2024-04-28 09:11 280702c **Merge pull request #246 from bgord/dependabot/npm_and_yarn/vitest-1.5.2**
+- 2024-04-28 07:13 2722ad8 **docs: generate CHANGELOG**
 - 2024-04-28 07:12 4ccd220 **docs: generate CHANGELOG**
 - 2024-04-28 07:12 43f6078 **docs: generate CHANGELOG**
 - 2024-04-28 07:11 3f668b8 **docs: generate CHANGELOG**
