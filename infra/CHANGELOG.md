@@ -1,8 +1,13 @@
 # Changelog
+- 2024-05-05 10:19 a572d37 **Merge pull request #258 from bgord/dependabot/npm_and_yarn/knip-5.12.0**
+- 2024-05-05 10:19 9815170 **Merge pull request #256 from bgord/dependabot/npm_and_yarn/bgord/frontend-1733e38**
+## 2024-05-05 10:19 
+- 2024-05-03 01:05 8e21e3a **build(deps-dev): bump knip from 5.11.0 to 5.12.0**
+- 2024-05-03 01:04 5befe31 **build(deps): bump @bgord/frontend from `34b9c76` to `1733e38`**
 - 2024-05-02 12:52 e3bb2c8 **Merge pull request #254 from bgord/dependabot/npm_and_yarn/preact-10.21.0**
 - 2024-05-02 12:52 c74be4c **Merge pull request #253 from bgord/dependabot/npm_and_yarn/vitest-1.5.3**
-## 2024-05-02 12:52 
 - 2024-05-02 12:51 8416387 **Merge pull request #255 from bgord/dependabot/npm_and_yarn/tsx-4.8.2**
+- 2024-05-02 10:53 682fe95 **docs: generate CHANGELOG**
 - 2024-05-02 10:52 fc3a658 **docs: generate CHANGELOG**
 - 2024-05-02 10:52 64f6fbd **docs: generate CHANGELOG**
 - 2024-05-02 00:46 70c5b6e **build(deps-dev): bump tsx from 4.7.3 to 4.8.2**
