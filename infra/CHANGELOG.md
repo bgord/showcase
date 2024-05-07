@@ -1,10 +1,13 @@
 # Changelog
+- 2024-05-07 08:18 afcddc3 **Merge pull request #264 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.1**
 - 2024-05-07 08:18 4c247b0 **Merge pull request #265 from bgord/dependabot/npm_and_yarn/bgord/frontend-a63a3d6**
 ## 2024-05-07 08:18 
 - 2024-05-07 08:17 34202d1 **Merge pull request #266 from bgord/dependabot/npm_and_yarn/playwright/test-1.44.0**
 - 2024-05-07 08:17 09ba8d7 **Merge pull request #267 from bgord/dependabot/npm_and_yarn/knip-5.12.3**
 - 2024-05-07 08:16 a014288 **Merge pull request #268 from bgord/dependabot/npm_and_yarn/eslint-plugin-sonarjs-1.0.3**
 - 2024-05-07 08:14 064f01c **Merge pull request #269 from bgord/dependabot/npm_and_yarn/tsx-4.9.3**
+- 2024-05-07 06:18 680b422 **docs: generate CHANGELOG**
+- 2024-05-07 06:18 3a00135 **build(deps-dev): bump @types/lodash from 4.17.0 to 4.17.1**
 - 2024-05-07 06:17 dda2653 **docs: generate CHANGELOG**
 - 2024-05-07 06:17 8c13a9e **docs: generate CHANGELOG**
 - 2024-05-07 06:16 4c3b7ff **docs: generate CHANGELOG**
