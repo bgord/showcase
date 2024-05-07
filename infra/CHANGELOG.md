@@ -1,13 +1,16 @@
 # Changelog
+- 2024-05-07 08:17 34202d1 **Merge pull request #266 from bgord/dependabot/npm_and_yarn/playwright/test-1.44.0**
 - 2024-05-07 08:17 09ba8d7 **Merge pull request #267 from bgord/dependabot/npm_and_yarn/knip-5.12.3**
 ## 2024-05-07 08:17 
 - 2024-05-07 08:16 a014288 **Merge pull request #268 from bgord/dependabot/npm_and_yarn/eslint-plugin-sonarjs-1.0.3**
 - 2024-05-07 08:14 064f01c **Merge pull request #269 from bgord/dependabot/npm_and_yarn/tsx-4.9.3**
+- 2024-05-07 06:17 dda2653 **docs: generate CHANGELOG**
 - 2024-05-07 06:16 4c3b7ff **docs: generate CHANGELOG**
 - 2024-05-07 06:15 c70f45f **docs: generate CHANGELOG**
 - 2024-05-07 00:21 9a98e37 **build(deps-dev): bump tsx from 4.8.2 to 4.9.3**
 - 2024-05-07 00:21 864e126 **build(deps-dev): bump eslint-plugin-sonarjs from 0.25.1 to 1.0.3**
 - 2024-05-07 00:21 275b1f8 **build(deps-dev): bump knip from 5.12.0 to 5.12.3**
+- 2024-05-07 00:20 07c01bc **build(deps-dev): bump @playwright/test from 1.43.1 to 1.44.0**
 - 2024-05-05 10:19 a572d37 **Merge pull request #258 from bgord/dependabot/npm_and_yarn/knip-5.12.0**
 - 2024-05-05 10:19 9815170 **Merge pull request #256 from bgord/dependabot/npm_and_yarn/bgord/frontend-1733e38**
 - 2024-05-05 08:20 c97e05d **docs: generate CHANGELOG**
