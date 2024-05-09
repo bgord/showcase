@@ -1,13 +1,20 @@
 # Changelog
+- 2024-05-09 08:54 f5dbca5 **Merge pull request #271 from bgord/dependabot/npm_and_yarn/esbuild-0.21.1**
+- 2024-05-09 08:54 b358d6d **Merge pull request #270 from bgord/dependabot/npm_and_yarn/knip-5.13.0**
+- 2024-05-09 08:54 ab1a014 **Merge pull request #272 from bgord/dependabot/npm_and_yarn/bgord/frontend-9909d0c**
+## 2024-05-09 08:54 
+- 2024-05-08 01:01 d54fa2c **build(deps): bump @bgord/frontend from `a63a3d6` to `9909d0c`**
+- 2024-05-08 01:00 bffb924 **build(deps-dev): bump knip from 5.12.3 to 5.13.0**
+- 2024-05-08 01:00 97c38a0 **build(deps-dev): bump esbuild from 0.20.2 to 0.21.1**
 - 2024-05-07 08:19 d900fdf **Merge pull request #259 from bgord/dependabot/npm_and_yarn/oxlint-0.3.2**
 - 2024-05-07 08:19 8db0063 **Merge pull request #263 from bgord/dependabot/npm_and_yarn/vitest-1.6.0**
-## 2024-05-07 08:19 
 - 2024-05-07 08:18 afcddc3 **Merge pull request #264 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.1**
 - 2024-05-07 08:18 4c247b0 **Merge pull request #265 from bgord/dependabot/npm_and_yarn/bgord/frontend-a63a3d6**
 - 2024-05-07 08:17 34202d1 **Merge pull request #266 from bgord/dependabot/npm_and_yarn/playwright/test-1.44.0**
 - 2024-05-07 08:17 09ba8d7 **Merge pull request #267 from bgord/dependabot/npm_and_yarn/knip-5.12.3**
 - 2024-05-07 08:16 a014288 **Merge pull request #268 from bgord/dependabot/npm_and_yarn/eslint-plugin-sonarjs-1.0.3**
 - 2024-05-07 08:14 064f01c **Merge pull request #269 from bgord/dependabot/npm_and_yarn/tsx-4.9.3**
+- 2024-05-07 06:19 88ee5f6 **docs: generate CHANGELOG**
 - 2024-05-07 06:19 702d122 **docs: generate CHANGELOG**
 - 2024-05-07 06:18 6b32931 **build(deps-dev): bump oxlint from 0.3.1 to 0.3.2**
 - 2024-05-07 06:18 680b422 **docs: generate CHANGELOG**
