@@ -1,6 +1,11 @@
 # Changelog
+- 2024-05-11 15:52 e1fe669 **refactor: remove anima**
+## 2024-05-11 15:52 
+- 2024-05-11 15:51 6f49cc7 **step: bump bgord/scripts**
+- 2024-05-11 15:51 6d0528e **step: bump bgord/frontend**
+- 2024-05-11 12:35 9c720ca **step: bump bgord/scripts**
 - 2024-05-11 11:29 0f1dc51 **step: bump bgord/scripts**
-## 2024-05-11 11:29 
+- 2024-05-11 09:35 b09ba24 **docs: generate CHANGELOG**
 - 2024-05-10 20:20 49133b6 **refactor: migrate to biome as linter**
 - 2024-05-10 20:20 2a0c04e **step: bump bgord/scripts**
 - 2024-05-10 20:17 acb1529 **refactor: migrate to biome as linter**
