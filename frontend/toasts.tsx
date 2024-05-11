@@ -2,13 +2,10 @@ import { h } from "preact";
 import * as bg from "@bgord/frontend";
 
 export function Toasts() {
-  const [_toasts] = bg.useToastsContext();
-  const toasts = bg.useAnimaList(_toasts, { direction: "tail" });
-
-  if (!toasts.items.filter((item) => item.props.visible).length) return null;
+  const [toasts] = bg.useToastsContext();
 
   return (
-    <bg.AnimaList
+    <ul
       data-display="flex"
       data-direction="column"
       data-main="end"
@@ -23,16 +20,14 @@ export function Toasts() {
         ...bg.Rhythm().times(24).maxWidth,
       }}
     >
-      {toasts.items.map((toast) => (
-        <bg.Anima key={toast.item.id} effect="opacity" {...toast.props}>
-          <Toast {...toast} />
-        </bg.Anima>
+      {toasts.map((toast) => (
+        <Toast key={toast.id} {...toast} />
       ))}
-    </bg.AnimaList>
+    </ul>
   );
 }
 
-function Toast(props: bg.UseAnimaListItemType<bg.BaseToastType>) {
+function Toast(props: bg.BaseToastType) {
   const t = bg.useTranslations();
 
   return (
@@ -47,7 +42,7 @@ function Toast(props: bg.UseAnimaListItemType<bg.BaseToastType>) {
       data-br="2"
       box-shadow
     >
-      <span data-transform="upper-first">{t(props.item.message)}</span>
+      <span data-transform="upper-first">{t(props.message)}</span>
     </li>
   );
 }
