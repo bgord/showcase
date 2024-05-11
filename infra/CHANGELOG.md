@@ -1,8 +1,16 @@
 # Changelog
+- 2024-05-11 11:29 0f1dc51 **step: bump bgord/scripts**
+## 2024-05-11 11:29 
+- 2024-05-10 20:20 49133b6 **refactor: migrate to biome as linter**
+- 2024-05-10 20:20 2a0c04e **step: bump bgord/scripts**
+- 2024-05-10 20:17 acb1529 **refactor: migrate to biome as linter**
+- 2024-05-10 19:29 b14bbee **step: bump bgord/scripts**
+- 2024-05-10 19:24 f96dfa5 **step: bump bgord/scripts**
+- 2024-05-10 19:24 083bb9a **fix: spellchecks**
 - 2024-05-09 08:54 f5dbca5 **Merge pull request #271 from bgord/dependabot/npm_and_yarn/esbuild-0.21.1**
 - 2024-05-09 08:54 b358d6d **Merge pull request #270 from bgord/dependabot/npm_and_yarn/knip-5.13.0**
 - 2024-05-09 08:54 ab1a014 **Merge pull request #272 from bgord/dependabot/npm_and_yarn/bgord/frontend-9909d0c**
-## 2024-05-09 08:54 
+- 2024-05-09 06:54 5de95b8 **docs: generate CHANGELOG**
 - 2024-05-08 01:01 d54fa2c **build(deps): bump @bgord/frontend from `a63a3d6` to `9909d0c`**
 - 2024-05-08 01:00 bffb924 **build(deps-dev): bump knip from 5.12.3 to 5.13.0**
 - 2024-05-08 01:00 97c38a0 **build(deps-dev): bump esbuild from 0.20.2 to 0.21.1**
