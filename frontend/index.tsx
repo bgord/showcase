@@ -1,10 +1,9 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
 import { h, render } from "preact";
 
 import { App, InitialDataType } from "./app";
 
 // @ts-ignore
-const state = window!.__STATE__;
+const state = window?.__STATE__;
 
 render(
   <App {...(state as InitialDataType)} />,

@@ -7,14 +7,12 @@ import * as Showcase from "../../modules/showcase";
 import * as infra from "../../infra";
 
 export class ErrorHandler {
-  /* eslint-disable max-params */
   static handle: express.ErrorRequestHandler = async (
     error,
     request,
     response,
     next
   ) => {
-    /* eslint-disable no-console */
     console.error(error);
 
     if (error instanceof bg.Errors.InvalidCredentialsError) {

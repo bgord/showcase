@@ -1,4 +1,3 @@
-/* eslint-disable consistent-return */
 import * as bg from "@bgord/node";
 
 import * as Publishing from "../";
@@ -15,7 +14,7 @@ export class Resource {
 
   private constructor(
     entity: Publishing.VO.ResourceType,
-    hasEverBeenPublished: boolean,
+    hasEverBeenPublished: boolean
   ) {
     this.id = entity.id;
     this.entity = entity;
@@ -37,7 +36,7 @@ export class Resource {
         Publishing.Events.PublicationScheduledEvent,
         Publishing.Events.PublicationCanceledEvent,
       ],
-      Resource.getStream(id),
+      Resource.getStream(id)
     );
 
     for (const event of events) {
@@ -85,12 +84,12 @@ export class Resource {
 
     return new Resource(
       entity as Publishing.VO.ResourceType,
-      hasEverBeenPublished,
+      hasEverBeenPublished
     );
   }
 
   static async create(
-    kind: Publishing.VO.ResourceKindEnum,
+    kind: Publishing.VO.ResourceKindEnum
   ): Promise<Publishing.VO.ResourceIdType> {
     const id = bg.NewUUID.generate();
     const now = Date.now();
@@ -107,7 +106,7 @@ export class Resource {
           updatedAt: now,
           status: Publishing.VO.ResourceStatusEnum.draft,
         },
-      } satisfies Publishing.Events.ResourceCreatedEventType),
+      } satisfies Publishing.Events.ResourceCreatedEventType)
     );
 
     return id;
@@ -128,7 +127,7 @@ export class Resource {
       resource: this,
     });
 
-    if (!isDraft && !hasPublicationScheduledTimeArrived) return;
+    if (!(isDraft || hasPublicationScheduledTimeArrived)) return;
 
     if (!this.hasEverBeenPublished) {
       return EventStore.save(
@@ -137,7 +136,7 @@ export class Resource {
           stream: Resource.getStream(this.id),
           version: 1,
           payload: { id: this.id, updatedAt: Date.now() },
-        } satisfies Publishing.Events.ResourcePublishedEventType),
+        } satisfies Publishing.Events.ResourcePublishedEventType)
       );
     }
 
@@ -147,7 +146,7 @@ export class Resource {
         stream: Resource.getStream(this.id),
         version: 1,
         payload: { id: this.id, updatedAt: Date.now() },
-      } satisfies Publishing.Events.ResourceRepublishedEventType),
+      } satisfies Publishing.Events.ResourceRepublishedEventType)
     );
   }
 
@@ -163,7 +162,7 @@ export class Resource {
         stream: Resource.getStream(this.id),
         version: 1,
         payload: { id: this.id, updatedAt: Date.now() },
-      } satisfies Publishing.Events.ResourceUnpublishedEventType),
+      } satisfies Publishing.Events.ResourceUnpublishedEventType)
     );
   }
 
@@ -185,7 +184,7 @@ export class Resource {
           scheduledFor: Number(scheduledFor),
           scheduledAt: Date.now(),
         },
-      } satisfies Publishing.Events.PublicationScheduledEventType),
+      } satisfies Publishing.Events.PublicationScheduledEventType)
     );
   }
 
@@ -196,7 +195,7 @@ export class Resource {
         stream: Resource.getStream(this.id),
         version: 1,
         payload: { id: this.id, canceledAt: Date.now() },
-      } satisfies Publishing.Events.PublicationCanceledEventType),
+      } satisfies Publishing.Events.PublicationCanceledEventType)
     );
   }
 
@@ -210,7 +209,7 @@ export class Resource {
         stream: Resource.getStream(this.id),
         version: 1,
         payload: { id: this.id, kind: this.entity?.kind },
-      } satisfies Publishing.Events.ResourceDeletedEventType),
+      } satisfies Publishing.Events.ResourceDeletedEventType)
     );
   }
 

@@ -10,12 +10,12 @@ export function PhotoThumbnail(
     <div data-display="flex" data-main="end" data-mx="auto" data-gap="12">
       <img
         src={`/${props.thumbnailName}`}
-        alt={props.title}
         data-height="100%"
         data-object-fit="contain"
         data-object-position="top-right"
         data-md-object-position="center"
         {...bg.Rhythm().times(13).style.square}
+        alt={props.title}
       />
     </div>
   );
