@@ -1,8 +1,11 @@
 # Changelog
+- 2024-05-13 08:45 a726e1a **Merge pull request #276 from bgord/dependabot/npm_and_yarn/esbuild-0.21.2**
+## 2024-05-13 08:45 
+- 2024-05-13 00:19 eb67094 **build(deps-dev): bump esbuild from 0.21.1 to 0.21.2**
 - 2024-05-11 15:52 e1fe669 **refactor: remove anima**
-## 2024-05-11 15:52 
 - 2024-05-11 15:51 6f49cc7 **step: bump bgord/scripts**
 - 2024-05-11 15:51 6d0528e **step: bump bgord/frontend**
+- 2024-05-11 13:53 3e4190c **docs: generate CHANGELOG**
 - 2024-05-11 12:35 9c720ca **step: bump bgord/scripts**
 - 2024-05-11 11:29 0f1dc51 **step: bump bgord/scripts**
 - 2024-05-11 09:35 b09ba24 **docs: generate CHANGELOG**
