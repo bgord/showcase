@@ -1,7 +1,9 @@
 # Changelog
+- 2024-05-13 20:01 b3c1036 **step: cache playwright binaries**
+## 2024-05-13 20:01 
 - 2024-05-13 08:46 acb9e75 **Merge pull request #275 from bgord/dependabot/npm_and_yarn/tsx-4.10.1**
-## 2024-05-13 08:46 
 - 2024-05-13 08:45 a726e1a **Merge pull request #276 from bgord/dependabot/npm_and_yarn/esbuild-0.21.2**
+- 2024-05-13 06:46 74e37c4 **docs: generate CHANGELOG**
 - 2024-05-13 06:45 949f298 **docs: generate CHANGELOG**
 - 2024-05-13 00:19 eb67094 **build(deps-dev): bump esbuild from 0.21.1 to 0.21.2**
 - 2024-05-13 00:19 793ba04 **build(deps-dev): bump tsx from 4.9.3 to 4.10.1**
