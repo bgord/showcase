@@ -1,6 +1,9 @@
 # Changelog
+- 2024-05-15 08:50 95ffe58 **Merge pull request #281 from bgord/dependabot/npm_and_yarn/prisma-5.14.0**
 - 2024-05-15 08:50 4fdc575 **Merge pull request #280 from bgord/dependabot/npm_and_yarn/knip-5.16.0**
 ## 2024-05-15 08:50 
+- 2024-05-15 06:50 0495043 **docs: generate CHANGELOG**
+- 2024-05-15 01:00 5ee8ffc **build(deps-dev): bump prisma from 5.13.0 to 5.14.0**
 - 2024-05-15 00:59 e33ff39 **build(deps-dev): bump knip from 5.13.0 to 5.16.0**
 - 2024-05-13 20:01 b3c1036 **step: cache playwright binaries**
 - 2024-05-13 18:01 041e93d **docs: generate CHANGELOG**
