@@ -1,6 +1,9 @@
 # Changelog
+- 2024-05-15 08:50 4fdc575 **Merge pull request #280 from bgord/dependabot/npm_and_yarn/knip-5.16.0**
+## 2024-05-15 08:50 
+- 2024-05-15 00:59 e33ff39 **build(deps-dev): bump knip from 5.13.0 to 5.16.0**
 - 2024-05-13 20:01 b3c1036 **step: cache playwright binaries**
-## 2024-05-13 20:01 
+- 2024-05-13 18:01 041e93d **docs: generate CHANGELOG**
 - 2024-05-13 08:46 acb9e75 **Merge pull request #275 from bgord/dependabot/npm_and_yarn/tsx-4.10.1**
 - 2024-05-13 08:45 a726e1a **Merge pull request #276 from bgord/dependabot/npm_and_yarn/esbuild-0.21.2**
 - 2024-05-13 06:46 74e37c4 **docs: generate CHANGELOG**
