@@ -1,8 +1,11 @@
 # Changelog
+- 2024-05-15 08:52 00d3c4d **Merge pull request #278 from bgord/dependabot/npm_and_yarn/tsx-4.10.2**
+## 2024-05-15 08:52 
 - 2024-05-15 08:51 a1880bb **Merge pull request #279 from bgord/dependabot/npm_and_yarn/prisma/client-5.14.0**
-## 2024-05-15 08:51 
 - 2024-05-15 08:50 95ffe58 **Merge pull request #281 from bgord/dependabot/npm_and_yarn/prisma-5.14.0**
 - 2024-05-15 08:50 4fdc575 **Merge pull request #280 from bgord/dependabot/npm_and_yarn/knip-5.16.0**
+- 2024-05-15 06:52 5a072e9 **build(deps-dev): bump tsx from 4.10.1 to 4.10.2**
+- 2024-05-15 06:51 ab2d564 **docs: generate CHANGELOG**
 - 2024-05-15 06:51 3d6eb10 **docs: generate CHANGELOG**
 - 2024-05-15 06:50 0495043 **docs: generate CHANGELOG**
 - 2024-05-15 01:00 5ee8ffc **build(deps-dev): bump prisma from 5.13.0 to 5.14.0**
