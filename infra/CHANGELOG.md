@@ -1,11 +1,13 @@
 # Changelog
+- 2024-05-17 19:39 30e4108 **step: bump bgord/nodel**
+## 2024-05-17 19:39 
 - 2024-05-17 18:38 ec95965 **Merge pull request #282 from bgord/dependabot/npm_and_yarn/bgord/frontend-3d78276**
-## 2024-05-17 18:38 
 - 2024-05-17 18:37 e79dbdb **Merge pull request #287 from bgord/dependabot/npm_and_yarn/tsx-4.10.4**
 - 2024-05-17 18:37 8a49805 **Merge pull request #283 from bgord/dependabot/npm_and_yarn/preact-10.22.0**
 - 2024-05-17 18:37 74ce10c **Merge pull request #284 from bgord/dependabot/npm_and_yarn/esbuild-0.21.3**
 - 2024-05-17 18:35 cdcfb9c **Merge pull request #285 from bgord/dependabot/npm_and_yarn/tsx-4.10.3**
 - 2024-05-17 18:35 0998e64 **Merge pull request #286 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.3**
+- 2024-05-17 16:38 8ff9a38 **docs: generate CHANGELOG**
 - 2024-05-17 16:37 fff6dc4 **docs: generate CHANGELOG**
 - 2024-05-17 16:36 c46b5c6 **build(deps-dev): bump esbuild from 0.21.2 to 0.21.3**
 - 2024-05-17 16:36 94b2de6 **build(deps-dev): bump tsx from 4.10.3 to 4.10.4**
