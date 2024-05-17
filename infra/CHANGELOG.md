@@ -1,6 +1,9 @@
 # Changelog
+- 2024-05-17 18:35 cdcfb9c **Merge pull request #285 from bgord/dependabot/npm_and_yarn/tsx-4.10.3**
 - 2024-05-17 18:35 0998e64 **Merge pull request #286 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.3**
 ## 2024-05-17 18:35 
+- 2024-05-17 16:35 a42dba1 **docs: generate CHANGELOG**
+- 2024-05-17 00:13 8bc4d38 **build(deps-dev): bump tsx from 4.10.2 to 4.10.3**
 - 2024-05-17 00:13 7ac9cc9 **build(deps-dev): bump @types/lodash from 4.17.1 to 4.17.3**
 - 2024-05-15 08:52 00d3c4d **Merge pull request #278 from bgord/dependabot/npm_and_yarn/tsx-4.10.2**
 - 2024-05-15 08:51 a1880bb **Merge pull request #279 from bgord/dependabot/npm_and_yarn/prisma/client-5.14.0**
