@@ -1,8 +1,11 @@
 # Changelog
+- 2024-05-27 09:30 7cf70b8 **Merge pull request #299 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.5.3**
+## 2024-05-27 09:30 
+- 2024-05-27 00:37 7f665c3 **build(deps): bump preact-render-to-string from 6.4.2 to 6.5.3**
 - 2024-05-22 12:25 f1c68b7 **Merge pull request #288 from bgord/dependabot/npm_and_yarn/tsx-4.10.5**
 - 2024-05-22 12:25 3ab48ce **Merge pull request #289 from bgord/dependabot/npm_and_yarn/bgord/frontend-1c0701f**
-## 2024-05-22 12:25 
 - 2024-05-22 12:24 96327d4 **Merge pull request #290 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.4**
+- 2024-05-22 10:25 533edf7 **docs: generate CHANGELOG**
 - 2024-05-20 01:18 1e3a795 **build(deps-dev): bump @types/lodash from 4.17.3 to 4.17.4**
 - 2024-05-20 01:17 f09a086 **build(deps): bump @bgord/frontend from `3d78276` to `1c0701f`**
 - 2024-05-20 01:17 b315fae **build(deps-dev): bump tsx from 4.10.4 to 4.10.5**
