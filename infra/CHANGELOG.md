@@ -1,4 +1,5 @@
 # Changelog
+- 2024-05-27 09:32 c3f52ed **Merge pull request #291 from bgord/dependabot/npm_and_yarn/bgord/frontend-35f2984**
 - 2024-05-27 09:32 bb01be1 **Merge pull request #294 from bgord/dependabot/npm_and_yarn/cspell-8.8.3**
 ## 2024-05-27 09:32 
 - 2024-05-27 09:31 e7fbcc5 **Merge pull request #295 from bgord/dependabot/npm_and_yarn/tsx-4.11.0**
@@ -6,6 +7,7 @@
 - 2024-05-27 09:30 f2bcfa9 **Merge pull request #298 from bgord/dependabot/npm_and_yarn/esbuild-0.21.4**
 - 2024-05-27 09:30 7cf70b8 **Merge pull request #299 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.5.3**
 - 2024-05-27 07:32 6de6580 **build(deps-dev): bump cspell from 8.8.1 to 8.8.3**
+- 2024-05-27 07:32 117d66b **docs: generate CHANGELOG**
 - 2024-05-27 07:31 de606c0 **docs: generate CHANGELOG**
 - 2024-05-27 07:31 610bf55 **docs: generate CHANGELOG**
 - 2024-05-27 07:30 c76baa7 **docs: generate CHANGELOG**
@@ -14,6 +16,7 @@
 - 2024-05-27 00:36 dd816c9 **build(deps-dev): bump esbuild from 0.21.3 to 0.21.4**
 - 2024-05-24 00:58 ff3328a **build(deps-dev): bump @playwright/test from 1.44.0 to 1.44.1**
 - 2024-05-24 00:58 b9cf3a3 **build(deps-dev): bump tsx from 4.10.5 to 4.11.0**
+- 2024-05-23 00:47 6a5b9df **build(deps): bump @bgord/frontend from `1c0701f` to `35f2984`**
 - 2024-05-22 12:25 f1c68b7 **Merge pull request #288 from bgord/dependabot/npm_and_yarn/tsx-4.10.5**
 - 2024-05-22 12:25 3ab48ce **Merge pull request #289 from bgord/dependabot/npm_and_yarn/bgord/frontend-1c0701f**
 - 2024-05-22 12:24 96327d4 **Merge pull request #290 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.4**
