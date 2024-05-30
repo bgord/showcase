@@ -1,7 +1,10 @@
 # Changelog
+- 2024-05-30 15:33 e9747e4 **Merge pull request #300 from bgord/dependabot/npm_and_yarn/bgord/frontend-b510103**
+## 2024-05-30 15:33 
 - 2024-05-30 15:32 18cd2a1 **Merge pull request #302 from bgord/dependabot/npm_and_yarn/knip-5.17.3**
-## 2024-05-30 15:32 
+- 2024-05-30 13:32 d0c8b06 **docs: generate CHANGELOG**
 - 2024-05-29 00:49 15f713f **build(deps-dev): bump knip from 5.16.0 to 5.17.3**
+- 2024-05-28 00:39 33c9ff7 **build(deps): bump @bgord/frontend from `35f2984` to `b510103`**
 - 2024-05-27 09:32 c3f52ed **Merge pull request #291 from bgord/dependabot/npm_and_yarn/bgord/frontend-35f2984**
 - 2024-05-27 09:32 bb01be1 **Merge pull request #294 from bgord/dependabot/npm_and_yarn/cspell-8.8.3**
 - 2024-05-27 09:31 e7fbcc5 **Merge pull request #295 from bgord/dependabot/npm_and_yarn/tsx-4.11.0**
