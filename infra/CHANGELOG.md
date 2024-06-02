@@ -1,7 +1,10 @@
 # Changelog
+- 2024-06-02 15:04 629ddfc **Merge pull request #303 from bgord/dependabot/npm_and_yarn/bgord/frontend-65a8df7**
+## 2024-06-02 15:04 
+- 2024-05-31 00:52 f2e0f79 **build(deps): bump @bgord/frontend from `b510103` to `65a8df7`**
 - 2024-05-30 15:33 e9747e4 **Merge pull request #300 from bgord/dependabot/npm_and_yarn/bgord/frontend-b510103**
-## 2024-05-30 15:33 
 - 2024-05-30 15:32 18cd2a1 **Merge pull request #302 from bgord/dependabot/npm_and_yarn/knip-5.17.3**
+- 2024-05-30 13:33 5318ebb **docs: generate CHANGELOG**
 - 2024-05-30 13:32 d0c8b06 **docs: generate CHANGELOG**
 - 2024-05-29 00:49 15f713f **build(deps-dev): bump knip from 5.16.0 to 5.17.3**
 - 2024-05-28 00:39 33c9ff7 **build(deps): bump @bgord/frontend from `35f2984` to `b510103`**
