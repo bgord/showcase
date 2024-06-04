@@ -1,6 +1,15 @@
 # Changelog
+- 2024-06-04 21:44 2c0c40f **Merge pull request #304 from bgord/dependabot/npm_and_yarn/knip-5.17.4**
+## 2024-06-04 21:44 
+- 2024-06-04 21:43 b25cee7 **Merge pull request #306 from bgord/dependabot/npm_and_yarn/cspell-8.8.4**
+- 2024-06-04 21:43 84c53ce **Merge pull request #305 from bgord/dependabot/npm_and_yarn/tsx-4.11.2**
+- 2024-06-04 21:43 6c6ca5c **Merge pull request #307 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.5.4**
+- 2024-06-04 00:41 ecd5bcf **build(deps-dev): bump cspell from 8.8.3 to 8.8.4**
+- 2024-06-04 00:41 5b03931 **build(deps-dev): bump tsx from 4.11.0 to 4.11.2**
+- 2024-06-04 00:41 4016777 **build(deps): bump preact-render-to-string from 6.5.3 to 6.5.4**
+- 2024-06-04 00:40 969e230 **build(deps-dev): bump knip from 5.17.3 to 5.17.4**
 - 2024-06-02 15:04 629ddfc **Merge pull request #303 from bgord/dependabot/npm_and_yarn/bgord/frontend-65a8df7**
-## 2024-06-02 15:04 
+- 2024-06-02 13:04 bc67597 **docs: generate CHANGELOG**
 - 2024-05-31 00:52 f2e0f79 **build(deps): bump @bgord/frontend from `b510103` to `65a8df7`**
 - 2024-05-30 15:33 e9747e4 **Merge pull request #300 from bgord/dependabot/npm_and_yarn/bgord/frontend-b510103**
 - 2024-05-30 15:32 18cd2a1 **Merge pull request #302 from bgord/dependabot/npm_and_yarn/knip-5.17.3**
