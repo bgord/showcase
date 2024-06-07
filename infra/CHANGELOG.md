@@ -1,9 +1,12 @@
 # Changelog
+- 2024-06-07 16:52 be7a9f7 **feature: make env schema stricter**
+## 2024-06-07 16:52 
+- 2024-06-07 16:51 0bbcfea **step: bump bgord/scripts**
 - 2024-06-07 16:23 ee232e5 **Merge pull request #310 from bgord/dependabot/npm_and_yarn/prisma-5.15.0**
 - 2024-06-07 16:23 b0cb53c **Merge pull request #309 from bgord/dependabot/npm_and_yarn/prisma/client-5.15.0**
 - 2024-06-07 16:23 4e4ed41 **Merge pull request #308 from bgord/dependabot/npm_and_yarn/biomejs/biome-1.8.0**
 - 2024-06-07 16:23 2dfa967 **Merge pull request #311 from bgord/dependabot/npm_and_yarn/bgord/frontend-c17a490**
-## 2024-06-07 16:23 
+- 2024-06-07 14:24 36a0a89 **docs: generate CHANGELOG**
 - 2024-06-05 00:46 c59bd6c **build(deps): bump @bgord/frontend from `65a8df7` to `c17a490`**
 - 2024-06-05 00:46 84b43b3 **build(deps-dev): bump prisma from 5.14.0 to 5.15.0**
 - 2024-06-05 00:45 5f93b4b **build(deps-dev): bump @biomejs/biome from 1.7.3 to 1.8.0**
