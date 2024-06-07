@@ -1,9 +1,18 @@
 # Changelog
+- 2024-06-07 16:23 ee232e5 **Merge pull request #310 from bgord/dependabot/npm_and_yarn/prisma-5.15.0**
+- 2024-06-07 16:23 b0cb53c **Merge pull request #309 from bgord/dependabot/npm_and_yarn/prisma/client-5.15.0**
+- 2024-06-07 16:23 4e4ed41 **Merge pull request #308 from bgord/dependabot/npm_and_yarn/biomejs/biome-1.8.0**
+- 2024-06-07 16:23 2dfa967 **Merge pull request #311 from bgord/dependabot/npm_and_yarn/bgord/frontend-c17a490**
+## 2024-06-07 16:23 
+- 2024-06-05 00:46 c59bd6c **build(deps): bump @bgord/frontend from `65a8df7` to `c17a490`**
+- 2024-06-05 00:46 84b43b3 **build(deps-dev): bump prisma from 5.14.0 to 5.15.0**
+- 2024-06-05 00:45 5f93b4b **build(deps-dev): bump @biomejs/biome from 1.7.3 to 1.8.0**
+- 2024-06-05 00:45 3033b80 **build(deps): bump @prisma/client from 5.14.0 to 5.15.0**
 - 2024-06-04 21:44 2c0c40f **Merge pull request #304 from bgord/dependabot/npm_and_yarn/knip-5.17.4**
-## 2024-06-04 21:44 
 - 2024-06-04 21:43 b25cee7 **Merge pull request #306 from bgord/dependabot/npm_and_yarn/cspell-8.8.4**
 - 2024-06-04 21:43 84c53ce **Merge pull request #305 from bgord/dependabot/npm_and_yarn/tsx-4.11.2**
 - 2024-06-04 21:43 6c6ca5c **Merge pull request #307 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.5.4**
+- 2024-06-04 19:44 7c70e25 **docs: generate CHANGELOG**
 - 2024-06-04 00:41 ecd5bcf **build(deps-dev): bump cspell from 8.8.3 to 8.8.4**
 - 2024-06-04 00:41 5b03931 **build(deps-dev): bump tsx from 4.11.0 to 4.11.2**
 - 2024-06-04 00:41 4016777 **build(deps): bump preact-render-to-string from 6.5.3 to 6.5.4**
