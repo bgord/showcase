@@ -1,7 +1,22 @@
 # Changelog
+- 2024-06-17 12:42 e4af142 **Merge pull request #321 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.5.5**
+- 2024-06-17 12:42 d766a5c **Merge pull request #314 from bgord/dependabot/npm_and_yarn/esbuild-0.21.5**
+- 2024-06-17 12:42 c7a005e **Merge pull request #315 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.5**
+- 2024-06-17 12:42 c2e2d58 **Merge pull request #319 from bgord/dependabot/npm_and_yarn/biomejs/biome-1.8.1**
+- 2024-06-17 12:42 2fe4095 **Merge pull request #323 from bgord/dependabot/npm_and_yarn/bgord/frontend-4ba073a**
+- 2024-06-17 12:42 29cf21b **Merge pull request #324 from bgord/dependabot/npm_and_yarn/knip-5.20.0**
+- 2024-06-17 12:42 11a1636 **Merge pull request #313 from bgord/dependabot/npm_and_yarn/shellcheck-3.0.0**
+## 2024-06-17 12:42 
 - 2024-06-17 12:41 7407572 **Merge pull request #325 from bgord/dependabot/npm_and_yarn/tsx-4.15.5**
-## 2024-06-17 12:41 
+- 2024-06-17 10:42 76a0960 **build(deps-dev): bump shellcheck from 2.2.0 to 3.0.0**
+- 2024-06-17 10:42 73fffbb **docs: generate CHANGELOG**
 - 2024-06-17 00:37 2535627 **build(deps-dev): bump tsx from 4.11.2 to 4.15.5**
+- 2024-06-17 00:37 0da983b **build(deps-dev): bump knip from 5.17.4 to 5.20.0**
+- 2024-06-17 00:36 34e476d **build(deps): bump @bgord/frontend from `c17a490` to `4ba073a`**
+- 2024-06-14 00:32 e4d91cc **build(deps): bump preact-render-to-string from 6.5.4 to 6.5.5**
+- 2024-06-11 00:17 cc88b9f **build(deps-dev): bump @biomejs/biome from 1.8.0 to 1.8.1**
+- 2024-06-10 01:19 abde600 **build(deps-dev): bump @types/lodash from 4.17.4 to 4.17.5**
+- 2024-06-10 01:19 4e64ca4 **build(deps-dev): bump esbuild from 0.21.4 to 0.21.5**
 - 2024-06-07 16:52 be7a9f7 **feature: make env schema stricter**
 - 2024-06-07 16:51 0bbcfea **step: bump bgord/scripts**
 - 2024-06-07 16:23 ee232e5 **Merge pull request #310 from bgord/dependabot/npm_and_yarn/prisma-5.15.0**
