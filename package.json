@@ -24,7 +24,7 @@
     "@bgord/frontend": "github:bgord/bgord-frontend",
     "@bgord/node": "0.58.286",
     "@lucia-auth/adapter-prisma": "4.0.1",
-    "@prisma/client": "5.15.0",
+    "@prisma/client": "5.15.1",
     "@reach/skip-nav": "0.18.0",
     "croner": "8.0.2",
     "date-fns": "3.6.0",
