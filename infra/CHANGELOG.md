@@ -1,4 +1,21 @@
 # Changelog
+- 2024-06-24 12:31 784fc8a **Merge pull request #327 from bgord/dependabot/npm_and_yarn/bgord/frontend-d61550b**
+- 2024-06-24 12:31 55c3bd6 **Merge pull request #334 from bgord/dependabot/npm_and_yarn/typescript-5.5.2**
+## 2024-06-24 12:31 
+- 2024-06-24 12:30 dc07123 **Merge pull request #338 from bgord/dependabot/npm_and_yarn/knip-5.22.2**
+- 2024-06-24 12:30 d6536dd **Merge pull request #335 from bgord/dependabot/npm_and_yarn/biomejs/biome-1.8.2**
+- 2024-06-24 12:30 c17ac60 **Merge pull request #331 from bgord/dependabot/npm_and_yarn/prisma/client-5.15.1**
+- 2024-06-24 12:30 9e64719 **Merge pull request #330 from bgord/dependabot/npm_and_yarn/prisma-5.15.1**
+- 2024-06-24 12:30 75f7e11 **Merge pull request #337 from bgord/dependabot/npm_and_yarn/tsx-4.15.7**
+- 2024-06-24 12:30 5b32f23 **Merge pull request #336 from bgord/dependabot/npm_and_yarn/cspell-8.9.1**
+- 2024-06-24 10:30 fb7d96c **build(deps-dev): bump typescript from 5.4.5 to 5.5.2**
+- 2024-06-24 10:30 e56011b **build(deps-dev): bump prisma from 5.15.0 to 5.15.1**
+- 2024-06-24 01:21 cad6239 **build(deps-dev): bump knip from 5.20.0 to 5.22.2**
+- 2024-06-24 01:20 3f59bba **build(deps-dev): bump tsx from 4.15.5 to 4.15.7**
+- 2024-06-21 00:55 eb00430 **build(deps-dev): bump cspell from 8.8.4 to 8.9.1**
+- 2024-06-21 00:55 34fb191 **build(deps-dev): bump @biomejs/biome from 1.8.1 to 1.8.2**
+- 2024-06-19 00:57 7ec4345 **build(deps): bump @prisma/client from 5.15.0 to 5.15.1**
+- 2024-06-18 00:37 1040a7d **build(deps): bump @bgord/frontend from `4ba073a` to `d61550b`**
 - 2024-06-17 12:42 e4af142 **Merge pull request #321 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.5.5**
 - 2024-06-17 12:42 d766a5c **Merge pull request #314 from bgord/dependabot/npm_and_yarn/esbuild-0.21.5**
 - 2024-06-17 12:42 c7a005e **Merge pull request #315 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.5**
@@ -6,8 +23,8 @@
 - 2024-06-17 12:42 2fe4095 **Merge pull request #323 from bgord/dependabot/npm_and_yarn/bgord/frontend-4ba073a**
 - 2024-06-17 12:42 29cf21b **Merge pull request #324 from bgord/dependabot/npm_and_yarn/knip-5.20.0**
 - 2024-06-17 12:42 11a1636 **Merge pull request #313 from bgord/dependabot/npm_and_yarn/shellcheck-3.0.0**
-## 2024-06-17 12:42 
 - 2024-06-17 12:41 7407572 **Merge pull request #325 from bgord/dependabot/npm_and_yarn/tsx-4.15.5**
+- 2024-06-17 10:43 2c73e9f **docs: generate CHANGELOG**
 - 2024-06-17 10:42 76a0960 **build(deps-dev): bump shellcheck from 2.2.0 to 3.0.0**
 - 2024-06-17 10:42 73fffbb **docs: generate CHANGELOG**
 - 2024-06-17 00:37 2535627 **build(deps-dev): bump tsx from 4.11.2 to 4.15.5**
