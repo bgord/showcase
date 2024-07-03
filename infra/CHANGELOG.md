@@ -1,17 +1,28 @@
 # Changelog
+- 2024-07-03 09:45 c09b99a **Merge pull request #358 from bgord/dependabot/npm_and_yarn/tsx-4.16.1**
+- 2024-07-03 09:45 5a23493 **Merge pull request #345 from bgord/dependabot/npm_and_yarn/prisma-5.16.1**
+## 2024-07-03 09:45 
+- 2024-07-03 09:44 ead2c1a **Merge pull request #348 from bgord/dependabot/npm_and_yarn/prisma/client-5.16.1**
+- 2024-07-03 09:44 cf06c16 **Merge pull request #347 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.6**
 - 2024-07-03 09:44 bf3f5a5 **Merge pull request #352 from bgord/dependabot/npm_and_yarn/postcss-8.4.39**
-## 2024-07-03 09:44 
+- 2024-07-03 09:44 8af1714 **Merge pull request #349 from bgord/dependabot/npm_and_yarn/biomejs/biome-1.8.3**
 - 2024-07-03 09:43 df32622 **Merge pull request #357 from bgord/dependabot/npm_and_yarn/esbuild-0.23.0**
 - 2024-07-03 09:43 92f918c **Merge pull request #354 from bgord/dependabot/npm_and_yarn/bgord/frontend-9f7903a**
 - 2024-07-03 09:43 7c596ce **Merge pull request #356 from bgord/dependabot/npm_and_yarn/playwright/test-1.45.1**
 - 2024-07-03 09:43 57fe904 **Merge pull request #353 from bgord/dependabot/npm_and_yarn/tsx-4.16.0**
 - 2024-07-03 09:43 520c5bf **Merge pull request #355 from bgord/dependabot/npm_and_yarn/knip-5.23.3**
+- 2024-07-03 07:45 dbe3083 **build(deps-dev): bump prisma from 5.15.1 to 5.16.1**
+- 2024-07-03 07:44 8643da2 **build(deps): bump @prisma/client from 5.15.1 to 5.16.1**
+- 2024-07-03 07:44 5bbc742 **build(deps-dev): bump tsx from 4.15.7 to 4.16.1**
+- 2024-07-03 07:44 2aa09fa **docs: generate CHANGELOG**
 - 2024-07-03 07:43 c52debc **build(deps-dev): bump postcss from 8.4.38 to 8.4.39**
 - 2024-07-03 01:01 e9f0abc **build(deps-dev): bump @playwright/test from 1.44.1 to 1.45.1**
 - 2024-07-03 01:01 596f679 **build(deps-dev): bump esbuild from 0.21.5 to 0.23.0**
 - 2024-07-02 00:27 f708603 **build(deps): bump @bgord/frontend from `d61550b` to `9f7903a`**
 - 2024-07-02 00:27 b930b11 **build(deps-dev): bump knip from 5.22.2 to 5.23.3**
 - 2024-07-01 01:13 992490a **build(deps-dev): bump tsx from 4.15.7 to 4.16.0**
+- 2024-06-28 00:26 f5857c7 **build(deps-dev): bump @biomejs/biome from 1.8.2 to 1.8.3**
+- 2024-06-28 00:25 84cc3da **build(deps-dev): bump @types/lodash from 4.17.5 to 4.17.6**
 - 2024-06-24 12:31 784fc8a **Merge pull request #327 from bgord/dependabot/npm_and_yarn/bgord/frontend-d61550b**
 - 2024-06-24 12:31 55c3bd6 **Merge pull request #334 from bgord/dependabot/npm_and_yarn/typescript-5.5.2**
 - 2024-06-24 12:30 dc07123 **Merge pull request #338 from bgord/dependabot/npm_and_yarn/knip-5.22.2**
