@@ -1,13 +1,26 @@
 # Changelog
+- 2024-07-03 09:44 bf3f5a5 **Merge pull request #352 from bgord/dependabot/npm_and_yarn/postcss-8.4.39**
+## 2024-07-03 09:44 
+- 2024-07-03 09:43 df32622 **Merge pull request #357 from bgord/dependabot/npm_and_yarn/esbuild-0.23.0**
+- 2024-07-03 09:43 92f918c **Merge pull request #354 from bgord/dependabot/npm_and_yarn/bgord/frontend-9f7903a**
+- 2024-07-03 09:43 7c596ce **Merge pull request #356 from bgord/dependabot/npm_and_yarn/playwright/test-1.45.1**
+- 2024-07-03 09:43 57fe904 **Merge pull request #353 from bgord/dependabot/npm_and_yarn/tsx-4.16.0**
+- 2024-07-03 09:43 520c5bf **Merge pull request #355 from bgord/dependabot/npm_and_yarn/knip-5.23.3**
+- 2024-07-03 07:43 c52debc **build(deps-dev): bump postcss from 8.4.38 to 8.4.39**
+- 2024-07-03 01:01 e9f0abc **build(deps-dev): bump @playwright/test from 1.44.1 to 1.45.1**
+- 2024-07-03 01:01 596f679 **build(deps-dev): bump esbuild from 0.21.5 to 0.23.0**
+- 2024-07-02 00:27 f708603 **build(deps): bump @bgord/frontend from `d61550b` to `9f7903a`**
+- 2024-07-02 00:27 b930b11 **build(deps-dev): bump knip from 5.22.2 to 5.23.3**
+- 2024-07-01 01:13 992490a **build(deps-dev): bump tsx from 4.15.7 to 4.16.0**
 - 2024-06-24 12:31 784fc8a **Merge pull request #327 from bgord/dependabot/npm_and_yarn/bgord/frontend-d61550b**
 - 2024-06-24 12:31 55c3bd6 **Merge pull request #334 from bgord/dependabot/npm_and_yarn/typescript-5.5.2**
-## 2024-06-24 12:31 
 - 2024-06-24 12:30 dc07123 **Merge pull request #338 from bgord/dependabot/npm_and_yarn/knip-5.22.2**
 - 2024-06-24 12:30 d6536dd **Merge pull request #335 from bgord/dependabot/npm_and_yarn/biomejs/biome-1.8.2**
 - 2024-06-24 12:30 c17ac60 **Merge pull request #331 from bgord/dependabot/npm_and_yarn/prisma/client-5.15.1**
 - 2024-06-24 12:30 9e64719 **Merge pull request #330 from bgord/dependabot/npm_and_yarn/prisma-5.15.1**
 - 2024-06-24 12:30 75f7e11 **Merge pull request #337 from bgord/dependabot/npm_and_yarn/tsx-4.15.7**
 - 2024-06-24 12:30 5b32f23 **Merge pull request #336 from bgord/dependabot/npm_and_yarn/cspell-8.9.1**
+- 2024-06-24 10:31 1b20774 **docs: generate CHANGELOG**
 - 2024-06-24 10:30 fb7d96c **build(deps-dev): bump typescript from 5.4.5 to 5.5.2**
 - 2024-06-24 10:30 e56011b **build(deps-dev): bump prisma from 5.15.0 to 5.15.1**
 - 2024-06-24 01:21 cad6239 **build(deps-dev): bump knip from 5.20.0 to 5.22.2**
