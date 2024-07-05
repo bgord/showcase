@@ -1,7 +1,12 @@
 # Changelog
 - 2024-07-05 10:00 c0e54f2 **Merge pull request #365 from bgord/dependabot/npm_and_yarn/knip-5.24.1**
+- 2024-07-05 10:00 aa5d0fb **Merge pull request #362 from bgord/dependabot/npm_and_yarn/typescript-5.5.3**
+- 2024-07-05 10:00 648022f **Merge pull request #364 from bgord/dependabot/npm_and_yarn/preact-10.22.1**
 ## 2024-07-05 10:00 
+- 2024-07-05 08:00 9091cf3 **docs: generate CHANGELOG**
 - 2024-07-05 00:35 3e2104f **build(deps-dev): bump knip from 5.23.3 to 5.24.1**
+- 2024-07-04 00:55 8cb570a **build(deps): bump preact from 10.22.0 to 10.22.1**
+- 2024-07-04 00:54 37cf127 **build(deps-dev): bump typescript from 5.5.2 to 5.5.3**
 - 2024-07-03 09:45 c09b99a **Merge pull request #358 from bgord/dependabot/npm_and_yarn/tsx-4.16.1**
 - 2024-07-03 09:45 5a23493 **Merge pull request #345 from bgord/dependabot/npm_and_yarn/prisma-5.16.1**
 - 2024-07-03 09:44 ead2c1a **Merge pull request #348 from bgord/dependabot/npm_and_yarn/prisma/client-5.16.1**
