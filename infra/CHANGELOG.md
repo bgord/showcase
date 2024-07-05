@@ -1,7 +1,9 @@
 # Changelog
+- 2024-07-05 10:00 c0e54f2 **Merge pull request #365 from bgord/dependabot/npm_and_yarn/knip-5.24.1**
+## 2024-07-05 10:00 
+- 2024-07-05 00:35 3e2104f **build(deps-dev): bump knip from 5.23.3 to 5.24.1**
 - 2024-07-03 09:45 c09b99a **Merge pull request #358 from bgord/dependabot/npm_and_yarn/tsx-4.16.1**
 - 2024-07-03 09:45 5a23493 **Merge pull request #345 from bgord/dependabot/npm_and_yarn/prisma-5.16.1**
-## 2024-07-03 09:45 
 - 2024-07-03 09:44 ead2c1a **Merge pull request #348 from bgord/dependabot/npm_and_yarn/prisma/client-5.16.1**
 - 2024-07-03 09:44 cf06c16 **Merge pull request #347 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.6**
 - 2024-07-03 09:44 bf3f5a5 **Merge pull request #352 from bgord/dependabot/npm_and_yarn/postcss-8.4.39**
@@ -12,6 +14,7 @@
 - 2024-07-03 09:43 57fe904 **Merge pull request #353 from bgord/dependabot/npm_and_yarn/tsx-4.16.0**
 - 2024-07-03 09:43 520c5bf **Merge pull request #355 from bgord/dependabot/npm_and_yarn/knip-5.23.3**
 - 2024-07-03 07:45 dbe3083 **build(deps-dev): bump prisma from 5.15.1 to 5.16.1**
+- 2024-07-03 07:45 4993edb **docs: generate CHANGELOG**
 - 2024-07-03 07:44 8643da2 **build(deps): bump @prisma/client from 5.15.1 to 5.16.1**
 - 2024-07-03 07:44 5bbc742 **build(deps-dev): bump tsx from 4.15.7 to 4.16.1**
 - 2024-07-03 07:44 2aa09fa **docs: generate CHANGELOG**
