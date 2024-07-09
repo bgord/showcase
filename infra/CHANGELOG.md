@@ -1,10 +1,13 @@
 # Changelog
+- 2024-07-09 11:11 74671b9 **Merge pull request #369 from bgord/dependabot/npm_and_yarn/vitest-2.0.1**
+## 2024-07-09 11:11 
 - 2024-07-09 11:10 b5ac1aa **Merge pull request #367 from bgord/dependabot/npm_and_yarn/knip-5.25.1**
 - 2024-07-09 11:10 a6992e0 **Merge pull request #361 from bgord/dependabot/npm_and_yarn/tsx-4.16.2**
 - 2024-07-09 11:10 49e76bd **Merge pull request #368 from bgord/dependabot/npm_and_yarn/croner-8.1.0**
 - 2024-07-09 11:10 21b5b3a **Merge pull request #366 from bgord/dependabot/npm_and_yarn/cspell-8.10.4**
-## 2024-07-09 11:10 
 - 2024-07-09 11:09 a4d4b68 **Merge pull request #359 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.287**
+- 2024-07-09 09:11 d654b79 **build(deps-dev): bump vitest from 1.6.0 to 2.0.1**
+- 2024-07-09 09:10 860fb98 **docs: generate CHANGELOG**
 - 2024-07-09 00:55 688433a **build(deps): bump croner from 8.0.2 to 8.1.0**
 - 2024-07-09 00:55 289151b **build(deps-dev): bump knip from 5.24.1 to 5.25.1**
 - 2024-07-08 01:05 4421cd0 **build(deps-dev): bump cspell from 8.9.1 to 8.10.4**
