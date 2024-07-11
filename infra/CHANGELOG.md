@@ -1,12 +1,21 @@
 # Changelog
+- 2024-07-11 09:57 ee0fdf2 **Merge pull request #371 from bgord/dependabot/npm_and_yarn/prisma-5.16.2**
+- 2024-07-11 09:57 d5ac48a **Merge pull request #373 from bgord/dependabot/npm_and_yarn/vitest-2.0.2**
+- 2024-07-11 09:57 1f2a675 **Merge pull request #372 from bgord/dependabot/npm_and_yarn/prisma/client-5.16.2**
+- 2024-07-11 09:57 154df2d **Merge pull request #370 from bgord/dependabot/npm_and_yarn/bgord/frontend-72243d1**
+## 2024-07-11 09:57 
+- 2024-07-11 00:46 f757a61 **build(deps-dev): bump vitest from 2.0.1 to 2.0.2**
+- 2024-07-10 00:29 9dd8bbe **build(deps): bump @prisma/client from 5.16.1 to 5.16.2**
+- 2024-07-10 00:28 9df6413 **build(deps): bump @bgord/frontend from `9f7903a` to `72243d1`**
+- 2024-07-10 00:28 853def6 **build(deps-dev): bump prisma from 5.16.1 to 5.16.2**
 - 2024-07-09 11:11 74671b9 **Merge pull request #369 from bgord/dependabot/npm_and_yarn/vitest-2.0.1**
-## 2024-07-09 11:11 
 - 2024-07-09 11:10 b5ac1aa **Merge pull request #367 from bgord/dependabot/npm_and_yarn/knip-5.25.1**
 - 2024-07-09 11:10 a6992e0 **Merge pull request #361 from bgord/dependabot/npm_and_yarn/tsx-4.16.2**
 - 2024-07-09 11:10 49e76bd **Merge pull request #368 from bgord/dependabot/npm_and_yarn/croner-8.1.0**
 - 2024-07-09 11:10 21b5b3a **Merge pull request #366 from bgord/dependabot/npm_and_yarn/cspell-8.10.4**
 - 2024-07-09 11:09 a4d4b68 **Merge pull request #359 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.287**
 - 2024-07-09 09:11 d654b79 **build(deps-dev): bump vitest from 1.6.0 to 2.0.1**
+- 2024-07-09 09:11 5766631 **docs: generate CHANGELOG**
 - 2024-07-09 09:10 860fb98 **docs: generate CHANGELOG**
 - 2024-07-09 00:55 688433a **build(deps): bump croner from 8.0.2 to 8.1.0**
 - 2024-07-09 00:55 289151b **build(deps-dev): bump knip from 5.24.1 to 5.25.1**
