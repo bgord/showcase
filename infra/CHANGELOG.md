@@ -1,6 +1,15 @@
 # Changelog
+- 2024-07-17 09:45 97ccc34 **Merge pull request #379 from bgord/dependabot/npm_and_yarn/prisma-5.17.0**
+- 2024-07-17 09:45 812eae2 **Merge pull request #376 from bgord/dependabot/npm_and_yarn/bgord/frontend-fc4d529**
+- 2024-07-17 09:45 5c1c4b2 **Merge pull request #377 from bgord/dependabot/npm_and_yarn/vitest-2.0.3**
+- 2024-07-17 09:45 3e7c7c5 **Merge pull request #378 from bgord/dependabot/npm_and_yarn/playwright/test-1.45.2**
+## 2024-07-17 09:45 
+- 2024-07-17 00:41 e76a553 **build(deps-dev): bump prisma from 5.16.2 to 5.17.0**
+- 2024-07-17 00:41 221d5fc **build(deps-dev): bump @playwright/test from 1.45.1 to 1.45.2**
+- 2024-07-16 00:27 c006831 **build(deps-dev): bump vitest from 2.0.2 to 2.0.3**
+- 2024-07-16 00:26 745b85f **build(deps): bump @bgord/frontend from `72243d1` to `fc4d529`**
 - 2024-07-15 08:24 c74076b **Merge pull request #375 from bgord/dependabot/npm_and_yarn/knip-5.26.0**
-## 2024-07-15 08:24 
+- 2024-07-15 06:24 e6721e8 **docs: generate CHANGELOG**
 - 2024-07-15 01:04 a1c57e8 **build(deps-dev): bump knip from 5.25.1 to 5.26.0**
 - 2024-07-11 09:57 ee0fdf2 **Merge pull request #371 from bgord/dependabot/npm_and_yarn/prisma-5.16.2**
 - 2024-07-11 09:57 d5ac48a **Merge pull request #373 from bgord/dependabot/npm_and_yarn/vitest-2.0.2**
