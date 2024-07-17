@@ -50,7 +50,7 @@
     "@fullhuman/postcss-purgecss": "6.0.0",
     "@playwright/test": "1.45.2",
     "@types/express": "4.17.21",
-    "@types/lodash": "4.17.6",
+    "@types/lodash": "4.17.7",
     "@types/serialize-javascript": "5.0.4",
     "esbuild": "0.23.0",
     "gzip-cli": "1.2.0",
