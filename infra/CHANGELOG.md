@@ -1,15 +1,22 @@
 # Changelog
+- 2024-07-19 09:35 c380342 **Merge pull request #386 from bgord/dependabot/npm_and_yarn/bgord/frontend-1719ec8**
+- 2024-07-19 09:35 573eba0 **Merge pull request #385 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.5.6**
+- 2024-07-19 09:35 2b703ac **Merge pull request #387 from bgord/dependabot/npm_and_yarn/husky-9.1.1**
+## 2024-07-19 09:35 
+- 2024-07-19 01:04 5bda788 **build(deps-dev): bump husky from 9.0.11 to 9.1.1**
+- 2024-07-18 00:11 9fe6030 **build(deps): bump preact-render-to-string from 6.5.5 to 6.5.6**
+- 2024-07-18 00:11 41eb649 **build(deps): bump @bgord/frontend from `fc4d529` to `1719ec8`**
 - 2024-07-17 09:47 bc473d5 **Merge pull request #380 from bgord/dependabot/npm_and_yarn/cspell-8.11.0**
 - 2024-07-17 09:47 73cc226 **Merge pull request #383 from bgord/dependabot/npm_and_yarn/prisma/client-5.17.0**
 - 2024-07-17 09:47 6e6e77a **Merge pull request #381 from bgord/dependabot/npm_and_yarn/bgord/node-0.58.288**
 - 2024-07-17 09:47 67799f2 **Merge pull request #382 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.7**
-## 2024-07-17 09:47 
 - 2024-07-17 09:45 97ccc34 **Merge pull request #379 from bgord/dependabot/npm_and_yarn/prisma-5.17.0**
 - 2024-07-17 09:45 812eae2 **Merge pull request #376 from bgord/dependabot/npm_and_yarn/bgord/frontend-fc4d529**
 - 2024-07-17 09:45 5c1c4b2 **Merge pull request #377 from bgord/dependabot/npm_and_yarn/vitest-2.0.3**
 - 2024-07-17 09:45 3e7c7c5 **Merge pull request #378 from bgord/dependabot/npm_and_yarn/playwright/test-1.45.2**
 - 2024-07-17 07:47 d94c64a **build(deps-dev): bump @types/lodash from 4.17.6 to 4.17.7**
 - 2024-07-17 07:47 753cbe8 **build(deps-dev): bump cspell from 8.10.4 to 8.11.0**
+- 2024-07-17 07:47 081edbc **docs: generate CHANGELOG**
 - 2024-07-17 07:46 b4dad2b **docs: generate CHANGELOG**
 - 2024-07-17 00:42 be4ea9e **build(deps): bump @prisma/client from 5.16.2 to 5.17.0**
 - 2024-07-17 00:42 b0b0727 **build(deps): bump @bgord/node from 0.58.287 to 0.58.288**
