@@ -1,8 +1,19 @@
 # Changelog
+- 2024-07-23 08:16 e58d62c **Merge pull request #388 from bgord/dependabot/npm_and_yarn/bgord/frontend-9b50c1c**
+- 2024-07-23 08:16 db5863f **Merge pull request #392 from bgord/dependabot/npm_and_yarn/typescript-5.5.4**
+- 2024-07-23 08:16 a011518 **Merge pull request #391 from bgord/dependabot/npm_and_yarn/cspell-8.12.1**
+- 2024-07-23 08:16 325a4a7 **Merge pull request #389 from bgord/dependabot/npm_and_yarn/iconoir-react-7.8.0**
+- 2024-07-23 08:16 06f9b86 **Merge pull request #390 from bgord/dependabot/npm_and_yarn/playwright/test-1.45.3**
+## 2024-07-23 08:16 
+- 2024-07-23 01:04 6897ee6 **build(deps-dev): bump typescript from 5.5.3 to 5.5.4**
+- 2024-07-23 01:04 3bfb880 **build(deps-dev): bump cspell from 8.11.0 to 8.12.1**
+- 2024-07-23 01:03 e865e9b **build(deps-dev): bump @playwright/test from 1.45.2 to 1.45.3**
+- 2024-07-22 01:04 ce2965b **build(deps): bump iconoir-react from 7.7.0 to 7.8.0**
+- 2024-07-22 01:03 6c68a9b **build(deps): bump @bgord/frontend from `1719ec8` to `9b50c1c`**
 - 2024-07-19 09:35 c380342 **Merge pull request #386 from bgord/dependabot/npm_and_yarn/bgord/frontend-1719ec8**
 - 2024-07-19 09:35 573eba0 **Merge pull request #385 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.5.6**
 - 2024-07-19 09:35 2b703ac **Merge pull request #387 from bgord/dependabot/npm_and_yarn/husky-9.1.1**
-## 2024-07-19 09:35 
+- 2024-07-19 07:36 d083328 **docs: generate CHANGELOG**
 - 2024-07-19 01:04 5bda788 **build(deps-dev): bump husky from 9.0.11 to 9.1.1**
 - 2024-07-18 00:11 9fe6030 **build(deps): bump preact-render-to-string from 6.5.5 to 6.5.6**
 - 2024-07-18 00:11 41eb649 **build(deps): bump @bgord/frontend from `fc4d529` to `1719ec8`**
