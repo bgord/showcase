@@ -1,11 +1,22 @@
 # Changelog
+- 2024-07-25 08:50 cafc859 **Merge pull request #397 from bgord/dependabot/npm_and_yarn/postcss-8.4.40**
+- 2024-07-25 08:50 98aa256 **Merge pull request #398 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.5.7**
+## 2024-07-25 08:50 
+- 2024-07-25 08:49 f7b0990 **Merge pull request #395 from bgord/dependabot/npm_and_yarn/knip-5.27.0**
+- 2024-07-25 08:49 8da7b0a **Merge pull request #396 from bgord/dependabot/npm_and_yarn/bgord/frontend-73b8d29**
+- 2024-07-25 08:48 67053c0 **Merge pull request #394 from bgord/dependabot/npm_and_yarn/preact-10.23.0**
+- 2024-07-25 06:50 dad4f93 **build(deps): bump preact-render-to-string from 6.5.6 to 6.5.7**
+- 2024-07-25 06:50 0430a8f **build(deps-dev): bump postcss from 8.4.39 to 8.4.40**
+- 2024-07-24 00:57 a416eee **build(deps): bump @bgord/frontend from `9b50c1c` to `73b8d29`**
+- 2024-07-24 00:57 3813492 **build(deps): bump preact from 10.22.1 to 10.23.0**
+- 2024-07-24 00:57 02f7b05 **build(deps-dev): bump knip from 5.26.0 to 5.27.0**
 - 2024-07-23 08:17 57f1618 **Merge pull request #393 from bgord/dependabot/npm_and_yarn/vitest-2.0.4**
-## 2024-07-23 08:17 
 - 2024-07-23 08:16 e58d62c **Merge pull request #388 from bgord/dependabot/npm_and_yarn/bgord/frontend-9b50c1c**
 - 2024-07-23 08:16 db5863f **Merge pull request #392 from bgord/dependabot/npm_and_yarn/typescript-5.5.4**
 - 2024-07-23 08:16 a011518 **Merge pull request #391 from bgord/dependabot/npm_and_yarn/cspell-8.12.1**
 - 2024-07-23 08:16 325a4a7 **Merge pull request #389 from bgord/dependabot/npm_and_yarn/iconoir-react-7.8.0**
 - 2024-07-23 08:16 06f9b86 **Merge pull request #390 from bgord/dependabot/npm_and_yarn/playwright/test-1.45.3**
+- 2024-07-23 06:18 1af18d6 **docs: generate CHANGELOG**
 - 2024-07-23 06:17 89ae02c **docs: generate CHANGELOG**
 - 2024-07-23 06:17 4d69104 **build(deps-dev): bump vitest from 2.0.3 to 2.0.4**
 - 2024-07-23 01:04 6897ee6 **build(deps-dev): bump typescript from 5.5.3 to 5.5.4**
