@@ -1,10 +1,17 @@
 # Changelog
+- 2024-07-30 13:03 ea5a6a5 **Merge pull request #403 from bgord/dependabot/npm_and_yarn/husky-9.1.4**
+- 2024-07-30 13:03 a848b22 **Merge pull request #399 from bgord/dependabot/npm_and_yarn/preact-10.23.1**
+- 2024-07-30 13:03 6988fc6 **Merge pull request #401 from bgord/dependabot/npm_and_yarn/bgord/frontend-7e64958**
+## 2024-07-30 13:03 
+- 2024-07-30 00:49 fc96db8 **build(deps-dev): bump husky from 9.1.1 to 9.1.4**
+- 2024-07-26 00:14 fa96eab **build(deps): bump @bgord/frontend from `73b8d29` to `7e64958`**
+- 2024-07-26 00:14 bf7f8cc **build(deps): bump preact from 10.23.0 to 10.23.1**
 - 2024-07-25 08:50 cafc859 **Merge pull request #397 from bgord/dependabot/npm_and_yarn/postcss-8.4.40**
 - 2024-07-25 08:50 98aa256 **Merge pull request #398 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.5.7**
-## 2024-07-25 08:50 
 - 2024-07-25 08:49 f7b0990 **Merge pull request #395 from bgord/dependabot/npm_and_yarn/knip-5.27.0**
 - 2024-07-25 08:49 8da7b0a **Merge pull request #396 from bgord/dependabot/npm_and_yarn/bgord/frontend-73b8d29**
 - 2024-07-25 08:48 67053c0 **Merge pull request #394 from bgord/dependabot/npm_and_yarn/preact-10.23.0**
+- 2024-07-25 06:54 e9f81fc **docs: generate CHANGELOG**
 - 2024-07-25 06:50 dad4f93 **build(deps): bump preact-render-to-string from 6.5.6 to 6.5.7**
 - 2024-07-25 06:50 0430a8f **build(deps-dev): bump postcss from 8.4.39 to 8.4.40**
 - 2024-07-24 00:57 a416eee **build(deps): bump @bgord/frontend from `9b50c1c` to `73b8d29`**
