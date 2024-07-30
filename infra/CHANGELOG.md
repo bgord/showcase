@@ -1,8 +1,11 @@
 # Changelog
+- 2024-07-30 13:05 107b8eb **step: bump bgord/node**
+## 2024-07-30 13:05 
+- 2024-07-30 13:04 29a6a50 **refactor: update git hooks**
 - 2024-07-30 13:03 ea5a6a5 **Merge pull request #403 from bgord/dependabot/npm_and_yarn/husky-9.1.4**
 - 2024-07-30 13:03 a848b22 **Merge pull request #399 from bgord/dependabot/npm_and_yarn/preact-10.23.1**
 - 2024-07-30 13:03 6988fc6 **Merge pull request #401 from bgord/dependabot/npm_and_yarn/bgord/frontend-7e64958**
-## 2024-07-30 13:03 
+- 2024-07-30 11:04 b7a0400 **docs: generate CHANGELOG**
 - 2024-07-30 00:49 fc96db8 **build(deps-dev): bump husky from 9.1.1 to 9.1.4**
 - 2024-07-26 00:14 fa96eab **build(deps): bump @bgord/frontend from `73b8d29` to `7e64958`**
 - 2024-07-26 00:14 bf7f8cc **build(deps): bump preact from 10.23.0 to 10.23.1**
