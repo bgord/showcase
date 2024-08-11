@@ -1,10 +1,35 @@
 # Changelog
+- 2024-08-11 13:01 62ea7f8 **Merge pull request #416 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.4.0**
+- 2024-08-11 13:01 604d0f6 **Merge pull request #415 from bgord/dependabot/npm_and_yarn/prisma-5.18.0**
+- 2024-08-11 13:01 2264b47 **Merge pull request #418 from bgord/dependabot/npm_and_yarn/cspell-8.13.2**
+- 2024-08-11 13:01 1a253cc **Merge pull request #417 from bgord/dependabot/npm_and_yarn/tsx-4.17.0**
+## 2024-08-11 13:01 
+- 2024-08-11 13:00 db6eb74 **Merge pull request #413 from bgord/dependabot/npm_and_yarn/postcss-8.4.41**
+- 2024-08-11 13:00 c0c61e3 **Merge pull request #414 from bgord/dependabot/npm_and_yarn/prisma/client-5.18.0**
+- 2024-08-11 13:00 8424668 **Merge pull request #412 from bgord/dependabot/npm_and_yarn/playwright/test-1.46.0**
+- 2024-08-11 13:00 6fc9a2b **Merge pull request #406 from bgord/dependabot/npm_and_yarn/vitest-2.0.5**
+- 2024-08-11 13:00 5c657c2 **Merge pull request #408 from bgord/dependabot/npm_and_yarn/bgord/frontend-48d4122**
+- 2024-08-11 13:00 4cd2e5b **Merge pull request #410 from bgord/dependabot/npm_and_yarn/croner-8.1.1**
+- 2024-08-11 11:01 403d170 **build(deps-dev): bump cspell from 8.13.0 to 8.13.2**
+- 2024-08-09 00:44 ed0b80e **build(deps-dev): bump tsx from 4.16.2 to 4.17.0**
+- 2024-08-08 01:00 55fb241 **build(deps-dev): bump @commitlint/cli from 19.3.0 to 19.4.0**
+- 2024-08-07 00:51 859fed6 **build(deps-dev): bump prisma from 5.17.0 to 5.18.0**
+- 2024-08-07 00:51 1ee83e2 **build(deps): bump @prisma/client from 5.17.0 to 5.18.0**
+- 2024-08-06 01:01 c6408a4 **build(deps-dev): bump postcss from 8.4.40 to 8.4.41**
+- 2024-08-06 01:01 bce45ac **build(deps-dev): bump @playwright/test from 1.45.3 to 1.46.0**
+- 2024-08-05 00:15 a1be1cd **build(deps): bump croner from 8.1.0 to 8.1.1**
+- 2024-08-01 00:08 f6f8275 **build(deps): bump @bgord/frontend from `a84384f` to `48d4122`**
+- 2024-08-01 00:07 61baa6b **build(deps-dev): bump vitest from 2.0.4 to 2.0.5**
+- 2024-07-31 09:43 3167663 **Merge pull request #405 from bgord/dependabot/npm_and_yarn/cspell-8.13.0**
+- 2024-07-31 09:42 de8613b **Merge pull request #404 from bgord/dependabot/npm_and_yarn/bgord/frontend-a84384f**
+- 2024-07-31 00:57 b097213 **build(deps-dev): bump cspell from 8.12.1 to 8.13.0**
+- 2024-07-31 00:57 4840b30 **build(deps): bump @bgord/frontend from `7e64958` to `a84384f`**
 - 2024-07-30 13:05 107b8eb **step: bump bgord/node**
-## 2024-07-30 13:05 
 - 2024-07-30 13:04 29a6a50 **refactor: update git hooks**
 - 2024-07-30 13:03 ea5a6a5 **Merge pull request #403 from bgord/dependabot/npm_and_yarn/husky-9.1.4**
 - 2024-07-30 13:03 a848b22 **Merge pull request #399 from bgord/dependabot/npm_and_yarn/preact-10.23.1**
 - 2024-07-30 13:03 6988fc6 **Merge pull request #401 from bgord/dependabot/npm_and_yarn/bgord/frontend-7e64958**
+- 2024-07-30 11:05 80bcd76 **docs: generate CHANGELOG**
 - 2024-07-30 11:04 b7a0400 **docs: generate CHANGELOG**
 - 2024-07-30 00:49 fc96db8 **build(deps-dev): bump husky from 9.1.1 to 9.1.4**
 - 2024-07-26 00:14 fa96eab **build(deps): bump @bgord/frontend from `73b8d29` to `7e64958`**
