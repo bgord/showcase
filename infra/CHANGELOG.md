@@ -1,15 +1,24 @@
 # Changelog
+- 2024-08-13 10:43 f071141 **Merge pull request #422 from bgord/dependabot/npm_and_yarn/cspell-8.13.3**
+- 2024-08-13 10:43 ccc2fd9 **Merge pull request #420 from bgord/dependabot/npm_and_yarn/bgord/frontend-7a57fb3**
+- 2024-08-13 10:43 08a0c1f **Merge pull request #421 from bgord/dependabot/npm_and_yarn/knip-5.27.2**
+## 2024-08-13 10:43 
+- 2024-08-13 10:42 7c31198 **Merge pull request #419 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.5.8**
+- 2024-08-13 00:57 16fde71 **build(deps-dev): bump cspell from 8.13.2 to 8.13.3**
+- 2024-08-12 00:57 fdc65b7 **build(deps): bump @bgord/frontend from `48d4122` to `7a57fb3`**
+- 2024-08-12 00:57 d4853c4 **build(deps): bump preact-render-to-string from 6.5.7 to 6.5.8**
+- 2024-08-12 00:57 6225797 **build(deps-dev): bump knip from 5.27.0 to 5.27.2**
 - 2024-08-11 13:01 62ea7f8 **Merge pull request #416 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.4.0**
 - 2024-08-11 13:01 604d0f6 **Merge pull request #415 from bgord/dependabot/npm_and_yarn/prisma-5.18.0**
 - 2024-08-11 13:01 2264b47 **Merge pull request #418 from bgord/dependabot/npm_and_yarn/cspell-8.13.2**
 - 2024-08-11 13:01 1a253cc **Merge pull request #417 from bgord/dependabot/npm_and_yarn/tsx-4.17.0**
-## 2024-08-11 13:01 
 - 2024-08-11 13:00 db6eb74 **Merge pull request #413 from bgord/dependabot/npm_and_yarn/postcss-8.4.41**
 - 2024-08-11 13:00 c0c61e3 **Merge pull request #414 from bgord/dependabot/npm_and_yarn/prisma/client-5.18.0**
 - 2024-08-11 13:00 8424668 **Merge pull request #412 from bgord/dependabot/npm_and_yarn/playwright/test-1.46.0**
 - 2024-08-11 13:00 6fc9a2b **Merge pull request #406 from bgord/dependabot/npm_and_yarn/vitest-2.0.5**
 - 2024-08-11 13:00 5c657c2 **Merge pull request #408 from bgord/dependabot/npm_and_yarn/bgord/frontend-48d4122**
 - 2024-08-11 13:00 4cd2e5b **Merge pull request #410 from bgord/dependabot/npm_and_yarn/croner-8.1.1**
+- 2024-08-11 11:05 7d7c3e4 **docs: generate CHANGELOG**
 - 2024-08-11 11:01 403d170 **build(deps-dev): bump cspell from 8.13.0 to 8.13.2**
 - 2024-08-09 00:44 ed0b80e **build(deps-dev): bump tsx from 4.16.2 to 4.17.0**
 - 2024-08-08 01:00 55fb241 **build(deps-dev): bump @commitlint/cli from 19.3.0 to 19.4.0**
