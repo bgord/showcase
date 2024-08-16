@@ -1,6 +1,9 @@
 # Changelog
+- 2024-08-16 08:50 51ea4d2 **Merge pull request #424 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.5.9**
+## 2024-08-16 08:50 
 - 2024-08-16 08:46 4d864a5 **Merge pull request #423 from bgord/dependabot/npm_and_yarn/preact-10.23.2**
-## 2024-08-16 08:46 
+- 2024-08-16 06:48 685f47b **build(deps): bump preact-render-to-string from 6.5.8 to 6.5.9**
+- 2024-08-16 06:47 a0beb38 **docs: generate CHANGELOG**
 - 2024-08-13 10:43 f071141 **Merge pull request #422 from bgord/dependabot/npm_and_yarn/cspell-8.13.3**
 - 2024-08-13 10:43 ccc2fd9 **Merge pull request #420 from bgord/dependabot/npm_and_yarn/bgord/frontend-7a57fb3**
 - 2024-08-13 10:43 08a0c1f **Merge pull request #421 from bgord/dependabot/npm_and_yarn/knip-5.27.2**
