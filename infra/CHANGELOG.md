@@ -1,9 +1,12 @@
 # Changelog
+- 2024-08-16 08:46 4d864a5 **Merge pull request #423 from bgord/dependabot/npm_and_yarn/preact-10.23.2**
+## 2024-08-16 08:46 
 - 2024-08-13 10:43 f071141 **Merge pull request #422 from bgord/dependabot/npm_and_yarn/cspell-8.13.3**
 - 2024-08-13 10:43 ccc2fd9 **Merge pull request #420 from bgord/dependabot/npm_and_yarn/bgord/frontend-7a57fb3**
 - 2024-08-13 10:43 08a0c1f **Merge pull request #421 from bgord/dependabot/npm_and_yarn/knip-5.27.2**
-## 2024-08-13 10:43 
 - 2024-08-13 10:42 7c31198 **Merge pull request #419 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.5.8**
+- 2024-08-13 08:44 a02b214 **build(deps): bump preact from 10.23.1 to 10.23.2**
+- 2024-08-13 08:43 eb69e16 **docs: generate CHANGELOG**
 - 2024-08-13 00:57 16fde71 **build(deps-dev): bump cspell from 8.13.2 to 8.13.3**
 - 2024-08-12 00:57 fdc65b7 **build(deps): bump @bgord/frontend from `48d4122` to `7a57fb3`**
 - 2024-08-12 00:57 d4853c4 **build(deps): bump preact-render-to-string from 6.5.7 to 6.5.8**
