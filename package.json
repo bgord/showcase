@@ -63,7 +63,7 @@
     "tsx": "4.17.0",
     "typescript": "5.5.4",
     "vitest": "2.0.5",
-    "cspell": "8.13.3",
+    "cspell": "8.14.1",
     "shellcheck": "3.0.0"
   }
 }
