@@ -1,7 +1,14 @@
 # Changelog
+- 2024-08-19 08:59 6717467 **Merge pull request #427 from bgord/dependabot/npm_and_yarn/bgord/frontend-dd7dda0**
+- 2024-08-19 08:59 141f9cd **Merge pull request #425 from bgord/dependabot/npm_and_yarn/cspell-8.14.1**
+- 2024-08-19 08:59 0c5477f **Merge pull request #426 from bgord/dependabot/npm_and_yarn/playwright/test-1.46.1**
+## 2024-08-19 08:59 
+- 2024-08-19 00:54 cf61778 **build(deps-dev): bump @playwright/test from 1.46.0 to 1.46.1**
+- 2024-08-19 00:54 329ac0e **build(deps): bump @bgord/frontend from `7a57fb3` to `dd7dda0`**
+- 2024-08-19 00:53 657c2b7 **build(deps-dev): bump cspell from 8.13.3 to 8.14.1**
 - 2024-08-16 08:50 51ea4d2 **Merge pull request #424 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.5.9**
-## 2024-08-16 08:50 
 - 2024-08-16 08:46 4d864a5 **Merge pull request #423 from bgord/dependabot/npm_and_yarn/preact-10.23.2**
+- 2024-08-16 06:50 5448028 **docs: generate CHANGELOG**
 - 2024-08-16 06:48 685f47b **build(deps): bump preact-render-to-string from 6.5.8 to 6.5.9**
 - 2024-08-16 06:47 a0beb38 **docs: generate CHANGELOG**
 - 2024-08-13 10:43 f071141 **Merge pull request #422 from bgord/dependabot/npm_and_yarn/cspell-8.13.3**
