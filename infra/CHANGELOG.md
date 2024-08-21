@@ -1,8 +1,11 @@
 # Changelog
+- 2024-08-21 21:26 edfcc16 **refactor: update staging server start script**
+## 2024-08-21 21:26 
+- 2024-08-21 21:24 e1df1e6 **step: bump bgord/scripts**
 - 2024-08-21 20:24 d51c0b5 **step: bump bgord/node**
-## 2024-08-21 20:24 
 - 2024-08-21 20:17 aeb7f6c **step: bump bgord/scripts**
 - 2024-08-21 20:03 1a9f1f1 **step: update to latest node 22.6**
+- 2024-08-21 18:25 6e7a54d **docs: generate CHANGELOG**
 - 2024-08-21 18:17 617bc92 **docs: generate CHANGELOG**
 - 2024-08-21 18:04 d86ebc1 **docs: generate CHANGELOG**
 - 2024-08-21 08:31 b30d4d4 **Merge pull request #430 from bgord/dependabot/npm_and_yarn/husky-9.1.5**
