@@ -1,9 +1,14 @@
 # Changelog
+- 2024-08-21 08:31 b30d4d4 **Merge pull request #430 from bgord/dependabot/npm_and_yarn/husky-9.1.5**
+## 2024-08-21 08:31 
+- 2024-08-21 08:30 a6f4c18 **Merge pull request #429 from bgord/dependabot/npm_and_yarn/cspell-8.14.2**
+- 2024-08-21 00:38 4799f0a **build(deps-dev): bump husky from 9.1.4 to 9.1.5**
+- 2024-08-21 00:38 180c24f **build(deps-dev): bump cspell from 8.14.1 to 8.14.2**
 - 2024-08-19 09:01 3e4a5f2 **Merge pull request #428 from bgord/dependabot/npm_and_yarn/esbuild-0.23.1**
-## 2024-08-19 09:01 
 - 2024-08-19 08:59 6717467 **Merge pull request #427 from bgord/dependabot/npm_and_yarn/bgord/frontend-dd7dda0**
 - 2024-08-19 08:59 141f9cd **Merge pull request #425 from bgord/dependabot/npm_and_yarn/cspell-8.14.1**
 - 2024-08-19 08:59 0c5477f **Merge pull request #426 from bgord/dependabot/npm_and_yarn/playwright/test-1.46.1**
+- 2024-08-19 07:01 57ce6f3 **docs: generate CHANGELOG**
 - 2024-08-19 07:00 f15c57a **build(deps-dev): bump esbuild from 0.23.0 to 0.23.1**
 - 2024-08-19 07:00 b75af7d **docs: generate CHANGELOG**
 - 2024-08-19 00:54 cf61778 **build(deps-dev): bump @playwright/test from 1.46.0 to 1.46.1**
