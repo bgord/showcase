@@ -19,10 +19,11 @@ const EnvironmentSchema = z
     SMTP_PASS: bg.Schema.SmtpPass,
     EMAIL_FROM: bg.Schema.Email,
   })
-  .strict();
-type EnvironmentSchemaType = z.infer<typeof EnvironmentSchema>;
+  .strip();
 
-export const Env = new bg.EnvironmentValidator<EnvironmentSchemaType>({
+export const Env = new bg.EnvironmentValidator<
+  z.infer<typeof EnvironmentSchema>
+>({
   type: process.env.NODE_ENV,
   schema: EnvironmentSchema,
 }).load();
