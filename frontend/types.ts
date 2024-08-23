@@ -1,4 +1,3 @@
-import type { AsyncReturnType } from "@bgord/node";
 import type {
   AudioRepository,
   PhotoRepository,
@@ -7,31 +6,31 @@ import type {
 import type { HistoryRepository } from "../modules/history/repositories";
 import type { NewsletterSignupRepository } from "../modules/newsletter/repositories";
 
-export type PhotoType = AsyncReturnType<
-  (typeof PhotoRepository)["list"]
+export type PhotoType = Awaited<
+  ReturnType<(typeof PhotoRepository)["list"]>
 >[number];
 
-export type AudioType = AsyncReturnType<
-  (typeof AudioRepository)["list"]
+export type AudioType = Awaited<
+  ReturnType<(typeof AudioRepository)["list"]>
 >[number];
 
-export type VideoType = AsyncReturnType<
-  (typeof VideoRepository)["list"]
+export type VideoType = Awaited<
+  ReturnType<(typeof VideoRepository)["list"]>
 >[number];
 
 export { ResourceStatusEnum } from "../modules/publishing/value-objects/resource-status-enum";
 
 export type ResourceType = AudioType["Resource"];
 
-export type HistoryType = AsyncReturnType<
-  (typeof HistoryRepository)["pagedList"]
+export type HistoryType = Awaited<
+  ReturnType<(typeof HistoryRepository)["pagedList"]>
 >["result"][number];
 export type HistoryViewType = HistoryType & {
   payload: Record<string, unknown>;
 };
 
-export type NewsletterSignupType = AsyncReturnType<
-  (typeof NewsletterSignupRepository)["list"]
+export type NewsletterSignupType = Awaited<
+  ReturnType<(typeof NewsletterSignupRepository)["list"]>
 >[number];
 export { NewsletterSignupStatusEnum } from "../modules/newsletter/value-objects/newsletter-signup-status-enum";
 
