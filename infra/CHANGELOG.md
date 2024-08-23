@@ -1,7 +1,9 @@
 # Changelog
+- 2024-08-23 12:44 ec07a77 **step: bump bgord/scripts**
+## 2024-08-23 12:44 
 - 2024-08-23 12:31 b64bb4f **refactor: remove async return type**
-## 2024-08-23 12:31 
 - 2024-08-23 12:30 9e61ee2 **step: bump bgord/node**
+- 2024-08-23 10:31 bf4aa26 **docs: generate CHANGELOG**
 - 2024-08-23 08:39 9340946 **Merge pull request #432 from bgord/dependabot/npm_and_yarn/knip-5.27.3**
 - 2024-08-23 08:39 0fc491b **Merge pull request #431 from bgord/dependabot/npm_and_yarn/bgord/frontend-810210a**
 - 2024-08-23 06:39 d57f49b **docs: generate CHANGELOG**
