@@ -1,12 +1,17 @@
 # Changelog
+- 2024-08-23 08:39 9340946 **Merge pull request #432 from bgord/dependabot/npm_and_yarn/knip-5.27.3**
+- 2024-08-23 08:39 0fc491b **Merge pull request #431 from bgord/dependabot/npm_and_yarn/bgord/frontend-810210a**
+## 2024-08-23 08:39 
+- 2024-08-22 00:46 cd0d1ea **build(deps-dev): bump knip from 5.27.2 to 5.27.3**
+- 2024-08-22 00:46 bfd5a32 **build(deps): bump @bgord/frontend from `dd7dda0` to `810210a`**
 - 2024-08-21 21:43 4fe792b **feature: add startupTimeMs**
-## 2024-08-21 21:43 
 - 2024-08-21 21:40 858e751 **step: bump bgord/node**
 - 2024-08-21 21:26 edfcc16 **refactor: update staging server start script**
 - 2024-08-21 21:24 e1df1e6 **step: bump bgord/scripts**
 - 2024-08-21 20:24 d51c0b5 **step: bump bgord/node**
 - 2024-08-21 20:17 aeb7f6c **step: bump bgord/scripts**
 - 2024-08-21 20:03 1a9f1f1 **step: update to latest node 22.6**
+- 2024-08-21 19:43 3ace79a **docs: generate CHANGELOG**
 - 2024-08-21 19:28 24cfe5a **docs: generate CHANGELOG**
 - 2024-08-21 18:25 6e7a54d **docs: generate CHANGELOG**
 - 2024-08-21 18:17 617bc92 **docs: generate CHANGELOG**
