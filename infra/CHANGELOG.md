@@ -1,7 +1,9 @@
 # Changelog
+- 2024-08-24 17:04 61d4f09 **step: fix prepare script**
+## 2024-08-24 17:04 
 - 2024-08-24 17:00 b769aaf **step: bump bgord/scripts**
-## 2024-08-24 17:00 
 - 2024-08-24 16:02 edf22f2 **refactor: update husky git hooks**
+- 2024-08-24 15:00 92498d1 **docs: generate CHANGELOG**
 - 2024-08-24 14:03 360d24e **docs: generate CHANGELOG**
 - 2024-08-23 12:44 ec07a77 **step: bump bgord/scripts**
 - 2024-08-23 12:31 b64bb4f **refactor: remove async return type**
