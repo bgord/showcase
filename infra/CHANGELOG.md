@@ -1,7 +1,10 @@
 # Changelog
+- 2024-08-27 11:31 eedca90 **refactor: production migration**
+## 2024-08-27 11:31 
+- 2024-08-27 11:30 bc67667 **step: bump bgord/scripts**
 - 2024-08-27 10:51 7a37811 **step: bump bgord/scripts**
 - 2024-08-27 10:51 3192b50 **refactor: change production alias**
-## 2024-08-27 10:51 
+- 2024-08-27 08:52 12edf60 **docs: generate CHANGELOG**
 - 2024-08-27 08:25 9a209de **Merge pull request #434 from bgord/dependabot/npm_and_yarn/bgord/frontend-a8595e2**
 - 2024-08-27 08:25 96e013f **Merge pull request #436 from bgord/dependabot/npm_and_yarn/tsx-4.18.0**
 - 2024-08-27 08:25 0fe7fd9 **Merge pull request #435 from bgord/dependabot/npm_and_yarn/knip-5.27.4**
