@@ -1,6 +1,13 @@
 # Changelog
+- 2024-08-27 08:25 9a209de **Merge pull request #434 from bgord/dependabot/npm_and_yarn/bgord/frontend-a8595e2**
+- 2024-08-27 08:25 96e013f **Merge pull request #436 from bgord/dependabot/npm_and_yarn/tsx-4.18.0**
+- 2024-08-27 08:25 0fe7fd9 **Merge pull request #435 from bgord/dependabot/npm_and_yarn/knip-5.27.4**
+## 2024-08-27 08:25 
+- 2024-08-26 00:39 e2db687 **build(deps-dev): bump knip from 5.27.3 to 5.27.4**
+- 2024-08-26 00:39 8168ef9 **build(deps): bump @bgord/frontend from `810210a` to `a8595e2`**
+- 2024-08-26 00:39 214db36 **build(deps-dev): bump tsx from 4.17.0 to 4.18.0**
 - 2024-08-25 09:44 e989385 **Merge pull request #433 from bgord/dependabot/npm_and_yarn/micromatch-4.0.8**
-## 2024-08-25 09:44 
+- 2024-08-25 07:44 e213823 **docs: generate CHANGELOG**
 - 2024-08-24 17:04 61d4f09 **step: fix prepare script**
 - 2024-08-24 17:00 b769aaf **step: bump bgord/scripts**
 - 2024-08-24 16:02 edf22f2 **refactor: update husky git hooks**
