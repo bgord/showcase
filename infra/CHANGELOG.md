@@ -1,10 +1,13 @@
 # Changelog
+- 2024-08-29 08:59 60dc8ae **Merge pull request #442 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.4.1**
+## 2024-08-29 08:59 
 - 2024-08-29 08:58 f013179 **Merge pull request #440 from bgord/dependabot/npm_and_yarn/tsx-4.19.0**
 - 2024-08-29 08:58 8197afc **Merge pull request #441 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-19.4.1**
-## 2024-08-29 08:58 
 - 2024-08-29 08:57 f796a70 **Merge pull request #437 from bgord/dependabot/npm_and_yarn/bgord/frontend-cb936d5**
 - 2024-08-29 08:57 e585886 **Merge pull request #439 from bgord/dependabot/npm_and_yarn/prisma-5.19.0**
 - 2024-08-29 08:57 a5c4401 **Merge pull request #438 from bgord/dependabot/npm_and_yarn/prisma/client-5.19.0**
+- 2024-08-29 06:59 3807e02 **build(deps-dev): bump @commitlint/cli from 19.4.0 to 19.4.1**
+- 2024-08-29 06:58 89fb487 **docs: generate CHANGELOG**
 - 2024-08-29 00:32 14db2e0 **build(deps-dev): bump @commitlint/config-conventional**
 - 2024-08-28 00:44 96e3527 **build(deps-dev): bump tsx from 4.18.0 to 4.19.0**
 - 2024-08-28 00:44 449cf3b **build(deps): bump @prisma/client from 5.18.0 to 5.19.0**
