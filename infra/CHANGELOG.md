@@ -1,9 +1,20 @@
 # Changelog
+- 2024-08-29 08:58 f013179 **Merge pull request #440 from bgord/dependabot/npm_and_yarn/tsx-4.19.0**
+- 2024-08-29 08:58 8197afc **Merge pull request #441 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-19.4.1**
+## 2024-08-29 08:58 
+- 2024-08-29 08:57 f796a70 **Merge pull request #437 from bgord/dependabot/npm_and_yarn/bgord/frontend-cb936d5**
+- 2024-08-29 08:57 e585886 **Merge pull request #439 from bgord/dependabot/npm_and_yarn/prisma-5.19.0**
+- 2024-08-29 08:57 a5c4401 **Merge pull request #438 from bgord/dependabot/npm_and_yarn/prisma/client-5.19.0**
+- 2024-08-29 00:32 14db2e0 **build(deps-dev): bump @commitlint/config-conventional**
+- 2024-08-28 00:44 96e3527 **build(deps-dev): bump tsx from 4.18.0 to 4.19.0**
+- 2024-08-28 00:44 449cf3b **build(deps): bump @prisma/client from 5.18.0 to 5.19.0**
+- 2024-08-28 00:44 2543058 **build(deps): bump @bgord/frontend from `a8595e2` to `cb936d5`**
+- 2024-08-28 00:44 234dda4 **build(deps-dev): bump prisma from 5.18.0 to 5.19.0**
 - 2024-08-27 11:31 eedca90 **refactor: production migration**
-## 2024-08-27 11:31 
 - 2024-08-27 11:30 bc67667 **step: bump bgord/scripts**
 - 2024-08-27 10:51 7a37811 **step: bump bgord/scripts**
 - 2024-08-27 10:51 3192b50 **refactor: change production alias**
+- 2024-08-27 09:33 f3cedea **docs: generate CHANGELOG**
 - 2024-08-27 08:52 12edf60 **docs: generate CHANGELOG**
 - 2024-08-27 08:25 9a209de **Merge pull request #434 from bgord/dependabot/npm_and_yarn/bgord/frontend-a8595e2**
 - 2024-08-27 08:25 96e013f **Merge pull request #436 from bgord/dependabot/npm_and_yarn/tsx-4.18.0**
