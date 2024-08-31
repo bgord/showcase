@@ -1,11 +1,16 @@
 # Changelog
+- 2024-08-31 16:47 5a7946d **Merge pull request #444 from bgord/dependabot/npm_and_yarn/bgord/frontend-e80f756**
+- 2024-08-31 16:47 4e20c25 **Merge pull request #443 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.5.10**
+## 2024-08-31 16:47 
+- 2024-08-30 00:37 f01367d **build(deps): bump @bgord/frontend from `cb936d5` to `e80f756`**
+- 2024-08-30 00:36 bb94634 **build(deps): bump preact-render-to-string from 6.5.9 to 6.5.10**
 - 2024-08-29 08:59 60dc8ae **Merge pull request #442 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.4.1**
-## 2024-08-29 08:59 
 - 2024-08-29 08:58 f013179 **Merge pull request #440 from bgord/dependabot/npm_and_yarn/tsx-4.19.0**
 - 2024-08-29 08:58 8197afc **Merge pull request #441 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-19.4.1**
 - 2024-08-29 08:57 f796a70 **Merge pull request #437 from bgord/dependabot/npm_and_yarn/bgord/frontend-cb936d5**
 - 2024-08-29 08:57 e585886 **Merge pull request #439 from bgord/dependabot/npm_and_yarn/prisma-5.19.0**
 - 2024-08-29 08:57 a5c4401 **Merge pull request #438 from bgord/dependabot/npm_and_yarn/prisma/client-5.19.0**
+- 2024-08-29 06:59 a18a17a **docs: generate CHANGELOG**
 - 2024-08-29 06:59 3807e02 **build(deps-dev): bump @commitlint/cli from 19.4.0 to 19.4.1**
 - 2024-08-29 06:58 89fb487 **docs: generate CHANGELOG**
 - 2024-08-29 00:32 14db2e0 **build(deps-dev): bump @commitlint/config-conventional**
