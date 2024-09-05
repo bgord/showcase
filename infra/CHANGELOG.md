@@ -1,8 +1,11 @@
 # Changelog
+- 2024-09-05 11:24 29f70aa **Merge pull request #451 from bgord/dependabot/npm_and_yarn/postcss-8.4.45**
+## 2024-09-05 11:24 
 - 2024-09-05 11:23 f0e4d3c **Merge pull request #449 from bgord/dependabot/npm_and_yarn/prisma/client-5.19.1**
 - 2024-09-05 11:23 a2fbf4d **Merge pull request #448 from bgord/dependabot/npm_and_yarn/prisma-5.19.1**
 - 2024-09-05 11:23 0e23ce5 **Merge pull request #450 from bgord/dependabot/npm_and_yarn/knip-5.29.2**
-## 2024-09-05 11:23 
+- 2024-09-05 09:24 2df6764 **build(deps-dev): bump postcss from 8.4.41 to 8.4.45**
+- 2024-09-05 09:23 2a3181e **docs: generate CHANGELOG**
 - 2024-09-04 00:49 4b71510 **build(deps-dev): bump knip from 5.27.4 to 5.29.2**
 - 2024-09-03 00:25 6921f08 **build(deps-dev): bump prisma from 5.19.0 to 5.19.1**
 - 2024-09-03 00:25 59dcea9 **build(deps): bump @prisma/client from 5.19.0 to 5.19.1**
