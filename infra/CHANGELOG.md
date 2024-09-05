@@ -1,7 +1,14 @@
 # Changelog
+- 2024-09-05 11:23 f0e4d3c **Merge pull request #449 from bgord/dependabot/npm_and_yarn/prisma/client-5.19.1**
+- 2024-09-05 11:23 a2fbf4d **Merge pull request #448 from bgord/dependabot/npm_and_yarn/prisma-5.19.1**
+- 2024-09-05 11:23 0e23ce5 **Merge pull request #450 from bgord/dependabot/npm_and_yarn/knip-5.29.2**
+## 2024-09-05 11:23 
+- 2024-09-04 00:49 4b71510 **build(deps-dev): bump knip from 5.27.4 to 5.29.2**
+- 2024-09-03 00:25 6921f08 **build(deps-dev): bump prisma from 5.19.0 to 5.19.1**
+- 2024-09-03 00:25 59dcea9 **build(deps): bump @prisma/client from 5.19.0 to 5.19.1**
 - 2024-08-31 16:47 5a7946d **Merge pull request #444 from bgord/dependabot/npm_and_yarn/bgord/frontend-e80f756**
 - 2024-08-31 16:47 4e20c25 **Merge pull request #443 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.5.10**
-## 2024-08-31 16:47 
+- 2024-08-31 14:48 cdd7528 **docs: generate CHANGELOG**
 - 2024-08-30 00:37 f01367d **build(deps): bump @bgord/frontend from `cb936d5` to `e80f756`**
 - 2024-08-30 00:36 bb94634 **build(deps): bump preact-render-to-string from 6.5.9 to 6.5.10**
 - 2024-08-29 08:59 60dc8ae **Merge pull request #442 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.4.1**
