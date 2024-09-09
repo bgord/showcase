@@ -1,9 +1,16 @@
 # Changelog
+- 2024-09-09 10:43 e8f6be7 **Merge pull request #453 from bgord/dependabot/npm_and_yarn/iconoir-react-7.9.0**
+- 2024-09-09 10:43 d17c4db **Merge pull request #454 from bgord/dependabot/npm_and_yarn/knip-5.30.0**
+- 2024-09-09 10:43 6b13fbd **Merge pull request #452 from bgord/dependabot/npm_and_yarn/playwright/test-1.47.0**
+## 2024-09-09 10:43 
+- 2024-09-09 00:18 e8bf88a **build(deps-dev): bump knip from 5.29.2 to 5.30.0**
+- 2024-09-09 00:18 b2f2987 **build(deps): bump iconoir-react from 7.8.0 to 7.9.0**
+- 2024-09-06 00:59 cf120f8 **build(deps-dev): bump @playwright/test from 1.46.1 to 1.47.0**
 - 2024-09-05 11:24 29f70aa **Merge pull request #451 from bgord/dependabot/npm_and_yarn/postcss-8.4.45**
-## 2024-09-05 11:24 
 - 2024-09-05 11:23 f0e4d3c **Merge pull request #449 from bgord/dependabot/npm_and_yarn/prisma/client-5.19.1**
 - 2024-09-05 11:23 a2fbf4d **Merge pull request #448 from bgord/dependabot/npm_and_yarn/prisma-5.19.1**
 - 2024-09-05 11:23 0e23ce5 **Merge pull request #450 from bgord/dependabot/npm_and_yarn/knip-5.29.2**
+- 2024-09-05 09:24 ab2de83 **docs: generate CHANGELOG**
 - 2024-09-05 09:24 2df6764 **build(deps-dev): bump postcss from 8.4.41 to 8.4.45**
 - 2024-09-05 09:23 2a3181e **docs: generate CHANGELOG**
 - 2024-09-04 00:49 4b71510 **build(deps-dev): bump knip from 5.27.4 to 5.29.2**
