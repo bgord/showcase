@@ -1,8 +1,17 @@
 # Changelog
+- 2024-09-11 08:33 cc48332 **Merge pull request #457 from bgord/dependabot/npm_and_yarn/typescript-5.6.2**
+- 2024-09-11 08:33 c9fcdd8 **Merge pull request #456 from bgord/dependabot/npm_and_yarn/knip-5.30.1**
+- 2024-09-11 08:33 c4d95ac **Merge pull request #458 from bgord/dependabot/npm_and_yarn/express-4.20.0**
+- 2024-09-11 08:33 5d4a59f **Merge pull request #455 from bgord/dependabot/npm_and_yarn/bgord/frontend-0af039a**
+## 2024-09-11 08:33 
+- 2024-09-11 00:34 872dd4f **build(deps): bump express from 4.19.2 to 4.20.0**
+- 2024-09-10 00:23 f0add56 **build(deps-dev): bump knip from 5.30.0 to 5.30.1**
+- 2024-09-10 00:23 9866644 **build(deps-dev): bump typescript from 5.5.4 to 5.6.2**
+- 2024-09-10 00:23 6b311b0 **build(deps): bump @bgord/frontend from `e80f756` to `0af039a`**
 - 2024-09-09 10:43 e8f6be7 **Merge pull request #453 from bgord/dependabot/npm_and_yarn/iconoir-react-7.9.0**
 - 2024-09-09 10:43 d17c4db **Merge pull request #454 from bgord/dependabot/npm_and_yarn/knip-5.30.0**
 - 2024-09-09 10:43 6b13fbd **Merge pull request #452 from bgord/dependabot/npm_and_yarn/playwright/test-1.47.0**
-## 2024-09-09 10:43 
+- 2024-09-09 08:44 3b1184c **docs: generate CHANGELOG**
 - 2024-09-09 00:18 e8bf88a **build(deps-dev): bump knip from 5.29.2 to 5.30.0**
 - 2024-09-09 00:18 b2f2987 **build(deps): bump iconoir-react from 7.8.0 to 7.9.0**
 - 2024-09-06 00:59 cf120f8 **build(deps-dev): bump @playwright/test from 1.46.1 to 1.47.0**
