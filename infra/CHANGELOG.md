@@ -1,7 +1,10 @@
 # Changelog
+- 2024-09-13 11:36 e19c213 **Merge pull request #460 from bgord/dependabot/npm_and_yarn/express-4.21.0**
+## 2024-09-13 11:36 
 - 2024-09-13 11:35 3719cf5 **Merge pull request #459 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.5.0**
-## 2024-09-13 11:35 
+- 2024-09-13 09:35 56edfc3 **docs: generate CHANGELOG**
 - 2024-09-12 00:36 bc02a34 **build(deps-dev): bump @commitlint/cli from 19.4.1 to 19.5.0**
+- 2024-09-12 00:36 0b6950a **build(deps): bump express from 4.20.0 to 4.21.0**
 - 2024-09-11 08:33 cc48332 **Merge pull request #457 from bgord/dependabot/npm_and_yarn/typescript-5.6.2**
 - 2024-09-11 08:33 c9fcdd8 **Merge pull request #456 from bgord/dependabot/npm_and_yarn/knip-5.30.1**
 - 2024-09-11 08:33 c4d95ac **Merge pull request #458 from bgord/dependabot/npm_and_yarn/express-4.20.0**
