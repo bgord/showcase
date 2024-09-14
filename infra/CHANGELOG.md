@@ -1,9 +1,12 @@
 # Changelog
+- 2024-09-14 16:31 63276c8 **step: bump bgord/scripts**
+## 2024-09-14 16:31 
+- 2024-09-14 15:31 0b1be01 **step: remove standard version**
 - 2024-09-14 14:33 f5ac12c **step: bump bgord/scripts**
-## 2024-09-14 14:33 
 - 2024-09-14 14:19 95b3cde **step: bump bgord/frontend**
 - 2024-09-14 14:13 27c7594 **step: bump bgord/scripts**
 - 2024-09-14 14:11 28ac6d0 **step: bump bgord/node**
+- 2024-09-14 12:34 1e845e7 **docs: generate CHANGELOG**
 - 2024-09-14 12:19 75c3e22 **docs: generate CHANGELOG**
 - 2024-09-14 12:14 217568c **docs: generate CHANGELOG**
 - 2024-09-13 11:38 01c3bf7 **Merge pull request #466 from bgord/dependabot/npm_and_yarn/biomejs/biome-1.9.0**
