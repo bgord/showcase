@@ -1,7 +1,9 @@
 # Changelog
+- 2024-09-14 14:19 95b3cde **step: bump bgord/frontend**
+## 2024-09-14 14:19 
 - 2024-09-14 14:13 27c7594 **step: bump bgord/scripts**
-## 2024-09-14 14:13 
 - 2024-09-14 14:11 28ac6d0 **step: bump bgord/node**
+- 2024-09-14 12:14 217568c **docs: generate CHANGELOG**
 - 2024-09-13 11:38 01c3bf7 **Merge pull request #466 from bgord/dependabot/npm_and_yarn/biomejs/biome-1.9.0**
 - 2024-09-13 11:37 f60a020 **Merge pull request #461 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-19.5.0**
 - 2024-09-13 11:37 ca73c68 **Merge pull request #465 from bgord/dependabot/npm_and_yarn/tsx-4.19.1**
