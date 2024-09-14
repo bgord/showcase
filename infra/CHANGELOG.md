@@ -1,6 +1,8 @@
 # Changelog
+- 2024-09-14 14:13 27c7594 **step: bump bgord/scripts**
+## 2024-09-14 14:13 
+- 2024-09-14 14:11 28ac6d0 **step: bump bgord/node**
 - 2024-09-13 11:38 01c3bf7 **Merge pull request #466 from bgord/dependabot/npm_and_yarn/biomejs/biome-1.9.0**
-## 2024-09-13 11:38 
 - 2024-09-13 11:37 f60a020 **Merge pull request #461 from bgord/dependabot/npm_and_yarn/commitlint/config-conventional-19.5.0**
 - 2024-09-13 11:37 ca73c68 **Merge pull request #465 from bgord/dependabot/npm_and_yarn/tsx-4.19.1**
 - 2024-09-13 11:37 bc10736 **Merge pull request #464 from bgord/dependabot/npm_and_yarn/vitest-2.1.0**
@@ -8,6 +10,7 @@
 - 2024-09-13 11:37 3cf5329 **Merge pull request #463 from bgord/dependabot/npm_and_yarn/husky-9.1.6**
 - 2024-09-13 11:36 e19c213 **Merge pull request #460 from bgord/dependabot/npm_and_yarn/express-4.21.0**
 - 2024-09-13 11:35 3719cf5 **Merge pull request #459 from bgord/dependabot/npm_and_yarn/commitlint/cli-19.5.0**
+- 2024-09-13 09:38 6c666c1 **docs: generate CHANGELOG**
 - 2024-09-13 09:37 ffdf54b **build(deps-dev): bump @commitlint/config-conventional**
 - 2024-09-13 09:37 e027af9 **build(deps-dev): bump @biomejs/biome from 1.8.3 to 1.9.0**
 - 2024-09-13 09:36 e0decf8 **docs: generate CHANGELOG**
