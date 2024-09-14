@@ -1,8 +1,11 @@
 # Changelog
+- 2024-09-14 17:01 84d1ab0 **step: bump bgord/scripts**
+- 2024-09-14 17:01 4545da4 **step: update gh actions workflow versions**
+## 2024-09-14 17:01 
 - 2024-09-14 16:31 63276c8 **step: bump bgord/scripts**
-## 2024-09-14 16:31 
 - 2024-09-14 15:31 0b1be01 **step: remove standard version**
 - 2024-09-14 14:33 f5ac12c **step: bump bgord/scripts**
+- 2024-09-14 14:31 0599d53 **docs: generate CHANGELOG**
 - 2024-09-14 14:19 95b3cde **step: bump bgord/frontend**
 - 2024-09-14 14:13 27c7594 **step: bump bgord/scripts**
 - 2024-09-14 14:11 28ac6d0 **step: bump bgord/node**
