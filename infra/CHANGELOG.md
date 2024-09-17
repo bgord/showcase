@@ -1,12 +1,19 @@
 # Changelog
+- 2024-09-17 10:45 f2c7b26 **Merge pull request #473 from bgord/dependabot/npm_and_yarn/playwright/test-1.47.1**
+- 2024-09-17 10:45 de7fa45 **Merge pull request #472 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.5.11**
+- 2024-09-17 10:45 c32a823 **Merge pull request #474 from bgord/dependabot/npm_and_yarn/vitest-2.1.1**
+## 2024-09-17 10:45 
 - 2024-09-17 10:44 e60caa1 **Merge pull request #471 from bgord/dependabot/npm_and_yarn/postcss-8.4.47**
-## 2024-09-17 10:44 
 - 2024-09-17 10:43 ca73c80 **Merge pull request #467 from bgord/dependabot/npm_and_yarn/biomejs/biome-1.9.1**
 - 2024-09-17 10:43 8f565f0 **Merge pull request #469 from bgord/dependabot/npm_and_yarn/knip-5.30.2**
 - 2024-09-17 10:43 5ef2874 **Merge pull request #468 from bgord/dependabot/npm_and_yarn/bgord/frontend-7f025f5**
 - 2024-09-17 10:43 304f4e9 **Merge pull request #470 from bgord/dependabot/npm_and_yarn/preact-10.24.0**
+- 2024-09-17 08:45 c285352 **docs: generate CHANGELOG**
+- 2024-09-17 08:44 c592459 **build(deps): bump preact-render-to-string from 6.5.10 to 6.5.11**
 - 2024-09-17 08:44 1a9c256 **build(deps-dev): bump postcss from 8.4.45 to 8.4.47**
 - 2024-09-17 08:43 2a39b00 **docs: generate CHANGELOG**
+- 2024-09-16 00:17 c3727e6 **build(deps-dev): bump vitest from 2.1.0 to 2.1.1**
+- 2024-09-16 00:16 9b8ae5d **build(deps-dev): bump @playwright/test from 1.47.0 to 1.47.1**
 - 2024-09-16 00:16 99c8747 **build(deps): bump @bgord/frontend from `641a0df` to `7f025f5`**
 - 2024-09-16 00:16 8ff523c **build(deps-dev): bump knip from 5.30.1 to 5.30.2**
 - 2024-09-16 00:16 3388737 **build(deps): bump preact from 10.23.2 to 10.24.0**
