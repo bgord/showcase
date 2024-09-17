@@ -1,11 +1,20 @@
 # Changelog
+- 2024-09-17 10:43 ca73c80 **Merge pull request #467 from bgord/dependabot/npm_and_yarn/biomejs/biome-1.9.1**
+- 2024-09-17 10:43 8f565f0 **Merge pull request #469 from bgord/dependabot/npm_and_yarn/knip-5.30.2**
+- 2024-09-17 10:43 5ef2874 **Merge pull request #468 from bgord/dependabot/npm_and_yarn/bgord/frontend-7f025f5**
+- 2024-09-17 10:43 304f4e9 **Merge pull request #470 from bgord/dependabot/npm_and_yarn/preact-10.24.0**
+## 2024-09-17 10:43 
+- 2024-09-16 00:16 99c8747 **build(deps): bump @bgord/frontend from `641a0df` to `7f025f5`**
+- 2024-09-16 00:16 8ff523c **build(deps-dev): bump knip from 5.30.1 to 5.30.2**
+- 2024-09-16 00:16 3388737 **build(deps): bump preact from 10.23.2 to 10.24.0**
+- 2024-09-16 00:15 6414254 **build(deps-dev): bump @biomejs/biome from 1.9.0 to 1.9.1**
 - 2024-09-14 17:07 e0eaab4 **step: update gh actions workflow versions**
 - 2024-09-14 17:07 2c250ba **step: bump bgord/scripts**
-## 2024-09-14 17:07 
 - 2024-09-14 17:01 84d1ab0 **step: bump bgord/scripts**
 - 2024-09-14 17:01 4545da4 **step: update gh actions workflow versions**
 - 2024-09-14 16:31 63276c8 **step: bump bgord/scripts**
 - 2024-09-14 15:31 0b1be01 **step: remove standard version**
+- 2024-09-14 15:08 35378cf **docs: generate CHANGELOG**
 - 2024-09-14 15:01 321d727 **docs: generate CHANGELOG**
 - 2024-09-14 14:33 f5ac12c **step: bump bgord/scripts**
 - 2024-09-14 14:31 0599d53 **docs: generate CHANGELOG**
