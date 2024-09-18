@@ -52,7 +52,7 @@
     "@types/express": "4.17.21",
     "@types/lodash": "4.17.7",
     "@types/serialize-javascript": "5.0.4",
-    "cspell": "8.14.2",
+    "cspell": "8.14.3",
     "esbuild": "0.23.1",
     "gzip-cli": "1.2.0",
     "husky": "9.1.6",
