@@ -1,6 +1,19 @@
 # Changelog
+- 2024-09-19 11:21 d6ba4ec **Merge pull request #481 from bgord/dependabot/npm_and_yarn/cspell-8.14.4**
+- 2024-09-19 11:21 47f8cbd **Merge pull request #482 from bgord/dependabot/npm_and_yarn/bgord/design-0.28.0**
+## 2024-09-19 11:21 
+- 2024-09-19 11:20 eb25da4 **Merge pull request #477 from bgord/dependabot/npm_and_yarn/bgord/node-0.59.0**
+- 2024-09-19 11:20 b8ba3ab **Merge pull request #476 from bgord/dependabot/npm_and_yarn/vite-5.4.6**
+- 2024-09-19 11:20 65292e3 **Merge pull request #480 from bgord/dependabot/npm_and_yarn/bgord/frontend-dd6841e**
+- 2024-09-19 11:20 13a10b5 **Merge pull request #479 from bgord/dependabot/npm_and_yarn/date-fns-4.1.0**
+- 2024-09-19 01:03 a003429 **build(deps): bump @bgord/design from 0.27.82 to 0.28.0**
+- 2024-09-19 01:03 1156350 **build(deps-dev): bump cspell from 8.14.2 to 8.14.4**
 - 2024-09-18 11:23 b3f4a85 **fix: codedql workflow**
-## 2024-09-18 11:23 
+- 2024-09-18 09:23 f85e71c **docs: generate CHANGELOG**
+- 2024-09-18 00:13 dbed3ba **build(deps): bump date-fns from 4.0.0 to 4.1.0**
+- 2024-09-18 00:13 9ed7dab **build(deps): bump @bgord/frontend from `7f025f5` to `dd6841e`**
+- 2024-09-18 00:12 58d3f69 **build(deps): bump @bgord/node from 0.58.294 to 0.59.0**
+- 2024-09-17 19:48 3bf50ab **build(deps-dev): bump vite from 5.4.5 to 5.4.6**
 - 2024-09-17 10:46 a9de9d9 **Merge pull request #475 from bgord/dependabot/npm_and_yarn/date-fns-4.0.0**
 - 2024-09-17 10:45 f2c7b26 **Merge pull request #473 from bgord/dependabot/npm_and_yarn/playwright/test-1.47.1**
 - 2024-09-17 10:45 de7fa45 **Merge pull request #472 from bgord/dependabot/npm_and_yarn/preact-render-to-string-6.5.11**
