@@ -11,16 +11,27 @@ export class ErrorHandler {
     error,
     request,
     response,
-    next
+    next,
   ) => {
-    console.error(error);
-
     if (error instanceof bg.Errors.InvalidCredentialsError) {
       return response.redirect("/login");
     }
 
     if (error instanceof bg.Errors.AccessDeniedError) {
       return response.redirect("/");
+    }
+
+    if (error instanceof bg.Errors.TooManyRequestsError) {
+      infra.logger.error({
+        message: "Too many requests",
+        operation: "too_many_requests",
+        correlationId: request.requestId,
+        metadata: { remainingMs: error.remainingMs },
+      });
+
+      return response
+        .status(429)
+        .send({ message: "app.too_many_requests", _known: true });
     }
 
     if (error instanceof Publishing.Policies.ResourceShouldExistError) {
@@ -143,6 +154,13 @@ export class ErrorHandler {
         _known: true,
       });
     }
+
+    infra.logger.error({
+      message: "Unknown error",
+      operation: "unknown_error",
+      correlationId: request.requestId,
+      metadata: infra.logger.formatError(error),
+    });
 
     return next(error);
   };
