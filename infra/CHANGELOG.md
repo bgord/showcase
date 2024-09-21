@@ -1,11 +1,16 @@
 # Changelog
+- 2024-09-21 16:17 95c96ff **Merge pull request #483 from bgord/dependabot/npm_and_yarn/biomejs/biome-1.9.2**
+- 2024-09-21 16:17 28e8b4f **Merge pull request #484 from bgord/dependabot/npm_and_yarn/bgord/frontend-d2efd09**
+## 2024-09-21 16:17 
+- 2024-09-20 00:13 0141d61 **build(deps): bump @bgord/frontend from `dd6841e` to `d2efd09`**
+- 2024-09-20 00:12 8892d19 **build(deps-dev): bump @biomejs/biome from 1.9.1 to 1.9.2**
 - 2024-09-19 11:21 d6ba4ec **Merge pull request #481 from bgord/dependabot/npm_and_yarn/cspell-8.14.4**
 - 2024-09-19 11:21 47f8cbd **Merge pull request #482 from bgord/dependabot/npm_and_yarn/bgord/design-0.28.0**
-## 2024-09-19 11:21 
 - 2024-09-19 11:20 eb25da4 **Merge pull request #477 from bgord/dependabot/npm_and_yarn/bgord/node-0.59.0**
 - 2024-09-19 11:20 b8ba3ab **Merge pull request #476 from bgord/dependabot/npm_and_yarn/vite-5.4.6**
 - 2024-09-19 11:20 65292e3 **Merge pull request #480 from bgord/dependabot/npm_and_yarn/bgord/frontend-dd6841e**
 - 2024-09-19 11:20 13a10b5 **Merge pull request #479 from bgord/dependabot/npm_and_yarn/date-fns-4.1.0**
+- 2024-09-19 09:21 4c787a1 **docs: generate CHANGELOG**
 - 2024-09-19 01:03 a003429 **build(deps): bump @bgord/design from 0.27.82 to 0.28.0**
 - 2024-09-19 01:03 1156350 **build(deps-dev): bump cspell from 8.14.2 to 8.14.4**
 - 2024-09-18 11:23 b3f4a85 **fix: codedql workflow**
