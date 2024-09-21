@@ -1,8 +1,10 @@
 # Changelog
+- 2024-09-21 17:25 d2bd77b **fix: unknown error handler**
+## 2024-09-21 17:25 
 - 2024-09-21 16:47 1816949 **fix: execa issue**
-## 2024-09-21 16:47 
 - 2024-09-21 16:17 95c96ff **Merge pull request #483 from bgord/dependabot/npm_and_yarn/biomejs/biome-1.9.2**
 - 2024-09-21 16:17 28e8b4f **Merge pull request #484 from bgord/dependabot/npm_and_yarn/bgord/frontend-d2efd09**
+- 2024-09-21 14:47 9b72320 **docs: generate CHANGELOG**
 - 2024-09-21 14:17 2a96ea9 **docs: generate CHANGELOG**
 - 2024-09-20 00:13 0141d61 **build(deps): bump @bgord/frontend from `dd6841e` to `d2efd09`**
 - 2024-09-20 00:12 8892d19 **build(deps-dev): bump @biomejs/biome from 1.9.1 to 1.9.2**
