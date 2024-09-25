@@ -1,10 +1,13 @@
 # Changelog
+- 2024-09-25 09:57 c515502 **Merge pull request #490 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.9**
+## 2024-09-25 09:57 
+- 2024-09-24 00:40 879eeb5 **build(deps-dev): bump @types/lodash from 4.17.7 to 4.17.9**
 - 2024-09-23 09:22 dab8e50 **Merge pull request #489 from bgord/dependabot/npm_and_yarn/playwright/test-1.47.2**
-## 2024-09-23 09:22 
 - 2024-09-23 09:21 4d1100c **Merge pull request #488 from bgord/dependabot/npm_and_yarn/bgord/frontend-8ed61fa**
 - 2024-09-23 09:21 49f5a87 **Merge pull request #486 from bgord/dependabot/npm_and_yarn/knip-5.30.4**
 - 2024-09-23 09:21 34145ae **Merge pull request #485 from bgord/dependabot/npm_and_yarn/bgord/node-0.60.0**
 - 2024-09-23 09:21 0ffd0b3 **Merge pull request #487 from bgord/dependabot/npm_and_yarn/esbuild-0.24.0**
+- 2024-09-23 07:22 bbe7cf9 **docs: generate CHANGELOG**
 - 2024-09-23 00:23 585f8c9 **build(deps): bump @bgord/frontend from `d2efd09` to `8ed61fa`**
 - 2024-09-23 00:23 20aec14 **build(deps-dev): bump @playwright/test from 1.47.1 to 1.47.2**
 - 2024-09-23 00:22 de7e76e **build(deps): bump @bgord/node from 0.59.1 to 0.60.0**
