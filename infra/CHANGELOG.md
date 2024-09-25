@@ -1,10 +1,13 @@
 # Changelog
 - 2024-09-25 09:58 b75b678 **Merge pull request #492 from bgord/dependabot/npm_and_yarn/rollup-4.22.4**
+- 2024-09-25 09:58 99cebd8 **Merge pull request #493 from bgord/dependabot/npm_and_yarn/preact-10.24.1**
 ## 2024-09-25 09:58 
 - 2024-09-25 09:57 c515502 **Merge pull request #490 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.9**
 - 2024-09-25 09:57 04cb988 **Merge pull request #491 from bgord/dependabot/npm_and_yarn/knip-5.30.5**
+- 2024-09-25 07:58 ebc3ba8 **docs: generate CHANGELOG**
 - 2024-09-25 07:57 93b68b7 **docs: generate CHANGELOG**
 - 2024-09-25 07:57 3529a84 **docs: generate CHANGELOG**
+- 2024-09-25 00:36 16e6e97 **build(deps): bump preact from 10.24.0 to 10.24.1**
 - 2024-09-24 04:47 ea7c7c1 **build(deps-dev): bump rollup from 4.21.3 to 4.22.4**
 - 2024-09-24 00:41 803a6c1 **build(deps-dev): bump knip from 5.30.4 to 5.30.5**
 - 2024-09-24 00:40 879eeb5 **build(deps-dev): bump @types/lodash from 4.17.7 to 4.17.9**
