@@ -1,12 +1,15 @@
 # Changelog
+- 2024-09-27 10:35 6035d81 **Merge pull request #496 from bgord/dependabot/npm_and_yarn/bgord/frontend-632138b**
+## 2024-09-27 10:35 
+- 2024-09-26 00:49 3b18301 **build(deps): bump @bgord/frontend from `8ed61fa` to `632138b`**
 - 2024-09-25 09:59 53a0f30 **Merge pull request #494 from bgord/dependabot/npm_and_yarn/prisma-5.20.0**
 - 2024-09-25 09:59 1633507 **Merge pull request #495 from bgord/dependabot/npm_and_yarn/prisma/client-5.20.0**
-## 2024-09-25 09:59 
 - 2024-09-25 09:58 b75b678 **Merge pull request #492 from bgord/dependabot/npm_and_yarn/rollup-4.22.4**
 - 2024-09-25 09:58 99cebd8 **Merge pull request #493 from bgord/dependabot/npm_and_yarn/preact-10.24.1**
 - 2024-09-25 09:57 c515502 **Merge pull request #490 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.9**
 - 2024-09-25 09:57 04cb988 **Merge pull request #491 from bgord/dependabot/npm_and_yarn/knip-5.30.5**
 - 2024-09-25 07:59 f326f0b **docs: generate CHANGELOG**
+- 2024-09-25 07:59 973088a **docs: generate CHANGELOG**
 - 2024-09-25 07:58 ebc3ba8 **docs: generate CHANGELOG**
 - 2024-09-25 07:58 bc1b7a5 **docs: generate CHANGELOG**
 - 2024-09-25 07:57 93b68b7 **docs: generate CHANGELOG**
