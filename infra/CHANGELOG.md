@@ -1,6 +1,8 @@
 # Changelog
+- 2024-09-29 13:25 0355a87 **refactor: express 5 migration**
+## 2024-09-29 13:25 
 - 2024-09-27 10:35 6035d81 **Merge pull request #496 from bgord/dependabot/npm_and_yarn/bgord/frontend-632138b**
-## 2024-09-27 10:35 
+- 2024-09-27 08:35 de48e0b **docs: generate CHANGELOG**
 - 2024-09-26 00:49 3b18301 **build(deps): bump @bgord/frontend from `8ed61fa` to `632138b`**
 - 2024-09-25 09:59 53a0f30 **Merge pull request #494 from bgord/dependabot/npm_and_yarn/prisma-5.20.0**
 - 2024-09-25 09:59 1633507 **Merge pull request #495 from bgord/dependabot/npm_and_yarn/prisma/client-5.20.0**
