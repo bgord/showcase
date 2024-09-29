@@ -48,6 +48,8 @@ export class Photo {
     ) {
       await EventStore.save(
         Showcase.Events.PhotoRejectedEvent.parse({
+          id: bg.NewUUID.generate(),
+          createdAt: new Date(),
           stream: Photo.getStream(id),
           name: Showcase.Events.PHOTO_REJECTED_EVENT,
           version: 1,
@@ -60,6 +62,8 @@ export class Photo {
 
     return EventStore.save(
       Showcase.Events.PhotoUploadedEvent.parse({
+        id: bg.NewUUID.generate(),
+        createdAt: new Date(),
         stream: Photo.getStream(id),
         name: Showcase.Events.PHOTO_UPLOADED_EVENT,
         version: 1,
@@ -80,6 +84,8 @@ export class Photo {
 
     await EventStore.save(
       Showcase.Events.PhotoEditedEvent.parse({
+        id: bg.NewUUID.generate(),
+        createdAt: new Date(),
         stream: this.stream,
         name: Showcase.Events.PHOTO_EDITED_EVENT,
         version: 1,

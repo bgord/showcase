@@ -53,6 +53,8 @@ export class NewsletterSignup {
 
     await EventStore.save(
       Newsletter.Events.NewsletterSignupRequestedEvent.parse({
+        id: bg.NewUUID.generate(),
+        createdAt: new Date(),
         stream: NewsletterSignup.getStream(id),
         name: Newsletter.Events.NEWSLETTER_SIGNUP_REQUESTED,
         version: 1,
@@ -69,6 +71,8 @@ export class NewsletterSignup {
 
     await EventStore.save(
       Newsletter.Events.NewsletterConfirmationEmailSentEvent.parse({
+        id: bg.NewUUID.generate(),
+        createdAt: new Date(),
         stream: NewsletterSignup.getStream(id),
         name: Newsletter.Events.NEWSLETTER_CONFIRMATION_EMAIL_SENT,
         version: 1,
@@ -90,6 +94,8 @@ export class NewsletterSignup {
 
     await EventStore.save(
       Newsletter.Events.NewsletterConfirmationEmailSentEvent.parse({
+        id: bg.NewUUID.generate(),
+        createdAt: new Date(),
         stream: NewsletterSignup.getStream(this.entity.id),
         name: Newsletter.Events.NEWSLETTER_CONFIRMATION_EMAIL_SENT,
         version: 1,
@@ -119,6 +125,8 @@ export class NewsletterSignup {
 
     await EventStore.save(
       Newsletter.Events.NewsletterSignupConfirmedEvent.parse({
+        id: bg.NewUUID.generate(),
+        createdAt: new Date(),
         stream: NewsletterSignup.getStream(this.entity.id),
         name: Newsletter.Events.NEWSLETTER_SIGNUP_CONFIRMED,
         version: 1,
@@ -143,6 +151,8 @@ export class NewsletterSignup {
 
     await EventStore.save(
       Newsletter.Events.NewsletterSignupUnsubscribedEvent.parse({
+        id: bg.NewUUID.generate(),
+        createdAt: new Date(),
         stream: NewsletterSignup.getStream(this.entity.id),
         name: Newsletter.Events.NEWSLETTER_SIGNUP_UNSUBSCRIBED,
         version: 1,
@@ -168,6 +178,8 @@ export class NewsletterSignup {
 
     await EventStore.save(
       Newsletter.Events.NewsletterSignupExpiredEvent.parse({
+        id: bg.NewUUID.generate(),
+        createdAt: new Date(),
         stream: NewsletterSignup.getStream(this.entity.id),
         name: Newsletter.Events.NEWSLETTER_SIGNUP_EXPIRED,
         version: 1,

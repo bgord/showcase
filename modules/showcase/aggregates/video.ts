@@ -45,6 +45,8 @@ export class Video {
 
     await EventStore.save(
       Showcase.Events.VideoUploadedEvent.parse({
+        id: bg.NewUUID.generate(),
+        createdAt: new Date(),
         stream: Video.getStream(id),
         name: Showcase.Events.VIDEO_UPLOADED_EVENT,
         version: 1,
@@ -63,6 +65,8 @@ export class Video {
 
     await EventStore.save(
       Showcase.Events.VideoEditedEvent.parse({
+        id: bg.NewUUID.generate(),
+        createdAt: new Date(),
         stream: this.stream,
         name: Showcase.Events.VIDEO_EDITED_EVENT,
         version: 1,

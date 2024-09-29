@@ -10,11 +10,11 @@ import * as infra from "../../../infra";
 export async function Newsletter(
   request: express.Request,
   response: express.Response,
-  _next: express.NextFunction
+  _next: express.NextFunction,
 ) {
   const translations = await bg.I18n.getTranslations(
     request.language,
-    request.translationsPath
+    request.translationsPath,
   );
 
   const state: InitialDataType = {
@@ -28,7 +28,7 @@ export async function Newsletter(
     audios: [],
     videos: [],
     newsletterSignups: await Repos.NewsletterSignupRepository.list(
-      Repos.NewsletterSignupFilter.parse(request.query)
+      Repos.NewsletterSignupFilter.parse(request.query),
     ),
   };
 
@@ -39,5 +39,5 @@ export async function Newsletter(
     language: request.language,
   });
 
-  return response.send(html);
+  response.send(html);
 }

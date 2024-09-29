@@ -12,7 +12,6 @@ export * from "./timestamp-filters";
 import * as bg from "@bgord/node";
 import { jobs } from "./jobs";
 
-import { db } from "./db";
 import { Env } from "./env";
 import { SupportedLanguages } from "./supported-languages";
 
@@ -24,7 +23,6 @@ export const BasicAuthShield = new bg.BasicAuthShield({
 export const prerequisites = [
   new bg.PrerequisitePort({ label: "port", port: Env.PORT }),
   new bg.PrerequisiteTimezoneUTC({ label: "timezone", timezone: Env.TZ }),
-  new bg.PrerequisitePrisma({ label: "prisma-sqlite", client: db }),
   new bg.PrerequisitePath({
     label: "static",
     path: "static",

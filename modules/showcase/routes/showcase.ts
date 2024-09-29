@@ -35,5 +35,5 @@ export async function ShowcasePage(
     og,
   };
 
-  return response.render("showcase", vars);
+  response.render("showcase", vars);
 }

@@ -10,7 +10,7 @@ import * as VO from "../value-objects";
 export async function PhotoUpload(
   request: express.Request,
   response: express.Response,
-  _next: express.NextFunction
+  _next: express.NextFunction,
 ) {
   const file = bg.Schema.UploadedFile.parse(request.body?.file);
 
@@ -19,7 +19,7 @@ export async function PhotoUpload(
   const location = VO.PhotoLocation.parse(request.body.location);
 
   const resourceId = await Publishing.Aggregates.Resource.create(
-    Publishing.VO.ResourceKindEnum.photo
+    Publishing.VO.ResourceKindEnum.photo,
   );
 
   const photoFile = new Services.PhotoFile(resourceId, file);
@@ -35,5 +35,5 @@ export async function PhotoUpload(
     ...metadata,
   });
 
-  return response.status(200).send();
+  response.status(200).send();
 }

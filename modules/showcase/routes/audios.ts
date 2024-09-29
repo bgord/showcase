@@ -11,11 +11,11 @@ import * as infra from "../../../infra";
 export async function Audios(
   request: express.Request,
   response: express.Response,
-  _next: express.NextFunction
+  _next: express.NextFunction,
 ) {
   const translations = await bg.I18n.getTranslations(
     request.language,
-    request.translationsPath
+    request.translationsPath,
   );
 
   const state: InitialDataType = {
@@ -26,13 +26,13 @@ export async function Audios(
     translations,
     url: request.url,
     photos: await Showcase.Repos.PhotoRepository.list(
-      Showcase.Repos.ResourceFilter.parse(request.query)
+      Showcase.Repos.ResourceFilter.parse(request.query),
     ),
     audios: await Showcase.Repos.AudioRepository.list(
-      Showcase.Repos.ResourceFilter.parse(request.query)
+      Showcase.Repos.ResourceFilter.parse(request.query),
     ),
     videos: await Showcase.Repos.VideoRepository.list(
-      Showcase.Repos.ResourceFilter.parse(request.query)
+      Showcase.Repos.ResourceFilter.parse(request.query),
     ),
     newsletterSignups: [],
   };
@@ -44,5 +44,5 @@ export async function Audios(
     language: request.language,
   });
 
-  return response.send(html);
+  response.send(html);
 }

@@ -6,7 +6,7 @@ import * as VO from "../value-objects";
 export async function AudioEdit(
   request: express.Request,
   response: express.Response,
-  _next: express.NextFunction
+  _next: express.NextFunction,
 ) {
   const id = VO.AudioId.parse(request.params.id);
   const title = VO.AudioTitle.parse(request.body.title);
@@ -15,5 +15,5 @@ export async function AudioEdit(
   const audio = await Aggregates.Audio.build(id);
   await audio.edit({ title, date });
 
-  return response.status(200).send();
+  response.status(200).send();
 }

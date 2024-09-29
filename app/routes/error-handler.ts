@@ -29,9 +29,10 @@ export class ErrorHandler {
         metadata: { remainingMs: error.remainingMs },
       });
 
-      return response
+      response
         .status(429)
         .send({ message: "app.too_many_requests", _known: true });
+      return;
     }
 
     if (error instanceof Publishing.Policies.ResourceShouldExistError) {
@@ -41,10 +42,11 @@ export class ErrorHandler {
         correlationId: request.requestId,
       });
 
-      return response.status(404).send({
+      response.status(404).send({
         message: Publishing.Policies.ResourceShouldExist.message,
         _known: true,
       });
+      return;
     }
 
     if (error instanceof Publishing.Policies.ResourceShouldBeDraftError) {
@@ -54,10 +56,11 @@ export class ErrorHandler {
         correlationId: request.requestId,
       });
 
-      return response.status(400).send({
+      response.status(400).send({
         message: Publishing.Policies.ResourceShouldBeDraft.message,
         _known: true,
       });
+      return;
     }
 
     if (error instanceof Publishing.Policies.ResourceShouldBePublishedError) {
@@ -67,10 +70,11 @@ export class ErrorHandler {
         correlationId: request.requestId,
       });
 
-      return response.status(400).send({
+      response.status(400).send({
         message: Publishing.Policies.ResourceShouldBePublished.message,
         _known: true,
       });
+      return;
     }
 
     if (
@@ -82,10 +86,11 @@ export class ErrorHandler {
         correlationId: request.requestId,
       });
 
-      return response.status(400).send({
+      response.status(400).send({
         message: Publishing.Policies.PublicationShouldBeForFuture.message,
         _known: true,
       });
+      return;
     }
 
     if (
@@ -97,10 +102,11 @@ export class ErrorHandler {
         correlationId: request.requestId,
       });
 
-      return response.status(400).send({
+      response.status(400).send({
         message: Publishing.Policies.ResourceShouldNotBePublished.message,
         _known: true,
       });
+      return;
     }
 
     if (error instanceof Showcase.Policies.PhotoEditError) {
@@ -110,10 +116,11 @@ export class ErrorHandler {
         correlationId: request.requestId,
       });
 
-      return response.status(400).send({
+      response.status(400).send({
         message: Showcase.Policies.PhotoEdit.message,
         _known: true,
       });
+      return;
     }
 
     if (error instanceof Showcase.Policies.PhotoResolutionError) {
@@ -123,10 +130,11 @@ export class ErrorHandler {
         correlationId: request.requestId,
       });
 
-      return response.status(400).send({
+      response.status(400).send({
         message: Showcase.Policies.PhotoResolution.message,
         _known: true,
       });
+      return;
     }
 
     if (error instanceof Showcase.Policies.AudioEditError) {
@@ -136,10 +144,11 @@ export class ErrorHandler {
         correlationId: request.requestId,
       });
 
-      return response.status(400).send({
+      response.status(400).send({
         message: Showcase.Policies.AudioEdit.message,
         _known: true,
       });
+      return;
     }
 
     if (error instanceof Showcase.Policies.VideoEditError) {
@@ -149,10 +158,11 @@ export class ErrorHandler {
         correlationId: request.requestId,
       });
 
-      return response.status(400).send({
+      response.status(400).send({
         message: Showcase.Policies.VideoEdit.message,
         _known: true,
       });
+      return;
     }
 
     infra.logger.error({

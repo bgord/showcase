@@ -5,12 +5,11 @@ import * as Repos from "../repositories";
 export async function NewsletterSignupList(
   request: express.Request,
   response: express.Response,
-  _next: express.NextFunction
+  _next: express.NextFunction,
 ) {
   const filters = Repos.NewsletterSignupFilter.parse(request.query);
-  const newsletterSignups = await Repos.NewsletterSignupRepository.list(
-    filters
-  );
+  const newsletterSignups =
+    await Repos.NewsletterSignupRepository.list(filters);
 
-  return response.send(newsletterSignups);
+  response.send(newsletterSignups);
 }

@@ -10,7 +10,7 @@ import * as Aggregates from "../aggregates";
 export async function AudioUpload(
   request: express.Request,
   response: express.Response,
-  _next: express.NextFunction
+  _next: express.NextFunction,
 ) {
   const file = bg.Schema.UploadedFile.parse(request.body?.file);
 
@@ -18,7 +18,7 @@ export async function AudioUpload(
   const date = VO.AudioDate.parse(request.body.date);
 
   const resourceId = await Publishing.Aggregates.Resource.create(
-    Publishing.VO.ResourceKindEnum.audio
+    Publishing.VO.ResourceKindEnum.audio,
   );
 
   const audioFile = new Services.AudioFile(resourceId, file);
@@ -27,5 +27,5 @@ export async function AudioUpload(
   const metadata = audioFile.getMetadata();
   await Aggregates.Audio.upload({ title, date, resourceId, ...metadata });
 
-  return response.status(200).send();
+  response.status(200).send();
 }

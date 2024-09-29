@@ -48,6 +48,8 @@ export class Audio {
 
     await EventStore.save(
       Showcase.Events.AudioUploadedEvent.parse({
+        id: bg.NewUUID.generate(),
+        createdAt: new Date(),
         stream: Audio.getStream(id),
         name: Showcase.Events.AUDIO_UPLOADED_EVENT,
         version: 1,
@@ -66,6 +68,8 @@ export class Audio {
 
     await EventStore.save(
       Showcase.Events.AudioEditedEvent.parse({
+        id: bg.NewUUID.generate(),
+        createdAt: new Date(),
         stream: this.stream,
         name: Showcase.Events.AUDIO_EDITED_EVENT,
         version: 1,

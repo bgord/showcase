@@ -10,7 +10,7 @@ import * as Aggregates from "../aggregates";
 export async function VideoUpload(
   request: express.Request,
   response: express.Response,
-  _next: express.NextFunction
+  _next: express.NextFunction,
 ) {
   const file = bg.Schema.UploadedFile.parse(request.body?.file);
 
@@ -18,7 +18,7 @@ export async function VideoUpload(
   const date = VO.VideoDate.parse(request.body.date);
 
   const resourceId = await Publishing.Aggregates.Resource.create(
-    Publishing.VO.ResourceKindEnum.video
+    Publishing.VO.ResourceKindEnum.video,
   );
 
   const videoFile = new Services.VideoFile(resourceId, file);
@@ -27,5 +27,5 @@ export async function VideoUpload(
   const metadata = videoFile.getMetadata();
   await Aggregates.Video.upload({ title, date, resourceId, ...metadata });
 
-  return response.status(200).send();
+  response.status(200).send();
 }

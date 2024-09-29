@@ -14,7 +14,7 @@ export class Resource {
 
   private constructor(
     entity: Publishing.VO.ResourceType,
-    hasEverBeenPublished: boolean
+    hasEverBeenPublished: boolean,
   ) {
     this.id = entity.id;
     this.entity = entity;
@@ -36,7 +36,7 @@ export class Resource {
         Publishing.Events.PublicationScheduledEvent,
         Publishing.Events.PublicationCanceledEvent,
       ],
-      Resource.getStream(id)
+      Resource.getStream(id),
     );
 
     for (const event of events) {
@@ -84,18 +84,20 @@ export class Resource {
 
     return new Resource(
       entity as Publishing.VO.ResourceType,
-      hasEverBeenPublished
+      hasEverBeenPublished,
     );
   }
 
   static async create(
-    kind: Publishing.VO.ResourceKindEnum
+    kind: Publishing.VO.ResourceKindEnum,
   ): Promise<Publishing.VO.ResourceIdType> {
     const id = bg.NewUUID.generate();
     const now = Date.now();
 
     await EventStore.save(
       Publishing.Events.ResourceCreatedEvent.parse({
+        id: bg.NewUUID.generate(),
+        createdAt: new Date(),
         name: Publishing.Events.RESOURCE_CREATED_EVENT,
         stream: Resource.getStream(id),
         version: 1,
@@ -106,7 +108,7 @@ export class Resource {
           updatedAt: now,
           status: Publishing.VO.ResourceStatusEnum.draft,
         },
-      } satisfies Publishing.Events.ResourceCreatedEventType)
+      } satisfies Publishing.Events.ResourceCreatedEventType),
     );
 
     return id;
@@ -132,21 +134,25 @@ export class Resource {
     if (!this.hasEverBeenPublished) {
       return EventStore.save(
         Publishing.Events.ResourcePublishedEvent.parse({
+          id: bg.NewUUID.generate(),
+          createdAt: new Date(),
           name: Publishing.Events.RESOURCE_PUBLISHED_EVENT,
           stream: Resource.getStream(this.id),
           version: 1,
           payload: { id: this.id, updatedAt: Date.now() },
-        } satisfies Publishing.Events.ResourcePublishedEventType)
+        } satisfies Publishing.Events.ResourcePublishedEventType),
       );
     }
 
     return EventStore.save(
       Publishing.Events.ResourceRepublishedEvent.parse({
+        id: bg.NewUUID.generate(),
+        createdAt: new Date(),
         name: Publishing.Events.RESOURCE_REPUBLISHED_EVENT,
         stream: Resource.getStream(this.id),
         version: 1,
         payload: { id: this.id, updatedAt: Date.now() },
-      } satisfies Publishing.Events.ResourceRepublishedEventType)
+      } satisfies Publishing.Events.ResourceRepublishedEventType),
     );
   }
 
@@ -158,11 +164,13 @@ export class Resource {
 
     await EventStore.save(
       Publishing.Events.ResourceUnpublishedEvent.parse({
+        id: bg.NewUUID.generate(),
+        createdAt: new Date(),
         name: Publishing.Events.RESOURCE_UNPUBLISHED_EVENT,
         stream: Resource.getStream(this.id),
         version: 1,
         payload: { id: this.id, updatedAt: Date.now() },
-      } satisfies Publishing.Events.ResourceUnpublishedEventType)
+      } satisfies Publishing.Events.ResourceUnpublishedEventType),
     );
   }
 
@@ -176,6 +184,8 @@ export class Resource {
 
     await EventStore.save(
       Publishing.Events.PublicationScheduledEvent.parse({
+        id: bg.NewUUID.generate(),
+        createdAt: new Date(),
         name: Publishing.Events.PUBLICATION_SCHEDULED_EVENT,
         stream: Resource.getStream(this.id),
         version: 1,
@@ -184,18 +194,20 @@ export class Resource {
           scheduledFor: Number(scheduledFor),
           scheduledAt: Date.now(),
         },
-      } satisfies Publishing.Events.PublicationScheduledEventType)
+      } satisfies Publishing.Events.PublicationScheduledEventType),
     );
   }
 
   async cancel() {
     await EventStore.save(
       Publishing.Events.PublicationCanceledEvent.parse({
+        id: bg.NewUUID.generate(),
+        createdAt: new Date(),
         name: Publishing.Events.PUBLICATION_CANCELED_EVENT,
         stream: Resource.getStream(this.id),
         version: 1,
         payload: { id: this.id, canceledAt: Date.now() },
-      } satisfies Publishing.Events.PublicationCanceledEventType)
+      } satisfies Publishing.Events.PublicationCanceledEventType),
     );
   }
 
@@ -205,11 +217,13 @@ export class Resource {
 
     await EventStore.save(
       Publishing.Events.ResourceDeletedEvent.parse({
+        id: bg.NewUUID.generate(),
+        createdAt: new Date(),
         name: Publishing.Events.RESOURCE_DELETED_EVENT,
         stream: Resource.getStream(this.id),
         version: 1,
         payload: { id: this.id, kind: this.entity?.kind },
-      } satisfies Publishing.Events.ResourceDeletedEventType)
+      } satisfies Publishing.Events.ResourceDeletedEventType),
     );
   }
 

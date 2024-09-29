@@ -20,11 +20,11 @@ bg.HttpLogger.applyTo(app, infra.logger);
 
 // Showcase ====================
 app.get("/", bg.Redirector.build("/showcase"));
-app.get("/showcase", bg.Route(Showcase.Routes.ShowcasePage));
+app.get("/showcase", Showcase.Routes.ShowcasePage);
 // =============================
 
 // Auth ========================
-app.get("/login", bg.Route(App.Routes.Login));
+app.get("/login", App.Routes.Login);
 app.post(
   "/login",
   infra.AuthShield.reverse,
@@ -39,24 +39,20 @@ app.get(
   "/audios",
   infra.AuthShield.verify,
   bg.CacheStaticFiles.handle(bg.CacheStaticFilesStrategy.never),
-  bg.Route(Showcase.Routes.Audios),
+  Showcase.Routes.Audios,
 );
 app.post(
   "/audio/upload",
   infra.AuthShield.verify,
   ...bg.FileUploader.handle(Showcase.Services.AudioFile.config),
-  bg.Route(Showcase.Routes.AudioUpload),
+  Showcase.Routes.AudioUpload,
 );
 app.patch(
   "/audio/:id/edit",
   infra.AuthShield.verify,
-  bg.Route(Showcase.Routes.AudioEdit),
+  Showcase.Routes.AudioEdit,
 );
-app.get(
-  "/audio/list",
-  infra.AuthShield.verify,
-  bg.Route(Showcase.Routes.AudioList),
-);
+app.get("/audio/list", infra.AuthShield.verify, Showcase.Routes.AudioList);
 // =============================
 
 // Videos ======================
@@ -64,24 +60,20 @@ app.get(
   "/videos",
   infra.AuthShield.verify,
   bg.CacheStaticFiles.handle(bg.CacheStaticFilesStrategy.never),
-  bg.Route(Showcase.Routes.Videos),
+  Showcase.Routes.Videos,
 );
 app.post(
   "/video/upload",
   infra.AuthShield.verify,
   ...bg.FileUploader.handle(Showcase.Services.VideoFile.config),
-  bg.Route(Showcase.Routes.VideoUpload),
+  Showcase.Routes.VideoUpload,
 );
 app.patch(
   "/video/:id/edit",
   infra.AuthShield.verify,
-  bg.Route(Showcase.Routes.VideoEdit),
+  Showcase.Routes.VideoEdit,
 );
-app.get(
-  "/video/list",
-  infra.AuthShield.verify,
-  bg.Route(Showcase.Routes.VideoList),
-);
+app.get("/video/list", infra.AuthShield.verify, Showcase.Routes.VideoList);
 // =============================
 
 // Photos ======================
@@ -89,23 +81,19 @@ app.get(
   "/photos",
   infra.AuthShield.verify,
   bg.CacheStaticFiles.handle(bg.CacheStaticFilesStrategy.never),
-  bg.Route(Showcase.Routes.Photos),
+  Showcase.Routes.Photos,
 );
 app.post(
   "/photo/upload",
   infra.AuthShield.verify,
   ...bg.FileUploader.handle(Showcase.Services.PhotoFile.config),
-  bg.Route(Showcase.Routes.PhotoUpload),
+  Showcase.Routes.PhotoUpload,
 );
-app.get(
-  "/photo/list",
-  infra.AuthShield.verify,
-  bg.Route(Showcase.Routes.PhotoList),
-);
+app.get("/photo/list", infra.AuthShield.verify, Showcase.Routes.PhotoList);
 app.patch(
   "/photo/:id/edit",
   infra.AuthShield.verify,
-  bg.Route(Showcase.Routes.PhotoEdit),
+  Showcase.Routes.PhotoEdit,
 );
 // =============================
 
@@ -113,22 +101,19 @@ app.patch(
 app.post(
   "/resource/:id/publish",
   infra.AuthShield.verify,
-  bg.Route(Publishing.Routes.ResourcePublish),
+  Publishing.Routes.ResourcePublish,
 );
 app.post(
   "/resource/:id/unpublish",
   infra.AuthShield.verify,
-  bg.Route(Publishing.Routes.ResourceUnpublish),
+  Publishing.Routes.ResourceUnpublish,
 );
-app.post(
-  "/resource/:id/schedule",
-  bg.Route(Publishing.Routes.ResourceSchedule),
-);
-app.post("/resource/:id/cancel", bg.Route(Publishing.Routes.ResourceCancel));
+app.post("/resource/:id/schedule", Publishing.Routes.ResourceSchedule);
+app.post("/resource/:id/cancel", Publishing.Routes.ResourceCancel);
 app.delete(
   "/resource/:id",
   infra.AuthShield.verify,
-  bg.Route(Publishing.Routes.ResourceDelete),
+  Publishing.Routes.ResourceDelete,
 );
 // =============================
 
@@ -136,7 +121,7 @@ app.delete(
 app.get(
   "/history/:correlationId/list",
   infra.AuthShield.verify,
-  bg.Route(History.Routes.HistoryList),
+  History.Routes.HistoryList,
 );
 // =============================
 
@@ -144,37 +129,33 @@ app.get(
 app.post(
   "/newsletter-signup/request",
   infra.hCaptchaShield.verify,
-  bg.Route(Newsletter.Routes.NewsletterSignupRequest),
+  Newsletter.Routes.NewsletterSignupRequest,
 );
 app.get(
   "/newsletter-signup/:id/confirm/:requestToken",
   infra.AuthShield.verify,
-  bg.Route(Newsletter.Routes.NewsletterSignupConfirm),
+  Newsletter.Routes.NewsletterSignupConfirm,
 );
 app.get(
   "/newsletter-signup/list",
   infra.AuthShield.verify,
-  bg.Route(Newsletter.Routes.NewsletterSignupList),
+  Newsletter.Routes.NewsletterSignupList,
 );
-app.get(
-  "/newsletter",
-  infra.AuthShield.verify,
-  bg.Route(Newsletter.Routes.Newsletter),
-);
+app.get("/newsletter", infra.AuthShield.verify, Newsletter.Routes.Newsletter);
 app.get(
   "/newsletter-signup/:id/unsubscribe/:requestToken",
   infra.AuthShield.verify,
-  bg.Route(Newsletter.Routes.NewsletterUnsubscribePage),
+  Newsletter.Routes.NewsletterUnsubscribePage,
 );
 app.post(
   "/newsletter-signup/:id/unsubscribe/:requestToken",
   infra.AuthShield.verify,
-  bg.Route(Newsletter.Routes.NewsletterUnsubscribe),
+  Newsletter.Routes.NewsletterUnsubscribe,
 );
 app.post(
   "/newsletter-signup/:id/confirmation-email/resend",
   infra.AuthShield.verify,
-  bg.Route(Newsletter.Routes.NewsletterConfirmationEmailResend),
+  Newsletter.Routes.NewsletterConfirmationEmailResend,
 );
 // =============================
 
@@ -188,7 +169,7 @@ app.get(
 );
 // =============================
 
-app.get("*", bg.Redirector.build("/"));
+app.get(".*catchall", bg.Redirector.build("/"));
 app.use(App.Routes.ErrorHandler.handle);
 
 (async function main() {
