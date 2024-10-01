@@ -46,7 +46,6 @@ export const prerequisites = [
     supportedLanguages: SupportedLanguages,
   }),
   new bg.PrerequisitePath({ label: "sitemap", path: bg.Sitemap.DEFAULT_PATH }),
-  new bg.PrerequisiteMigrations({ label: "migrations" }),
   new bg.PrerequisiteJobs({ label: "jobs", jobs }),
   new bg.PrerequisiteMemory({
     label: "memory-consumption",
