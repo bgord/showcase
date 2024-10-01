@@ -1,6 +1,13 @@
 # Changelog
+- 2024-10-01 11:01 7fd8e1e **Merge pull request #499 from bgord/dependabot/npm_and_yarn/croner-8.1.2**
+- 2024-10-01 11:01 39395d1 **Merge pull request #498 from bgord/dependabot/npm_and_yarn/knip-5.30.6**
+- 2024-10-01 11:01 29bb5bb **Merge pull request #500 from bgord/dependabot/npm_and_yarn/bgord/node-0.70.0**
+## 2024-10-01 11:01 
+- 2024-09-30 00:50 f711e99 **build(deps-dev): bump knip from 5.30.5 to 5.30.6**
+- 2024-09-30 00:50 f6c2b63 **build(deps): bump @bgord/node from 0.69.0 to 0.70.0**
+- 2024-09-30 00:50 93551b2 **build(deps): bump croner from 8.1.1 to 8.1.2**
 - 2024-09-29 13:25 0355a87 **refactor: express 5 migration**
-## 2024-09-29 13:25 
+- 2024-09-29 11:25 9e30447 **docs: generate CHANGELOG**
 - 2024-09-27 10:35 6035d81 **Merge pull request #496 from bgord/dependabot/npm_and_yarn/bgord/frontend-632138b**
 - 2024-09-27 08:35 de48e0b **docs: generate CHANGELOG**
 - 2024-09-26 00:49 3b18301 **build(deps): bump @bgord/frontend from `8ed61fa` to `632138b`**
