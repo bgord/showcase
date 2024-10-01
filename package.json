@@ -26,7 +26,7 @@
     "@lucia-auth/adapter-prisma": "4.0.1",
     "@prisma/client": "5.20.0",
     "@reach/skip-nav": "0.18.0",
-    "croner": "8.1.2",
+    "croner": "8.1.1",
     "date-fns": "4.1.0",
     "emittery": "1.0.3",
     "express": "5.0.0",
