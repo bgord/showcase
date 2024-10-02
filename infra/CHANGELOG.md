@@ -1,7 +1,9 @@
 # Changelog
+- 2024-10-03 00:22 b63454b **step: update deps**
+## 2024-10-03 00:22 
 - 2024-10-03 00:03 c511cfb **Merge pull request #502 from bgord/dependabot/npm_and_yarn/biomejs/biome-1.9.3**
 - 2024-10-03 00:03 4e5b835 **Merge pull request #504 from bgord/dependabot/npm_and_yarn/bgord/frontend-bed3a96**
-## 2024-10-03 00:03 
+- 2024-10-02 22:03 5fb5d15 **docs: generate CHANGELOG**
 - 2024-10-02 00:46 426120c **build(deps): bump @bgord/frontend from `632138b` to `bed3a96`**
 - 2024-10-02 00:46 0a18f49 **build(deps-dev): bump @biomejs/biome from 1.9.2 to 1.9.3**
 - 2024-10-01 11:07 dd30906 **Update index.ts**
