@@ -1,6 +1,11 @@
 # Changelog
+- 2024-10-08 23:45 db9849f **Merge pull request #513 from bgord/dependabot/npm_and_yarn/bgord/frontend-29f3661**
+- 2024-10-08 23:45 a51b0db **Merge pull request #512 from bgord/dependabot/npm_and_yarn/knip-5.33.1**
+## 2024-10-08 23:45 
 - 2024-10-08 23:44 325c81b **Merge pull request #511 from bgord/dependabot/npm_and_yarn/lucia-3.2.1**
-## 2024-10-08 23:44 
+- 2024-10-08 21:44 ec9e4fc **docs: generate CHANGELOG**
+- 2024-10-08 01:05 c52a60a **build(deps): bump @bgord/frontend from `c592b8e` to `29f3661`**
+- 2024-10-08 01:05 618ebd1 **build(deps-dev): bump knip from 5.32.0 to 5.33.1**
 - 2024-10-08 01:04 043d78c **build(deps): bump lucia from 3.2.0 to 3.2.1**
 - 2024-10-07 08:54 bfd117c **Merge pull request #507 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.10**
 - 2024-10-07 08:54 b1d3d02 **Merge pull request #506 from bgord/dependabot/npm_and_yarn/bgord/frontend-c592b8e**
