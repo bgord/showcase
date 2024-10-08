@@ -1,10 +1,13 @@
 # Changelog
+- 2024-10-08 23:44 325c81b **Merge pull request #511 from bgord/dependabot/npm_and_yarn/lucia-3.2.1**
+## 2024-10-08 23:44 
+- 2024-10-08 01:04 043d78c **build(deps): bump lucia from 3.2.0 to 3.2.1**
 - 2024-10-07 08:54 bfd117c **Merge pull request #507 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.10**
 - 2024-10-07 08:54 b1d3d02 **Merge pull request #506 from bgord/dependabot/npm_and_yarn/bgord/frontend-c592b8e**
 - 2024-10-07 08:54 ad8dd25 **Merge pull request #505 from bgord/dependabot/npm_and_yarn/vitest-2.1.2**
 - 2024-10-07 08:54 850071e **Merge pull request #510 from bgord/dependabot/npm_and_yarn/knip-5.32.0**
 - 2024-10-07 08:54 7fd48d8 **Merge pull request #509 from bgord/dependabot/npm_and_yarn/preact-10.24.2**
-## 2024-10-07 08:54 
+- 2024-10-07 06:55 2ab3b27 **docs: generate CHANGELOG**
 - 2024-10-07 01:05 121b5ba **build(deps-dev): bump knip from 5.30.6 to 5.32.0**
 - 2024-10-07 01:04 063452e **build(deps): bump preact from 10.24.1 to 10.24.2**
 - 2024-10-04 00:32 de87970 **build(deps-dev): bump @types/lodash from 4.17.9 to 4.17.10**
