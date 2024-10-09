@@ -1,9 +1,16 @@
 # Changelog
+- 2024-10-09 12:09 7307801 **Merge pull request #516 from bgord/dependabot/npm_and_yarn/express-5.0.1**
+## 2024-10-09 12:09 
+- 2024-10-09 12:08 2b44dbc **Merge pull request #514 from bgord/dependabot/npm_and_yarn/typescript-5.6.3**
+- 2024-10-09 12:08 1849f6a **Merge pull request #515 from bgord/dependabot/npm_and_yarn/playwright/test-1.48.0**
+- 2024-10-09 00:21 f1c0ece **build(deps): bump express from 5.0.0 to 5.0.1**
+- 2024-10-09 00:21 61536dd **build(deps-dev): bump @playwright/test from 1.47.2 to 1.48.0**
+- 2024-10-09 00:20 98b362a **build(deps-dev): bump typescript from 5.6.2 to 5.6.3**
 - 2024-10-08 23:45 db9849f **Merge pull request #513 from bgord/dependabot/npm_and_yarn/bgord/frontend-29f3661**
 - 2024-10-08 23:45 a51b0db **Merge pull request #512 from bgord/dependabot/npm_and_yarn/knip-5.33.1**
 - 2024-10-08 23:45 53b3585 **step: bump bgord/node**
-## 2024-10-08 23:45 
 - 2024-10-08 23:44 325c81b **Merge pull request #511 from bgord/dependabot/npm_and_yarn/lucia-3.2.1**
+- 2024-10-08 21:46 fca0d00 **docs: generate CHANGELOG**
 - 2024-10-08 21:45 3670549 **docs: generate CHANGELOG**
 - 2024-10-08 21:44 ec9e4fc **docs: generate CHANGELOG**
 - 2024-10-08 01:05 c52a60a **build(deps): bump @bgord/frontend from `c592b8e` to `29f3661`**
