@@ -22,7 +22,7 @@
   "dependencies": {
     "@bgord/design": "0.28.0",
     "@bgord/frontend": "github:bgord/bgord-frontend",
-    "@bgord/node": "0.73.1",
+    "@bgord/node": "0.81.2",
     "@lucia-auth/adapter-prisma": "4.0.1",
     "@prisma/client": "5.20.0",
     "@reach/skip-nav": "0.18.0",
