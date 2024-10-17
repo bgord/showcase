@@ -1,9 +1,20 @@
 # Changelog
+- 2024-10-17 08:12 dfbd175 **Merge pull request #529 from bgord/dependabot/npm_and_yarn/playwright/test-1.48.1**
+- 2024-10-17 08:12 b7c59c9 **Merge pull request #526 from bgord/dependabot/npm_and_yarn/bgord/frontend-c267109**
+- 2024-10-17 08:12 98113c0 **Merge pull request #527 from bgord/dependabot/npm_and_yarn/prisma/client-5.21.0**
+- 2024-10-17 08:12 543637f **Merge pull request #525 from bgord/dependabot/npm_and_yarn/prisma-5.21.0**
+- 2024-10-17 08:12 2cf81a4 **Merge pull request #528 from bgord/dependabot/npm_and_yarn/cspell-8.15.3**
+## 2024-10-17 08:12 
+- 2024-10-17 00:08 75bb7fd **build(deps-dev): bump @playwright/test from 1.48.0 to 1.48.1**
+- 2024-10-17 00:08 304a299 **build(deps-dev): bump cspell from 8.15.2 to 8.15.3**
+- 2024-10-16 00:25 9aff871 **build(deps): bump @prisma/client from 5.20.0 to 5.21.0**
+- 2024-10-16 00:25 930eed1 **build(deps-dev): bump prisma from 5.20.0 to 5.21.0**
+- 2024-10-16 00:25 1f6a121 **build(deps): bump @bgord/frontend from `29f3661` to `c267109`**
 - 2024-10-15 17:37 ebc2e8f **Merge pull request #518 from bgord/dependabot/npm_and_yarn/knip-5.33.3**
 - 2024-10-15 17:37 b9d81ca **Merge pull request #523 from bgord/dependabot/npm_and_yarn/vitest-2.1.3**
 - 2024-10-15 17:37 7948a90 **Merge pull request #522 from bgord/dependabot/npm_and_yarn/cspell-8.15.2**
 - 2024-10-15 17:37 4fa92f0 **Merge pull request #521 from bgord/dependabot/npm_and_yarn/preact-10.24.3**
-## 2024-10-15 17:37 
+- 2024-10-15 15:38 7ce1184 **docs: generate CHANGELOG**
 - 2024-10-15 14:20 17afddd **step: bump bgord/node**
 - 2024-10-15 12:20 39307c7 **docs: generate CHANGELOG**
 - 2024-10-15 00:43 87011a5 **build(deps-dev): bump vitest from 2.1.2 to 2.1.3**
