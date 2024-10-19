@@ -1,10 +1,13 @@
 # Changelog
+- 2024-10-19 20:32 fadca65 **Merge pull request #532 from bgord/dependabot/npm_and_yarn/prisma-5.21.1**
+## 2024-10-19 20:32 
+- 2024-10-18 00:41 1f738d0 **build(deps-dev): bump prisma from 5.21.0 to 5.21.1**
 - 2024-10-17 08:12 dfbd175 **Merge pull request #529 from bgord/dependabot/npm_and_yarn/playwright/test-1.48.1**
 - 2024-10-17 08:12 b7c59c9 **Merge pull request #526 from bgord/dependabot/npm_and_yarn/bgord/frontend-c267109**
 - 2024-10-17 08:12 98113c0 **Merge pull request #527 from bgord/dependabot/npm_and_yarn/prisma/client-5.21.0**
 - 2024-10-17 08:12 543637f **Merge pull request #525 from bgord/dependabot/npm_and_yarn/prisma-5.21.0**
 - 2024-10-17 08:12 2cf81a4 **Merge pull request #528 from bgord/dependabot/npm_and_yarn/cspell-8.15.3**
-## 2024-10-17 08:12 
+- 2024-10-17 06:13 dccad5d **docs: generate CHANGELOG**
 - 2024-10-17 00:08 75bb7fd **build(deps-dev): bump @playwright/test from 1.48.0 to 1.48.1**
 - 2024-10-17 00:08 304a299 **build(deps-dev): bump cspell from 8.15.2 to 8.15.3**
 - 2024-10-16 00:25 9aff871 **build(deps): bump @prisma/client from 5.20.0 to 5.21.0**
