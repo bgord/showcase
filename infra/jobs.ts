@@ -9,19 +9,19 @@ import { NewsletterSignupExpirerProcessor } from "../modules/newsletter/services
 
 const JobHandler = new bg.JobHandler(logger);
 
-const ResourceScheduledPublicationsProcessorJob = Cron(
+const ResourceScheduledPublicationsProcessorJob = new Cron(
   ResourceScheduledPublicationsProcessor.cron,
   { protect: JobHandler.protect },
   JobHandler.handle(ResourceScheduledPublicationsProcessor)
 );
 
-const NewsletterSignupExpirerProcessorJob = Cron(
+const NewsletterSignupExpirerProcessorJob = new Cron(
   NewsletterSignupExpirerProcessor.cron,
   { protect: JobHandler.protect },
   JobHandler.handle(NewsletterSignupExpirerProcessor)
 );
 
-const ExpiredSessionRemoverJob = Cron(
+const ExpiredSessionRemoverJob = new Cron(
   ExpiredSessionRemover.cron,
   { protect: JobHandler.protect },
   JobHandler.handle(ExpiredSessionRemover)
