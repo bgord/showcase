@@ -1,10 +1,12 @@
 # Changelog
+- 2024-10-19 20:49 c7cf290 **refactor: update packages**
+## 2024-10-19 20:49 
 - 2024-10-19 20:33 fc2b0b6 **Merge pull request #524 from bgord/dependabot/npm_and_yarn/croner-9.0.0**
 - 2024-10-19 20:33 e359941 **Merge pull request #530 from bgord/dependabot/npm_and_yarn/prisma/client-5.21.1**
 - 2024-10-19 20:33 9773a23 **Merge pull request #531 from bgord/dependabot/npm_and_yarn/biomejs/biome-1.9.4**
-## 2024-10-19 20:33 
 - 2024-10-19 20:32 fadca65 **Merge pull request #532 from bgord/dependabot/npm_and_yarn/prisma-5.21.1**
 - 2024-10-19 18:33 fc1d6db **docs: generate CHANGELOG**
+- 2024-10-19 18:33 6b21c55 **docs: generate CHANGELOG**
 - 2024-10-18 00:41 1f738d0 **build(deps-dev): bump prisma from 5.21.0 to 5.21.1**
 - 2024-10-18 00:40 445f1b4 **build(deps): bump @prisma/client from 5.21.0 to 5.21.1**
 - 2024-10-18 00:40 38f428e **build(deps-dev): bump @biomejs/biome from 1.9.3 to 1.9.4**
