@@ -1,8 +1,10 @@
 # Changelog
+- 2024-10-23 08:58 7344cc6 **step: bump bgord/node**
+## 2024-10-23 08:58 
 - 2024-10-23 08:23 8869bf1 **Merge pull request #535 from bgord/dependabot/npm_and_yarn/lucia-3.2.2**
 - 2024-10-23 08:23 2f39fc9 **Merge pull request #534 from bgord/dependabot/npm_and_yarn/cspell-8.15.4**
-## 2024-10-23 08:23 
 - 2024-10-23 08:22 22a7d1c **Merge pull request #533 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.12**
+- 2024-10-23 06:23 30364c6 **docs: generate CHANGELOG**
 - 2024-10-21 00:37 df3d2c6 **build(deps): bump lucia from 3.2.1 to 3.2.2**
 - 2024-10-21 00:37 8f9a249 **build(deps-dev): bump cspell from 8.15.3 to 8.15.4**
 - 2024-10-21 00:36 9b75a0a **build(deps-dev): bump @types/lodash from 4.17.10 to 4.17.12**
