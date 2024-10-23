@@ -1,10 +1,17 @@
 # Changelog
+- 2024-10-23 08:23 8869bf1 **Merge pull request #535 from bgord/dependabot/npm_and_yarn/lucia-3.2.2**
+- 2024-10-23 08:23 2f39fc9 **Merge pull request #534 from bgord/dependabot/npm_and_yarn/cspell-8.15.4**
+## 2024-10-23 08:23 
+- 2024-10-23 08:22 22a7d1c **Merge pull request #533 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.12**
+- 2024-10-21 00:37 df3d2c6 **build(deps): bump lucia from 3.2.1 to 3.2.2**
+- 2024-10-21 00:37 8f9a249 **build(deps-dev): bump cspell from 8.15.3 to 8.15.4**
+- 2024-10-21 00:36 9b75a0a **build(deps-dev): bump @types/lodash from 4.17.10 to 4.17.12**
 - 2024-10-19 20:49 c7cf290 **refactor: update packages**
-## 2024-10-19 20:49 
 - 2024-10-19 20:33 fc2b0b6 **Merge pull request #524 from bgord/dependabot/npm_and_yarn/croner-9.0.0**
 - 2024-10-19 20:33 e359941 **Merge pull request #530 from bgord/dependabot/npm_and_yarn/prisma/client-5.21.1**
 - 2024-10-19 20:33 9773a23 **Merge pull request #531 from bgord/dependabot/npm_and_yarn/biomejs/biome-1.9.4**
 - 2024-10-19 20:32 fadca65 **Merge pull request #532 from bgord/dependabot/npm_and_yarn/prisma-5.21.1**
+- 2024-10-19 18:50 4c9d965 **docs: generate CHANGELOG**
 - 2024-10-19 18:33 fc1d6db **docs: generate CHANGELOG**
 - 2024-10-19 18:33 6b21c55 **docs: generate CHANGELOG**
 - 2024-10-18 00:41 1f738d0 **build(deps-dev): bump prisma from 5.21.0 to 5.21.1**
