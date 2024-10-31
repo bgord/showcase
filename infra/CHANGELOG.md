@@ -1,6 +1,11 @@
 # Changelog
+- 2024-10-31 08:56 f897780 **Merge pull request #547 from bgord/dependabot/npm_and_yarn/knip-5.34.4**
+- 2024-10-31 08:56 3df3d03 **Merge pull request #545 from bgord/dependabot/npm_and_yarn/types/lodash-4.17.13**
 - 2024-10-31 08:56 1a22ac3 **Merge pull request #544 from bgord/dependabot/npm_and_yarn/bgord/frontend-8192c70**
 ## 2024-10-31 08:56 
+- 2024-10-31 07:56 6ba39c8 **docs: generate CHANGELOG**
+- 2024-10-31 00:39 8388969 **build(deps-dev): bump knip from 5.34.2 to 5.34.4**
+- 2024-10-30 01:02 9dc29f3 **build(deps-dev): bump @types/lodash from 4.17.12 to 4.17.13**
 - 2024-10-29 08:04 7ddd504 **Merge pull request #543 from bgord/dependabot/npm_and_yarn/vitest-2.1.4**
 - 2024-10-29 08:03 e9e8ea8 **Merge pull request #542 from bgord/dependabot/npm_and_yarn/knip-5.34.2**
 - 2024-10-29 08:03 9e9083d **Merge pull request #541 from bgord/dependabot/npm_and_yarn/bgord/frontend-1d04099**
