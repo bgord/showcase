@@ -1,11 +1,14 @@
 # Changelog
+- 2024-10-31 08:56 1a22ac3 **Merge pull request #544 from bgord/dependabot/npm_and_yarn/bgord/frontend-8192c70**
+## 2024-10-31 08:56 
 - 2024-10-29 08:04 7ddd504 **Merge pull request #543 from bgord/dependabot/npm_and_yarn/vitest-2.1.4**
-## 2024-10-29 08:04 
 - 2024-10-29 08:03 e9e8ea8 **Merge pull request #542 from bgord/dependabot/npm_and_yarn/knip-5.34.2**
 - 2024-10-29 08:03 9e9083d **Merge pull request #541 from bgord/dependabot/npm_and_yarn/bgord/frontend-1d04099**
 - 2024-10-29 08:03 7b3a7bb **Merge pull request #538 from bgord/dependabot/npm_and_yarn/tsx-4.19.2**
 - 2024-10-29 08:03 753dd9c **Merge pull request #540 from bgord/dependabot/npm_and_yarn/playwright/test-1.48.2**
 - 2024-10-29 08:03 35396fa **Merge pull request #539 from bgord/dependabot/npm_and_yarn/bgord/node-0.83.3**
+- 2024-10-29 07:05 3adf255 **build(deps): bump @bgord/frontend from `1d04099` to `8192c70`**
+- 2024-10-29 07:04 722f450 **docs: generate CHANGELOG**
 - 2024-10-29 00:09 bd969dd **build(deps-dev): bump vitest from 2.1.3 to 2.1.4**
 - 2024-10-29 00:09 427311c **build(deps-dev): bump knip from 5.34.0 to 5.34.2**
 - 2024-10-28 00:25 a3d25e7 **build(deps): bump @bgord/frontend from `ad59933` to `1d04099`**
