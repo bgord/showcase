@@ -1,7 +1,12 @@
 # Changelog
+- 2024-11-08 08:21 b9f561c **Merge pull request #557 from bgord/dependabot/npm_and_yarn/knip-5.36.3**
+- 2024-11-08 08:21 aa2818b **Merge pull request #558 from bgord/dependabot/npm_and_yarn/cspell-8.16.0**
+## 2024-11-08 08:21 
+- 2024-11-08 00:35 a7c7097 **build(deps-dev): bump cspell from 8.15.7 to 8.16.0**
+- 2024-11-07 00:13 94e0166 **build(deps-dev): bump knip from 5.36.2 to 5.36.3**
 - 2024-11-04 08:06 d3b2db7 **Merge pull request #552 from bgord/dependabot/npm_and_yarn/knip-5.36.2**
 - 2024-11-04 08:06 1b7c04c **Merge pull request #551 from bgord/dependabot/npm_and_yarn/cspell-8.15.7**
-## 2024-11-04 08:06 
+- 2024-11-04 07:07 38e6a80 **docs: generate CHANGELOG**
 - 2024-11-04 01:04 a337229 **build(deps-dev): bump knip from 5.34.4 to 5.36.2**
 - 2024-11-04 01:04 8d84cb9 **build(deps-dev): bump cspell from 8.15.5 to 8.15.7**
 - 2024-10-31 08:57 720ee26 **Merge pull request #548 from bgord/dependabot/npm_and_yarn/cspell-8.15.5**
