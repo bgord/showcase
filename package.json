@@ -30,7 +30,7 @@
     "date-fns": "4.1.0",
     "emittery": "1.0.3",
     "express": "5.0.1",
-    "iconoir-react": "7.9.0",
+    "iconoir-react": "7.10.0",
     "lodash": "4.17.21",
     "lucia": "3.2.2",
     "preact": "10.24.3",
