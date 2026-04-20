@@ -6,6 +6,7 @@ import { NewsletterSignupRequestTokenType } from "./newsletter-signup-request-to
 
 export type NewsletterSignupSnapshot = {
   id: NewsletterSignupIdType;
+  revision: tools.RevisionValueType;
   email: NewsletterSignupEmailType;
   createdAt: tools.TimestampValueType;
   status: NewsletterSignupStatusEnum;
