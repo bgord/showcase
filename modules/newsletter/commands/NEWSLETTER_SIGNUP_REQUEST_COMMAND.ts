@@ -1,0 +1,19 @@
+import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
+import * as v from "valibot";
+import * as VO from "+newsletter/value-objects";
+
+export const NEWSLETTER_SIGNUP_REQUEST_COMMAND = "NEWSLETTER_SIGNUP_REQUEST_COMMAND";
+
+export const NewsletterSignupRequestCommand = v.object({
+  ...bg.CommandEnvelopeSchema,
+  name: v.literal(NEWSLETTER_SIGNUP_REQUEST_COMMAND),
+  payload: v.object({
+    id: VO.NewsletterSignupId,
+    email: VO.NewsletterSignupEmail,
+    createdAt: tools.TimestampValue,
+    requestToken: VO.NewsletterSignupRequestToken,
+  }),
+});
+
+export type NewsletterSignupRequestCommandType = v.InferOutput<typeof NewsletterSignupRequestCommand>;
