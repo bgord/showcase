@@ -6,7 +6,7 @@ import * as VO from "+newsletter/value-objects";
 export const NEWSLETTER_SIGNUP_UNSUBSCRIBE_COMMAND = "NEWSLETTER_SIGNUP_UNSUBSCRIBE_COMMAND";
 
 export const NewsletterSignupUnsubscribeCommand = v.object({
-  ...bg.EventEnvelopeSchema,
+  ...bg.CommandEnvelopeSchema,
   name: v.literal(NEWSLETTER_SIGNUP_UNSUBSCRIBE_COMMAND),
   revision: v.instance(tools.Revision),
   payload: v.object({ id: VO.NewsletterSignupId, requestToken: VO.NewsletterSignupRequestToken }),
