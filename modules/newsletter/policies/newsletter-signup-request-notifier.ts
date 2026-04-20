@@ -1,0 +1,40 @@
+import * as bg from "@bgord/bun";
+import type * as tools from "@bgord/tools";
+import * as Newsletter from "+newsletter";
+
+type AcceptedEvent = Newsletter.Events.NewsletterSignupRequestedEventType;
+
+type Dependencies = {
+  EventBus: bg.EventBusPort<AcceptedEvent>;
+  EventHandler: bg.EventHandlerStrategy;
+  IdProvider: bg.IdProviderPort;
+  Clock: bg.ClockPort;
+  Mailer: bg.MailerPort;
+  BASE_URL: tools.UrlWithoutSlashType;
+  EMAIL_FROM: tools.EmailType;
+};
+
+export class NewsletterSignupRequestNotifier {
+  // Stryker disable all
+  constructor(private readonly deps: Dependencies) {
+    deps.EventBus.on(
+      Newsletter.Events.NEWSLETTER_SIGNUP_REQUESTED_EVENT,
+      deps.EventHandler.handle(this.onNewsletterSignupRequestedEvent.bind(this)),
+    );
+  }
+  // Stryker restore all
+
+  async onNewsletterSignupRequestedEvent(event: Newsletter.Events.NewsletterSignupRequestedEventType) {
+    const composer = new Newsletter.Services.NewsletterSignupRequestConfirmationNotificationComposer(
+      { BASE_URL: this.deps.BASE_URL, newsletterSignup: event.payload },
+      this.deps,
+    );
+
+    const template = new bg.MailerTemplate(
+      { from: this.deps.EMAIL_FROM, to: event.payload.email },
+      composer.compose(),
+    );
+
+    await this.deps.Mailer.send(template);
+  }
+}

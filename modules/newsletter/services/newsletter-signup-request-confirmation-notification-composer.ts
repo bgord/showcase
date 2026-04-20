@@ -5,12 +5,12 @@ import * as v from "valibot";
 
 type Config = {
   BASE_URL: tools.UrlWithoutSlashType;
-  newsletterSignup: Newsletter.VO.NewsletterSignupSnapshot;
+  newsletterSignup: Pick<Newsletter.VO.NewsletterSignupSnapshot, "id" | "requestToken">;
 };
 
 type Dependencies = { Clock: bg.ClockPort };
 
-export class NewsletterSignupRequestConfirmationMessage {
+export class NewsletterSignupRequestConfirmationNotificationComposer {
   constructor(
     private readonly config: Config,
     private readonly deps: Dependencies,

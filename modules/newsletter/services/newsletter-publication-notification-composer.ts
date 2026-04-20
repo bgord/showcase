@@ -12,7 +12,7 @@ type Config = {
 
 type Dependencies = { Clock: bg.ClockPort };
 
-export class PasswordResetNotificationComposer {
+export class NewsletterPublicationNotificationComposer {
   constructor(
     private readonly config: Config,
     private readonly deps: Dependencies,
