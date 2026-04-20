@@ -7,3 +7,4 @@ export * as Services from "./services";
 export * as Invariants from "./invariants";
 export * as Commands from "./commands";
 export * as Ports from "./ports";
+export * as Queries from "./queries";
