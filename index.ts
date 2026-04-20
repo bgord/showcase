@@ -6,7 +6,6 @@ import { db } from "+infra/db";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerCronTasks } from "+infra/register-cron-tasks";
 import { registerEventHandlers } from "+infra/register-event-handlers";
-import { registerSseHandlers } from "+infra/register-sse-handlers";
 import { createServer } from "./server";
 import { handler } from "./web/entry-server";
 
@@ -21,7 +20,6 @@ import { handler } from "./web/entry-server";
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
   registerCronTasks(di);
-  registerSseHandlers(di);
 
   const app = Bun.serve({
     port: di.Env.PORT,
