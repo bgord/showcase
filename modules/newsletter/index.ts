@@ -6,3 +6,4 @@ export * as VO from "./value-objects";
 export * as Services from "./services";
 export * as Invariants from "./invariants";
 export * as Commands from "./commands";
+export * as Ports from "./ports";
