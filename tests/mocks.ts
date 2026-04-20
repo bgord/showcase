@@ -1,0 +1,207 @@
+// cspell:disable
+import { expect } from "bun:test";
+import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
+import type { Session, User } from "better-auth";
+import * as v from "valibot";
+import type * as Auth from "+auth";
+import { languages } from "+languages";
+
+// IDs
+export const correlationId = "00000000-0000-0000-0000-000000000000";
+
+export const userId = v.parse(bg.UUID, "60aac9b2-2c16-4e94-b024-0951723e0bed");
+export const anotherUserId = v.parse(bg.UUID, "cd74d060-d5de-4a81-8ffb-b2dc46cd4451");
+export const historyId = v.parse(bg.UUID, "8d79bd87-1709-4c15-b40c-cd0fafaa0113");
+export const temporaryFileId = "55555555-1709-4c15-b40c-cd0fafaa0113";
+
+// Timestamps
+export const T0 = tools.Timestamp.fromInstant(tools.Temporal.Instant.from("2025-01-01T00:00:00Z"));
+
+export const hourHasPassedTimestamp = T0;
+
+export const expectAnyId = expect.stringMatching(
+  /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+);
+
+export const ip = { server: { requestIP: () => ({ address: "127.0.0.1" }) } };
+
+export const email = v.parse(tools.Email, "user@example.com");
+export const contact = { type: "email", address: email } as const;
+export const anotherEmail = "another@example.com";
+
+export const revision = new tools.Revision(0);
+
+export const revisionHeaders = (revision: tools.RevisionValueType = 0) => ({ "if-match": `W/${revision}` });
+export const correlationIdHeaders = { "correlation-id": correlationId };
+export const correlationIdAndRevisionHeaders = (revision: tools.RevisionValueType = 0) => ({
+  "if-match": `W/${revision}`,
+  "correlation-id": correlationId,
+});
+
+export const GenericHourHasPassedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: "passage_of_time",
+  version: 1,
+  name: "HOUR_HAS_PASSED_EVENT",
+  payload: { timestamp: hourHasPassedTimestamp.ms },
+} satisfies bg.System.Events.HourHasPassedEventType;
+
+export const GenericHourHasPassedMondayUtc18Event = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: "passage_of_time",
+  version: 1,
+  name: "HOUR_HAS_PASSED_EVENT",
+  payload: { timestamp: tools.Timestamp.fromNumber(1754330400000).ms },
+} satisfies bg.System.Events.HourHasPassedEventType;
+
+export const GenericHourHasPassedMondayUtc12Event = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: "passage_of_time",
+  version: 1,
+  name: "HOUR_HAS_PASSED_EVENT",
+  payload: { timestamp: tools.Timestamp.fromNumber(1754308800000).ms },
+} satisfies bg.System.Events.HourHasPassedEventType;
+
+function getNextMonday1800UTC(): tools.Temporal.Instant {
+  const plain = tools.Temporal.Now.instant().toZonedDateTimeISO("UTC").toPlainDate();
+  const daysUntilMonday = (8 - plain.dayOfWeek) % 7;
+  const nextMonday = plain.add({ days: daysUntilMonday });
+
+  return tools.Temporal.PlainDate.from(nextMonday)
+    .toZonedDateTime({ timeZone: "UTC", plainTime: tools.Temporal.PlainTime.from({ hour: 18 }) })
+    .toInstant();
+}
+
+export const HourHasPassedNextMondayUtc18Event = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: "passage_of_time",
+  version: 1,
+  name: "HOUR_HAS_PASSED_EVENT",
+  payload: { timestamp: tools.Timestamp.fromInstant(getNextMonday1800UTC()).ms },
+} satisfies bg.System.Events.HourHasPassedEventType;
+
+export const GenericHourHasPassedWednesdayUtc18Event = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: "passage_of_time",
+  version: 1,
+  name: "HOUR_HAS_PASSED_EVENT",
+  payload: { timestamp: tools.Timestamp.fromNumber(1754503200000).ms },
+} satisfies bg.System.Events.HourHasPassedEventType;
+
+export const GenericAccountCreatedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `account_${userId}`,
+  version: 1,
+  name: "ACCOUNT_CREATED_EVENT",
+  payload: { userId, timestamp: T0.ms },
+} satisfies Auth.Events.AccountCreatedEventType;
+
+export const GenericUserLanguageSetEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `preferences_${userId}`,
+  version: 1,
+  name: "USER_LANGUAGE_SET_EVENT",
+  payload: { userId, language: languages.supported.en },
+} satisfies bg.Preferences.Events.UserLanguageSetEventType;
+
+export const GenericUserLanguageSetPLEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `preferences_${userId}`,
+  version: 1,
+  name: "USER_LANGUAGE_SET_EVENT",
+  payload: { userId, language: languages.supported.pl },
+} satisfies bg.Preferences.Events.UserLanguageSetEventType;
+
+export const user: User = {
+  name: email,
+  email: email,
+  emailVerified: false,
+  image: null,
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  createdAt: new Date(),
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  updatedAt: new Date(),
+  id: userId,
+};
+
+export const anotherUser: User = {
+  name: anotherEmail,
+  email: anotherEmail,
+  emailVerified: false,
+  image: null,
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  createdAt: new Date(),
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  updatedAt: new Date(),
+  id: anotherUserId,
+};
+
+export const session: Session = {
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  expiresAt: new Date(),
+  token: "wyNm82TTSvBtxXSh1mb7lZJ4WF557tv4",
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  createdAt: new Date(),
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  updatedAt: new Date(),
+  ipAddress: "",
+  userAgent: "Mozilla/5.0",
+  userId,
+  id: "JUFCrqCBwFT3MCJV0mAVYSXtLJOkNBVN",
+};
+
+export const anotherSession: Session = {
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  expiresAt: new Date(),
+  token: "XFgejTtN28QI8cDEmE9Yb09yxRwQuGj0",
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  createdAt: new Date(),
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  updatedAt: new Date(),
+  ipAddress: "",
+  userAgent: "Mozilla/5.0",
+  userId,
+  id: "xXHd0LUChE6NiYnQXc8mwij7jjp5kUhs",
+};
+
+export const auth = { user, session, path: "/get-session", options: {} as any } as const;
+
+export const anotherAuth = {
+  user: anotherUser,
+  session: anotherSession,
+  path: "/get-session",
+  options: {} as any,
+} as const;
+
+export const IntentionalError = "intentional.error" as const;
+export const throwIntentionalError = () => {
+  throw new Error(IntentionalError);
+};
+export const throwIntentionalErrorAsync = async () => {
+  throw new Error(IntentionalError);
+};
+
+export const historyItem = {
+  id: correlationId,
+  operation: "user.created",
+  subject: userId,
+  payload: {},
+  createdAt: T0.ms,
+};
