@@ -1,37 +1,21 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import { and, asc, desc, eq, gte, inArray, sql } from "drizzle-orm";
-import * as Facilities from "+facilities";
 import type { AccountCreatedEventType, AccountDeletedEventType } from "+auth/events";
-import type {
-  FacilityEventType,
-  LocationAlarmSettingsEventType,
-  LocationEventType,
-  MotionAlarmEventType,
-} from "+facilities/aggregates";
-import type { LocationFramesPurgedEventType } from "+facilities/events";
 import { db } from "+infra/db";
 import type { EnvironmentResultType } from "+infra/env";
 import * as schema from "+infra/schema";
-import type { ProfileAvatarRemovedEventType, ProfileAvatarUpdatedEventType } from "+preferences/events";
 
 type Dependencies = { EventBus: bg.EventBusPort<AcceptedEventType>; Logger: bg.LoggerPort };
 
 export type AcceptedEventType =
-  | FacilityEventType
-  | LocationEventType
-  | MotionAlarmEventType
-  | LocationAlarmSettingsEventType
-  | LocationFramesPurgedEventType
   | bg.System.Events.HourHasPassedEventType
   | bg.System.Events.SecurityViolationDetectedEventType
   | AccountCreatedEventType
   | AccountDeletedEventType
   | bg.History.Events.HistoryClearedEventType
   | bg.History.Events.HistoryPopulatedEventType
-  | bg.Preferences.Events.UserLanguageSetEventType
-  | ProfileAvatarUpdatedEventType
-  | ProfileAvatarRemovedEventType;
+  | bg.Preferences.Events.UserLanguageSetEventType;
 
 export function createEventStore(
   Env: EnvironmentResultType,
@@ -91,17 +75,11 @@ export function createEventStore(
     },
   };
 
-  const upcaster = new bg.EventUpcasterChainAdapter({
-    LOCATION_FRAME_CAPTURED_EVENT: [Facilities.Events.LocationFrameCapturedEventUpcaster],
-    MOTION_ALARM_RAISED_EVENT: [Facilities.Events.MotionAlarmRaisedEventEventUpcaster],
-  });
-
   const EventStore = new bg.EventStoreAdapter<AcceptedEventType>({
     finder,
     finderLast,
     inserter,
     serializer,
-    upcaster,
   });
 
   const EventStoreDispatching = new bg.EventStoreDispatchingAdapter<AcceptedEventType>({
