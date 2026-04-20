@@ -23,9 +23,11 @@
       "+system": ["./modules/system/index"],
       "+system/*": ["./modules/system/*"],
       "+preferences": ["./modules/preferences/index"],
-      "+preferences/*": ["./modules/preferences/*"]
+      "+preferences/*": ["./modules/preferences/*"],
+      "+newsletter": ["./modules/newsletter/index"],
+      "+newsletter/*": ["./modules/newsletter/*"]
     },
     "types": ["./node_modules/@bgord/design/dist/index.d.ts", "@types/bun"]
   },
-  "exclude": ["bgord-scripts"]
+  "exclude": ["bgord-scripts"],
 }
