@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./sqlite.db"
+}
+
+model Event {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  name      String
+  stream    String
+  version   Int
+  payload   String
+
+  @@index([stream])
+}
+
+model Audio {
+  date        String
+  id          String   @id @default(uuid())
+  name        String
+  path        String
+  sizeInBytes Int
+  title       String
+  resourceId  String   @unique
+  Resource    Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+}
+
+model Photo {
+  date          String
+  location      String
+  title         String
+  id            String   @id @default(uuid())
+  name          String
+  path          String
+  height        Int
+  width         Int
+  sizeInBytes   Int
+  thumbnailName String
+  thumbnailPath String
+  resourceId    String   @unique
+  scheduledFor  BigInt?
+  Resource      Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+}
+
+model Video {
+  date        String
+  id          String   @id @default(uuid())
+  name        String
+  path        String
+  sizeInBytes Int
+  title       String
+  resourceId  String   @unique
+  Resource    Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+}
+
+model Resource {
+  createdAt    BigInt
+  id           String  @id @default(uuid())
+  kind         String
+  status       String
+  updatedAt    BigInt
+  scheduledFor BigInt?
+  audio        Audio?
+  photo        Photo?
+  video        Video?
+}
+
+model History {
+  createdAt     BigInt
+  id            String  @id @default(uuid())
+  correlationId String
+  operation     String
+  payload       String?
+}
+
+model NewsletterSignup {
+  createdAt    BigInt
+  id           String @id @default(uuid())
+  status       String
+  email        String
+  requestToken String
+  updatedAt    BigInt
+}
+
+model User {
+  id       String    @id
+  email    String    @unique
+  password String
+  sessions Session[]
+}
+
+model Session {
+  id        String   @id
+  userId    String
+  expiresAt DateTime
+  user      User     @relation(references: [id], fields: [userId], onDelete: Cascade)
+}

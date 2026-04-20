@@ -1,23 +1,3 @@
-generator client {
-  provider = "prisma-client-js"
-}
-
-datasource db {
-  provider = "sqlite"
-  url      = "file:./sqlite.db"
-}
-
-model Event {
-  id        String   @id @default(uuid())
-  createdAt DateTime @default(now())
-  name      String
-  stream    String
-  version   Int
-  payload   String
-
-  @@index([stream])
-}
-
 model Audio {
   date        String
   id          String   @id @default(uuid())
@@ -69,14 +49,6 @@ model Resource {
   video        Video?
 }
 
-model History {
-  createdAt     BigInt
-  id            String  @id @default(uuid())
-  correlationId String
-  operation     String
-  payload       String?
-}
-
 model NewsletterSignup {
   createdAt    BigInt
   id           String @id @default(uuid())
@@ -84,18 +56,4 @@ model NewsletterSignup {
   email        String
   requestToken String
   updatedAt    BigInt
-}
-
-model User {
-  id       String    @id
-  email    String    @unique
-  password String
-  sessions Session[]
-}
-
-model Session {
-  id        String   @id
-  userId    String
-  expiresAt DateTime
-  user      User     @relation(references: [id], fields: [userId], onDelete: Cascade)
 }
