@@ -9,13 +9,13 @@ class NewsletterSignupRequestTokenMatchesError extends Error {
 }
 
 type NewsletterSignupRequestTokenMatchesConfigType = {
-  token: Newsletter.VO.NewsletterSignupRequestTokenType;
+  current?: Newsletter.VO.NewsletterSignupRequestTokenType;
   incoming: Newsletter.VO.NewsletterSignupRequestTokenType;
 };
 
 class NewsletterSignupRequestTokenMatchesFactory extends bg.Invariant<NewsletterSignupRequestTokenMatchesConfigType> {
   passes(config: NewsletterSignupRequestTokenMatchesConfigType) {
-    return config.token === config.incoming;
+    return config.current === config.incoming;
   }
 
   message = "newsletter.signup.request.token.matches";

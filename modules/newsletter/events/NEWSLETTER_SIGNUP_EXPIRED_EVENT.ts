@@ -2,7 +2,7 @@ import * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as VO from "+newsletter/value-objects";
 
-const NEWSLETTER_SIGNUP_EXPIRED_EVENT = "NEWSLETTER_SIGNUP_EXPIRED_EVENT";
+export const NEWSLETTER_SIGNUP_EXPIRED_EVENT = "NEWSLETTER_SIGNUP_EXPIRED_EVENT";
 
 export const NewsletterSignupExpiredEvent = v.object({
   ...bg.EventEnvelopeSchema,

@@ -1,8 +1,9 @@
 import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as VO from "+newsletter/value-objects";
 
-const NEWSLETTER_SIGNUP_REQUESTED_EVENT = "NEWSLETTER_SIGNUP_REQUESTED_EVENT";
+export const NEWSLETTER_SIGNUP_REQUESTED_EVENT = "NEWSLETTER_SIGNUP_REQUESTED_EVENT";
 
 export const NewsletterSignupRequestedEvent = v.object({
   ...bg.EventEnvelopeSchema,
@@ -10,10 +11,8 @@ export const NewsletterSignupRequestedEvent = v.object({
   payload: v.object({
     id: VO.NewsletterSignupId,
     email: VO.NewsletterSignupEmail,
-    createdAt: VO.NewsletterSignupCreatedAt,
-    status: v.enum(VO.NewsletterSignupStatusEnum),
+    createdAt: tools.TimestampValue,
     requestToken: VO.NewsletterSignupRequestToken,
-    updatedAt: VO.NewsletterSignupUpdatedAt,
   }),
 });
 

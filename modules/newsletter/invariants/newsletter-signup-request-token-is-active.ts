@@ -8,11 +8,14 @@ class NewsletterSignupRequestTokenIsActiveError extends Error {
   }
 }
 
-type NewsletterSignupRequestTokenIsActiveConfigType = { now: tools.Timestamp; createdAt: tools.Timestamp };
+type NewsletterSignupRequestTokenIsActiveConfigType = {
+  now: tools.Timestamp;
+  createdAt: tools.TimestampValueType;
+};
 
 class NewsletterSignupRequestTokenIsActiveFactory extends bg.Invariant<NewsletterSignupRequestTokenIsActiveConfigType> {
   passes(config: NewsletterSignupRequestTokenIsActiveConfigType) {
-    return config.now.subtract(tools.Duration.Days(3)).isAfter(config.createdAt);
+    return config.now.subtract(tools.Duration.Days(3)).isAfter(tools.Timestamp.fromValue(config.createdAt));
   }
 
   message = "newsletter.signup.request.token.is.active";

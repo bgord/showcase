@@ -1,194 +1,174 @@
-import * as bg from "@bgord/node";
+import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
+import * as Events from "+newsletter/events";
+import * as Invariants from "+newsletter/invariants";
+import * as VO from "+newsletter/value-objects";
 
-import * as Newsletter from "../";
-import { EventStore } from "../../../infra";
+export type NewsletterSignupEventType =
+  | Events.NewsletterSignupRequestedEventType
+  | Events.NewsletterSignupConfirmedEventType
+  | Events.NewsletterSignupExpiredEventType
+  | Events.NewsletterSignupUnsubscribedEventType;
+
+type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 
 export class NewsletterSignup {
-  private constructor(readonly entity: Newsletter.VO.NewsletterSignupType) {}
+  // Stryker disable all
+  static readonly registry = new bg.EventValidatorRegistryAdapter<NewsletterSignupEventType>({
+    [Events.NEWSLETTER_SIGNUP_REQUESTED_EVENT]: Events.NewsletterSignupRequestedEvent,
+    [Events.NEWSLETTER_SIGNUP_CONFIRMED_EVENT]: Events.NewsletterSignupConfirmedEvent,
+    [Events.NEWSLETTER_SIGNUP_EXPIRED_EVENT]: Events.NewsletterSignupExpiredEvent,
+    [Events.NEWSLETTER_SIGNUP_UNSUBSCRIBED_EVENT]: Events.NewsletterSignupUnsubscribedEvent,
+  });
+  // Stryker restore all
 
-  static async build(id: Newsletter.VO.NewsletterSignupType["id"]) {
-    let entity: Newsletter.VO.NewsletterSignupType | null = null;
+  readonly id: VO.NewsletterSignupIdType;
+  private status: VO.NewsletterSignupStatusEnum = VO.NewsletterSignupStatusEnum.draft;
+  private createdAt?: tools.TimestampValueType;
+  private requestToken?: VO.NewsletterSignupRequestTokenType;
 
-    const events = await EventStore.find(
-      [
-        Newsletter.Events.NewsletterSignupRequestedEvent,
-        Newsletter.Events.NewsletterSignupConfirmedEvent,
-        Newsletter.Events.NewsletterSignupUnsubscribedEvent,
-        Newsletter.Events.NewsletterSignupExpiredEvent,
-      ],
-      NewsletterSignup.getStream(id),
+  public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
+
+  private readonly pending: Array<NewsletterSignupEventType> = [];
+
+  private constructor(
+    id: VO.NewsletterSignupIdType,
+    readonly deps: Dependencies,
+  ) {
+    this.id = id;
+  }
+
+  static build(
+    id: VO.NewsletterSignupIdType,
+    events: ReadonlyArray<NewsletterSignupEventType>,
+    deps: Dependencies,
+  ): NewsletterSignup {
+    const newsletterSignup = new NewsletterSignup(id, deps);
+
+    events.forEach((event) => newsletterSignup.apply(event));
+
+    return newsletterSignup;
+  }
+
+  static request(
+    newsletterSignupId: VO.NewsletterSignupIdType,
+    email: VO.NewsletterSignupEmailType,
+    createdAt: tools.TimestampValueType,
+    requestToken: VO.NewsletterSignupRequestTokenType,
+    deps: Dependencies,
+  ) {
+    const newsletterSignup = new NewsletterSignup(newsletterSignupId, deps);
+
+    const NewsletterSignupRequestedEvent = bg.event(
+      Events.NewsletterSignupRequestedEvent,
+      NewsletterSignup.getStream(newsletterSignupId),
+      { id: newsletterSignupId, email, createdAt, requestToken },
+      deps,
     );
 
-    for (const event of events) {
-      switch (event.name) {
-        case Newsletter.Events.NEWSLETTER_SIGNUP_REQUESTED:
-          entity = event.payload;
-          break;
+    newsletterSignup.record(NewsletterSignupRequestedEvent);
 
-        case Newsletter.Events.NEWSLETTER_SIGNUP_CONFIRMED:
-          if (!entity) continue;
-          entity.status = Newsletter.VO.NewsletterSignupStatusEnum.active;
-          entity.updatedAt = event.payload.updatedAt;
-          break;
+    return newsletterSignup;
+  }
 
-        case Newsletter.Events.NEWSLETTER_SIGNUP_UNSUBSCRIBED:
-        case Newsletter.Events.NEWSLETTER_SIGNUP_EXPIRED:
-          entity = null;
-          break;
+  confirm(requestToken: VO.NewsletterSignupRequestTokenType) {
+    Invariants.NewsletterSignupIsUnconfirmed.enforce({ current: this.status });
+    Invariants.NewsletterSignupRequestTokenMatches.enforce({
+      current: this.requestToken!,
+      incoming: requestToken,
+    });
+    Invariants.NewsletterSignupRequestTokenIsActive.enforce({
+      now: this.deps.Clock.now(),
+      createdAt: this.createdAt!,
+    });
 
-        default:
-          continue;
+    const NewsletterSignupConfirmedEvent = bg.event(
+      Events.NewsletterSignupConfirmedEvent,
+      NewsletterSignup.getStream(this.id),
+      { id: this.id },
+      this.deps,
+    );
+
+    this.record(NewsletterSignupConfirmedEvent);
+  }
+
+  unsubscribe(requestToken: VO.NewsletterSignupRequestTokenType) {
+    Invariants.NewsletterSignupIsActive.enforce({ current: this.status });
+    Invariants.NewsletterSignupRequestTokenMatches.enforce({
+      current: this.requestToken!,
+      incoming: requestToken,
+    });
+
+    const NewsletterSignupUnsubscribedEvent = bg.event(
+      Events.NewsletterSignupUnsubscribedEvent,
+      NewsletterSignup.getStream(this.id),
+      { id: this.id },
+      this.deps,
+    );
+
+    this.record(NewsletterSignupUnsubscribedEvent);
+  }
+
+  tryToExpire() {
+    Invariants.NewsletterSignupIsUnconfirmed.enforce({ current: this.status });
+
+    const active = Invariants.NewsletterSignupRequestTokenIsActive.passes({
+      now: this.deps.Clock.now(),
+      createdAt: this.createdAt!,
+    });
+
+    if (!active) return;
+
+    const NewsletterSignupExpiredEvent = bg.event(
+      Events.NewsletterSignupExpiredEvent,
+      NewsletterSignup.getStream(this.id),
+      { id: this.id },
+      this.deps,
+    );
+
+    this.record(NewsletterSignupExpiredEvent);
+  }
+
+  pullEvents(): ReadonlyArray<NewsletterSignupEventType> {
+    const events = [...this.pending];
+
+    this.pending.length = 0;
+
+    return events;
+  }
+
+  private record(event: NewsletterSignupEventType): void {
+    this.apply(event);
+    this.pending.push(event);
+  }
+
+  private apply(event: NewsletterSignupEventType): void {
+    switch (event.name) {
+      case Events.NEWSLETTER_SIGNUP_REQUESTED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.status = VO.NewsletterSignupStatusEnum.unconfirmed;
+        this.requestToken = event.payload.requestToken;
+        break;
+      }
+
+      case Events.NEWSLETTER_SIGNUP_CONFIRMED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.status = VO.NewsletterSignupStatusEnum.active;
+        break;
+      }
+
+      case Events.NEWSLETTER_SIGNUP_UNSUBSCRIBED_EVENT:
+      case Events.NEWSLETTER_SIGNUP_EXPIRED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.status = VO.NewsletterSignupStatusEnum.draft;
+        this.requestToken = undefined;
+        this.createdAt = undefined;
+        break;
       }
     }
-
-    return new NewsletterSignup(entity as Newsletter.VO.NewsletterSignupType);
   }
 
-  static async request(email: Newsletter.VO.NewsletterSignupType["email"]) {
-    const id = bg.NewUUID.generate();
-    const now = Date.now();
-    const requestToken = bg.NewUUID.generate();
-
-    await Newsletter.Policies.NewsletterEmailIsUnused.perform({ email });
-
-    await EventStore.save(
-      Newsletter.Events.NewsletterSignupRequestedEvent.parse({
-        id: bg.NewUUID.generate(),
-        createdAt: new Date(),
-        stream: NewsletterSignup.getStream(id),
-        name: Newsletter.Events.NEWSLETTER_SIGNUP_REQUESTED,
-        version: 1,
-        payload: {
-          id,
-          email,
-          requestToken,
-          createdAt: now,
-          updatedAt: now,
-          status: Newsletter.VO.NewsletterSignupStatusEnum.unconfirmed,
-        },
-      } satisfies Newsletter.Events.NewsletterSignupRequestedEventType),
-    );
-
-    await EventStore.save(
-      Newsletter.Events.NewsletterConfirmationEmailSentEvent.parse({
-        id: bg.NewUUID.generate(),
-        createdAt: new Date(),
-        stream: NewsletterSignup.getStream(id),
-        name: Newsletter.Events.NEWSLETTER_CONFIRMATION_EMAIL_SENT,
-        version: 1,
-        payload: { id, email, requestToken },
-      } satisfies Newsletter.Events.NewsletterConfirmationEmailSentEventType),
-    );
-  }
-
-  async resendConfirmationEmail() {
-    await Newsletter.Policies.NewsletterSignupShouldExist.perform({
-      newsletterSignup: this,
-    });
-    await Newsletter.Policies.NewsletterSignupShouldBeUnconfirmed.perform({
-      newsletterSignup: this,
-    });
-    await Newsletter.Policies.NewsletterSignupRequestTokenShouldBeActive.perform(
-      { newsletterSignup: this },
-    );
-
-    await EventStore.save(
-      Newsletter.Events.NewsletterConfirmationEmailSentEvent.parse({
-        id: bg.NewUUID.generate(),
-        createdAt: new Date(),
-        stream: NewsletterSignup.getStream(this.entity.id),
-        name: Newsletter.Events.NEWSLETTER_CONFIRMATION_EMAIL_SENT,
-        version: 1,
-        payload: {
-          id: this.entity.id,
-          email: this.entity?.email,
-          requestToken: this.entity?.requestToken,
-        },
-      } satisfies Newsletter.Events.NewsletterConfirmationEmailSentEventType),
-    );
-  }
-
-  async confirm(requestToken: Newsletter.VO.NewsletterSignupRequestTokenType) {
-    await Newsletter.Policies.NewsletterSignupShouldExist.perform({
-      newsletterSignup: this,
-    });
-    await Newsletter.Policies.NewsletterSignupShouldBeUnconfirmed.perform({
-      newsletterSignup: this,
-    });
-    await Newsletter.Policies.NewsletterSignupRequestTokenShouldMatch.perform({
-      newsletterSignup: this,
-      requestToken,
-    });
-    await Newsletter.Policies.NewsletterSignupRequestTokenShouldBeActive.perform(
-      { newsletterSignup: this },
-    );
-
-    await EventStore.save(
-      Newsletter.Events.NewsletterSignupConfirmedEvent.parse({
-        id: bg.NewUUID.generate(),
-        createdAt: new Date(),
-        stream: NewsletterSignup.getStream(this.entity.id),
-        name: Newsletter.Events.NEWSLETTER_SIGNUP_CONFIRMED,
-        version: 1,
-        payload: { id: this.entity.id, updatedAt: Date.now() },
-      } satisfies Newsletter.Events.NewsletterSignupConfirmedEventType),
-    );
-  }
-
-  async unsubscribe(
-    requestToken: Newsletter.VO.NewsletterSignupRequestTokenType,
-  ) {
-    await Newsletter.Policies.NewsletterSignupShouldExist.perform({
-      newsletterSignup: this,
-    });
-    await Newsletter.Policies.NewsletterSignupShouldBeActive.perform({
-      newsletterSignup: this,
-    });
-    await Newsletter.Policies.NewsletterSignupRequestTokenShouldMatch.perform({
-      newsletterSignup: this,
-      requestToken,
-    });
-
-    await EventStore.save(
-      Newsletter.Events.NewsletterSignupUnsubscribedEvent.parse({
-        id: bg.NewUUID.generate(),
-        createdAt: new Date(),
-        stream: NewsletterSignup.getStream(this.entity.id),
-        name: Newsletter.Events.NEWSLETTER_SIGNUP_UNSUBSCRIBED,
-        version: 1,
-        payload: { id: this.entity.id, updatedAt: Date.now() },
-      } satisfies Newsletter.Events.NewsletterSignupUnsubscribedEventType),
-    );
-  }
-
-  async tryToExpire() {
-    await Newsletter.Policies.NewsletterSignupShouldExist.perform({
-      newsletterSignup: this,
-    });
-    await Newsletter.Policies.NewsletterSignupShouldBeUnconfirmed.perform({
-      newsletterSignup: this,
-    });
-
-    const expirable =
-      await Newsletter.Policies.NewsletterSignupRequestTokenShouldBeActive.fails(
-        { newsletterSignup: this },
-      );
-
-    if (!expirable) return;
-
-    await EventStore.save(
-      Newsletter.Events.NewsletterSignupExpiredEvent.parse({
-        id: bg.NewUUID.generate(),
-        createdAt: new Date(),
-        stream: NewsletterSignup.getStream(this.entity.id),
-        name: Newsletter.Events.NEWSLETTER_SIGNUP_EXPIRED,
-        version: 1,
-        payload: { id: this.entity.id, updatedAt: Date.now() },
-      } satisfies Newsletter.Events.NewsletterSignupExpiredEventType),
-    );
-  }
-
-  static getStream(id: Newsletter.VO.NewsletterSignupType["id"]) {
+  static getStream(id: VO.NewsletterSignupIdType) {
     return `newsletter_signup_${id}`;
   }
 }
