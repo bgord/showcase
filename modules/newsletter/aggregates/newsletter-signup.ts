@@ -22,6 +22,8 @@ export class NewsletterSignup {
   });
   // Stryker restore all
 
+  static readonly CUTOFF = tools.Duration.Days(3);
+
   readonly id: VO.NewsletterSignupIdType;
   private status: VO.NewsletterSignupStatusEnum = VO.NewsletterSignupStatusEnum.draft;
   private createdAt?: tools.TimestampValueType;
@@ -109,15 +111,12 @@ export class NewsletterSignup {
     this.record(NewsletterSignupUnsubscribedEvent);
   }
 
-  tryToExpire() {
+  expire() {
     Invariants.NewsletterSignupIsUnconfirmed.enforce({ current: this.status });
-
-    const active = Invariants.NewsletterSignupRequestTokenIsActive.passes({
+    Invariants.NewsletterSignupRequestTokenIsExpired.enforce({
       now: this.deps.Clock.now(),
       createdAt: this.createdAt!,
     });
-
-    if (!active) return;
 
     const NewsletterSignupExpiredEvent = bg.event(
       Events.NewsletterSignupExpiredEvent,
@@ -148,6 +147,7 @@ export class NewsletterSignup {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.NewsletterSignupStatusEnum.unconfirmed;
         this.requestToken = event.payload.requestToken;
+        this.createdAt = event.payload.createdAt;
         break;
       }
 

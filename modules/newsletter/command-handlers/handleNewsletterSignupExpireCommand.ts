@@ -1,4 +1,3 @@
-
 import type * as Newsletter from "+newsletter";
 
 export const handleNewsletterSignupExpireCommand =
@@ -6,6 +5,6 @@ export const handleNewsletterSignupExpireCommand =
   async (command: Newsletter.Commands.NewsletterSignupExpireCommandType) => {
     const newsletterSignup = await repo.load(command.payload.id);
     command.revision.validate(newsletterSignup.revision.value);
-    newsletterSignup.tryToExpire();
+    newsletterSignup.expire();
     await repo.save(newsletterSignup);
   };

@@ -1,5 +1,6 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
+import * as Newsletter from "+newsletter";
 
 class NewsletterSignupRequestTokenIsActiveError extends Error {
   constructor() {
@@ -15,7 +16,9 @@ type NewsletterSignupRequestTokenIsActiveConfigType = {
 
 class NewsletterSignupRequestTokenIsActiveFactory extends bg.Invariant<NewsletterSignupRequestTokenIsActiveConfigType> {
   passes(config: NewsletterSignupRequestTokenIsActiveConfigType) {
-    return config.now.subtract(tools.Duration.Days(3)).isAfter(tools.Timestamp.fromValue(config.createdAt));
+    return config.now
+      .subtract(Newsletter.Aggregates.NewsletterSignup.CUTOFF)
+      .isBeforeOrEqual(tools.Timestamp.fromValue(config.createdAt));
   }
 
   message = "newsletter.signup.request.token.is.active";
