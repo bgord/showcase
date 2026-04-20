@@ -1,5 +1,6 @@
-import * as bg from "@bgord/node";
-import { z } from "zod";
+import * as tools from "@bgord/tools";
+import * as v from "valibot";
 
-export const NewsletterSignupEmail = bg.Schema.EmailTo;
-export type NewsletterSignupEmailType = z.infer<typeof NewsletterSignupEmail>;
+export const NewsletterSignupEmail = tools.Email;
+
+export type NewsletterSignupEmailType = v.InferOutput<typeof NewsletterSignupEmail>;

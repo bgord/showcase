@@ -1,8 +1,6 @@
-import * as bg from "@bgord/node";
-import { z } from "zod";
+import * as bg from "@bgord/bun";
+import * as v from "valibot";
 
-export const NewsletterSignupRequestToken = bg.Schema.UUID;
-/** @public */
-export type NewsletterSignupRequestTokenType = z.infer<
-  typeof NewsletterSignupRequestToken
->;
+export const NewsletterSignupRequestToken = v.pipe(bg.UUID, v.brand("NewsletterSignupRequestToken"));
+
+export type NewsletterSignupRequestTokenType = v.InferOutput<typeof NewsletterSignupRequestToken>;
