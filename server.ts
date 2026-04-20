@@ -1,6 +1,6 @@
 import * as bg from "@bgord/bun";
 import { Hono } from "hono";
-import { HTTP } from "+app";
+import * as HTTP from "+app/http";
 import type * as infra from "+infra";
 import { languages } from "+languages";
 import type { BootstrapType } from "+infra/bootstrap";
