@@ -1,62 +1,51 @@
-import * as bg from "@bgord/node";
+import * as bg from "@bgord/bun";
+import type * as tools from "@bgord/tools";
+import * as v from "valibot";
+import * as Newsletter from "+newsletter";
 
-import * as Publishing from "../../publishing";
-import * as VO from "../value-objects";
-import * as infra from "../../../infra";
+type Config = {
+  BASE_URL: tools.UrlWithoutSlashType;
+  newsletterSignup: Newsletter.VO.NewsletterSignupSnapshot;
 
-type NewsletterPublicationMessageType = {
-  subject: bg.Schema.EmailSubjectType;
-  html: bg.Schema.EmailContentHtmlType;
+  resourceId: bg.UUIDType; // TODO
 };
 
-type NewsletterPublicationMessageConfigType = Pick<
-  VO.NewsletterSignupType,
-  "id" | "requestToken"
->;
+type Dependencies = { Clock: bg.ClockPort };
 
-export class NewsletterPublicationMessage {
-  message: NewsletterPublicationMessageType;
-
+export class PasswordResetNotificationComposer {
   constructor(
-    config: NewsletterPublicationMessageConfigType,
-    resourceId: Publishing.VO.ResourceIdType
-  ) {
-    const year = new Date().getFullYear();
+    private readonly config: Config,
+    private readonly deps: Dependencies,
+  ) {}
 
-    this.message = {
-      subject: bg.Schema.EmailSubject.parse("New SHOWCASE publication"),
-      html: bg.Schema.EmailContentHtml.parse(/* HTML */ `
-        <h1>Showcase</h1>
+  compose(): bg.MailerTemplateMessage {
+    return {
+      subject: v.parse(bg.MailerSubject, "New SHOWCASE publication"),
+      html: v.parse(
+        bg.MailerContentHtml,
+        /* HTML */ `
+          <h1>Showcase</h1>
 
-        <p>New SHOWCASE publication just dropped.</p>
+          <p>New SHOWCASE publication just dropped.</p>
 
-        <a href="${this.getShowcaseLink(resourceId)}">VISIT NEW SHOWCASE</a>.
+          <a href="${this.getShowcaseLink()}">VISIT NEW SHOWCASE</a>.
 
-        <p>
-          If you no longer want to receive this emails, you can
-          <a href="${this.getUnsubscribeLink(config)}">unsubscribe</a>.
-        </p>
+          <p>
+            If you no longer want to receive this emails, you can
+            <a href="${this.getUnsubscribeLink()}">unsubscribe</a>.
+          </p>
 
-        <footer>SHOWCASE ${year}</footer>
-      `),
+          <footer>SHOWCASE ${this.deps.Clock.now().toInstant().toZonedDateTimeISO("UTC").year}</footer>
+        `,
+      ),
     };
   }
 
-  send(to: bg.Schema.EmailToType) {
-    return infra.Mailer.send({
-      from: infra.Env.EMAIL_FROM,
-      to,
-      subject: this.message.subject,
-      text: this.message.html,
-      html: this.message.html,
-    });
+  private getUnsubscribeLink() {
+    return `${this.config.BASE_URL}/newsletter-signup/${this.config.newsletterSignup.id}/unsubscribe/${this.config.newsletterSignup.requestToken}`;
   }
 
-  private getUnsubscribeLink(payload: NewsletterPublicationMessageConfigType) {
-    return `${infra.Env.BASE_URL}/newsletter-signup/${payload.id}/unsubscribe/${payload.requestToken}`;
-  }
-
-  private getShowcaseLink(resourceId: Publishing.VO.ResourceIdType) {
-    return `${infra.Env.BASE_URL}/showcase#${resourceId}`;
+  private getShowcaseLink() {
+    return `${this.config.BASE_URL}/showcase#${this.config.resourceId}`;
   }
 }

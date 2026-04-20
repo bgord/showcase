@@ -1,67 +1,51 @@
-import * as bg from "@bgord/node";
+import * as bg from "@bgord/bun";
+import * as Newsletter from "+newsletter";
+import type * as tools from "@bgord/tools";
+import * as v from "valibot";
 
-import * as VO from "../value-objects";
-import { Mailer, Env } from "../../../infra";
-
-type NewsletterSignupConfirmationMessageType = {
-  subject: bg.Schema.EmailSubjectType;
-  html: bg.Schema.EmailContentHtmlType;
+type Config = {
+  BASE_URL: tools.UrlWithoutSlashType;
+  newsletterSignup: Newsletter.VO.NewsletterSignupSnapshot;
 };
 
-type NewsletterSignupRequestConfirmationMessageConfigType = Pick<
-  VO.NewsletterSignupType,
-  "id" | "requestToken"
->;
+type Dependencies = { Clock: bg.ClockPort };
 
 export class NewsletterSignupRequestConfirmationMessage {
-  private readonly message: NewsletterSignupConfirmationMessageType;
+  constructor(
+    private readonly config: Config,
+    private readonly deps: Dependencies,
+  ) {}
 
-  constructor(payload: NewsletterSignupRequestConfirmationMessageConfigType) {
-    const year = new Date().getFullYear();
+  compose(): bg.MailerTemplateMessage {
+    return {
+      subject: v.parse(bg.MailerSubject, "SHOWCASE newsletter signup confirmation"),
+      html: v.parse(
+        bg.MailerContentHtml,
+        /* HTML */ `
+          <h1>Showcase</h1>
 
-    const confirmationLink =
-      NewsletterSignupRequestConfirmationMessage.getConfirmationLink(payload);
+          <p>
+            You requested for access to the SHOWCASE newsletter, which is sent every time a new resource is
+            uploaded.
+          </p>
 
-    this.message = {
-      subject: bg.Schema.EmailSubject.parse(
-        "SHOWCASE newsletter signup confirmation",
+          <p>
+            Click
+            <a href="${this.getConfirmationLink()}">this link</a>
+            to confirm the newsletter access.
+          </p>
+
+          <p>The link will be active for 3 days.</p>
+
+          <p>If you received this email by accident, you can safely ignore it.</p>
+
+          <footer>SHOWCASE ${this.deps.Clock.now().toInstant().toZonedDateTimeISO("UTC").year}</footer>
+        `,
       ),
-      html: bg.Schema.EmailContentHtml.parse(/* HTML */ `
-        <h1>Showcase</h1>
-
-        <p>
-          You requested for access to the SHOWCASE newsletter, which is sent
-          every time a new resource is uploaded.
-        </p>
-
-        <p>
-          Click
-          <a href="${confirmationLink}">this link</a>
-          to confirm the newsletter access.
-        </p>
-
-        <p>The link will be active for 3 days.</p>
-
-        <p>If you received this email by accident, you can safely ignore it.</p>
-
-        <footer>SHOWCASE ${year}</footer>
-      `),
     };
   }
 
-  send(to: bg.Schema.EmailToType) {
-    return Mailer.send({
-      from: Env.EMAIL_FROM,
-      to,
-      subject: this.message.subject,
-      text: this.message.html,
-      html: this.message.html,
-    });
-  }
-
-  static getConfirmationLink(
-    payload: NewsletterSignupRequestConfirmationMessageConfigType,
-  ) {
-    return `${Env.BASE_URL}/newsletter-signup/${payload.id}/confirm/${payload.requestToken}`;
+  private getConfirmationLink() {
+    return `${this.config.BASE_URL}/newsletter-signup/${this.config.newsletterSignup.id}/confirm/${this.config.newsletterSignup.requestToken}`;
   }
 }
