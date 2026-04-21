@@ -146,6 +146,88 @@ describe("NewsletterSignup", async () => {
     );
   });
 
+  test("resend", async () => {
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+      mocks.newsletterSignupId,
+      [mocks.GenericNewsletterSignupRequestedEvent],
+      di.Adapters.System,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () =>
+      newsletterSignup.resend(mocks.newsletterSignupRequestToken),
+    );
+
+    expect(newsletterSignup.pullEvents()).toEqual([mocks.GenericNewsletterSignupConfirmationResentEvent]);
+  });
+
+  test("resend - at the limit", async () => {
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+      mocks.newsletterSignupId,
+      [
+        mocks.GenericNewsletterSignupRequestedEvent,
+        ...tools.repeat(mocks.GenericNewsletterSignupConfirmationResentEvent, 2),
+      ],
+      di.Adapters.System,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () =>
+      newsletterSignup.resend(mocks.newsletterSignupRequestToken),
+    );
+
+    expect(newsletterSignup.pullEvents()).toEqual([mocks.GenericNewsletterSignupConfirmationResentAtTheLimitEvent]);
+  });
+
+  test("NewsletterSignupIsUnconfirmed - draft", async () => {
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+      mocks.newsletterSignupId,
+      [],
+      di.Adapters.System,
+    );
+
+    expect(() => newsletterSignup.resend(mocks.newsletterSignupRequestToken)).toThrow(
+      Newsletter.Invariants.NewsletterSignupIsUnconfirmed.error,
+    );
+  });
+
+  test("NewsletterSignupIsUnconfirmed - active", async () => {
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+      mocks.newsletterSignupId,
+      [mocks.GenericNewsletterSignupRequestedEvent, mocks.GenericNewsletterSignupConfirmedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() => newsletterSignup.resend(mocks.newsletterSignupRequestToken)).toThrow(
+      Newsletter.Invariants.NewsletterSignupIsUnconfirmed.error,
+    );
+  });
+
+  test("NewsletterSignupRequestTokenMatches", async () => {
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+      mocks.newsletterSignupId,
+      [mocks.GenericNewsletterSignupRequestedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() => newsletterSignup.resend(mocks.anotherNewsletterSignupRequestToken)).toThrow(
+      Newsletter.Invariants.NewsletterSignupRequestTokenMatches.error,
+    );
+  });
+
+  test("NewsletterSignupConfirmationResendCap", async () => {
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+      mocks.newsletterSignupId,
+      [
+        mocks.GenericNewsletterSignupRequestedEvent,
+        ...tools.repeat(mocks.GenericNewsletterSignupConfirmationResentEvent, 3),
+      ],
+      di.Adapters.System,
+    );
+
+    expect(() => newsletterSignup.resend(mocks.newsletterSignupRequestToken)).toThrow(
+      Newsletter.Invariants.NewsletterSignupConfirmationResendCap.error,
+    );
+  });
+
   test("expire", async () => {
     const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
       mocks.newsletterSignupId,

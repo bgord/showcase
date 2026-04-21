@@ -99,6 +99,26 @@ export const GenericNewsletterSignupUnsubscribedEvent = {
   payload: { id: newsletterSignupId },
 } satisfies Newsletter.Events.NewsletterSignupUnsubscribedEventType;
 
+export const GenericNewsletterSignupConfirmationResentEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Newsletter.Aggregates.NewsletterSignup.getStream(newsletterSignupId),
+  version: 1,
+  name: "NEWSLETTER_SIGNUP_CONFIRMATION_RESENT_EVENT",
+  payload: { id: newsletterSignupId, resend: tools.Int.nonNegative(1) },
+} satisfies Newsletter.Events.NewsletterSignupConfirmationResentEventType;
+
+export const GenericNewsletterSignupConfirmationResentAtTheLimitEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Newsletter.Aggregates.NewsletterSignup.getStream(newsletterSignupId),
+  version: 1,
+  name: "NEWSLETTER_SIGNUP_CONFIRMATION_RESENT_EVENT",
+  payload: { id: newsletterSignupId, resend: tools.Int.nonNegative(3) },
+} satisfies Newsletter.Events.NewsletterSignupConfirmationResentEventType;
+
 export const GenericNewsletterSignupExpiredEvent = {
   id: expectAnyId,
   correlationId,

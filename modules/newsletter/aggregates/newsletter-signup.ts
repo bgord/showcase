@@ -25,12 +25,13 @@ export class NewsletterSignup {
   // Stryker restore all
 
   static readonly CUTOFF = tools.Duration.Days(3);
+  static readonly RESEND_CAP = tools.Int.nonNegative(3);
 
   readonly id: VO.NewsletterSignupIdType;
   private status: VO.NewsletterSignupStatusEnum = VO.NewsletterSignupStatusEnum.draft;
   private createdAt?: tools.TimestampValueType;
   private requestToken?: VO.NewsletterSignupRequestTokenType;
-  private resends = 0;
+  private resends: tools.IntegerNonNegativeType = tools.Int.nonNegative(0);
 
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
 
@@ -114,8 +115,27 @@ export class NewsletterSignup {
     this.record(NewsletterSignupUnsubscribedEvent);
   }
 
+  resend(requestToken: VO.NewsletterSignupRequestTokenType) {
+    Invariants.NewsletterSignupIsUnconfirmed.enforce({ current: this.status });
+    Invariants.NewsletterSignupRequestTokenMatches.enforce({
+      current: this.requestToken!,
+      incoming: requestToken,
+    });
+    Invariants.NewsletterSignupConfirmationResendCap.enforce({ current: this.resends });
+
+    const NewsletterSignupConfirmationResentEvent = bg.event(
+      Events.NewsletterSignupConfirmationResentEvent,
+      NewsletterSignup.getStream(this.id),
+      { id: this.id, resend: tools.Int.nonNegative(this.resends + 1) },
+      this.deps,
+    );
+
+    this.record(NewsletterSignupConfirmationResentEvent);
+  }
+
   expire() {
     Invariants.NewsletterSignupIsUnconfirmed.enforce({ current: this.status });
+    // TODO matches
     Invariants.NewsletterSignupRequestTokenIsExpired.enforce({
       now: this.deps.Clock.now(),
       createdAt: this.createdAt!,
