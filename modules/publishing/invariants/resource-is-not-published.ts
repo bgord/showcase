@@ -8,16 +8,16 @@ export class ResourceIsNotPublishedError extends Error {
   }
 }
 
-type ResourceShouldNotBePublishedConfigType = { current: Publishing.VO.ResourceStatusEnum };
+type ResourceIsNotPublishedConfigType = { current: Publishing.VO.ResourceStatusEnum };
 
-class ResourceShouldNotBePublishedFactory extends bg.Invariant<ResourceShouldNotBePublishedConfigType> {
-  passes(config: ResourceShouldNotBePublishedConfigType) {
+class ResourceIsNotPublishedFactory extends bg.Invariant<ResourceIsNotPublishedConfigType> {
+  passes(config: ResourceIsNotPublishedConfigType) {
     return config.current !== Publishing.VO.ResourceStatusEnum.published;
   }
 
-  message = "resource.is.not.published.error";
+  message = "resource.is.not.published";
   error = ResourceIsNotPublishedError;
   kind = bg.InvariantFailureKind.forbidden;
 }
 
-export const ResourceShouldNotBePublished = new ResourceShouldNotBePublishedFactory();
+export const ResourceIsNotPublished = new ResourceIsNotPublishedFactory();

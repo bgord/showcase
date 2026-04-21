@@ -22,7 +22,7 @@ export class Resource {
     [Events.RESOURCE_PUBLISHED_EVENT]: Events.ResourcePublishedEvent,
     [Events.RESOURCE_UNPUBLISHED_EVENT]: Events.ResourceUnpublishedEvent,
     [Events.RESOURCE_DELETED_EVENT]: Events.ResourceDeletedEvent,
-    [Events.RESOURCE_REPUBLISHED_EVENT]: Events.ResourcePublishedEvent,
+    [Events.RESOURCE_REPUBLISHED_EVENT]: Events.ResourceRepublishedEvent,
     [Events.RESOURCE_PUBLICATION_SCHEDULED_EVENT]: Events.ResourcePublicationScheduledEvent,
     [Events.RESOURCE_PUBLICATION_CANCELED_EVENT]: Events.ResourcePublicationCanceledEvent,
   });
@@ -30,11 +30,10 @@ export class Resource {
 
   readonly id: VO.ResourceIdType;
   private status: VO.ResourceStatusEnum = VO.ResourceStatusEnum.created;
-  private kind?: VO.ResourceKindEnum;
-  private createdAt?: tools.TimestampValueType;
-  private updatedAt?: tools.TimestampValueType;
   private scheduledFor?: tools.TimestampValueType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
+
+  private wasPublished = false;
 
   private readonly pending: Array<ResourceEventType> = [];
 
@@ -72,7 +71,25 @@ export class Resource {
     return resource;
   }
 
-  publish() {}
+  publish() {
+    Invariants.ResourceIsNotPublished.enforce({ current: this.status });
+
+    if (this.status === VO.ResourceStatusEnum.scheduled) {
+      Invariants.ResourcePublicationTimeArrived.enforce({
+        scheduledFor: this.scheduledFor,
+        now: this.deps.Clock.now(),
+      });
+    }
+
+    this.record(
+      bg.event(
+        this.wasPublished ? Events.ResourceRepublishedEvent : Events.ResourcePublishedEvent,
+        Resource.getStream(this.id),
+        { id: this.id },
+        this.deps,
+      ),
+    );
+  }
 
   unpublish() {
     Invariants.ResourceIsPublished.enforce({ current: this.status });
@@ -145,40 +162,35 @@ export class Resource {
       case Events.RESOURCE_CREATED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.ResourceStatusEnum.draft;
-        this.kind = event.payload.kind;
-        this.createdAt = event.createdAt;
-        this.updatedAt = event.createdAt;
         break;
       }
 
       case Events.RESOURCE_PUBLISHED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.ResourceStatusEnum.published;
-        this.updatedAt = event.createdAt;
+        this.scheduledFor = undefined;
+        this.wasPublished = true;
         break;
       }
 
       case Events.RESOURCE_UNPUBLISHED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.ResourceStatusEnum.draft;
-        this.updatedAt = event.createdAt;
         break;
       }
 
       case Events.RESOURCE_DELETED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.ResourceStatusEnum.created;
-        this.kind = undefined;
-        this.createdAt = undefined;
         this.scheduledFor = undefined;
-        this.updatedAt = undefined;
         break;
       }
 
       case Events.RESOURCE_REPUBLISHED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.ResourceStatusEnum.published;
-        this.updatedAt = event.createdAt;
+        this.scheduledFor = undefined;
+        this.wasPublished = true;
         break;
       }
 
@@ -186,7 +198,6 @@ export class Resource {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.ResourceStatusEnum.scheduled;
         this.scheduledFor = event.payload.scheduledFor;
-        this.updatedAt = event.createdAt;
         break;
       }
 
@@ -194,7 +205,6 @@ export class Resource {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.ResourceStatusEnum.draft;
         this.scheduledFor = undefined;
-        this.updatedAt = event.createdAt;
         break;
       }
     }

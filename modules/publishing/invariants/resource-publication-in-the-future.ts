@@ -8,17 +8,17 @@ export class ResourcePublicationInTheFutureError extends Error {
   }
 }
 
-type PublicationShouldBeForFutureConfigType = {
+type ResourcePublicationInTheFutureConfigType = {
   now: tools.Timestamp;
   scheduledFor: tools.TimestampValueType;
 };
 
-class ResourcePublicationInTheFutureFactory extends bg.Invariant<PublicationShouldBeForFutureConfigType> {
-  passes(config: PublicationShouldBeForFutureConfigType) {
+class ResourcePublicationInTheFutureFactory extends bg.Invariant<ResourcePublicationInTheFutureConfigType> {
+  passes(config: ResourcePublicationInTheFutureConfigType) {
     return config.now.isBefore(tools.Timestamp.fromValue(config.scheduledFor));
   }
 
-  message = "resource.schedule.publication.future.error";
+  message = "resource.publication.in.the.future";
   error = ResourcePublicationInTheFutureError;
   kind = bg.InvariantFailureKind.forbidden;
 }
