@@ -1,0 +1,5 @@
+import * as Newsletter from "+newsletter";
+
+export interface ListNewsletterSignups {
+  execute(): Promise<ReadonlyArray<Newsletter.VO.NewsletterSignupSnapshot>>;
+}
