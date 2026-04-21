@@ -40,4 +40,10 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
       Adapters.Newsletter.NewsletterSignupRepository,
     ),
   );
+  Tools.CommandBus.on(
+    Newsletter.Commands.NEWSLETTER_SIGNUP_CONFIRMATION_RESEND_COMMAND,
+    Newsletter.CommandHandlers.handleNewsletterSignupConfirmationResendCommand(
+      Adapters.Newsletter.NewsletterSignupRepository,
+    ),
+  );
 }
