@@ -28,10 +28,11 @@ export class Resource {
   // Stryker restore all
 
   readonly id: VO.ResourceIdType;
-  private status: VO.ResourceStatusEnum = VO.ResourceStatusEnum.draft;
+  private status: VO.ResourceStatusEnum = VO.ResourceStatusEnum.created;
   private kind?: VO.ResourceKindEnum;
   private createdAt?: tools.TimestampValueType;
   private updatedAt?: tools.TimestampValueType;
+  private scheduledFor?: tools.TimestampValueType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
 
   private readonly pending: Array<ResourceEventType> = [];
@@ -70,6 +71,18 @@ export class Resource {
     return resource;
   }
 
+  publish() {}
+
+  unpublish() {}
+
+  delete() {}
+
+  republish() {}
+
+  schedulePublication() {}
+
+  cancelPublication() {}
+
   pullEvents(): ReadonlyArray<ResourceEventType> {
     const events = [...this.pending];
 
@@ -90,6 +103,53 @@ export class Resource {
         this.status = VO.ResourceStatusEnum.draft;
         this.kind = event.payload.kind;
         this.createdAt = event.createdAt;
+        this.updatedAt = event.createdAt;
+        break;
+      }
+
+      case Events.RESOURCE_PUBLISHED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.status = VO.ResourceStatusEnum.published;
+        this.updatedAt = event.createdAt;
+        break;
+      }
+
+      case Events.RESOURCE_UNPUBLISHED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.status = VO.ResourceStatusEnum.draft;
+        this.updatedAt = event.createdAt;
+        break;
+      }
+
+      case Events.RESOURCE_DELETED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.status = VO.ResourceStatusEnum.created;
+        this.kind = undefined;
+        this.createdAt = undefined;
+        this.scheduledFor = undefined;
+        this.updatedAt = undefined;
+        break;
+      }
+
+      case Events.RESOURCE_REPUBLISHED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.status = VO.ResourceStatusEnum.published;
+        this.updatedAt = event.createdAt;
+        break;
+      }
+
+      case Events.RESOURCE_PUBLICATION_SCHEDULED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.status = VO.ResourceStatusEnum.scheduled;
+        this.scheduledFor = event.payload.scheduledFor;
+        this.updatedAt = event.createdAt;
+        break;
+      }
+
+      case Events.RESOURCE_PUBLICATION_CANCELED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.status = VO.ResourceStatusEnum.draft;
+        this.scheduledFor = undefined;
         this.updatedAt = event.createdAt;
         break;
       }
