@@ -4,6 +4,7 @@ import { createPreferencesAdapters } from "+infra/adapters/preferences";
 import { createSystemAdapters } from "+infra/adapters/system";
 import { createEnvironmentLoader } from "+infra/env";
 import { createNewsletterAdapters } from "+infra/adapters/newsletter";
+import { createPublishingAdapters } from "+infra/adapters/publishing";
 import { createTools } from "+infra/tools";
 
 export async function bootstrap() {
@@ -17,8 +18,9 @@ export async function bootstrap() {
   const History = createHistoryAdapters({ ...System, ...Tools });
   const Preferences = createPreferencesAdapters();
   const Newsletter = createNewsletterAdapters({ ...System, ...Tools });
+  const Publishing = createPublishingAdapters({ ...System, ...Tools });
 
-  return { Env, Adapters: { Auth, History, Preferences, System, Newsletter }, Tools };
+  return { Env, Adapters: { Auth, History, Preferences, System, Newsletter, Publishing }, Tools };
 }
 
 export type BootstrapType = Awaited<ReturnType<typeof bootstrap>>;

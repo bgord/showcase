@@ -1,0 +1,15 @@
+import type * as bg from "@bgord/bun";
+import * as Publishing from "+publishing";
+import { createResourceRepository } from "./resource-repository.adapter";
+
+type Dependencies = {
+  IdProvider: bg.IdProviderPort;
+  Clock: bg.ClockPort;
+  EventStore: bg.EventStorePort<Publishing.Aggregates.ResourceEventType>;
+};
+
+export function createPublishingAdapters(deps: Dependencies) {
+  return {
+    ResourceRepository: createResourceRepository(deps),
+  };
+}
