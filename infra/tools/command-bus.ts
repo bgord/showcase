@@ -8,6 +8,7 @@ type AcceptedCommand =
   | Newsletter.Commands.NewsletterSignupConfirmCommandType
   | Newsletter.Commands.NewsletterSignupExpireCommandType
   | Newsletter.Commands.NewsletterSignupUnsubscribeCommandType
+  | Newsletter.Commands.NewsletterSignupConfirmationResendCommandType
   | bg.Preferences.Commands.SetUserLanguageCommandType;
 
 export function createCommandBus(deps: Dependencies): bg.CommandBusPort<AcceptedCommand> {
