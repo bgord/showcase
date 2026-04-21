@@ -25,7 +25,9 @@
       "+preferences": ["./modules/preferences/index"],
       "+preferences/*": ["./modules/preferences/*"],
       "+newsletter": ["./modules/newsletter/index"],
-      "+newsletter/*": ["./modules/newsletter/*"]
+      "+newsletter/*": ["./modules/newsletter/*"],
+      "+publishing": ["./modules/publishing/index"],
+      "+publishing/*": ["./modules/publishing/*"]
     },
     "types": ["./node_modules/@bgord/design/dist/index.d.ts", "@types/bun"]
   },
