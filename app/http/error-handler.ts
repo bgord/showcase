@@ -1,4 +1,5 @@
 import * as bg from "@bgord/bun";
+import * as Newsletter from "+newsletter";
 import * as tools from "@bgord/tools";
 import type hono from "hono";
 import { HTTPException } from "hono/http-exception";
@@ -15,9 +16,10 @@ const validationErrors = [
   tools.ObjectKeyError.Type,
   tools.LanguageError.Type,
   tools.TimestampValueError.Invalid,
+  tools.EmailError.Invalid,
 ] as Array<string>;
 
-const invariants = Object.values({ ...bg.Preferences.Invariants });
+const invariants = Object.values({ ...bg.Preferences.Invariants, ...Newsletter.Invariants });
 
 // Stryker disable all
 export class ErrorHandler {

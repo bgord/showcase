@@ -13,9 +13,9 @@ type Dependencies = {
 export const NewsletterSignupRequest = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
   const body = await c.req.json();
 
+  const email = v.parse(Newsletter.VO.NewsletterSignupEmail, body.email);
   const newsletterSignupId = v.parse(Newsletter.VO.NewsletterSignupId, deps.IdProvider.generate());
   const requestToken = v.parse(Newsletter.VO.NewsletterSignupRequestToken, deps.IdProvider.generate());
-  const email = v.parse(Newsletter.VO.NewsletterSignupEmail, body.email);
   const createdAt = deps.Clock.now().ms;
 
   const command = bg.command(

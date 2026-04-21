@@ -47,6 +47,19 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   );
   // =============================
 
+  // Newsletter ==================
+  const newsletter = new Hono<infra.Config>();
+
+  newsletter.post(
+    "/request",
+    Tools.ShieldCaptcha.handle(),
+    Tools.ShieldRateLimit.handle(),
+    HTTP.Newsletter.NewsletterSignupRequest(deps),
+  );
+
+  server.route("/newsletter", newsletter);
+  // =============================
+
   //Translations =================
   server.get(
     "/translations",

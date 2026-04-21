@@ -12,12 +12,10 @@ type Dependencies = {
 };
 
 export const NewsletterSignupConfirm = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-  const body = await c.req.json();
   const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
 
   const newsletterSignupId = v.parse(Newsletter.VO.NewsletterSignupId, c.req.param("newsletterSignupId"));
-
-  const requestToken = v.parse(Newsletter.VO.NewsletterSignupRequestToken, body.requestToken);
+  const requestToken = v.parse(Newsletter.VO.NewsletterSignupRequestToken, c.req.param("requestToken"));
 
   const command = bg.command(
     Newsletter.Commands.NewsletterSignupConfirmCommand,
