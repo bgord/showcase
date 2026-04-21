@@ -7,3 +7,4 @@ export * as Commands from "./commands";
 export * as Ports from "./ports";
 export * as Queries from "./queries";
 export * as CommandHandlers from "./command-handlers";
+export * as Policies from "./policies";
