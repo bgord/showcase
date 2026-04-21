@@ -53,6 +53,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     Publishing.CommandHandlers.handleResourceCreateCommand({
       ...deps,
       repo: Adapters.Publishing.ResourceRepository,
+      ResourceExistsQuery: Adapters.Publishing.ResourceExistsQuery,
     }),
   );
   Tools.CommandBus.on(
