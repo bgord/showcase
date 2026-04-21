@@ -1,6 +1,6 @@
-import * as bg from "@bgord/node";
-import { z } from "zod";
+import * as bg from "@bgord/bun";
+import * as v from "valibot";
 
-export const ResourceId = bg.Schema.UUID;
-/** @public */
-export type ResourceIdType = z.infer<typeof ResourceId>;
+export const ResourceId = v.pipe(bg.UUID, v.brand("ResourceId"));
+
+export type ResourceIdType = v.InferOutput<typeof ResourceId>;
