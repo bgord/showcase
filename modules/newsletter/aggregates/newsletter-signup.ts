@@ -8,7 +8,8 @@ export type NewsletterSignupEventType =
   | Events.NewsletterSignupRequestedEventType
   | Events.NewsletterSignupConfirmedEventType
   | Events.NewsletterSignupExpiredEventType
-  | Events.NewsletterSignupUnsubscribedEventType;
+  | Events.NewsletterSignupUnsubscribedEventType
+  | Events.NewsletterSignupConfirmationResentEventType;
 
 type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 
@@ -19,6 +20,7 @@ export class NewsletterSignup {
     [Events.NEWSLETTER_SIGNUP_CONFIRMED_EVENT]: Events.NewsletterSignupConfirmedEvent,
     [Events.NEWSLETTER_SIGNUP_EXPIRED_EVENT]: Events.NewsletterSignupExpiredEvent,
     [Events.NEWSLETTER_SIGNUP_UNSUBSCRIBED_EVENT]: Events.NewsletterSignupUnsubscribedEvent,
+    [Events.NEWSLETTER_SIGNUP_CONFIRMATION_RESENT_EVENT]: Events.NewsletterSignupConfirmationResentEvent,
   });
   // Stryker restore all
 
@@ -28,6 +30,7 @@ export class NewsletterSignup {
   private status: VO.NewsletterSignupStatusEnum = VO.NewsletterSignupStatusEnum.draft;
   private createdAt?: tools.TimestampValueType;
   private requestToken?: VO.NewsletterSignupRequestTokenType;
+  private resends = 0;
 
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
 
@@ -163,6 +166,12 @@ export class NewsletterSignup {
         this.status = VO.NewsletterSignupStatusEnum.draft;
         this.requestToken = undefined;
         this.createdAt = undefined;
+        break;
+      }
+
+      case Events.NEWSLETTER_SIGNUP_CONFIRMATION_RESENT_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.resends++;
         break;
       }
     }
