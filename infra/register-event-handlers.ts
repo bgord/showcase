@@ -1,10 +1,12 @@
 import { languages } from "+languages";
 import * as Preferences from "+preferences";
+import * as Newsletter from "+newsletter";
+import * as Publishing from "+publishing";
 import type { BootstrapType } from "+infra/bootstrap";
 import type { EnvironmentResultType } from "+infra/env";
 import * as Projections from "+infra/projections";
 
-export function registerEventHandlers(_Env: EnvironmentResultType, { Adapters, Tools }: BootstrapType) {
+export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, Tools }: BootstrapType) {
   const deps = { ...Adapters.System, ...Tools };
 
   // Projections
@@ -14,4 +16,17 @@ export function registerEventHandlers(_Env: EnvironmentResultType, { Adapters, T
 
   // Policies
   new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
+  new Newsletter.Policies.NewsletterSignupConfirmationNotifier({
+    ...deps,
+    BASE_URL: Env.BASE_URL,
+    EMAIL_FROM: Env.EMAIL_FROM,
+  });
+  new Newsletter.Policies.NewsletterSignupExpirer({
+    ...deps,
+    ListNewsletterSignupsExpiredQuery: Adapters.Newsletter.ListNewsletterSignupsExpiredQuery,
+  });
+  new Publishing.Policies.ResourceScheduledPublisher({
+    ...deps,
+    ListResourcesScheduledForPublicationQuery: Adapters.Publishing.ListResourcesScheduledForPublicationQuery,
+  });
 }

@@ -5,6 +5,7 @@ import { ResourceStatusEnum } from "./resource-status-enum";
 
 export type ResourceSnapshot = {
   id: ResourceIdType;
+  revision: tools.RevisionValueType;
   kind: ResourceKindEnum;
   status: ResourceStatusEnum;
   createdAt: tools.TimestampValueType;
