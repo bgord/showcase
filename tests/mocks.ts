@@ -400,3 +400,31 @@ export const newsletterSignup: Newsletter.VO.NewsletterSignupSnapshot = {
   createdAt: T0.ms,
   updatedAt: T0.ms,
 };
+
+export const resourceDraft: Publishing.VO.ResourceSnapshot = {
+  id: resourceId,
+  revision: 1,
+  kind: Publishing.VO.ResourceKindEnum.audio,
+  status: Publishing.VO.ResourceStatusEnum.draft,
+  createdAt: T0.ms,
+  updatedAt: T0.ms,
+};
+
+export const resourcePublished: Publishing.VO.ResourceSnapshot = {
+  id: resourceId,
+  revision: 1,
+  kind: Publishing.VO.ResourceKindEnum.audio,
+  status: Publishing.VO.ResourceStatusEnum.published,
+  createdAt: T0.ms,
+  updatedAt: T0.ms,
+};
+
+export const resourceScheduled: Publishing.VO.ResourceSnapshot = {
+  id: resourceId,
+  revision: 1,
+  kind: Publishing.VO.ResourceKindEnum.audio,
+  status: Publishing.VO.ResourceStatusEnum.scheduled,
+  createdAt: T0.ms,
+  updatedAt: T0.ms,
+  scheduledFor: resourceScheduledFor.ms,
+};
