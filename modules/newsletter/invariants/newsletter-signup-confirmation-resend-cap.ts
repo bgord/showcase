@@ -16,7 +16,7 @@ class NewsletterSignupConfirmationResendCapFactory extends bg.Invariant<Newslett
     return config.current < Newsletter.Aggregates.NewsletterSignup.RESEND_CAP;
   }
 
-  message = "newsletter-signup-confirmation-resend-cap";
+  message = "newsletter.signup.confirmation.resend.cap";
   error = NewsletterSignupConfirmationResendCapError;
   kind = bg.InvariantFailureKind.forbidden;
 }
