@@ -29,6 +29,7 @@ export class NewsletterSignup {
 
   readonly id: VO.NewsletterSignupIdType;
   private status: VO.NewsletterSignupStatusEnum = VO.NewsletterSignupStatusEnum.draft;
+  private email?: VO.NewsletterSignupEmailType;
   private createdAt?: tools.TimestampValueType;
   private requestToken?: VO.NewsletterSignupRequestTokenType;
   private resends: tools.IntegerNonNegativeType = tools.Int.nonNegative(0);
@@ -126,7 +127,12 @@ export class NewsletterSignup {
     const NewsletterSignupConfirmationResentEvent = bg.event(
       Events.NewsletterSignupConfirmationResentEvent,
       NewsletterSignup.getStream(this.id),
-      { id: this.id, resend: tools.Int.nonNegative(this.resends + 1) },
+      {
+        id: this.id,
+        email: this.email!,
+        requestToken: this.requestToken!,
+        resend: tools.Int.nonNegative(this.resends + 1),
+      },
       this.deps,
     );
 
@@ -169,6 +175,7 @@ export class NewsletterSignup {
       case Events.NEWSLETTER_SIGNUP_REQUESTED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.NewsletterSignupStatusEnum.unconfirmed;
+        this.email = event.payload.email;
         this.requestToken = event.payload.requestToken;
         this.createdAt = event.payload.createdAt;
         break;

@@ -8,7 +8,12 @@ export const NEWSLETTER_SIGNUP_CONFIRMATION_RESENT_EVENT = "NEWSLETTER_SIGNUP_CO
 export const NewsletterSignupConfirmationResentEvent = v.object({
   ...bg.EventEnvelopeSchema,
   name: v.literal(NEWSLETTER_SIGNUP_CONFIRMATION_RESENT_EVENT),
-  payload: v.object({ id: VO.NewsletterSignupId, resend: tools.IntegerNonNegative }),
+  payload: v.object({
+    id: VO.NewsletterSignupId,
+    email: VO.NewsletterSignupEmail,
+    requestToken: VO.NewsletterSignupRequestToken,
+    resend: tools.IntegerNonNegative,
+  }),
 });
 
 export type NewsletterSignupConfirmationResentEventType = v.InferOutput<

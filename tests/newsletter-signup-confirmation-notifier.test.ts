@@ -18,11 +18,11 @@ describe("NewsletterSignupConfirmationNotifier", async () => {
     EMAIL_FROM: di.Env.EMAIL_FROM,
   });
 
-  test("onNewsletterSignupRequestedEvent", async () => {
+  test("onEvent", async () => {
     using mailerSend = spyOn(di.Adapters.System.Mailer, "send");
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      policy.onNewsletterSignupRequestedEvent(mocks.GenericNewsletterSignupRequestedEvent),
+      policy.onEvent(mocks.GenericNewsletterSignupRequestedEvent),
     );
 
     expect(mailerSend).toHaveBeenCalledWith({

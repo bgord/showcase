@@ -2,7 +2,9 @@ import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import * as Newsletter from "+newsletter";
 
-type AcceptedEvent = Newsletter.Events.NewsletterSignupRequestedEventType;
+type AcceptedEvent =
+  | Newsletter.Events.NewsletterSignupRequestedEventType
+  | Newsletter.Events.NewsletterSignupConfirmationResentEventType;
 
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEvent>;
@@ -19,12 +21,16 @@ export class NewsletterSignupConfirmationNotifier {
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
       Newsletter.Events.NEWSLETTER_SIGNUP_REQUESTED_EVENT,
-      deps.EventHandler.handle(this.onNewsletterSignupRequestedEvent.bind(this)),
+      deps.EventHandler.handle(this.onEvent.bind(this)),
+    );
+    deps.EventBus.on(
+      Newsletter.Events.NEWSLETTER_SIGNUP_CONFIRMATION_RESENT_EVENT,
+      deps.EventHandler.handle(this.onEvent.bind(this)),
     );
   }
   // Stryker restore all
 
-  async onNewsletterSignupRequestedEvent(event: Newsletter.Events.NewsletterSignupRequestedEventType) {
+  async onEvent(event: AcceptedEvent) {
     const composer = new Newsletter.Services.NewsletterSignupRequestConfirmationNotificationComposer(
       { BASE_URL: this.deps.BASE_URL, newsletterSignup: event.payload },
       this.deps,

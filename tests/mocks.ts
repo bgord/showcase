@@ -106,7 +106,12 @@ export const GenericNewsletterSignupConfirmationResentEvent = {
   stream: Newsletter.Aggregates.NewsletterSignup.getStream(newsletterSignupId),
   version: 1,
   name: "NEWSLETTER_SIGNUP_CONFIRMATION_RESENT_EVENT",
-  payload: { id: newsletterSignupId, resend: tools.Int.nonNegative(1) },
+  payload: {
+    id: newsletterSignupId,
+    email,
+    requestToken: newsletterSignupRequestToken,
+    resend: tools.Int.nonNegative(1),
+  },
 } satisfies Newsletter.Events.NewsletterSignupConfirmationResentEventType;
 
 export const GenericNewsletterSignupConfirmationResentAtTheLimitEvent = {
@@ -116,7 +121,12 @@ export const GenericNewsletterSignupConfirmationResentAtTheLimitEvent = {
   stream: Newsletter.Aggregates.NewsletterSignup.getStream(newsletterSignupId),
   version: 1,
   name: "NEWSLETTER_SIGNUP_CONFIRMATION_RESENT_EVENT",
-  payload: { id: newsletterSignupId, resend: tools.Int.nonNegative(3) },
+  payload: {
+    id: newsletterSignupId,
+    email,
+    requestToken: newsletterSignupRequestToken,
+    resend: tools.Int.nonNegative(3),
+  },
 } satisfies Newsletter.Events.NewsletterSignupConfirmationResentEventType;
 
 export const GenericNewsletterSignupExpiredEvent = {
