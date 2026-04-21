@@ -1,6 +1,7 @@
 // cspell:disable
 import { expect } from "bun:test";
 import * as Newsletter from "+newsletter";
+import * as Publishing from "+publishing";
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type { Session, User } from "better-auth";
@@ -18,6 +19,7 @@ export const newsletterSignupId = v.parse(
   Newsletter.VO.NewsletterSignupId,
   "11111111-1709-4c15-b40c-cd0fafaa0113",
 );
+export const resourceId = v.parse(Publishing.VO.ResourceId, "22222222-1709-4c15-b40c-cd0fafaa0113");
 export const temporaryFileId = "55555555-1709-4c15-b40c-cd0fafaa0113";
 
 export const newsletterSignupEmail = v.parse(Newsletter.VO.NewsletterSignupEmail, "user@example.com");
@@ -34,6 +36,9 @@ export const anotherNewsletterSignupRequestToken = v.parse(
 export const T0 = tools.Timestamp.fromInstant(tools.Temporal.Instant.from("2025-01-01T00:00:00Z"));
 
 export const hourHasPassedTimestamp = T0;
+
+export const resourceScheduledFor = T0.add(tools.Duration.Days(3));
+export const resourceScheduledForNow = T0;
 
 export const expectAnyId = expect.stringMatching(
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
@@ -138,6 +143,86 @@ export const GenericNewsletterSignupExpiredEvent = {
   name: "NEWSLETTER_SIGNUP_EXPIRED_EVENT",
   payload: { id: newsletterSignupId },
 } satisfies Newsletter.Events.NewsletterSignupExpiredEventType;
+
+export const GenericResourceCreatedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  version: 1,
+  name: "RESOURCE_CREATED_EVENT",
+  payload: { id: resourceId, kind: Publishing.VO.ResourceKindEnum.audio },
+} satisfies Publishing.Events.ResourceCreatedEventType;
+
+export const GenericResourcePublishedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  version: 1,
+  name: "RESOURCE_PUBLISHED_EVENT",
+  payload: { id: resourceId },
+} satisfies Publishing.Events.ResourcePublishedEventType;
+
+export const GenericResourceRepublishedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  version: 1,
+  name: "RESOURCE_REPUBLISHED_EVENT",
+  payload: { id: resourceId },
+} satisfies Publishing.Events.ResourceRepublishedEventType;
+
+export const GenericResourceUnpublishedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  version: 1,
+  name: "RESOURCE_UNPUBLISHED_EVENT",
+  payload: { id: resourceId },
+} satisfies Publishing.Events.ResourceUnpublishedEventType;
+
+export const GenericResourceDeletedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  version: 1,
+  name: "RESOURCE_DELETED_EVENT",
+  payload: { id: resourceId },
+} satisfies Publishing.Events.ResourceDeletedEventType;
+
+export const GenericResourcePublicationScheduledEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  version: 1,
+  name: "RESOURCE_PUBLICATION_SCHEDULED_EVENT",
+  payload: { id: resourceId, scheduledFor: resourceScheduledFor.ms },
+} satisfies Publishing.Events.ResourcePublicationScheduledEventType;
+
+export const GenericResourcePublicationCanceledEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  version: 1,
+  name: "RESOURCE_PUBLICATION_CANCELED_EVENT",
+  payload: { id: resourceId },
+} satisfies Publishing.Events.ResourcePublicationCanceledEventType;
+
+export const GenericResourcePublicationScheduledNowEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  version: 1,
+  name: "RESOURCE_PUBLICATION_SCHEDULED_EVENT",
+  payload: { id: resourceId, scheduledFor: resourceScheduledForNow.ms },
+} satisfies Publishing.Events.ResourcePublicationScheduledEventType;
 
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,

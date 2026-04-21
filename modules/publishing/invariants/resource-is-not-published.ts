@@ -12,7 +12,9 @@ type ResourceIsNotPublishedConfigType = { current: Publishing.VO.ResourceStatusE
 
 class ResourceIsNotPublishedFactory extends bg.Invariant<ResourceIsNotPublishedConfigType> {
   passes(config: ResourceIsNotPublishedConfigType) {
-    return config.current !== Publishing.VO.ResourceStatusEnum.published;
+    return ![Publishing.VO.ResourceStatusEnum.published, Publishing.VO.ResourceStatusEnum.created].includes(
+      config.current,
+    );
   }
 
   message = "resource.is.not.published";
