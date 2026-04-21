@@ -14,7 +14,7 @@ describe("Publishing", async () => {
     expect(resource.pullEvents()).toEqual([]);
   });
 
-  test("request", async () => {
+  test("create", async () => {
     using _ = spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision);
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => {

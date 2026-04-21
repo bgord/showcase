@@ -49,14 +49,6 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   );
 
   Tools.CommandBus.on(
-    Publishing.Commands.RESOURCE_CREATE_COMMAND,
-    Publishing.CommandHandlers.handleResourceCreateCommand({
-      ...deps,
-      repo: Adapters.Publishing.ResourceRepository,
-      ResourceExistsQuery: Adapters.Publishing.ResourceExistsQuery,
-    }),
-  );
-  Tools.CommandBus.on(
     Publishing.Commands.RESOURCE_DELETE_COMMAND,
     Publishing.CommandHandlers.handleResourceDeleteCommand(Adapters.Publishing.ResourceRepository),
   );

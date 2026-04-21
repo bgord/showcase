@@ -10,7 +10,6 @@ type AcceptedCommand =
   | Newsletter.Commands.NewsletterSignupExpireCommandType
   | Newsletter.Commands.NewsletterSignupUnsubscribeCommandType
   | Newsletter.Commands.NewsletterSignupConfirmationResendCommandType
-  | Publishing.Commands.ResourceCreateCommandType
   | Publishing.Commands.ResourceDeleteCommandType
   | Publishing.Commands.ResourcePublishCommandType
   | Publishing.Commands.ResourceRepublishCommandType
