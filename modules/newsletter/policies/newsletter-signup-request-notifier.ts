@@ -35,6 +35,7 @@ export class NewsletterSignupRequestNotifier {
       composer.compose(),
     );
 
+    // TODO: Make it a job
     await this.deps.Mailer.send(template);
   }
 }
