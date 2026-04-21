@@ -51,7 +51,7 @@ describe(`POST ${url}`, async () => {
     await testcases.assertInvariantError(response, 403, "newsletter.email.is.unused");
   });
 
-  test.only("happy path", async () => {
+  test("happy path", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies

@@ -56,6 +56,11 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.ShieldRateLimit.handle(),
     HTTP.Newsletter.NewsletterSignupRequest(deps),
   );
+  newsletter.get(
+    "/:newsletterSignupId/confirm/:requestToken",
+    Tools.ShieldRateLimit.handle(),
+    HTTP.Newsletter.NewsletterSignupConfirm(deps),
+  );
 
   server.route("/newsletter", newsletter);
   // =============================
