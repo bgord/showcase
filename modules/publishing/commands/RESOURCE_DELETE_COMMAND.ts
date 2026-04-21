@@ -9,7 +9,7 @@ export const ResourceDeleteCommand = v.object({
   ...bg.CommandEnvelopeSchema,
   name: v.literal(RESOURCE_DELETE_COMMAND),
   revision: v.instance(tools.Revision),
-  payload: v.object({ id: VO.ResourceId, kind: v.enum(VO.ResourceKindEnum) }),
+  payload: v.object({ id: VO.ResourceId }),
 });
 
 export type ResourceDeleteCommandType = v.InferOutput<typeof ResourceDeleteCommand>;

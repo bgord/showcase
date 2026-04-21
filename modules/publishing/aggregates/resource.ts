@@ -30,6 +30,7 @@ export class Resource {
 
   readonly id: VO.ResourceIdType;
   private status: VO.ResourceStatusEnum = VO.ResourceStatusEnum.created;
+  private kind?: VO.ResourceKindEnum;
   private scheduledFor?: tools.TimestampValueType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
 
@@ -110,7 +111,7 @@ export class Resource {
     const ResourceDeletedEvent = bg.event(
       Events.ResourceDeletedEvent,
       Resource.getStream(this.id),
-      { id: this.id },
+      { id: this.id, kind: this.kind! },
       this.deps,
     );
 
@@ -162,6 +163,7 @@ export class Resource {
       case Events.RESOURCE_CREATED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.ResourceStatusEnum.draft;
+        this.kind = event.payload.kind;
         break;
       }
 

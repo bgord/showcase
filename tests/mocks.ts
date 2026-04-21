@@ -191,7 +191,7 @@ export const GenericResourceDeletedEvent = {
   stream: Publishing.Aggregates.Resource.getStream(resourceId),
   version: 1,
   name: "RESOURCE_DELETED_EVENT",
-  payload: { id: resourceId },
+  payload: { id: resourceId, kind: Publishing.VO.ResourceKindEnum.audio },
 } satisfies Publishing.Events.ResourceDeletedEventType;
 
 export const GenericResourcePublicationScheduledEvent = {

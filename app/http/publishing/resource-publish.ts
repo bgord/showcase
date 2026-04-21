@@ -1,0 +1,28 @@
+import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
+import type hono from "hono";
+import * as v from "valibot";
+import * as Publishing from "+publishing";
+import type * as infra from "+infra";
+
+type Dependencies = {
+  IdProvider: bg.IdProviderPort;
+  Clock: bg.ClockPort;
+  CommandBus: bg.CommandBusPort<Publishing.Commands.ResourcePublishCommandType>;
+};
+
+export const ResourcePublish = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
+  const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
+
+  const resourceId = v.parse(Publishing.VO.ResourceId, c.req.param("resourceId"));
+
+  const command = bg.command(
+    Publishing.Commands.ResourcePublishCommand,
+    { revision, payload: { id: resourceId } },
+    deps,
+  );
+
+  await deps.CommandBus.emit(command);
+
+  return new Response();
+};
