@@ -275,3 +275,13 @@ export const historyItem = {
   payload: {},
   createdAt: T0.ms,
 };
+
+export const newsletterSignup: Newsletter.VO.NewsletterSignupSnapshot = {
+  id: newsletterSignupId,
+  revision: 1,
+  email,
+  requestToken: newsletterSignupRequestToken,
+  status: Newsletter.VO.NewsletterSignupStatusEnum.active,
+  createdAt: T0.ms,
+  updatedAt: T0.ms,
+};

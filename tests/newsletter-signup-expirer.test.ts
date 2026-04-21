@@ -32,7 +32,7 @@ describe("NewsletterSignupExpirer", async () => {
 
   test("onHourHasPassedEvent - not expired", async () => {
     using _ = spyOn(di.Adapters.Newsletter.ListNewsletterSignupsExpiredQuery, "execute").mockResolvedValue([
-      { id: mocks.newsletterSignupId, revision: 1 }, // TODO full mock snapshot
+      mocks.newsletterSignup,
     ]);
     using __ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
       mocks.GenericNewsletterSignupRequestedEvent,
@@ -48,7 +48,7 @@ describe("NewsletterSignupExpirer", async () => {
   test("onHourHasPassedEvent", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using _ = spyOn(di.Adapters.Newsletter.ListNewsletterSignupsExpiredQuery, "execute").mockResolvedValue([
-      { id: mocks.newsletterSignupId, revision: 1 }, // TODO full mock snapshot
+      mocks.newsletterSignup,
     ]);
     using __ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
       mocks.GenericNewsletterSignupRequestedInactiveEvent,

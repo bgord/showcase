@@ -1,0 +1,53 @@
+import { describe, expect, test } from "bun:test";
+import * as mocks from "./mocks";
+import { bootstrap } from "+infra/bootstrap";
+import * as bg from "@bgord/bun";
+import * as v from "valibot";
+import * as Newsletter from "+newsletter";
+
+describe("NewsletterSignupRequestConfirmationNotificationComposer", async () => {
+  const di = await bootstrap();
+
+  test("compose", () => {
+    const composer = new Newsletter.Services.NewsletterSignupRequestConfirmationNotificationComposer(
+      { BASE_URL: di.Env.BASE_URL, newsletterSignup: mocks.newsletterSignup },
+      di.Adapters.System,
+    );
+    const notification = composer.compose();
+
+    expect(notification.subject).toEqual(
+      v.parse(bg.MailerSubject, "SHOWCASE newsletter signup confirmation"),
+    );
+
+    expect(notification.html).toEqualIgnoringWhitespace(
+      v.parse(
+        bg.MailerContentHtml,
+        /* HTML */ `
+          <h1>Showcase</h1>
+
+          <p>
+            You requested for access to the SHOWCASE newsletter, which is sent every time a new resource is
+            uploaded.
+          </p>
+
+          <p>
+            Click
+            <a
+              href="https://showcase.bgord.me/newsletter-signup/${mocks.newsletterSignupId}/confirm/${mocks.newsletterSignupRequestToken}"
+              >this link</a
+            >
+            to confirm the newsletter access.
+          </p>
+
+          <p>The link will be active for 3 days.</p>
+
+          <p>If you received this email by accident, you can safely ignore it.</p>
+
+          <footer>
+            SHOWCASE ${di.Adapters.System.Clock.now().toInstant().toZonedDateTimeISO("UTC").year}
+          </footer>
+        `,
+      ),
+    );
+  });
+});
