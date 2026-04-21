@@ -14,7 +14,7 @@ type Dependencies = {
   EMAIL_FROM: tools.EmailType;
 };
 
-export class NewsletterSignupRequestNotifier {
+export class NewsletterSignupConfirmationNotifier {
   // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(

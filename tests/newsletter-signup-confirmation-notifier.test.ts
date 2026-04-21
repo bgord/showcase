@@ -6,12 +6,12 @@ import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
 import * as mocks from "./mocks";
 
-describe("NewsletterSignupRequestNotifier", async () => {
+describe("NewsletterSignupConfirmationNotifier", async () => {
   const di = await bootstrap();
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
 
-  const policy = new Newsletter.Policies.NewsletterSignupRequestNotifier({
+  const policy = new Newsletter.Policies.NewsletterSignupConfirmationNotifier({
     ...di.Tools,
     ...di.Adapters.System,
     BASE_URL: di.Env.BASE_URL,
