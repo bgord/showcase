@@ -67,10 +67,6 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     Publishing.CommandHandlers.handleResourcePublishCommand(Adapters.Publishing.ResourceRepository),
   );
   Tools.CommandBus.on(
-    Publishing.Commands.RESOURCE_REPUBLISH_COMMAND,
-    Publishing.CommandHandlers.handleResourceRepublishCommand(Adapters.Publishing.ResourceRepository),
-  );
-  Tools.CommandBus.on(
     Publishing.Commands.RESOURCE_UNPUBLISH_COMMAND,
     Publishing.CommandHandlers.handleResourceUnpublishCommand(Adapters.Publishing.ResourceRepository),
   );

@@ -12,7 +12,6 @@ type AcceptedCommand =
   | Newsletter.Commands.NewsletterSignupConfirmationResendCommandType
   | Publishing.Commands.ResourceDeleteCommandType
   | Publishing.Commands.ResourcePublishCommandType
-  | Publishing.Commands.ResourceRepublishCommandType
   | Publishing.Commands.ResourceUnpublishCommandType
   | Publishing.Commands.ResourcePublicationScheduleCommandType
   | Publishing.Commands.ResourcePublicationCancelCommandType
