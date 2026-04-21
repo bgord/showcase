@@ -14,6 +14,6 @@ export function createNewsletterAdapters(deps: Dependencies) {
   return {
     ListNewsletterSignupsExpiredQuery,
     GetEmailCountQuery,
-    NewsletterSignup: createNewsletterSignupRepository(deps),
+    NewsletterSignupRepository: createNewsletterSignupRepository(deps),
   };
 }
