@@ -12,10 +12,7 @@ export class Resource {
 
   private hasEverBeenPublished = false;
 
-  private constructor(
-    entity: Publishing.VO.ResourceType,
-    hasEverBeenPublished: boolean,
-  ) {
+  private constructor(entity: Publishing.VO.ResourceType, hasEverBeenPublished: boolean) {
     this.id = entity.id;
     this.entity = entity;
     this.hasEverBeenPublished = hasEverBeenPublished;
@@ -82,36 +79,7 @@ export class Resource {
       }
     }
 
-    return new Resource(
-      entity as Publishing.VO.ResourceType,
-      hasEverBeenPublished,
-    );
-  }
-
-  static async create(
-    kind: Publishing.VO.ResourceKindEnum,
-  ): Promise<Publishing.VO.ResourceIdType> {
-    const id = bg.NewUUID.generate();
-    const now = Date.now();
-
-    await EventStore.save(
-      Publishing.Events.ResourceCreatedEvent.parse({
-        id: bg.NewUUID.generate(),
-        createdAt: new Date(),
-        name: Publishing.Events.RESOURCE_CREATED_EVENT,
-        stream: Resource.getStream(id),
-        version: 1,
-        payload: {
-          id,
-          kind,
-          createdAt: now,
-          updatedAt: now,
-          status: Publishing.VO.ResourceStatusEnum.draft,
-        },
-      } satisfies Publishing.Events.ResourceCreatedEventType),
-    );
-
-    return id;
+    return new Resource(entity as Publishing.VO.ResourceType, hasEverBeenPublished);
   }
 
   async publish() {
@@ -120,10 +88,9 @@ export class Resource {
       resource: this,
     });
 
-    const hasPublicationScheduledTimeArrived =
-      await Publishing.Policies.ResourceScheduledTimeArrived.passes({
-        resource: this,
-      });
+    const hasPublicationScheduledTimeArrived = await Publishing.Policies.ResourceScheduledTimeArrived.passes({
+      resource: this,
+    });
 
     const isDraft = await Publishing.Policies.ResourceShouldBeDraft.passes({
       resource: this,
@@ -153,24 +120,6 @@ export class Resource {
         version: 1,
         payload: { id: this.id, updatedAt: Date.now() },
       } satisfies Publishing.Events.ResourceRepublishedEventType),
-    );
-  }
-
-  async unpublish() {
-    await Publishing.Policies.ResourceShouldExist.perform({ resource: this });
-    await Publishing.Policies.ResourceShouldBePublished.perform({
-      resource: this,
-    });
-
-    await EventStore.save(
-      Publishing.Events.ResourceUnpublishedEvent.parse({
-        id: bg.NewUUID.generate(),
-        createdAt: new Date(),
-        name: Publishing.Events.RESOURCE_UNPUBLISHED_EVENT,
-        stream: Resource.getStream(this.id),
-        version: 1,
-        payload: { id: this.id, updatedAt: Date.now() },
-      } satisfies Publishing.Events.ResourceUnpublishedEventType),
     );
   }
 
@@ -209,25 +158,5 @@ export class Resource {
         payload: { id: this.id, canceledAt: Date.now() },
       } satisfies Publishing.Events.PublicationCanceledEventType),
     );
-  }
-
-  async delete() {
-    await Publishing.Policies.ResourceShouldExist.perform({ resource: this });
-    await Publishing.Policies.ResourceShouldBeDraft.perform({ resource: this });
-
-    await EventStore.save(
-      Publishing.Events.ResourceDeletedEvent.parse({
-        id: bg.NewUUID.generate(),
-        createdAt: new Date(),
-        name: Publishing.Events.RESOURCE_DELETED_EVENT,
-        stream: Resource.getStream(this.id),
-        version: 1,
-        payload: { id: this.id, kind: this.entity?.kind },
-      } satisfies Publishing.Events.ResourceDeletedEventType),
-    );
-  }
-
-  static getStream(id: Publishing.VO.ResourceType["id"]) {
-    return `resource_${id}`;
   }
 }

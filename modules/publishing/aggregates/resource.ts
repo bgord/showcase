@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as Events from "+publishing/events";
+import * as Invariants from "+publishing/invariants";
 import * as VO from "+publishing/value-objects";
 
 export type ResourceEventType =
@@ -73,15 +74,58 @@ export class Resource {
 
   publish() {}
 
-  unpublish() {}
+  unpublish() {
+    Invariants.ResourceIsPublished.enforce({ current: this.status });
 
-  delete() {}
+    const ResourceUnpublishedEvent = bg.event(
+      Events.ResourceUnpublishedEvent,
+      Resource.getStream(this.id),
+      { id: this.id },
+      this.deps,
+    );
 
-  republish() {}
+    this.record(ResourceUnpublishedEvent);
+  }
 
-  schedulePublication() {}
+  delete() {
+    Invariants.ResourceIsDraft.enforce({ current: this.status });
 
-  cancelPublication() {}
+    const ResourceDeletedEvent = bg.event(
+      Events.ResourceDeletedEvent,
+      Resource.getStream(this.id),
+      { id: this.id },
+      this.deps,
+    );
+
+    this.record(ResourceDeletedEvent);
+  }
+
+  schedulePublication(scheduledFor: tools.TimestampValueType) {
+    Invariants.ResourceIsDraft.enforce({ current: this.status });
+    Invariants.ResourcePublicationInTheFuture.enforce({ now: this.deps.Clock.now(), scheduledFor });
+
+    const ResourcePublicationScheduledEvent = bg.event(
+      Events.ResourcePublicationScheduledEvent,
+      Resource.getStream(this.id),
+      { id: this.id, scheduledFor },
+      this.deps,
+    );
+
+    this.record(ResourcePublicationScheduledEvent);
+  }
+
+  cancelPublication() {
+    Invariants.ResourceIsScheduled.enforce({ current: this.status });
+
+    const ResourcePublicationCanceledEvent = bg.event(
+      Events.ResourcePublicationCanceledEvent,
+      Resource.getStream(this.id),
+      { id: this.id },
+      this.deps,
+    );
+
+    this.record(ResourcePublicationCanceledEvent);
+  }
 
   pullEvents(): ReadonlyArray<ResourceEventType> {
     const events = [...this.pending];
