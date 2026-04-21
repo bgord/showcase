@@ -13,6 +13,7 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
   new Projections.HistoryProjector({ ...deps, ...Adapters.History });
   new Projections.PreferencesProjector(deps);
   new Projections.NewsletterSignupProjector(deps);
+  new Projections.ResourceProjector(deps);
 
   // Policies
   new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
