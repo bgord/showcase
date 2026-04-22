@@ -42,9 +42,9 @@ export class Photo {
 
   static upload(
     id: Publishing.VO.ResourceIdType,
-    keys: { original: tools.ObjectKeyType; thumbnail: tools.ObjectKeyType; etag: bg.HashValueType },
+    original: { key: tools.ObjectKeyType; etag: bg.HashValueType },
+    thumbnail: { key: tools.ObjectKeyType; etag: bg.HashValueType },
     description: { title: VO.PhotoTitleType; location: VO.PhotoLocationType; date: tools.DayIsoIdType },
-    metadata: { height: tools.ImageHeightType; width: tools.ImageWidthType; size: tools.Size },
     deps: Dependencies,
   ) {
     const photo = new Photo(id, deps);
@@ -54,17 +54,15 @@ export class Photo {
       Photo.getStream(id),
       {
         id,
-        key: keys.original,
-        thumbnailKey: keys.thumbnail,
-        etag: keys.etag,
+        originalKey: original.key,
+        originalEtag: original.etag,
+
+        thumbnailKey: thumbnail.key,
+        thumbnailEtag: thumbnail.etag,
 
         title: description.title,
         location: description.location,
         date: description.date,
-
-        height: metadata.height,
-        width: metadata.width,
-        size: metadata.size.toBytes(),
       },
       deps,
     );
