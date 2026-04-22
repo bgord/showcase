@@ -4,9 +4,6 @@ import * as v from "valibot";
 
 export const EnvironmentSchema = v.object({
   PORT: bg.Port,
-  ADMIN_USERNAME: tools.Email,
-  ADMIN_PASSWORD: bg.BasicAuthPassword,
-  BASE_URL: tools.UrlWithoutSlash,
   LOGS_LEVEL: v.enum(bg.LogLevelEnum),
   SMTP_HOST: bg.SmtpHost,
   SMTP_PORT: bg.SmtpPort,
@@ -18,9 +15,12 @@ export const EnvironmentSchema = v.object({
   BASIC_AUTH_PASSWORD: bg.BasicAuthPassword,
   BETTER_AUTH_SECRET: v.pipe(v.string(), v.length(32)),
   BETTER_AUTH_URL: tools.UrlWithoutSlash,
+  SIGNUP_ENABLED: tools.FeatureFlagValue,
+  BASE_URL: tools.UrlWithoutSlash,
   HCAPTCHA_SECRET_KEY: bg.HCaptchaSecretKey,
   HCAPTCHA_SITE_KEY: bg.HCaptchaSiteKey,
-  SIGNUP_ENABLED: tools.FeatureFlagValue,
+  ADMIN_USERNAME: tools.Email,
+  ADMIN_PASSWORD: bg.BasicAuthPassword,
 });
 
 type EnvironmentType = v.InferOutput<typeof EnvironmentSchema>;
