@@ -4,8 +4,14 @@ import * as v from "valibot";
 
 export class VideoKeyFactory {
   static stable(resourceId: Publishing.VO.ResourceIdType) {
-    const filename = tools.Filename.fromParts(resourceId, "mp4");
+    const filename = tools.Filename.fromParts("original", "mp4").get();
 
-    return v.parse(tools.ObjectKey, `resource/videos/${filename.get()}`);
+    return v.parse(tools.ObjectKey, `resource/videos/${resourceId}/${filename}`);
+  }
+
+  static extract(key: tools.ObjectKeyType): Publishing.VO.ResourceIdType {
+    const segments = key.split("/");
+
+    return v.parse(Publishing.VO.ResourceId, segments[2]);
   }
 }

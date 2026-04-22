@@ -35,20 +35,20 @@ export const anotherNewsletterSignupRequestToken = v.parse(
 
 export const etag = bg.Hash.fromString("0000000000000000000000000000000000000000000000000000000000000000");
 
-export const photoObjectKey = v.parse(tools.ObjectKey, `resource/photos/original-${resourceId}.webp`);
+export const photoObjectKey = v.parse(tools.ObjectKey, `resource/photos/${resourceId}/original.webp`);
 export const photoThumbnailObjectKey = v.parse(
   tools.ObjectKey,
-  `resource/photos/thumbnail-${resourceId}.webp`,
+  `resource/photos/${resourceId}/thumbnail.webp`,
 );
 export const photoTitle = v.parse(Showcase.VO.Title, "photo title");
 export const photoLocation = v.parse(Showcase.VO.Location, "photo location");
 export const photoDate = v.parse(tools.DayIsoId, "2025-01-01");
 
-export const audioObjectKey = v.parse(tools.ObjectKey, `resource/audios/${resourceId}.wav`);
+export const audioObjectKey = v.parse(tools.ObjectKey, `resource/audios/${resourceId}/original.wav`);
 export const audioTitle = v.parse(Showcase.VO.Title, "audio title");
 export const audioDate = v.parse(tools.DayIsoId, "2025-01-01");
 
-export const videoObjectKey = v.parse(tools.ObjectKey, `resource/videos/${resourceId}.mp4`);
+export const videoObjectKey = v.parse(tools.ObjectKey, `resource/videos/${resourceId}/original.mp4`);
 export const videoTitle = v.parse(Showcase.VO.Title, "video title");
 export const videoDate = v.parse(tools.DayIsoId, "2025-01-01");
 
