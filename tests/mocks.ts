@@ -323,6 +323,26 @@ export const GenericAudioDeletedEvent = {
   payload: { id: resourceId },
 } satisfies Showcase.Events.AudioDeletedEventType;
 
+export const GenericVideoUploadedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Showcase.Aggregates.Video.getStream(resourceId),
+  version: 1,
+  name: "VIDEO_UPLOADED_EVENT",
+  payload: { id: resourceId, key: videoObjectKey, etag: etag.get(), title: videoTitle, date: videoDate },
+} satisfies Showcase.Events.VideoUploadedEventType;
+
+export const GenericVideoDeletedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Showcase.Aggregates.Video.getStream(resourceId),
+  version: 1,
+  name: "VIDEO_DELETED_EVENT",
+  payload: { id: resourceId },
+} satisfies Showcase.Events.VideoDeletedEventType;
+
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,
   correlationId,
