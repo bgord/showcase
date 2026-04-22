@@ -25,10 +25,8 @@ export class PhotoProjector {
     await db.insert(Schema.photos).values({
       id: event.payload.id,
       revision: event.revision,
-      originalKey: event.payload.originalKey,
-      originalEtag: event.payload.originalEtag,
-      thumbnailKey: event.payload.thumbnailKey,
-      thumbnailEtag: event.payload.thumbnailEtag,
+      original: event.payload.original,
+      thumbnail: event.payload.thumbnail,
       title: event.payload.title,
       location: event.payload.location,
       date: event.payload.date,

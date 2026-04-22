@@ -20,7 +20,7 @@ describe("Video", async () => {
     await bg.CorrelationStorage.run(mocks.correlationId, () => {
       const video = Showcase.Aggregates.Video.upload(
         mocks.resourceId,
-        { key: mocks.videoObjectKey, etag: mocks.etag.get() },
+        mocks.videoObjectKey,
         { title: mocks.videoTitle, date: mocks.videoDate },
         di.Adapters.System,
       );

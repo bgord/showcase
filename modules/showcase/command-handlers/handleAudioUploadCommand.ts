@@ -19,12 +19,12 @@ export const handleAudioUploadCommand =
     await deps.ResourceManager.create(command.payload.id, Publishing.VO.ResourceKindEnum.audio);
 
     const key = Showcase.VO.AudioKeyFactory.stable(command.payload.id);
-    const object = await deps.RemoteFileStorage.putFromPath({ key, path: temporary });
+    await deps.RemoteFileStorage.putFromPath({ key, path: temporary });
     await deps.TemporaryFile.cleanup(temporary.getFilename());
 
     const audio = Showcase.Aggregates.Audio.upload(
       command.payload.id,
-      { key, etag: object.etag.get() },
+      key,
       { title: command.payload.title, date: command.payload.date },
       deps,
     );

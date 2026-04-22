@@ -11,10 +11,7 @@ export const VideoUploadedEvent = v.object({
   name: v.literal(VIDEO_UPLOADED_EVENT),
   payload: v.object({
     id: Publishing.VO.ResourceId,
-
     key: tools.ObjectKey,
-    etag: bg.HashValue,
-
     title: Showcase.VO.Title,
     date: tools.DayIsoId,
   }),

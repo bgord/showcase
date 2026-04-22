@@ -11,13 +11,8 @@ export const PhotoUploadedEvent = v.object({
   name: v.literal(PHOTO_UPLOADED_EVENT),
   payload: v.object({
     id: Publishing.VO.ResourceId,
-
-    originalKey: tools.ObjectKey,
-    originalEtag: bg.HashValue,
-
-    thumbnailKey: tools.ObjectKey,
-    thumbnailEtag: bg.HashValue,
-
+    original: tools.ObjectKey,
+    thumbnail: tools.ObjectKey,
     title: Showcase.VO.Title,
     location: Showcase.VO.Location,
     date: tools.DayIsoId,

@@ -19,12 +19,12 @@ export const handleVideoUploadCommand =
     await deps.ResourceManager.create(command.payload.id, Publishing.VO.ResourceKindEnum.video);
 
     const key = Showcase.VO.VideoKeyFactory.stable(command.payload.id);
-    const object = await deps.RemoteFileStorage.putFromPath({ key, path: temporary });
+    await deps.RemoteFileStorage.putFromPath({ key, path: temporary });
     await deps.TemporaryFile.cleanup(temporary.getFilename());
 
     const video = Showcase.Aggregates.Video.upload(
       command.payload.id,
-      { key, etag: object.etag.get() },
+      key,
       { title: command.payload.title, date: command.payload.date },
       deps,
     );

@@ -20,8 +20,8 @@ export class Photo {
   readonly id: Publishing.VO.ResourceIdType;
   public status: VO.PhotoStatusEnum = VO.PhotoStatusEnum.draft;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
-  public originalKey?: tools.ObjectKeyType;
-  public thumbnailKey?: tools.ObjectKeyType;
+  public original?: tools.ObjectKeyType;
+  public thumbnail?: tools.ObjectKeyType;
 
   private readonly pending: Array<PhotoEventType> = [];
 
@@ -46,8 +46,8 @@ export class Photo {
 
   static upload(
     id: Publishing.VO.ResourceIdType,
-    original: { key: tools.ObjectKeyType; etag: bg.HashValueType },
-    thumbnail: { key: tools.ObjectKeyType; etag: bg.HashValueType },
+    original: tools.ObjectKeyType,
+    thumbnail: tools.ObjectKeyType,
     description: { title: VO.TitleType; location: VO.LocationType; date: tools.DayIsoIdType },
     deps: Dependencies,
   ) {
@@ -58,10 +58,8 @@ export class Photo {
       Photo.getStream(id),
       {
         id,
-        originalKey: original.key,
-        originalEtag: original.etag,
-        thumbnailKey: thumbnail.key,
-        thumbnailEtag: thumbnail.etag,
+        original: original,
+        thumbnail: thumbnail,
         title: description.title,
         location: description.location,
         date: description.date,
@@ -105,16 +103,16 @@ export class Photo {
       case Events.PHOTO_UPLOADED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.PhotoStatusEnum.created;
-        this.originalKey = event.payload.originalKey;
-        this.thumbnailKey = event.payload.thumbnailKey;
+        this.original = event.payload.original;
+        this.thumbnail = event.payload.thumbnail;
         break;
       }
 
       case Events.PHOTO_DELETED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.PhotoStatusEnum.deleted;
-        this.originalKey = undefined;
-        this.thumbnailKey = undefined;
+        this.original = undefined;
+        this.thumbnail = undefined;
         break;
       }
     }

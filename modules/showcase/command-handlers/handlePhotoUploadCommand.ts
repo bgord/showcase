@@ -47,17 +47,17 @@ export const handlePhotoUploadCommand =
     await deps.ResourceManager.create(command.payload.id, Publishing.VO.ResourceKindEnum.photo);
 
     const originalKey = Showcase.VO.PhotoKeyFactory.stable(command.payload.id);
-    const originalObject = await deps.RemoteFileStorage.putFromPath({ key: originalKey, path: original });
+    await deps.RemoteFileStorage.putFromPath({ key: originalKey, path: original });
     await deps.TemporaryFile.cleanup(original.getFilename());
 
     const thumbnailKey = Showcase.VO.PhotoThumbnailKeyFactory.stable(command.payload.id);
-    const thumbnailObject = await deps.RemoteFileStorage.putFromPath({ key: thumbnailKey, path: thumbnail });
+    await deps.RemoteFileStorage.putFromPath({ key: thumbnailKey, path: thumbnail });
     await deps.TemporaryFile.cleanup(thumbnail.getFilename());
 
     const photo = Showcase.Aggregates.Photo.upload(
       command.payload.id,
-      { key: originalKey, etag: originalObject.etag.get() },
-      { key: thumbnailKey, etag: thumbnailObject.etag.get() },
+      originalKey,
+      thumbnailKey,
       { title: command.payload.title, location: command.payload.location, date: command.payload.date },
       deps,
     );

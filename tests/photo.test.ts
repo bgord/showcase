@@ -20,8 +20,8 @@ describe("Photo", async () => {
     await bg.CorrelationStorage.run(mocks.correlationId, () => {
       const photo = Showcase.Aggregates.Photo.upload(
         mocks.resourceId,
-        { key: mocks.photoObjectKey, etag: mocks.etag.get() },
-        { key: mocks.photoThumbnailObjectKey, etag: mocks.etag.get() },
+        mocks.photoObjectKey,
+        mocks.photoThumbnailObjectKey,
         { title: mocks.photoTitle, location: mocks.photoLocation, date: mocks.photoDate },
         di.Adapters.System,
       );

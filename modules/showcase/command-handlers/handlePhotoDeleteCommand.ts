@@ -11,8 +11,8 @@ type Dependencies = {
 export const handlePhotoDeleteCommand =
   (deps: Dependencies) => async (command: Showcase.Commands.PhotoDeleteCommandType) => {
     const photo = await deps.repo.load(command.payload.id);
-    const original = photo.originalKey!;
-    const thumbnail = photo.thumbnailKey!;
+    const original = photo.original!;
+    const thumbnail = photo.thumbnail!;
 
     command.revision.validate(photo.revision.value);
     photo.delete();

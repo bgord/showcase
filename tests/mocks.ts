@@ -302,10 +302,8 @@ export const GenericPhotoUploadedEvent = {
   name: "PHOTO_UPLOADED_EVENT",
   payload: {
     id: resourceId,
-    originalKey: photoObjectKey,
-    originalEtag: etag.get(),
-    thumbnailKey: photoThumbnailObjectKey,
-    thumbnailEtag: etag.get(),
+    original: photoObjectKey,
+    thumbnail: photoThumbnailObjectKey,
     title: photoTitle,
     location: photoLocation,
     date: photoDate,
@@ -329,7 +327,7 @@ export const GenericAudioUploadedEvent = {
   stream: Showcase.Aggregates.Audio.getStream(resourceId),
   version: 1,
   name: "AUDIO_UPLOADED_EVENT",
-  payload: { id: resourceId, key: audioObjectKey, etag: etag.get(), title: audioTitle, date: audioDate },
+  payload: { id: resourceId, key: audioObjectKey, title: audioTitle, date: audioDate },
 } satisfies Showcase.Events.AudioUploadedEventType;
 
 export const GenericAudioDeletedEvent = {
@@ -349,7 +347,7 @@ export const GenericVideoUploadedEvent = {
   stream: Showcase.Aggregates.Video.getStream(resourceId),
   version: 1,
   name: "VIDEO_UPLOADED_EVENT",
-  payload: { id: resourceId, key: videoObjectKey, etag: etag.get(), title: videoTitle, date: videoDate },
+  payload: { id: resourceId, key: videoObjectKey, title: videoTitle, date: videoDate },
 } satisfies Showcase.Events.VideoUploadedEventType;
 
 export const GenericVideoDeletedEvent = {
@@ -602,10 +600,8 @@ export const audioResource: Showcase.VO.AudioSnapshot = {
 export const photoResource: Showcase.VO.PhotoSnapshot = {
   id: resourceId,
   revision: 1,
-  originalKey: photoObjectKey,
-  originalEtag: etag.get(),
-  thumbnailKey: photoThumbnailObjectKey,
-  thumbnailEtag: etag.get(),
+  original: photoObjectKey,
+  thumbnail: photoThumbnailObjectKey,
   title: photoTitle,
   date: photoDate,
   location: photoLocation,

@@ -20,7 +20,7 @@ describe("Audio", async () => {
     await bg.CorrelationStorage.run(mocks.correlationId, () => {
       const audio = Showcase.Aggregates.Audio.upload(
         mocks.resourceId,
-        { key: mocks.audioObjectKey, etag: mocks.etag.get() },
+        mocks.audioObjectKey,
         { title: mocks.audioTitle, date: mocks.audioDate },
         di.Adapters.System,
       );

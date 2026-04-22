@@ -60,10 +60,8 @@ export const resources = sqliteTable(
 export const photos = sqliteTable("photos", {
   id: text("id").primaryKey(),
   revision: integer("revision").notNull().default(0),
-  originalKey: text("original_key").notNull(),
-  originalEtag: text("original_etag").notNull(),
-  thumbnailKey: text("thumbnail_key").notNull(),
-  thumbnailEtag: text("thumbnail_etag").notNull(),
+  original: text("original").notNull(),
+  thumbnail: text("thumbnail").notNull(),
   title: text("title").notNull(),
   location: text("location").notNull(),
   date: text("date").notNull(),
@@ -73,7 +71,6 @@ export const audios = sqliteTable("audios", {
   id: text("id").primaryKey(),
   revision: integer("revision").notNull().default(0),
   key: text("key").notNull(),
-  etag: text("etag").notNull(),
   title: text("title").notNull(),
   date: text("date").notNull(),
 });
@@ -82,7 +79,6 @@ export const videos = sqliteTable("videos", {
   id: text("id").primaryKey(),
   revision: integer("revision").notNull().default(0),
   key: text("key").notNull(),
-  etag: text("etag").notNull(),
   thumbnailKey: text("thumbnail_key").notNull(),
   title: text("title").notNull(),
   date: text("date").notNull(),

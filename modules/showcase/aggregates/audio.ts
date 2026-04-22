@@ -45,7 +45,7 @@ export class Audio {
 
   static upload(
     id: Publishing.VO.ResourceIdType,
-    original: { key: tools.ObjectKeyType; etag: bg.HashValueType },
+    key: tools.ObjectKeyType,
     description: { title: VO.TitleType; date: tools.DayIsoIdType },
     deps: Dependencies,
   ) {
@@ -54,7 +54,7 @@ export class Audio {
     const AudioUploadedEvent = bg.event(
       Events.AudioUploadedEvent,
       Audio.getStream(id),
-      { id, key: original.key, etag: original.etag, title: description.title, date: description.date },
+      { id, key, title: description.title, date: description.date },
       deps,
     );
 
