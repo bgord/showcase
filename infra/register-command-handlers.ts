@@ -3,6 +3,7 @@ import { languages } from "+languages";
 import type { BootstrapType } from "+infra/bootstrap";
 import * as Newsletter from "+newsletter";
 import * as Publishing from "+publishing";
+import * as Showcase from "+showcase";
 
 export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   const deps = { ...Adapters.System, ...Tools };
@@ -69,5 +70,19 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   Tools.CommandBus.on(
     Publishing.Commands.RESOURCE_UNPUBLISH_COMMAND,
     Publishing.CommandHandlers.handleResourceUnpublishCommand(Adapters.Publishing.ResourceRepository),
+  );
+
+  Tools.CommandBus.on(
+    Showcase.Commands.PHOTO_UPLOAD_COMMAND,
+    Showcase.CommandHandlers.handlePhotoUploadCommand({
+      ...deps,
+      PhotoRepository: Adapters.Showcase.PhotoRepository,
+      ResourceRepository: Adapters.Publishing.ResourceRepository,
+      ResourceManager: new Publishing.OHS.ResourceManager({
+        ...deps,
+        ResourceExistsQuery: Adapters.Publishing.ResourceExistsQuery,
+        repo: Adapters.Publishing.ResourceRepository,
+      }),
+    }),
   );
 }
