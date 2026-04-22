@@ -1,10 +1,14 @@
 import * as bg from "@bgord/bun";
+import * as Publishing from "+publishing";
 import * as tools from "@bgord/tools";
 import type hono from "hono";
 import * as v from "valibot";
 import type * as infra from "+infra";
 
-type Dependencies = { RemoteFileStorage: bg.RemoteFileStoragePort };
+type Dependencies = {
+  RemoteFileStorage: bg.RemoteFileStoragePort;
+  ResourceAccessPolicy: Publishing.OHQ.ResourceAccessPolicy;
+};
 
 export const ResourceGet = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
   const key = v.parse(tools.ObjectKey, c.req.query("key"));

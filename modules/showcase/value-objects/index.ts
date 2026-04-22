@@ -19,3 +19,4 @@ export * from "./video-status-enum";
 export * from "./audio-snapshot";
 export * from "./video-snapshot";
 export * from "./photo-snapshot";
+export * from "./base-key";

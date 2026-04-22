@@ -8,10 +8,4 @@ describe("PhotoThumbnailKeyFactory", () => {
       mocks.photoThumbnailObjectKey,
     );
   });
-
-  test("extract", () => {
-    expect(Showcase.VO.PhotoThumbnailKeyFactory.extract(mocks.photoThumbnailObjectKey)).toEqual(
-      mocks.resourceId,
-    );
-  });
 });
