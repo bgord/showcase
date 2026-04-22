@@ -37,17 +37,19 @@ export const resources = sqliteTable(
   "resources",
   {
     id: text("id").primaryKey(),
+    revision: integer("revision").notNull().default(0),
     kind: text("kind", toEnumList(ResourceKindEnum)).notNull(),
     status: text("status", toEnumList(ResourceStatusEnum)).notNull(),
-    createdAt: integer("created_at", { mode: "timestamp" }).notNull(),
-    updatedAt: integer("updated_at", { mode: "timestamp" }).notNull(),
-    scheduledFor: integer("scheduled_for", { mode: "timestamp" }),
+    createdAt: integer("created_at", { mode: "number" }).notNull(),
+    updatedAt: integer("updated_at", { mode: "number" }).notNull(),
+    scheduledFor: integer("scheduled_for", { mode: "number" }),
   },
   (table) => [index("resources_status_idx").on(table.status)],
 );
 
 export const photos = sqliteTable("photos", {
   id: text("id").primaryKey(),
+  revision: integer("revision").notNull().default(0),
   originalKey: text("original_key").notNull(),
   originalEtag: text("original_etag").notNull(),
   thumbnailKey: text("thumbnail_key").notNull(),
@@ -59,6 +61,7 @@ export const photos = sqliteTable("photos", {
 
 export const audios = sqliteTable("audios", {
   id: text("id").primaryKey(),
+  revision: integer("revision").notNull().default(0),
   key: text("key").notNull(),
   etag: text("etag").notNull(),
   title: text("title").notNull(),
@@ -67,6 +70,7 @@ export const audios = sqliteTable("audios", {
 
 export const videos = sqliteTable("videos", {
   id: text("id").primaryKey(),
+  revision: integer("revision").notNull().default(0),
   key: text("key").notNull(),
   etag: text("etag").notNull(),
   thumbnailKey: text("thumbnail_key").notNull(),
