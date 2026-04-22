@@ -15,7 +15,6 @@ export const EnvironmentSchema = v.object({
   BASIC_AUTH_PASSWORD: bg.BasicAuthPassword,
   BETTER_AUTH_SECRET: v.pipe(v.string(), v.length(32)),
   BETTER_AUTH_URL: tools.UrlWithoutSlash,
-  SIGNUP_ENABLED: tools.FeatureFlagValue,
   BASE_URL: tools.UrlWithoutSlash,
   HCAPTCHA_SECRET_KEY: bg.HCaptchaSecretKey,
   HCAPTCHA_SITE_KEY: bg.HCaptchaSiteKey,
