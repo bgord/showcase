@@ -184,6 +184,16 @@ export const GenericResourceCreatedPhotoEvent = {
   payload: { id: resourceId, kind: Publishing.VO.ResourceKindEnum.photo },
 } satisfies Publishing.Events.ResourceCreatedEventType;
 
+export const GenericResourceCreatedVideoEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  version: 1,
+  name: "RESOURCE_CREATED_EVENT",
+  payload: { id: resourceId, kind: Publishing.VO.ResourceKindEnum.video },
+} satisfies Publishing.Events.ResourceCreatedEventType;
+
 export const GenericResourcePublishedEvent = {
   id: expectAnyId,
   correlationId,

@@ -107,6 +107,18 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   );
 
   Tools.CommandBus.on(
+    Showcase.Commands.VIDEO_UPLOAD_COMMAND,
+    Showcase.CommandHandlers.handleVideoUploadCommand({
+      ...deps,
+      VideoRepository: Adapters.Showcase.VideoRepository,
+      ResourceManager: new Publishing.OHS.ResourceManager({
+        ...deps,
+        ResourceExistsQuery: Adapters.Publishing.ResourceExistsQuery,
+        repo: Adapters.Publishing.ResourceRepository,
+      }),
+    }),
+  );
+  Tools.CommandBus.on(
     Showcase.Commands.VIDEO_DELETE_COMMAND,
     Showcase.CommandHandlers.handleVideoDeleteCommand({ ...deps, repo: Adapters.Showcase.VideoRepository }),
   );

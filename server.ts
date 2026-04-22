@@ -140,6 +140,17 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     }).handle(),
     HTTP.Showcase.AudioUpload(deps),
   );
+  showcase.post(
+    "/video/upload",
+    Tools.ShieldCaptcha.handle(),
+    Tools.ShieldRateLimit.handle(),
+    new bg.FileUploaderHonoMiddleware({
+      field: "file",
+      MimeRegistry: Showcase.VO.VideoMimeRegistry,
+      maxSize: Showcase.VO.VideoMaxSize,
+    }).handle(),
+    HTTP.Showcase.VideoUpload(deps),
+  );
 
   server.route("/showcase", showcase);
   // =============================
