@@ -1,4 +1,5 @@
 import * as bg from "@bgord/bun";
+import * as Showcase from "+showcase";
 import { Hono } from "hono";
 import * as HTTP from "+app/http";
 import type * as infra from "+infra";
@@ -112,6 +113,25 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   );
 
   server.route("/publishing", publishing);
+
+  // Showcase ====================
+  const showcase = new Hono<infra.Config>();
+
+  showcase.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
+  showcase.post(
+    "/audio/upload",
+    Tools.ShieldCaptcha.handle(),
+    Tools.ShieldRateLimit.handle(),
+    new bg.FileUploaderHonoMiddleware({
+      field: "file",
+      MimeRegistry: Showcase.VO.PhotoMimeRegistry,
+      maxSize: Showcase.VO.PhotoMaxSize,
+    }).handle(),
+    HTTP.Showcase.AudioUpload(deps),
+  );
+
+  server.route("/showcase", showcase);
+  // =============================
 
   //Translations =================
   server.get(
