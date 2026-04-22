@@ -23,6 +23,7 @@ export function PhotoList() {
             data-bw="thin"
             data-object-fit="cover"
             fetchPriority="high"
+            src={`/api/showcase/get?key=${encodeURIComponent(photo.thumbnailKey)}`}
             {...bg.Rhythm().times(12).style.square}
           />
 
