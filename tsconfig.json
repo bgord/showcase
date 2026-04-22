@@ -27,9 +27,11 @@
       "+newsletter": ["./modules/newsletter/index"],
       "+newsletter/*": ["./modules/newsletter/*"],
       "+publishing": ["./modules/publishing/index"],
-      "+publishing/*": ["./modules/publishing/*"]
+      "+publishing/*": ["./modules/publishing/*"],
+      "+showcase": ["./modules/showcase/index"],
+      "+showcase/*": ["./modules/showcase/*"]
     },
     "types": ["./node_modules/@bgord/design/dist/index.d.ts", "@types/bun"]
   },
-  "exclude": ["bgord-scripts"],
+  "exclude": ["bgord-scripts"]
 }
