@@ -1,0 +1,16 @@
+import * as Showcase from "+showcase";
+import type * as bg from "@bgord/bun";
+
+import { createPhotoRepository } from "./photo-repository.adapter";
+
+type Dependencies = {
+  IdProvider: bg.IdProviderPort;
+  Clock: bg.ClockPort;
+  EventStore: bg.EventStorePort<Showcase.Aggregates.PhotoEventType>;
+};
+
+export function createShowcaseAdapters(deps: Dependencies) {
+  return {
+    PhotoRepository: createPhotoRepository(deps),
+  };
+}

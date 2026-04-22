@@ -4,6 +4,7 @@ import { and, asc, desc, eq, gte, inArray, sql } from "drizzle-orm";
 import type { AccountCreatedEventType, AccountDeletedEventType } from "+auth/events";
 import type { NewsletterSignupEventType } from "+newsletter/aggregates";
 import type { ResourceEventType } from "+publishing/aggregates";
+import type { PhotoEventType } from "+showcase/aggregates";
 import { db } from "+infra/db";
 import type { EnvironmentResultType } from "+infra/env";
 import * as schema from "+infra/schema";
@@ -13,6 +14,7 @@ type Dependencies = { EventBus: bg.EventBusPort<AcceptedEventType>; Logger: bg.L
 export type AcceptedEventType =
   | NewsletterSignupEventType
   | ResourceEventType
+  | PhotoEventType
   | bg.System.Events.HourHasPassedEventType
   | bg.System.Events.SecurityViolationDetectedEventType
   | AccountCreatedEventType
