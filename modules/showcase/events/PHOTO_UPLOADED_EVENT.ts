@@ -12,17 +12,15 @@ export const PhotoUploadedEvent = v.object({
   payload: v.object({
     id: Publishing.VO.ResourceId,
 
-    key: tools.ObjectKey,
+    originalKey: tools.ObjectKey,
+    originalEtag: bg.HashValue,
+
     thumbnailKey: tools.ObjectKey,
-    etag: bg.HashValue,
+    thumbnailEtag: bg.HashValue,
 
     title: Showcase.VO.PhotoTitle,
     location: Showcase.VO.PhotoLocation,
     date: tools.DayIsoId,
-
-    height: tools.ImageHeight,
-    width: tools.ImageWidth,
-    size: tools.SizeBytes,
   }),
 });
 
