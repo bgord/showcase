@@ -1,9 +1,14 @@
 import * as Newsletter from "+newsletter";
 import * as tools from "@bgord/tools";
+import { eq } from "drizzle-orm";
+import { db } from "+infra/db";
+import * as Schema from "+infra/schema";
 
 class GetEmailCountQueryDrizzle implements Newsletter.Queries.GetEmailCount {
-  async execute(_email: tools.EmailType): Promise<tools.IntegerNonNegativeType> {
-    return tools.Int.nonNegative(0);
+  async execute(email: tools.EmailType): Promise<tools.IntegerNonNegativeType> {
+    const count = await db.$count(Schema.newsletterSignups, eq(Schema.newsletterSignups.email, email));
+
+    return tools.Int.nonNegative(count);
   }
 }
 
