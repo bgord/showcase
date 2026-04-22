@@ -8,3 +8,4 @@ export * as CommandHandlers from "./command-handlers";
 export * as Queries from "./queries";
 export * as Policies from "./policies";
 export * as OHS from "./open-host-services";
+export * as OHQ from "./open-host-queries";
