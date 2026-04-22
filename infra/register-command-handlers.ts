@@ -77,7 +77,6 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     Showcase.CommandHandlers.handlePhotoUploadCommand({
       ...deps,
       PhotoRepository: Adapters.Showcase.PhotoRepository,
-      ResourceRepository: Adapters.Publishing.ResourceRepository,
       ResourceManager: new Publishing.OHS.ResourceManager({
         ...deps,
         ResourceExistsQuery: Adapters.Publishing.ResourceExistsQuery,

@@ -3,7 +3,7 @@ import * as Publishing from "+publishing";
 import * as Showcase from "+showcase";
 
 type AcceptedEvent = Publishing.Events.ResourceDeletedEventType;
-type AcceptedCommand = Showcase.Commands.PhotoDeleteCommandType;
+type AcceptedCommand = Showcase.Commands.PhotoDeleteCommandType | Showcase.Commands.AudioDeleteCommandType;
 
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEvent>;
@@ -12,6 +12,7 @@ type Dependencies = {
   IdProvider: bg.IdProviderPort;
   EventHandler: bg.EventHandlerStrategy;
   PhotoRepository: Showcase.Ports.PhotoRepositoryPort;
+  AudioRepository: Showcase.Ports.AudioRepositoryPort;
 };
 
 export class ContentDeleter {
@@ -31,6 +32,18 @@ export class ContentDeleter {
       const command = bg.command(
         Showcase.Commands.PhotoDeleteCommand,
         { revision: photo.revision, payload: { id: photo.id } },
+        this.deps,
+      );
+
+      await this.deps.CommandBus.emit(command);
+    }
+
+    if (event.payload.kind === Publishing.VO.ResourceKindEnum.audio) {
+      const audio = await this.deps.AudioRepository.load(event.payload.id);
+
+      const command = bg.command(
+        Showcase.Commands.AudioDeleteCommand,
+        { revision: audio.revision, payload: { id: audio.id } },
         this.deps,
       );
 

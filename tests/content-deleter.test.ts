@@ -15,17 +15,20 @@ describe("ContentDeleter", async () => {
     ...di.Tools,
     ...di.Adapters.System,
     PhotoRepository: di.Adapters.Showcase.PhotoRepository,
+    AudioRepository: di.Adapters.Showcase.AudioRepository,
   });
 
   test("onResourceDeletedEvent - audio", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
-    using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([]);
+    using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
+    using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericAudioUploadedEvent]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       policy.onResourceDeletedEvent(mocks.GenericResourceDeletedAudioEvent),
     );
 
-    expect(eventStoreSave).not.toHaveBeenCalled();
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericAudioDeletedEvent]);
+    expect(remoteFileStorageDelete).toHaveBeenCalledWith(mocks.audioObjectKey);
   });
 
   test("onResourceDeletedEvent - video", async () => {

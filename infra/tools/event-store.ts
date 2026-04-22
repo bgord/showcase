@@ -4,7 +4,7 @@ import { and, asc, desc, eq, gte, inArray, sql } from "drizzle-orm";
 import type { AccountCreatedEventType, AccountDeletedEventType } from "+auth/events";
 import type { NewsletterSignupEventType } from "+newsletter/aggregates";
 import type { ResourceEventType } from "+publishing/aggregates";
-import type { PhotoEventType } from "+showcase/aggregates";
+import type { PhotoEventType, AudioEventType } from "+showcase/aggregates";
 import { db } from "+infra/db";
 import type { EnvironmentResultType } from "+infra/env";
 import * as schema from "+infra/schema";
@@ -15,6 +15,7 @@ export type AcceptedEventType =
   | NewsletterSignupEventType
   | ResourceEventType
   | PhotoEventType
+  | AudioEventType
   | bg.System.Events.HourHasPassedEventType
   | bg.System.Events.SecurityViolationDetectedEventType
   | AccountCreatedEventType

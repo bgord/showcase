@@ -12,7 +12,6 @@ type Dependencies = {
   TemporaryFile: bg.TemporaryFilePort;
   RemoteFileStorage: bg.RemoteFileStoragePort;
   ResourceManager: Publishing.OHS.ResourceManager;
-  ResourceRepository: Publishing.Ports.ResourceRepositoryPort;
   PhotoRepository: Showcase.Ports.PhotoRepositoryPort;
 };
 
