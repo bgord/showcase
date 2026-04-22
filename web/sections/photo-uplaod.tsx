@@ -27,6 +27,9 @@ export function PhotoUpload() {
     onSuccess: () => {
       router.invalidate({ filter: (r) => r.id === photosRoute.id, sync: true });
       photo.actions.clearFile();
+      title.clear();
+      location.clear();
+      date.clear();
     },
   });
 
