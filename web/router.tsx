@@ -44,6 +44,7 @@ export const photosRoute = createRoute({
   path: "/photos",
   getParentRoute: () => rootRoute,
   component: lazyRouteComponent(() => import("./pages/photos"), "Photos"),
+  loader: async ({ context }) => ({ photos: await API.Showcase.getPhotos(context.request) }),
 });
 
 /** @public */
