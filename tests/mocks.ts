@@ -309,6 +309,16 @@ export const GenericAudioUploadedEvent = {
   payload: { id: resourceId, key: audioObjectKey, etag: etag.get(), title: audioTitle, date: audioDate },
 } satisfies Showcase.Events.AudioUploadedEventType;
 
+export const GenericAudioDeletedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Showcase.Aggregates.Photo.getStream(resourceId),
+  version: 1,
+  name: "AUDIO_DELETED_EVENT",
+  payload: { id: resourceId },
+} satisfies Showcase.Events.AudioDeletedEventType;
+
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,
   correlationId,
