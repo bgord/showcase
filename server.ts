@@ -151,6 +151,24 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     }).handle(),
     HTTP.Showcase.VideoUpload(deps),
   );
+  showcase.get(
+    "/photo/list",
+    Tools.ShieldCaptcha.handle(),
+    Tools.ShieldRateLimit.handle(),
+    HTTP.Showcase.ListPhotos({ ListPhotosQuery: Adapters.Showcase.ListPhotos }),
+  );
+  showcase.get(
+    "/audio/list",
+    Tools.ShieldCaptcha.handle(),
+    Tools.ShieldRateLimit.handle(),
+    HTTP.Showcase.ListAudios({ ListAudiosQuery: Adapters.Showcase.ListAudiosQuery }),
+  );
+  showcase.get(
+    "/video/list",
+    Tools.ShieldCaptcha.handle(),
+    Tools.ShieldRateLimit.handle(),
+    HTTP.Showcase.ListVideos({ ListVideosQuery: Adapters.Showcase.ListVideosQuery }),
+  );
 
   server.route("/showcase", showcase);
   // =============================
