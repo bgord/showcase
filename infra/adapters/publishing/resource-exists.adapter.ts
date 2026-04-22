@@ -1,8 +1,13 @@
 import * as Publishing from "+publishing";
+import { eq } from "drizzle-orm";
+import { db } from "+infra/db";
+import * as Schema from "+infra/schema";
 
 class ResourceExistsQueryDrizzle implements Publishing.Queries.ResourceExists {
-  async execute(_id: Publishing.VO.ResourceIdType): Promise<boolean> {
-    return false;
+  async execute(id: Publishing.VO.ResourceIdType): Promise<boolean> {
+    const resource = await db.select().from(Schema.resources).where(eq(Schema.resources.id, id));
+
+    return resource[0] ? true : false;
   }
 }
 
