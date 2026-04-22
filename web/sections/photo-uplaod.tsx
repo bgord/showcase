@@ -2,6 +2,7 @@ import { exec, useFile, useMutation } from "@bgord/ui";
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { Form } from "../../app/services/photo-upload-form";
+import { photosRoute } from "../router";
 
 const mimeTypes = ["image/png", "image/jpeg"];
 
@@ -24,7 +25,7 @@ export function PhotoUpload() {
       return fetch("/api/showcase/photo/upload", { method: "POST", body: form, credentials: "include" });
     },
     onSuccess: () => {
-      router.invalidate({ filter: () => true, sync: true });
+      router.invalidate({ filter: (r) => r.id === photosRoute.id, sync: true });
       photo.actions.clearFile();
     },
   });

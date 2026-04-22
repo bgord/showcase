@@ -14,6 +14,7 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
   new Projections.PreferencesProjector(deps);
   new Projections.NewsletterSignupProjector(deps);
   new Projections.ResourceProjector(deps);
+  new Projections.PhotoProjector(deps);
 
   // Policies
   new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
