@@ -20,8 +20,8 @@ export class Photo {
   readonly id: Publishing.VO.ResourceIdType;
   public status: VO.PhotoStatusEnum = VO.PhotoStatusEnum.draft;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
-  private originalKey?: tools.ObjectKeyType;
-  private thumbnailKey?: tools.ObjectKeyType;
+  public originalKey?: tools.ObjectKeyType;
+  public thumbnailKey?: tools.ObjectKeyType;
 
   private readonly pending: Array<PhotoEventType> = [];
 
@@ -80,7 +80,7 @@ export class Photo {
     const PhotoDeletedEvent = bg.event(
       Events.PhotoDeletedEvent,
       Photo.getStream(this.id),
-      { id: this.id, originalKey: this.originalKey!, thumbnailKey: this.thumbnailKey! },
+      { id: this.id },
       this.deps,
     );
 
