@@ -2,3 +2,4 @@ export * from "./audio-title";
 export * from "./video-title";
 export * from "./photo-title";
 export * from "./photo-location";
+export * from "./photo-status-enum";
