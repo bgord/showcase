@@ -8,6 +8,7 @@ import { registerCronTasks } from "+infra/register-cron-tasks";
 import { registerEventHandlers } from "+infra/register-event-handlers";
 import { createServer } from "./server";
 import { handler } from "./web/entry-server";
+import { AdminAccountCreator } from "./scripts/admin-account-creator";
 
 (async function main() {
   const di = await bootstrap();
@@ -20,6 +21,12 @@ import { handler } from "./web/entry-server";
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
   registerCronTasks(di);
+
+  await new AdminAccountCreator({
+    ...di.Adapters.System,
+    EventStore: di.Tools.EventStore,
+    Auth: di.Tools.Auth.config,
+  }).create(di.Env.ADMIN_USERNAME, di.Env.ADMIN_PASSWORD);
 
   const app = Bun.serve({
     port: di.Env.PORT,
