@@ -1,5 +1,6 @@
 import * as bg from "@bgord/bun";
 import * as Showcase from "+showcase";
+import * as Publishing from "+publishing";
 import { Hono } from "hono";
 import * as HTTP from "+app/http";
 import type * as infra from "+infra";
@@ -172,7 +173,17 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
 
   server.route("/showcase", showcase);
 
-  server.get("/ingest", Tools.ShieldRateLimit.handle(), HTTP.Showcase.ResourceGet(deps));
+  server.get(
+    "/ingest",
+    Tools.Auth.ShieldAuth.attach,
+    Tools.ShieldRateLimit.handle(),
+    HTTP.Showcase.ResourceGet({
+      ...deps,
+      ResourceAccessPolicy: new Publishing.OHQ.ResourceAccessPolicy({
+        GetResourceQuery: Adapters.Publishing.GetResourceQuery,
+      }),
+    }),
+  );
   // =============================
 
   //Translations =================
