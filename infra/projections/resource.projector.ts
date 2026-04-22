@@ -1,5 +1,8 @@
 import type * as bg from "@bgord/bun";
 import * as Publishing from "+publishing";
+import { eq } from "drizzle-orm";
+import { db } from "+infra/db";
+import * as Schema from "+infra/schema";
 
 type Dependencies = {
   EventBus: bg.EventBusPort<Publishing.Aggregates.ResourceEventType>;
@@ -38,19 +41,74 @@ export class ResourceProjector {
     );
   }
 
-  async onResourceCreatedEvent(_event: Publishing.Events.ResourceCreatedEventType) {}
+  async onResourceCreatedEvent(event: Publishing.Events.ResourceCreatedEventType) {
+    await db.insert(Schema.resources).values({
+      id: event.payload.id,
+      revision: event.revision,
+      kind: event.payload.kind,
+      status: Publishing.VO.ResourceStatusEnum.draft,
+      createdAt: event.createdAt,
+      updatedAt: event.createdAt,
+      scheduledFor: null,
+    });
+  }
 
-  async onResourceDeletedEvent(_event: Publishing.Events.ResourceDeletedEventType) {}
+  async onResourceDeletedEvent(event: Publishing.Events.ResourceDeletedEventType) {
+    await db.delete(Schema.resources).where(eq(Schema.resources.id, event.payload.id));
+  }
 
-  async onResourcePublishedEvent(_event: Publishing.Events.ResourcePublishedEventType) {}
+  async onResourcePublishedEvent(event: Publishing.Events.ResourcePublishedEventType) {
+    await db
+      .update(Schema.resources)
+      .set({
+        revision: event.revision,
+        status: Publishing.VO.ResourceStatusEnum.published,
+        updatedAt: event.createdAt,
+      })
+      .where(eq(Schema.resources.id, event.payload.id));
+  }
 
-  async onResourceRepublishedEvent(_event: Publishing.Events.ResourceRepublishedEventType) {}
+  async onResourceRepublishedEvent(event: Publishing.Events.ResourceRepublishedEventType) {
+    await db
+      .update(Schema.resources)
+      .set({
+        revision: event.revision,
+        status: Publishing.VO.ResourceStatusEnum.published,
+        updatedAt: event.createdAt,
+      })
+      .where(eq(Schema.resources.id, event.payload.id));
+  }
 
-  async onResourceUnpublishedEvent(_event: Publishing.Events.ResourceUnpublishedEventType) {}
+  async onResourceUnpublishedEvent(event: Publishing.Events.ResourceUnpublishedEventType) {
+    await db
+      .update(Schema.resources)
+      .set({
+        revision: event.revision,
+        status: Publishing.VO.ResourceStatusEnum.draft,
+        updatedAt: event.createdAt,
+      })
+      .where(eq(Schema.resources.id, event.payload.id));
+  }
 
-  async onResourcePublicationScheduledEvent(
-    _event: Publishing.Events.ResourcePublicationScheduledEventType,
-  ) {}
+  async onResourcePublicationScheduledEvent(event: Publishing.Events.ResourcePublicationScheduledEventType) {
+    await db
+      .update(Schema.resources)
+      .set({
+        revision: event.revision,
+        status: Publishing.VO.ResourceStatusEnum.scheduled,
+        updatedAt: event.createdAt,
+      })
+      .where(eq(Schema.resources.id, event.payload.id));
+  }
 
-  async onResourcePublicationCanceledEvent(_event: Publishing.Events.ResourcePublicationCanceledEventType) {}
+  async onResourcePublicationCanceledEvent(event: Publishing.Events.ResourcePublicationCanceledEventType) {
+    await db
+      .update(Schema.resources)
+      .set({
+        revision: event.revision,
+        status: Publishing.VO.ResourceStatusEnum.draft,
+        updatedAt: event.createdAt,
+      })
+      .where(eq(Schema.resources.id, event.payload.id));
+  }
 }
