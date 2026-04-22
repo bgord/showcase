@@ -8,3 +8,7 @@ export * from "./photo-status-enum";
 export * from "./photo-thumbnail-key";
 export * from "./photo-thumbnail-side";
 export * from "./title";
+export * from "./audio-key";
+export * from "./audio-max-size";
+export * from "./audio-mime-registry";
+export * from "./audio-status-enum";

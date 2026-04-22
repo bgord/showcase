@@ -41,6 +41,8 @@ export const photoThumbnailObjectKey = v.parse(
   `resource/photos/thumbnail-${resourceId}.webp`,
 );
 
+export const audioObjectKey = v.parse(tools.ObjectKey, `resource/audios/${resourceId}.wav`);
+
 // Timestamps
 export const T0 = tools.Timestamp.fromInstant(tools.Temporal.Instant.from("2025-01-01T00:00:00Z"));
 
