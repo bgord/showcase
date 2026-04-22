@@ -13,6 +13,8 @@ type AcceptedCommand =
   | Newsletter.Commands.NewsletterSignupConfirmationResendCommandType
   | Showcase.Commands.PhotoUploadCommandType
   | Showcase.Commands.PhotoDeleteCommandType
+  | Showcase.Commands.AudioUploadCommandType
+  | Showcase.Commands.AudioDeleteCommandType
   | Publishing.Commands.ResourceDeleteCommandType
   | Publishing.Commands.ResourcePublishCommandType
   | Publishing.Commands.ResourceUnpublishCommandType

@@ -89,4 +89,5 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     Showcase.Commands.PHOTO_DELETE_COMMAND,
     Showcase.CommandHandlers.handlePhotoDeleteCommand({ ...deps, repo: Adapters.Showcase.PhotoRepository }),
   );
+
 }
