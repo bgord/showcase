@@ -84,6 +84,34 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   server.route("/newsletter", newsletter);
   // =============================
 
+  // Publishing ==================
+  const publishing = new Hono<infra.Config>();
+
+  publishing.post(
+    "/:resourceId/publish",
+    Tools.ShieldCaptcha.handle(),
+    Tools.ShieldRateLimit.handle(),
+    HTTP.Publishing.ResourcePublish(deps),
+  );
+  publishing.post(
+    "/:resourceId/unpublish",
+    Tools.ShieldRateLimit.handle(),
+    HTTP.Publishing.ResourceUnpublish(deps),
+  );
+  publishing.delete("/:resourceId", Tools.ShieldRateLimit.handle(), HTTP.Publishing.ResourceDelete(deps));
+  publishing.post(
+    "/:resourceId/publication/schedule",
+    Tools.ShieldRateLimit.handle(),
+    HTTP.Publishing.ResourcePublicationSchedule(deps),
+  );
+  publishing.post(
+    "/:resourceId/publication/cancel",
+    Tools.ShieldRateLimit.handle(),
+    HTTP.Publishing.ResourcePublicationCancel(deps),
+  );
+
+  server.route("/publishing", publishing);
+
   //Translations =================
   server.get(
     "/translations",
