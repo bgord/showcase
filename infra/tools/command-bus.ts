@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as Newsletter from "+newsletter";
 import * as Publishing from "+publishing";
+import * as Showcase from "+showcase";
 
 type Dependencies = { Logger: bg.LoggerPort };
 
@@ -10,6 +11,7 @@ type AcceptedCommand =
   | Newsletter.Commands.NewsletterSignupExpireCommandType
   | Newsletter.Commands.NewsletterSignupUnsubscribeCommandType
   | Newsletter.Commands.NewsletterSignupConfirmationResendCommandType
+  | Showcase.Commands.PhotoUploadCommandType
   | Publishing.Commands.ResourceDeleteCommandType
   | Publishing.Commands.ResourcePublishCommandType
   | Publishing.Commands.ResourceUnpublishCommandType
