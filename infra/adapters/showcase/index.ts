@@ -1,7 +1,7 @@
 import * as Showcase from "+showcase";
 import type * as bg from "@bgord/bun";
-
 import { createPhotoRepository } from "./photo-repository.adapter";
+import { createAudioRepository } from "./audio-repository.adapter";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -12,5 +12,6 @@ type Dependencies = {
 export function createShowcaseAdapters(deps: Dependencies) {
   return {
     PhotoRepository: createPhotoRepository(deps),
+    AudioRepository: createAudioRepository(deps),
   };
 }
