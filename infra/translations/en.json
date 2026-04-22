@@ -1,4 +1,7 @@
 {
+  "app.profile": "Profile",
+  "auth.logout.cta": "Logout",
+
   "app.audio_explorer": "select audio",
   "app.audios": "audios",
   "app.cancel": "cancel",
