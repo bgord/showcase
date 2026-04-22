@@ -48,7 +48,7 @@ export class Photo {
     id: Publishing.VO.ResourceIdType,
     original: { key: tools.ObjectKeyType; etag: bg.HashValueType },
     thumbnail: { key: tools.ObjectKeyType; etag: bg.HashValueType },
-    description: { title: VO.PhotoTitleType; location: VO.PhotoLocationType; date: tools.DayIsoIdType },
+    description: { title: VO.TitleType; location: VO.LocationType; date: tools.DayIsoIdType },
     deps: Dependencies,
   ) {
     const photo = new Photo(id, deps);

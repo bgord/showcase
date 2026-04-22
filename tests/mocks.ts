@@ -49,8 +49,8 @@ export const hourHasPassedTimestamp = T0;
 export const resourceScheduledFor = T0.add(tools.Duration.Days(3));
 export const resourceScheduledForNow = T0;
 
-export const photoTitle = v.parse(Showcase.VO.PhotoTitle, "photo title");
-export const photoLocation = v.parse(Showcase.VO.PhotoLocation, "photo location");
+export const photoTitle = v.parse(Showcase.VO.Title, "photo title");
+export const photoLocation = v.parse(Showcase.VO.Location, "photo location");
 export const photoDate = v.parse(tools.DayIsoId, "2025-01-01");
 
 export const expectAnyId = expect.stringMatching(

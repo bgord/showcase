@@ -14,8 +14,8 @@ export const PhotoUploadCommand = v.object({
   payload: v.object({
     id: Publishing.VO.ResourceId,
     absoluteFilePath: v.pipe(v.string(), v.minLength(1)),
-    title: Showcase.VO.PhotoTitle,
-    location: Showcase.VO.PhotoLocation,
+    title: Showcase.VO.Title,
+    location: Showcase.VO.Location,
     date: tools.DayIsoId,
   }),
 });

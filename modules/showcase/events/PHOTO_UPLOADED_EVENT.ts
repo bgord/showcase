@@ -18,8 +18,8 @@ export const PhotoUploadedEvent = v.object({
     thumbnailKey: tools.ObjectKey,
     thumbnailEtag: bg.HashValue,
 
-    title: Showcase.VO.PhotoTitle,
-    location: Showcase.VO.PhotoLocation,
+    title: Showcase.VO.Title,
+    location: Showcase.VO.Location,
     date: tools.DayIsoId,
   }),
 });

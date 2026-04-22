@@ -18,8 +18,8 @@ const validationErrors = [
   tools.LanguageError.Type,
   tools.TimestampValueError.Invalid,
   tools.EmailError.Invalid,
-  ...Object.values(Showcase.VO.PhotoTitleError),
-  ...Object.values(Showcase.VO.PhotoLocationError),
+  ...Object.values(Showcase.VO.TitleError),
+  ...Object.values(Showcase.VO.LocationError),
   ...Object.values(tools.ObjectKeyError),
   ...Object.values(tools.DayIsoIdError),
 ] as Array<string>;

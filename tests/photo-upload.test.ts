@@ -65,7 +65,7 @@ describe(`POST ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "photo.title.type", _known: true });
+    expect(json).toEqual({ message: "title.type", _known: true });
   });
 
   test("validation - title - invalid", async () => {
@@ -83,7 +83,7 @@ describe(`POST ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "photo.title.too.long", _known: true });
+    expect(json).toEqual({ message: "title.too.long", _known: true });
   });
 
   test("validation - location - missing", async () => {
@@ -101,7 +101,7 @@ describe(`POST ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "photo.location.type", _known: true });
+    expect(json).toEqual({ message: "location.type", _known: true });
   });
 
   test("validation - location - invalid", async () => {
@@ -120,7 +120,7 @@ describe(`POST ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "photo.location.too.long", _known: true });
+    expect(json).toEqual({ message: "location.too.long", _known: true });
   });
 
   test("validation - date - missing", async () => {
