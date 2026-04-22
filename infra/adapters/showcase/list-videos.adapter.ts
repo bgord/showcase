@@ -6,7 +6,7 @@ import { eq, desc } from "drizzle-orm";
 import * as Showcase from "+showcase";
 import * as Publishing from "+publishing";
 
-export class ListVideosQueryDrizzle implements Showcase.Queries.ListVideos {
+class ListVideosQueryDrizzle implements Showcase.Queries.ListVideos {
   async execute(): Promise<ReadonlyArray<Showcase.VO.VideoSnapshot>> {
     const result = await db
       .select({

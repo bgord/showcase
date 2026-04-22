@@ -6,7 +6,7 @@ import { eq, desc } from "drizzle-orm";
 import * as Showcase from "+showcase";
 import * as Publishing from "+publishing";
 
-export class ListAudiosQueryDrizzle implements Showcase.Queries.ListAudios {
+class ListAudiosQueryDrizzle implements Showcase.Queries.ListAudios {
   async execute(): Promise<ReadonlyArray<Showcase.VO.AudioSnapshot>> {
     const result = await db
       .select({
