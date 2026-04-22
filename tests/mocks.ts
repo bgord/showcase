@@ -557,3 +557,55 @@ export const resourceScheduled: Publishing.VO.ResourceSnapshot = {
   updatedAt: T0.ms,
   scheduledFor: resourceScheduledFor.ms,
 };
+
+export const videoResource: Showcase.VO.VideoSnapshot = {
+  id: resourceId,
+  revision: 1,
+  key: videoObjectKey,
+  title: videoTitle,
+  date: videoDate,
+  resource: {
+    id: resourceId,
+    revision: 1,
+    kind: Publishing.VO.ResourceKindEnum.video,
+    status: Publishing.VO.ResourceStatusEnum.published,
+    createdAt: T0.ms,
+    updatedAt: T0.ms,
+  },
+};
+
+export const audioResource: Showcase.VO.AudioSnapshot = {
+  id: resourceId,
+  revision: 1,
+  key: audioObjectKey,
+  title: audioTitle,
+  date: audioDate,
+  resource: {
+    id: resourceId,
+    revision: 1,
+    kind: Publishing.VO.ResourceKindEnum.audio,
+    status: Publishing.VO.ResourceStatusEnum.published,
+    createdAt: T0.ms,
+    updatedAt: T0.ms,
+  },
+};
+
+export const photoResource: Showcase.VO.PhotoSnapshot = {
+  id: resourceId,
+  revision: 1,
+  originalKey: photoObjectKey,
+  originalEtag: etag.get(),
+  thumbnailKey: photoThumbnailObjectKey,
+  thumbnailEtag: etag.get(),
+  title: photoTitle,
+  date: photoDate,
+  location: photoLocation,
+  resource: {
+    id: resourceId,
+    revision: 1,
+    kind: Publishing.VO.ResourceKindEnum.photo,
+    status: Publishing.VO.ResourceStatusEnum.published,
+    createdAt: T0.ms,
+    updatedAt: T0.ms,
+  },
+};

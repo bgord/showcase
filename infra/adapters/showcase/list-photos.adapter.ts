@@ -56,4 +56,4 @@ class ListPhotosQueryDrizzle implements Showcase.Queries.ListPhotos {
   }
 }
 
-export const ListPhotos = new ListPhotosQueryDrizzle();
+export const ListPhotosQuery = new ListPhotosQueryDrizzle();

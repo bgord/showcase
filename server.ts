@@ -155,7 +155,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     "/photo/list",
     Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
-    HTTP.Showcase.ListPhotos({ ListPhotosQuery: Adapters.Showcase.ListPhotos }),
+    HTTP.Showcase.ListPhotos({ ListPhotosQuery: Adapters.Showcase.ListPhotosQuery }),
   );
   showcase.get(
     "/audio/list",
