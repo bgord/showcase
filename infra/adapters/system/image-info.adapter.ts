@@ -1,12 +1,8 @@
 import * as bg from "@bgord/bun";
-import * as tools from "@bgord/tools";
+import * as Showcase from "+showcase";
 
 type Dependencies = { FileInspection: bg.FileInspectionPort };
 
 export async function createImageInfo(deps: Dependencies): Promise<bg.ImageInfoPort> {
-  return await bg.ImageInfoSharpAdapter.build({
-    // TODO
-    MimeRegistry: new tools.MimeRegistry([tools.Mimes.png]),
-    ...deps,
-  });
+  return await bg.ImageInfoSharpAdapter.build({ MimeRegistry: Showcase.VO.PhotoMimeRegistry, ...deps });
 }
