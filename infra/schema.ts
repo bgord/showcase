@@ -33,6 +33,16 @@ export const events = sqliteTable(
   ],
 );
 
+export const newsletterSignups = sqliteTable("newsletter_signups", {
+  id: text("id").primaryKey(),
+  revision: integer("revision").notNull(),
+  email: text("email").notNull(),
+  status: text("status").notNull(),
+  requestToken: text("request_token").notNull(),
+  createdAt: integer("created_at", { mode: "number" }).notNull(),
+  updatedAt: integer("updated_at", { mode: "number" }).notNull(),
+});
+
 export const resources = sqliteTable(
   "resources",
   {
