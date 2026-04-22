@@ -90,4 +90,8 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     Showcase.CommandHandlers.handlePhotoDeleteCommand({ ...deps, repo: Adapters.Showcase.PhotoRepository }),
   );
 
+  Tools.CommandBus.on(
+    Showcase.Commands.AUDIO_DELETE_COMMAND,
+    Showcase.CommandHandlers.handleAudioDeleteCommand({ ...deps, repo: Adapters.Showcase.AudioRepository }),
+  );
 }
