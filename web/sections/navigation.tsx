@@ -18,7 +18,11 @@ function NavigationDesktop() {
     <nav data-cross="center" data-gap="6" data-p="2" data-stack="x" style={{ height: "70px" }}>
       <Logo />
 
-      <Link className="c-link" data-focus-ring="neutral" data-fw="medium" data-ml="auto" to="/profile">
+      <Link className="c-link" data-focus-ring="neutral" data-fw="medium" data-ml="auto" to="/photos">
+        {t("app.photos")}
+      </Link>
+
+      <Link className="c-link" data-focus-ring="neutral" data-fw="medium" to="/profile">
         {t("app.profile")}
       </Link>
 

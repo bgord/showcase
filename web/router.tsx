@@ -40,13 +40,20 @@ export const homeRoute = createRoute({
 });
 
 /** @public */
+export const photosRoute = createRoute({
+  path: "/photos",
+  getParentRoute: () => rootRoute,
+  component: lazyRouteComponent(() => import("./pages/photos"), "Photos"),
+});
+
+/** @public */
 export const profileRoute = createRoute({
   path: "/profile",
   getParentRoute: () => rootRoute,
   component: lazyRouteComponent(() => import("./pages/profile"), "Profile"),
 });
 
-const routeTree = rootRoute.addChildren([homeRoute, profileRoute]);
+const routeTree = rootRoute.addChildren([homeRoute, profileRoute, photosRoute]);
 
 export function createRouter(context: RouterContext) {
   return new Router({
