@@ -9,3 +9,4 @@ export * from "./photo-max-side";
 export * from "./photo-max-size";
 export * from "./photo-mime-registry";
 export * from "./photo-side";
+export * from "./photo-thumbnail-side";
