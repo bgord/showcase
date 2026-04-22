@@ -1,1 +1,0 @@
-export const VIDEO_TITLE_MAX_LENGTH = 128;
