@@ -33,5 +33,5 @@
     },
     "types": ["./node_modules/@bgord/design/dist/index.d.ts", "@types/bun"]
   },
-  "exclude": ["bgord-scripts"]
+  "exclude": ["bgord-scripts", "frontend/"]
 }
