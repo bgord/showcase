@@ -29,4 +29,32 @@ describe("Photo", async () => {
       expect(newsletterSignup.pullEvents()).toEqual([mocks.GenericPhotoUploadedEvent]);
     });
   });
+
+  test("delete", async () => {
+    const photo = Showcase.Aggregates.Photo.build(
+      mocks.resourceId,
+      [mocks.GenericPhotoUploadedEvent],
+      di.Adapters.System,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => photo.delete());
+
+    expect(photo.pullEvents()).toEqual([mocks.GenericPhotoDeletedEvent]);
+  });
+
+  test("delete - PhotoIsCreated - draft", async () => {
+    const photo = Showcase.Aggregates.Photo.build(mocks.resourceId, [], di.Adapters.System);
+
+    expect(() => photo.delete()).toThrow(Showcase.Invariants.PhotoIsCreated.error);
+  });
+
+  test("delete - PhotoIsCreated - deleted", async () => {
+    const photo = Showcase.Aggregates.Photo.build(
+      mocks.resourceId,
+      [mocks.GenericPhotoUploadedEvent, mocks.GenericPhotoDeletedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() => photo.delete()).toThrow(Showcase.Invariants.PhotoIsCreated.error);
+  });
 });

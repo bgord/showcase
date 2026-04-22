@@ -1,4 +1,5 @@
 export enum PhotoStatusEnum {
   draft = "draft",
-  active = "active",
+  created = "created",
+  deleted = "deleted",
 }

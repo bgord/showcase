@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as Events from "+showcase/events";
+import * as Invariants from "+showcase/invariants";
 import * as VO from "+showcase/value-objects";
 import * as Publishing from "+publishing";
 
@@ -73,7 +74,9 @@ export class Photo {
     return photo;
   }
 
-  expire() {
+  delete() {
+    Invariants.PhotoIsCreated.enforce({ current: this.status });
+
     const PhotoDeletedEvent = bg.event(
       Events.PhotoDeletedEvent,
       Photo.getStream(this.id),
@@ -101,9 +104,17 @@ export class Photo {
     switch (event.name) {
       case Events.PHOTO_UPLOADED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
-        this.status = VO.PhotoStatusEnum.active;
+        this.status = VO.PhotoStatusEnum.created;
         this.originalKey = event.payload.originalKey;
         this.thumbnailKey = event.payload.thumbnailKey;
+        break;
+      }
+
+      case Events.PHOTO_DELETED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.status = VO.PhotoStatusEnum.deleted;
+        this.originalKey = undefined;
+        this.thumbnailKey = undefined;
         break;
       }
     }

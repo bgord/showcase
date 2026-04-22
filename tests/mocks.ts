@@ -266,6 +266,16 @@ export const GenericPhotoUploadedEvent = {
   },
 } satisfies Showcase.Events.PhotoUploadedEventType;
 
+export const GenericPhotoDeletedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Showcase.Aggregates.Photo.getStream(resourceId),
+  version: 1,
+  name: "PHOTO_DELETED_EVENT",
+  payload: { id: resourceId, originalKey: photoObjectKey, thumbnailKey: photoThumbnailObjectKey },
+} satisfies Showcase.Events.PhotoDeletedEventType;
+
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,
   correlationId,
