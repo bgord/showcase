@@ -90,6 +90,18 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   );
 
   Tools.CommandBus.on(
+    Showcase.Commands.AUDIO_UPLOAD_COMMAND,
+    Showcase.CommandHandlers.handleAudioUploadCommand({
+      ...deps,
+      AudioRepository: Adapters.Showcase.AudioRepository,
+      ResourceManager: new Publishing.OHS.ResourceManager({
+        ...deps,
+        ResourceExistsQuery: Adapters.Publishing.ResourceExistsQuery,
+        repo: Adapters.Publishing.ResourceRepository,
+      }),
+    }),
+  );
+  Tools.CommandBus.on(
     Showcase.Commands.AUDIO_DELETE_COMMAND,
     Showcase.CommandHandlers.handleAudioDeleteCommand({ ...deps, repo: Adapters.Showcase.AudioRepository }),
   );
