@@ -13,3 +13,6 @@ export * from "./audio-max-size";
 export * from "./audio-mime-registry";
 export * from "./audio-status-enum";
 export * from "./video-key";
+export * from "./video-max-size";
+export * from "./video-mime-registry";
+export * from "./video-status-enum";
