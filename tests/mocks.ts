@@ -40,8 +40,13 @@ export const photoThumbnailObjectKey = v.parse(
   tools.ObjectKey,
   `resource/photos/thumbnail-${resourceId}.webp`,
 );
+export const photoTitle = v.parse(Showcase.VO.Title, "photo title");
+export const photoLocation = v.parse(Showcase.VO.Location, "photo location");
+export const photoDate = v.parse(tools.DayIsoId, "2025-01-01");
 
 export const audioObjectKey = v.parse(tools.ObjectKey, `resource/audios/${resourceId}.wav`);
+export const audioTitle = v.parse(Showcase.VO.Title, "audio title");
+export const audioDate = v.parse(tools.DayIsoId, "2025-01-01");
 
 // Timestamps
 export const T0 = tools.Timestamp.fromInstant(tools.Temporal.Instant.from("2025-01-01T00:00:00Z"));
@@ -50,10 +55,6 @@ export const hourHasPassedTimestamp = T0;
 
 export const resourceScheduledFor = T0.add(tools.Duration.Days(3));
 export const resourceScheduledForNow = T0;
-
-export const photoTitle = v.parse(Showcase.VO.Title, "photo title");
-export const photoLocation = v.parse(Showcase.VO.Location, "photo location");
-export const photoDate = v.parse(tools.DayIsoId, "2025-01-01");
 
 export const expectAnyId = expect.stringMatching(
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
@@ -297,6 +298,16 @@ export const GenericPhotoDeletedEvent = {
   name: "PHOTO_DELETED_EVENT",
   payload: { id: resourceId },
 } satisfies Showcase.Events.PhotoDeletedEventType;
+
+export const GenericAudioUploadedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Showcase.Aggregates.Photo.getStream(resourceId),
+  version: 1,
+  name: "AUDIO_UPLOADED_EVENT",
+  payload: { id: resourceId, key: audioObjectKey, etag: etag.get(), title: audioTitle, date: audioDate },
+} satisfies Showcase.Events.AudioUploadedEventType;
 
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,
