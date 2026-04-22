@@ -1,1 +1,2 @@
 export * from "./PHOTO_UPLOADED_EVENT";
+export * from "./PHOTO_DELETED_EVENT";

@@ -4,7 +4,7 @@ import * as Events from "+showcase/events";
 import * as VO from "+showcase/value-objects";
 import * as Publishing from "+publishing";
 
-export type PhotoEventType = Events.PhotoUploadedEventType;
+export type PhotoEventType = Events.PhotoUploadedEventType | Events.PhotoDeletedEventType;
 
 type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 
@@ -12,12 +12,15 @@ export class Photo {
   // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<PhotoEventType>({
     [Events.PHOTO_UPLOADED_EVENT]: Events.PhotoUploadedEvent,
+    [Events.PHOTO_DELETED_EVENT]: Events.PhotoDeletedEvent,
   });
   // Stryker restore all
 
   readonly id: Publishing.VO.ResourceIdType;
   public status: VO.PhotoStatusEnum = VO.PhotoStatusEnum.draft;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
+  private originalKey?: tools.ObjectKeyType;
+  private thumbnailKey?: tools.ObjectKeyType;
 
   private readonly pending: Array<PhotoEventType> = [];
 
@@ -70,6 +73,17 @@ export class Photo {
     return photo;
   }
 
+  expire() {
+    const PhotoDeletedEvent = bg.event(
+      Events.PhotoDeletedEvent,
+      Photo.getStream(this.id),
+      { id: this.id, originalKey: this.originalKey!, thumbnailKey: this.thumbnailKey! },
+      this.deps,
+    );
+
+    this.record(PhotoDeletedEvent);
+  }
+
   pullEvents(): ReadonlyArray<PhotoEventType> {
     const events = [...this.pending];
 
@@ -88,6 +102,8 @@ export class Photo {
       case Events.PHOTO_UPLOADED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.PhotoStatusEnum.active;
+        this.originalKey = event.payload.originalKey;
+        this.thumbnailKey = event.payload.thumbnailKey;
         break;
       }
     }
