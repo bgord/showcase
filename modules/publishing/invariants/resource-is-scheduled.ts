@@ -1,7 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as Publishing from "+publishing";
 
-export class ResourceIsScheduledError extends Error {
+class ResourceIsScheduledError extends Error {
   constructor() {
     super();
     Object.setPrototypeOf(this, ResourceIsScheduledError.prototype);

@@ -1,7 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as Publishing from "+publishing";
 
-export class ResourceIsPublishedError extends Error {
+class ResourceIsPublishedError extends Error {
   constructor() {
     super();
     Object.setPrototypeOf(this, ResourceIsPublishedError.prototype);

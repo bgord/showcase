@@ -1,7 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as Publishing from "+publishing";
 
-export class ResourceIsDraftError extends Error {
+class ResourceIsDraftError extends Error {
   constructor() {
     super();
     Object.setPrototypeOf(this, ResourceIsDraftError.prototype);

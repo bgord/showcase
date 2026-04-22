@@ -52,16 +52,6 @@ describe("Publishing", async () => {
     expect(resource.pullEvents()).toEqual([mocks.GenericResourcePublishedEvent]);
   });
 
-  test("publish - ResourcePublicationTimeArrived", async () => {
-    const resource = Publishing.Aggregates.Resource.build(
-      mocks.resourceId,
-      [mocks.GenericResourcePublishedEvent, mocks.GenericResourcePublicationScheduledEvent],
-      di.Adapters.System,
-    );
-
-    expect(() => resource.publish()).toThrow(Publishing.Invariants.ResourcePublicationTimeArrived.error);
-  });
-
   test("publish - republished", async () => {
     const resource = Publishing.Aggregates.Resource.build(
       mocks.resourceId,
@@ -106,6 +96,16 @@ describe("Publishing", async () => {
     );
 
     expect(() => resource.publish()).toThrow(Publishing.Invariants.ResourceIsNotPublished.error);
+  });
+
+  test("publish - ResourcePublicationTimeArrived", async () => {
+    const resource = Publishing.Aggregates.Resource.build(
+      mocks.resourceId,
+      [mocks.GenericResourcePublishedEvent, mocks.GenericResourcePublicationScheduledEvent],
+      di.Adapters.System,
+    );
+
+    expect(() => resource.publish()).toThrow(Publishing.Invariants.ResourcePublicationTimeArrived.error);
   });
 
   test("unpublish", async () => {

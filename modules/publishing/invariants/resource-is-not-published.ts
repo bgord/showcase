@@ -1,7 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as Publishing from "+publishing";
 
-export class ResourceIsNotPublishedError extends Error {
+class ResourceIsNotPublishedError extends Error {
   constructor() {
     super();
     Object.setPrototypeOf(this, ResourceIsNotPublishedError.prototype);
@@ -11,7 +11,7 @@ export class ResourceIsNotPublishedError extends Error {
 type ResourceIsNotPublishedConfigType = { current: Publishing.VO.ResourceStatusEnum };
 
 class ResourceIsNotPublishedFactory extends bg.Invariant<ResourceIsNotPublishedConfigType> {
-  passes(config: ResourceIsNotPublishedConfigType) {
+  passes(config: ResourceIsNotPublishedConfigType): boolean {
     return ![Publishing.VO.ResourceStatusEnum.published, Publishing.VO.ResourceStatusEnum.created].includes(
       config.current,
     );

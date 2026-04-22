@@ -87,6 +87,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   // Publishing ==================
   const publishing = new Hono<infra.Config>();
 
+  publishing.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
   publishing.post(
     "/:resourceId/publish",
     Tools.ShieldCaptcha.handle(),

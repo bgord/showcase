@@ -1,7 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 
-export class ResourcePublicationInTheFutureError extends Error {
+class ResourcePublicationInTheFutureError extends Error {
   constructor() {
     super();
     Object.setPrototypeOf(this, ResourcePublicationInTheFutureError.prototype);
