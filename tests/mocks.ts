@@ -33,6 +33,7 @@ export const anotherNewsletterSignupRequestToken = v.parse(
 );
 
 export const photoObjectKey = v.parse(tools.ObjectKey, `resource/photos/original-${resourceId}.webp`);
+export const photoThumbnailObjectKey = v.parse(tools.ObjectKey, `resource/photos/thumbnail-${resourceId}.webp`);
 
 // Timestamps
 export const T0 = tools.Timestamp.fromInstant(tools.Temporal.Instant.from("2025-01-01T00:00:00Z"));
