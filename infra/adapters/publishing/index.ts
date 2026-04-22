@@ -3,6 +3,7 @@ import * as Publishing from "+publishing";
 import { createResourceRepository } from "./resource-repository.adapter";
 import { ResourceExistsQuery } from "./resource-exists.adapter";
 import { ListResourcesScheduledForPublicationQuery } from "./list-resources-scheduled-for-publication.adapter";
+import { GetResourceQuery } from "./get-resource.adapter";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -15,5 +16,6 @@ export function createPublishingAdapters(deps: Dependencies) {
     ResourceRepository: createResourceRepository(deps),
     ResourceExistsQuery,
     ListResourcesScheduledForPublicationQuery,
+    GetResourceQuery,
   };
 }
