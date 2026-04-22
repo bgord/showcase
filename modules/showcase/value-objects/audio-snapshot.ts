@@ -4,6 +4,7 @@ import * as Showcase from "+showcase";
 
 export type AudioSnapshot = {
   id: Publishing.VO.ResourceIdType;
+  revision: tools.RevisionValueType;
   resource: Publishing.VO.ResourceSnapshot;
   key: tools.ObjectKeyType;
   title: Showcase.VO.TitleType;

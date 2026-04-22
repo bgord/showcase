@@ -17,3 +17,4 @@ export * from "./video-max-size";
 export * from "./video-mime-registry";
 export * from "./video-status-enum";
 export * from "./audio-snapshot";
+export * from "./video-snapshot";
