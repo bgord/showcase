@@ -95,7 +95,7 @@ describe(`DELETE ${url}`, async () => {
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericResourceCreatedEvent,
-        mocks.GenericResourceDeletedEvent,
+        mocks.GenericResourceDeletedAudioEvent,
       ]),
     );
 
@@ -122,6 +122,6 @@ describe(`DELETE ${url}`, async () => {
     );
 
     expect(response.status).toEqual(200);
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourceDeletedEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourceDeletedAudioEvent]);
   });
 });

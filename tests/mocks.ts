@@ -207,7 +207,7 @@ export const GenericResourceUnpublishedEvent = {
   payload: { id: resourceId },
 } satisfies Publishing.Events.ResourceUnpublishedEventType;
 
-export const GenericResourceDeletedEvent = {
+export const GenericResourceDeletedAudioEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
@@ -215,6 +215,16 @@ export const GenericResourceDeletedEvent = {
   version: 1,
   name: "RESOURCE_DELETED_EVENT",
   payload: { id: resourceId, kind: Publishing.VO.ResourceKindEnum.audio },
+} satisfies Publishing.Events.ResourceDeletedEventType;
+
+export const GenericResourceDeletedVideoEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  version: 1,
+  name: "RESOURCE_DELETED_EVENT",
+  payload: { id: resourceId, kind: Publishing.VO.ResourceKindEnum.video },
 } satisfies Publishing.Events.ResourceDeletedEventType;
 
 export const GenericResourcePublicationScheduledEvent = {

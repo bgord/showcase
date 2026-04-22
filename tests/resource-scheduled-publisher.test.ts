@@ -74,7 +74,7 @@ describe("ResourceScheduledPublisher", async () => {
     using __ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
       mocks.GenericResourceCreatedEvent,
       mocks.GenericResourcePublishedEvent,
-      mocks.GenericResourceDeletedEvent,
+      mocks.GenericResourceDeletedAudioEvent,
     ]);
     using _ = spyOn(
       di.Adapters.Publishing.ListResourcesScheduledForPublicationQuery,

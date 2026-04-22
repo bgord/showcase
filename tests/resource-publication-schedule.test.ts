@@ -131,7 +131,7 @@ describe(`POST ${url}`, async () => {
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericResourceCreatedEvent,
         mocks.GenericResourcePublicationScheduledEvent,
-        mocks.GenericResourceDeletedEvent,
+        mocks.GenericResourceDeletedAudioEvent,
       ]),
     );
 

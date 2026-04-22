@@ -90,7 +90,7 @@ describe("Publishing", async () => {
       [
         mocks.GenericResourceCreatedEvent,
         mocks.GenericResourcePublishedEvent,
-        mocks.GenericResourceDeletedEvent,
+        mocks.GenericResourceDeletedAudioEvent,
       ],
       di.Adapters.System,
     );
@@ -152,7 +152,7 @@ describe("Publishing", async () => {
       [
         mocks.GenericResourceCreatedEvent,
         mocks.GenericResourcePublicationScheduledEvent,
-        mocks.GenericResourceDeletedEvent,
+        mocks.GenericResourceDeletedAudioEvent,
       ],
       di.Adapters.System,
     );
@@ -169,7 +169,7 @@ describe("Publishing", async () => {
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => resource.delete());
 
-    expect(resource.pullEvents()).toEqual([mocks.GenericResourceDeletedEvent]);
+    expect(resource.pullEvents()).toEqual([mocks.GenericResourceDeletedAudioEvent]);
   });
 
   test("delete - ResourceIsDraft - created", async () => {
@@ -201,7 +201,7 @@ describe("Publishing", async () => {
   test("delete - ResourceIsDraft - deleted", async () => {
     const resource = Publishing.Aggregates.Resource.build(
       mocks.resourceId,
-      [mocks.GenericResourceCreatedEvent, mocks.GenericResourceDeletedEvent],
+      [mocks.GenericResourceCreatedEvent, mocks.GenericResourceDeletedAudioEvent],
       di.Adapters.System,
     );
 
@@ -260,7 +260,7 @@ describe("Publishing", async () => {
       [
         mocks.GenericResourceCreatedEvent,
         mocks.GenericResourcePublicationScheduledEvent,
-        mocks.GenericResourceDeletedEvent,
+        mocks.GenericResourceDeletedAudioEvent,
       ],
       di.Adapters.System,
     );
@@ -326,7 +326,7 @@ describe("Publishing", async () => {
       [
         mocks.GenericResourceCreatedEvent,
         mocks.GenericResourcePublishedEvent,
-        mocks.GenericResourceDeletedEvent,
+        mocks.GenericResourceDeletedAudioEvent,
       ],
       di.Adapters.System,
     );
