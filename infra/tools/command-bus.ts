@@ -15,6 +15,8 @@ type AcceptedCommand =
   | Showcase.Commands.PhotoDeleteCommandType
   | Showcase.Commands.AudioUploadCommandType
   | Showcase.Commands.AudioDeleteCommandType
+  | Showcase.Commands.VideoUploadCommandType
+  | Showcase.Commands.VideoDeleteCommandType
   | Publishing.Commands.ResourceDeleteCommandType
   | Publishing.Commands.ResourcePublishCommandType
   | Publishing.Commands.ResourceUnpublishCommandType
