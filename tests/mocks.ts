@@ -79,6 +79,15 @@ export const correlationIdAndRevisionHeaders = (revision: tools.RevisionValueTyp
   "correlation-id": correlationId,
 });
 
+export const head = {
+  exists: true,
+  etag,
+  size: tools.Size.fromBytes(1234),
+  lastModified: T0,
+  mime: tools.Mimes.webp.mime,
+};
+export const stream = () => new ReadableStream({ start: (controller) => controller.close() });
+
 export const GenericNewsletterSignupRequestedEvent = {
   id: expectAnyId,
   correlationId,

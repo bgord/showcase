@@ -169,15 +169,16 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.ShieldRateLimit.handle(),
     HTTP.Showcase.ListVideos({ ListVideosQuery: Adapters.Showcase.ListVideosQuery }),
   );
-  showcase.get("/get", Tools.ShieldRateLimit.handle(), HTTP.Showcase.ResourceGet(deps));
 
   server.route("/showcase", showcase);
+
+  server.get("/ingest", Tools.ShieldRateLimit.handle(), HTTP.Showcase.ResourceGet(deps));
   // =============================
 
   //Translations =================
   server.get(
     "/translations",
-    // Tools.CacheResponse.handle(),
+    Tools.CacheResponse.handle(),
     ...new bg.TranslationsHonoHandler(languages, Adapters.System).handle(),
   );
   // =============================
