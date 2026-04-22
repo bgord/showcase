@@ -56,10 +56,8 @@ export class Photo {
         id,
         originalKey: original.key,
         originalEtag: original.etag,
-
         thumbnailKey: thumbnail.key,
         thumbnailEtag: thumbnail.etag,
-
         title: description.title,
         location: description.location,
         date: description.date,

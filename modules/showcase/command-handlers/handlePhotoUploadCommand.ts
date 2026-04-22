@@ -19,7 +19,9 @@ type Dependencies = {
 export const handlePhotoUploadCommand =
   (deps: Dependencies) => async (command: Showcase.Commands.PhotoUploadCommandType) => {
     const temporary = tools.FilePathAbsolute.fromString(command.payload.absoluteFilePath);
-    const thumbnail = temporary.withFilename(temporary.getFilename().withPrefix("thumbnail-"));
+    const thumbnail = temporary.withFilename(
+      temporary.getFilename().withPrefix("thumbnail-").withExtension(v.parse(tools.Extension, "webp")),
+    );
 
     const info = await deps.ImageInfo.inspect(temporary);
 

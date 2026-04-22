@@ -1,1 +1,1 @@
-export * from "./audio-upload";
+export * from "./photo-upload";

@@ -119,7 +119,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
 
   showcase.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
   showcase.post(
-    "/audio/upload",
+    "/photo/upload",
     Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
     new bg.FileUploaderHonoMiddleware({
@@ -127,7 +127,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       MimeRegistry: Showcase.VO.PhotoMimeRegistry,
       maxSize: Showcase.VO.PhotoMaxSize,
     }).handle(),
-    HTTP.Showcase.AudioUpload(deps),
+    HTTP.Showcase.PhotoUpload(deps),
   );
 
   server.route("/showcase", showcase);

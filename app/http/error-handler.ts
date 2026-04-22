@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as Newsletter from "+newsletter";
 import * as Publishing from "+publishing";
+import * as Showcase from "+showcase";
 import * as tools from "@bgord/tools";
 import type hono from "hono";
 import { HTTPException } from "hono/http-exception";
@@ -14,16 +15,20 @@ const validationErrors = [
   bg.HashValueError.Type,
   bg.History.VO.HistorySubjectError.TooLong,
   bg.UUIDError.Type,
-  tools.ObjectKeyError.Type,
   tools.LanguageError.Type,
   tools.TimestampValueError.Invalid,
   tools.EmailError.Invalid,
+  ...Object.values(Showcase.VO.PhotoTitleError),
+  ...Object.values(Showcase.VO.PhotoLocationError),
+  ...Object.values(tools.ObjectKeyError),
+  ...Object.values(tools.DayIsoIdError),
 ] as Array<string>;
 
 const invariants = Object.values({
   ...bg.Preferences.Invariants,
   ...Newsletter.Invariants,
   ...Publishing.Invariants,
+  ...Showcase.Invariants,
 });
 
 // Stryker disable all

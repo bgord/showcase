@@ -13,7 +13,7 @@ type Dependencies = {
   TemporaryFile: bg.TemporaryFilePort;
 };
 
-export const AudioUpload = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
+export const PhotoUpload = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
   const body = await c.req.raw.clone().formData();
   const file = body.get("file") as File;
 
@@ -22,10 +22,11 @@ export const AudioUpload = (deps: Dependencies) => async (c: hono.Context<infra.
   );
 
   const id = v.parse(Publishing.VO.ResourceId, deps.IdProvider.generate());
-  const temporary = await deps.TemporaryFile.write(filename, file);
   const title = v.parse(Showcase.VO.PhotoTitle, body.get("title"));
   const location = v.parse(Showcase.VO.PhotoLocation, body.get("location"));
   const date = v.parse(tools.DayIsoId, body.get("date"));
+
+  const temporary = await deps.TemporaryFile.write(filename, file);
 
   const command = bg.command(
     Showcase.Commands.PhotoUploadCommand,

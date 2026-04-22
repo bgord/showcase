@@ -1,4 +1,5 @@
 // cspell:disable
+import * as Showcase from "+showcase";
 import { expect } from "bun:test";
 import * as Newsletter from "+newsletter";
 import * as Publishing from "+publishing";
@@ -32,8 +33,13 @@ export const anotherNewsletterSignupRequestToken = v.parse(
   "99999999-1709-4c15-b40c-cd0fafaa0113",
 );
 
+export const etag = bg.Hash.fromString("0000000000000000000000000000000000000000000000000000000000000000");
+
 export const photoObjectKey = v.parse(tools.ObjectKey, `resource/photos/original-${resourceId}.webp`);
-export const photoThumbnailObjectKey = v.parse(tools.ObjectKey, `resource/photos/thumbnail-${resourceId}.webp`);
+export const photoThumbnailObjectKey = v.parse(
+  tools.ObjectKey,
+  `resource/photos/thumbnail-${resourceId}.webp`,
+);
 
 // Timestamps
 export const T0 = tools.Timestamp.fromInstant(tools.Temporal.Instant.from("2025-01-01T00:00:00Z"));
@@ -42,6 +48,10 @@ export const hourHasPassedTimestamp = T0;
 
 export const resourceScheduledFor = T0.add(tools.Duration.Days(3));
 export const resourceScheduledForNow = T0;
+
+export const photoTitle = v.parse(Showcase.VO.PhotoTitle, "photo title");
+export const photoLocation = v.parse(Showcase.VO.PhotoLocation, "photo location");
+export const photoDate = v.parse(tools.DayIsoId, "2025-01-01");
 
 export const expectAnyId = expect.stringMatching(
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
@@ -157,6 +167,16 @@ export const GenericResourceCreatedEvent = {
   payload: { id: resourceId, kind: Publishing.VO.ResourceKindEnum.audio },
 } satisfies Publishing.Events.ResourceCreatedEventType;
 
+export const GenericResourceCreatedPhotoEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  version: 1,
+  name: "RESOURCE_CREATED_EVENT",
+  payload: { id: resourceId, kind: Publishing.VO.ResourceKindEnum.photo },
+} satisfies Publishing.Events.ResourceCreatedEventType;
+
 export const GenericResourcePublishedEvent = {
   id: expectAnyId,
   correlationId,
@@ -226,6 +246,25 @@ export const GenericResourcePublicationScheduledNowEvent = {
   name: "RESOURCE_PUBLICATION_SCHEDULED_EVENT",
   payload: { id: resourceId, scheduledFor: resourceScheduledForNow.ms },
 } satisfies Publishing.Events.ResourcePublicationScheduledEventType;
+
+export const GenericPhotoUploadedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Showcase.Aggregates.Photo.getStream(resourceId),
+  version: 1,
+  name: "PHOTO_UPLOADED_EVENT",
+  payload: {
+    id: resourceId,
+    originalKey: photoObjectKey,
+    originalEtag: etag.get(),
+    thumbnailKey: photoThumbnailObjectKey,
+    thumbnailEtag: etag.get(),
+    title: photoTitle,
+    location: photoLocation,
+    date: photoDate,
+  },
+} satisfies Showcase.Events.PhotoUploadedEventType;
 
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,
