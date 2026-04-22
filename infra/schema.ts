@@ -1,6 +1,12 @@
 import { desc, relations, sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { ResourceStatusEnum } from "../modules/publishing/value-objects/resource-status-enum";
+import { ResourceKindEnum } from "../modules/publishing/value-objects/resource-kind-enum";
 import { SupportedLanguages } from "../modules/supported-languages";
+
+const toEnumList = (value: Record<string, string>) => ({
+  enum: Object.keys(value) as [string, ...ReadonlyArray<string>],
+});
 
 const id = text("id", { length: 36 })
   .primaryKey()
@@ -26,6 +32,47 @@ export const events = sqliteTable(
     uniqueIndex("stream_revision_uidx").on(table.stream, table.revision),
   ],
 );
+
+export const resources = sqliteTable(
+  "resources",
+  {
+    id: text("id").primaryKey(),
+    kind: text("kind", toEnumList(ResourceKindEnum)).notNull(),
+    status: text("status", toEnumList(ResourceStatusEnum)).notNull(),
+    createdAt: integer("created_at", { mode: "timestamp" }).notNull(),
+    updatedAt: integer("updated_at", { mode: "timestamp" }).notNull(),
+    scheduledFor: integer("scheduled_for", { mode: "timestamp" }),
+  },
+  (table) => [index("resources_status_idx").on(table.status)],
+);
+
+export const photos = sqliteTable("photos", {
+  id: text("id").primaryKey(),
+  originalKey: text("original_key").notNull(),
+  originalEtag: text("original_etag").notNull(),
+  thumbnailKey: text("thumbnail_key").notNull(),
+  thumbnailEtag: text("thumbnail_etag").notNull(),
+  title: text("title").notNull(),
+  location: text("location").notNull(),
+  date: text("date").notNull(),
+});
+
+export const audios = sqliteTable("audios", {
+  id: text("id").primaryKey(),
+  key: text("key").notNull(),
+  etag: text("etag").notNull(),
+  title: text("title").notNull(),
+  date: text("date").notNull(),
+});
+
+export const videos = sqliteTable("videos", {
+  id: text("id").primaryKey(),
+  key: text("key").notNull(),
+  etag: text("etag").notNull(),
+  thumbnailKey: text("thumbnail_key").notNull(),
+  title: text("title").notNull(),
+  date: text("date").notNull(),
+});
 
 export const history = sqliteTable(
   "history",
