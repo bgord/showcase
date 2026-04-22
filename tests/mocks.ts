@@ -48,6 +48,10 @@ export const audioObjectKey = v.parse(tools.ObjectKey, `resource/audios/${resour
 export const audioTitle = v.parse(Showcase.VO.Title, "audio title");
 export const audioDate = v.parse(tools.DayIsoId, "2025-01-01");
 
+export const videoObjectKey = v.parse(tools.ObjectKey, `resource/videos/${resourceId}.mp4`);
+export const videoTitle = v.parse(Showcase.VO.Title, "video title");
+export const videoDate = v.parse(tools.DayIsoId, "2025-01-01");
+
 // Timestamps
 export const T0 = tools.Timestamp.fromInstant(tools.Temporal.Instant.from("2025-01-01T00:00:00Z"));
 

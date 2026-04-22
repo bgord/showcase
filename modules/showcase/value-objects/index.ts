@@ -12,3 +12,4 @@ export * from "./audio-key";
 export * from "./audio-max-size";
 export * from "./audio-mime-registry";
 export * from "./audio-status-enum";
+export * from "./video-key";
