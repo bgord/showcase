@@ -105,4 +105,9 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     Showcase.Commands.AUDIO_DELETE_COMMAND,
     Showcase.CommandHandlers.handleAudioDeleteCommand({ ...deps, repo: Adapters.Showcase.AudioRepository }),
   );
+
+  Tools.CommandBus.on(
+    Showcase.Commands.VIDEO_DELETE_COMMAND,
+    Showcase.CommandHandlers.handleVideoDeleteCommand({ ...deps, repo: Adapters.Showcase.VideoRepository }),
+  );
 }
