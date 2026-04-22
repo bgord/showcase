@@ -227,6 +227,16 @@ export const GenericResourceDeletedVideoEvent = {
   payload: { id: resourceId, kind: Publishing.VO.ResourceKindEnum.video },
 } satisfies Publishing.Events.ResourceDeletedEventType;
 
+export const GenericResourceDeletedPhotoEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  version: 1,
+  name: "RESOURCE_DELETED_EVENT",
+  payload: { id: resourceId, kind: Publishing.VO.ResourceKindEnum.photo },
+} satisfies Publishing.Events.ResourceDeletedEventType;
+
 export const GenericResourcePublicationScheduledEvent = {
   id: expectAnyId,
   correlationId,
