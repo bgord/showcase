@@ -3,6 +3,7 @@ import { videosRoute } from "../router";
 import * as Sections from "../sections";
 
 export function VideoList() {
+  const t = bg.useTranslations();
   const { videos } = videosRoute.useLoaderData();
 
   return (
@@ -30,7 +31,7 @@ export function VideoList() {
             </div>
 
             <div className="c-badge" data-variant="primary" data-mt="auto" data-mb="1">
-              {video.resource.status}
+              {t(`resource.status.${video.resource.status}`)}
             </div>
           </div>
 

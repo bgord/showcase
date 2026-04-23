@@ -22,11 +22,11 @@ export function ProfilePasswordChange() {
     <section data-gap="5" data-stack="y">
       <div data-cross="center" data-gap="3" data-stack="x">
         <Key data-size="md" />
-        <div>{t("auth.change_password.header")}</div>
+        <div>{t("profile.change_password.header")}</div>
       </div>
 
       <div data-color="neutral-400" data-fs="sm">
-        {t("auth.change_password.desc")}
+        {t("profile.change_password.desc")}
       </div>
 
       <form aria-busy={mutation.isLoading} data-gap="3" data-stack="x" onSubmit={mutation.handleSubmit}>
@@ -36,7 +36,7 @@ export function ProfilePasswordChange() {
           disabled={mutation.isLoading || mutation.isDone}
           type="submit"
         >
-          {mutation.isLoading ? t("auth.change_password.sending") : t("auth.change_password.send_cta")}
+          {mutation.isLoading ? t("profile.change_password.sending") : t("profile.change_password.send_cta")}
         </button>
 
         {mutation.isDone && (
@@ -49,7 +49,7 @@ export function ProfilePasswordChange() {
             data-stack="x"
           >
             <CheckCircle data-size="sm" />
-            {t("auth.change_password.sent")}
+            {t("profile.change_password.sent")}
           </output>
         )}
 
@@ -63,7 +63,7 @@ export function ProfilePasswordChange() {
             data-stack="x"
           >
             <WarningCircle data-size="sm" />
-            {t("auth.change_password.error")}
+            {t("profile.change_password.error")}
           </output>
         )}
       </form>

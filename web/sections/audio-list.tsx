@@ -1,7 +1,9 @@
+import * as bg from "@bgord/ui";
 import { audiosRoute } from "../router";
 import * as Sections from "../sections";
 
 export function AudioList() {
+  const t = bg.useTranslations();
   const { audios } = audiosRoute.useLoaderData();
 
   return (
@@ -24,7 +26,7 @@ export function AudioList() {
               </div>
 
               <div className="c-badge" data-variant="primary">
-                {audio.resource.status}
+                {t(`resource.status.${audio.resource.status}`)}
               </div>
             </div>
 

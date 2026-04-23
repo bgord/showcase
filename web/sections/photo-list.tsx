@@ -3,6 +3,7 @@ import { photosRoute } from "../router";
 import * as Sections from "../sections";
 
 export function PhotoList() {
+  const t = bg.useTranslations();
   const { photos } = photosRoute.useLoaderData();
 
   return (
@@ -38,7 +39,7 @@ export function PhotoList() {
             </div>
 
             <div className="c-badge" data-variant="primary" data-mt="6">
-              {photo.resource.status}
+              {t(`resource.status.${photo.resource.status}`)}
             </div>
           </div>
 

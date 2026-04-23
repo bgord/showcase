@@ -2,11 +2,13 @@ import { exec, useFile, useMutation } from "@bgord/ui";
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { Form } from "../../app/services/photo-upload-form";
+import * as Components from "../components";
 import { photosRoute } from "../router";
 
 const mimeTypes = ["image/png", "image/jpeg"];
 
 export function PhotoUpload() {
+  const t = bg.useTranslations();
   const router = useRouter();
 
   const photo = useFile("photo", { mimeTypes, maxSizeBytes: 10_000_000 });
@@ -39,11 +41,11 @@ export function PhotoUpload() {
         <div data-stack="x" data-gap="5">
           <div data-stack="y">
             <label className="c-label" {...title.label.props}>
-              Title
+              {t("photo.title")}
             </label>
             <input
               className="c-input"
-              placeholder="Photo title"
+              placeholder={t("photo.title.placeholder")}
               required
               {...bg.Form.input(Form.title.pattern)}
               {...title.input.props}
@@ -52,12 +54,12 @@ export function PhotoUpload() {
 
           <div data-stack="y">
             <label className="c-label" {...location.label.props}>
-              Location
+              {t("photo.location")}
             </label>
             <input
               className="c-input"
               required
-              placeholder="Warsaw, Poland"
+              placeholder={t("photo.location.placeholder")}
               {...bg.Form.input(Form.location.pattern)}
               {...location.input.props}
             />
@@ -65,7 +67,7 @@ export function PhotoUpload() {
 
           <div data-stack="y">
             <label className="c-label" {...date.label.props}>
-              Date
+              {t("photo.date")}
             </label>
             <input
               className="c-input"
@@ -87,7 +89,7 @@ export function PhotoUpload() {
             data-variant="secondary"
             {...photo.label.props}
           >
-            <span>Select photo</span>
+            <span>{t("photo.select")} </span>
             <input
               className="c-visually-hidden"
               disabled={photo.isSelected}
@@ -104,36 +106,30 @@ export function PhotoUpload() {
             disabled={!photo.isSelected || mutation.isLoading}
             type="submit"
           >
-            {mutation.isLoading ? "Uploading..." : "Upload"}
+            {mutation.isLoading ? t("photo.loading") : t("photo.upload")}
           </button>
 
           {photo.isSelected && (
-            <button
-              className="c-button"
-              data-animation="grow-fade-in"
-              data-variant="bare"
+            <Components.ButtonClear
               disabled={mutation.isLoading}
               onClick={exec([photo.actions.clearFile, mutation.reset])}
-              type="button"
-            >
-              Clear
-            </button>
+            />
           )}
         </div>
 
         <div data-color="neutral-500" data-fs="xs">
-          Select a file up to 10 MB
+          {t("photo.description")}
         </div>
 
         {photo.isSelected && (
           <output data-animation="grow-fade-in" data-color="neutral-300" data-fs="xs">
-            Selected file: {photo.data.name}
+            {t("photo.selected", { name: photo.data.name })}
           </output>
         )}
 
         {mutation.isError && (
           <output data-animation="grow-fade-in" data-color="danger-400" data-fs="xs">
-            Error uploading a photo
+            {t("photo.error")}
           </output>
         )}
       </form>

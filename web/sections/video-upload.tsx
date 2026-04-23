@@ -1,4 +1,5 @@
 import { exec, useFile, useMutation } from "@bgord/ui";
+import * as Components from "../components";
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { Form } from "../../app/services/video-upload-form";
@@ -7,6 +8,7 @@ import { videosRoute } from "../router";
 const mimeTypes = ["video/mp4"];
 
 export function VideoUpload() {
+  const t = bg.useTranslations();
   const router = useRouter();
 
   const video = useFile("video", { mimeTypes, maxSizeBytes: 50_000_000 });
@@ -36,11 +38,11 @@ export function VideoUpload() {
         <div data-stack="x" data-gap="5">
           <div data-stack="y">
             <label className="c-label" {...title.label.props}>
-              Title
+              {t("video.title")}
             </label>
             <input
               className="c-input"
-              placeholder="Video title"
+              placeholder={t("video.title.placeholder")}
               required
               {...bg.Form.input(Form.title.pattern)}
               {...title.input.props}
@@ -49,7 +51,7 @@ export function VideoUpload() {
 
           <div data-stack="y">
             <label className="c-label" {...date.label.props}>
-              Date
+              {t("video.date")}
             </label>
             <input
               className="c-input"
@@ -71,7 +73,7 @@ export function VideoUpload() {
             data-variant="secondary"
             {...video.label.props}
           >
-            <span>Select video</span>
+            <span>{t("video.select")} </span>
             <input
               className="c-visually-hidden"
               disabled={video.isSelected}
@@ -88,36 +90,30 @@ export function VideoUpload() {
             disabled={!video.isSelected || mutation.isLoading}
             type="submit"
           >
-            {mutation.isLoading ? "Uploading..." : "Upload"}
+            {mutation.isLoading ? t("video.loading") : t("video.upload")}
           </button>
 
           {video.isSelected && (
-            <button
-              className="c-button"
-              data-animation="grow-fade-in"
-              data-variant="bare"
+            <Components.ButtonClear
               disabled={mutation.isLoading}
               onClick={exec([video.actions.clearFile, mutation.reset])}
-              type="button"
-            >
-              Clear
-            </button>
+            />
           )}
         </div>
 
         <div data-color="neutral-500" data-fs="xs">
-          Select a file up to 10 MB
+          {t("video.description")}
         </div>
 
         {video.isSelected && (
           <output data-animation="grow-fade-in" data-color="neutral-300" data-fs="xs">
-            Selected file: {video.data.name}
+            {t("video.selected", { name: video.data.name })}
           </output>
         )}
 
         {mutation.isError && (
           <output data-animation="grow-fade-in" data-color="danger-400" data-fs="xs">
-            Error uploading a video
+            {t("video.error")}
           </output>
         )}
       </form>

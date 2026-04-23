@@ -1,4 +1,5 @@
 import { exec, useFile, useMutation } from "@bgord/ui";
+import * as Components from "../components";
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { Form } from "../../app/services/audio-upload-form";
@@ -7,6 +8,7 @@ import { audiosRoute } from "../router";
 const mimeTypes = ["audio/x-wav"];
 
 export function AudioUpload() {
+  const t = bg.useTranslations();
   const router = useRouter();
 
   const audio = useFile("audio", { mimeTypes, maxSizeBytes: 50_000_000 });
@@ -36,11 +38,11 @@ export function AudioUpload() {
         <div data-stack="x" data-gap="5">
           <div data-stack="y">
             <label className="c-label" {...title.label.props}>
-              Title
+              {t("audio.title")}
             </label>
             <input
               className="c-input"
-              placeholder="Audio title"
+              placeholder={t("audio.title.placeholder")}
               required
               {...bg.Form.input(Form.title.pattern)}
               {...title.input.props}
@@ -49,7 +51,7 @@ export function AudioUpload() {
 
           <div data-stack="y">
             <label className="c-label" {...date.label.props}>
-              Date
+              {t("photo.date")}
             </label>
             <input
               className="c-input"
@@ -71,7 +73,7 @@ export function AudioUpload() {
             data-variant="secondary"
             {...audio.label.props}
           >
-            <span>Select audio</span>
+            <span>{t("audio.select")} </span>
             <input
               className="c-visually-hidden"
               disabled={audio.isSelected}
@@ -88,36 +90,30 @@ export function AudioUpload() {
             disabled={!audio.isSelected || mutation.isLoading}
             type="submit"
           >
-            {mutation.isLoading ? "Uploading..." : "Upload"}
+            {mutation.isLoading ? t("audio.loading") : t("audio.upload")}
           </button>
 
           {audio.isSelected && (
-            <button
-              className="c-button"
-              data-animation="grow-fade-in"
-              data-variant="bare"
+            <Components.ButtonClear
               disabled={mutation.isLoading}
               onClick={exec([audio.actions.clearFile, mutation.reset])}
-              type="button"
-            >
-              Clear
-            </button>
+            />
           )}
         </div>
 
         <div data-color="neutral-500" data-fs="xs">
-          Select a file up to 50 MB
+          {t("audio.description")}
         </div>
 
         {audio.isSelected && (
           <output data-animation="grow-fade-in" data-color="neutral-300" data-fs="xs">
-            Selected file: {audio.data.name}
+            {t("audio.selected", { name: audio.data.name })}
           </output>
         )}
 
         {mutation.isError && (
           <output data-animation="grow-fade-in" data-color="danger-400" data-fs="xs">
-            Error uploading an audio
+            {t("audio.error")}
           </output>
         )}
       </form>
