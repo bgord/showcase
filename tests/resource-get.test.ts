@@ -17,7 +17,59 @@ describe(`GET ${url}`, async () => {
     expect(json).toEqual({ _known: true, message: "object.key.type" });
   });
 
+  test("validation - missing resource id", async () => {
+    const response = await server.request(
+      `/api/ingest?key=${encodeURIComponent("resource/photos/")}`,
+      { method: "GET" },
+      mocks.ip,
+    );
+    const json = await response.json();
+
+    expect(response.status).toEqual(400);
+    expect(json).toEqual({ _known: true, message: "object.key.bad.chars" });
+  });
+
+  test("ResourceAccessPolicy - regular - null", async () => {
+    using _ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(null);
+
+    const response = await server.request(url, { method: "GET" }, mocks.ip);
+
+    expect(response.status).toEqual(404);
+  });
+
+  test("ResourceAccessPolicy - regular - draft", async () => {
+    using _ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(
+      mocks.resourceDraft,
+    );
+
+    const response = await server.request(url, { method: "GET" }, mocks.ip);
+
+    expect(response.status).toEqual(404);
+  });
+
+  test("ResourceAccessPolicy - regular - scheduled", async () => {
+    using _ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(
+      mocks.resourceScheduled,
+    );
+
+    const response = await server.request(url, { method: "GET" }, mocks.ip);
+
+    expect(response.status).toEqual(404);
+  });
+
+  test("ResourceAccessPolicy - admin - null", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using __ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(null);
+
+    const response = await server.request(url, { method: "GET" }, mocks.ip);
+
+    expect(response.status).toEqual(404);
+  });
+
   test("no object", async () => {
+    using _ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(
+      mocks.resourcePublished,
+    );
     using remoteFileStorageHead = spyOn(di.Adapters.System.RemoteFileStorage, "head").mockResolvedValue({
       exists: false,
     });
@@ -29,6 +81,9 @@ describe(`GET ${url}`, async () => {
   });
 
   test("304", async () => {
+    using _ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(
+      mocks.resourcePublished,
+    );
     using remoteFileStorageGetStream = spyOn(di.Adapters.System.RemoteFileStorage, "getStream");
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "head").mockResolvedValue(mocks.head));
@@ -44,6 +99,9 @@ describe(`GET ${url}`, async () => {
   });
 
   test("stream unavailable", async () => {
+    using _ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(
+      mocks.resourcePublished,
+    );
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "head").mockResolvedValue(mocks.head));
     spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "getStream").mockResolvedValue(null));
@@ -53,7 +111,10 @@ describe(`GET ${url}`, async () => {
     expect(response.status).toEqual(404);
   });
 
-  test("happy path", async () => {
+  test("happy path - regular - published", async () => {
+    using _ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(
+      mocks.resourcePublished,
+    );
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "head").mockResolvedValue(mocks.head));
     spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "getStream").mockResolvedValue(mocks.stream()));
@@ -66,5 +127,47 @@ describe(`GET ${url}`, async () => {
     expect(response.headers.get("Content-Length")).toEqual(mocks.head.size.toBytes().toString());
     expect(response.headers.get("Last-Modified")).toEqual(mocks.head.lastModified.toInstant().toString());
     expect(response.headers.get("Cache-Control")).toEqual("private, max-age=0, must-revalidate");
+  });
+
+  test("happy path - admin - draft", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using __ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(
+      mocks.resourceDraft,
+    );
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "head").mockResolvedValue(mocks.head));
+    spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "getStream").mockResolvedValue(mocks.stream()));
+
+    const response = await server.request(url, { method: "GET" }, mocks.ip);
+
+    expect(response.status).toEqual(200);
+  });
+
+  test("happy path - admin - published", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using __ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(
+      mocks.resourcePublished,
+    );
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "head").mockResolvedValue(mocks.head));
+    spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "getStream").mockResolvedValue(mocks.stream()));
+
+    const response = await server.request(url, { method: "GET" }, mocks.ip);
+
+    expect(response.status).toEqual(200);
+  });
+
+  test("happy path - admin - scheduled", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using __ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(
+      mocks.resourceScheduled,
+    );
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "head").mockResolvedValue(mocks.head));
+    spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "getStream").mockResolvedValue(mocks.stream()));
+
+    const response = await server.request(url, { method: "GET" }, mocks.ip);
+
+    expect(response.status).toEqual(200);
   });
 });
