@@ -11,7 +11,6 @@ type Dependencies = {
   CommandBus: bg.CommandBusPort<Newsletter.Commands.NewsletterSignupUnsubscribeCommandType>;
 };
 
-// TODO rename
 export const NewsletterSignupUnsubscribe = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
   const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
 

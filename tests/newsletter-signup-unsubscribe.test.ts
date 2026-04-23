@@ -16,7 +16,7 @@ describe(`GET ${url}`, async () => {
 
   test("newsletter signup id - validation - invalid", async () => {
     const response = await server.request(
-      `/api/newsletter/id/confirm/${mocks.newsletterSignupRequestToken}`,
+      `/api/newsletter/id/unsubscribe/${mocks.newsletterSignupRequestToken}`,
       { method: "GET", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
@@ -28,7 +28,7 @@ describe(`GET ${url}`, async () => {
 
   test("newsletter signup request token - validation - invalid", async () => {
     const response = await server.request(
-      `/api/newsletter/${mocks.newsletterSignupId}/confirm/request`,
+      `/api/newsletter/${mocks.newsletterSignupId}/unsubscribe/request`,
       { method: "GET", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
