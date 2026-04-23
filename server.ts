@@ -189,7 +189,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   //Translations =================
   server.get(
     "/translations",
-    Tools.CacheResponse.handle(),
+    // Tools.CacheResponse.handle(),
     ...new bg.TranslationsHonoHandler(languages, Adapters.System).handle(),
   );
   // =============================
