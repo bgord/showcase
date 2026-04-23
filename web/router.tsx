@@ -47,6 +47,13 @@ export const photosRoute = createRoute({
   loader: async ({ context }) => ({ photos: await API.Showcase.getPhotos(context.request) }),
 });
 
+export const audiosRoute = createRoute({
+  path: "/audios",
+  getParentRoute: () => rootRoute,
+  component: lazyRouteComponent(() => import("./pages/audios"), "Audios"),
+  loader: async ({ context }) => ({ audios: await API.Showcase.getAudios(context.request) }),
+});
+
 /** @public */
 export const profileRoute = createRoute({
   path: "/profile",
@@ -54,7 +61,7 @@ export const profileRoute = createRoute({
   component: lazyRouteComponent(() => import("./pages/profile"), "Profile"),
 });
 
-const routeTree = rootRoute.addChildren([homeRoute, profileRoute, photosRoute]);
+const routeTree = rootRoute.addChildren([homeRoute, profileRoute, photosRoute, audiosRoute]);
 
 export function createRouter(context: RouterContext) {
   return new Router({
