@@ -39,11 +39,7 @@ export function VideoList() {
               {video.resource.status === "draft" && <Sections.ResourcePublish {...video.resource} />}
               {video.resource.status === "draft" && <Sections.ResourceSchedule {...video.resource} />}
               {video.resource.status === "published" && <Sections.ResourceUnpublish {...video.resource} />}
-              {video.resource.status === "scheduled" && (
-                <button className="c-button" data-variant="secondary" type="button">
-                  Cancel
-                </button>
-              )}
+              {video.resource.status === "scheduled" && <Sections.ResourceCancel {...video.resource} />}
             </div>
 
             <div data-fs="xs" data-color="neutral-500" suppressHydrationWarning data-ml="auto">

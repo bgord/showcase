@@ -36,11 +36,7 @@ export function AudioList() {
               {audio.resource.status === "draft" && <Sections.ResourcePublish {...audio.resource} />}
               {audio.resource.status === "draft" && <Sections.ResourceSchedule {...audio.resource} />}
               {audio.resource.status === "published" && <Sections.ResourceUnpublish {...audio.resource} />}
-              {audio.resource.status === "scheduled" && (
-                <button className="c-button" data-variant="secondary" type="button">
-                  Cancel
-                </button>
-              )}
+              {audio.resource.status === "scheduled" && <Sections.ResourceCancel {...audio.resource} />}
             </div>
 
             <div data-fs="xs" data-color="neutral-500" suppressHydrationWarning data-ml="auto">

@@ -47,11 +47,7 @@ export function PhotoList() {
               {photo.resource.status === "draft" && <Sections.ResourcePublish {...photo.resource} />}
               {photo.resource.status === "draft" && <Sections.ResourceSchedule {...photo.resource} />}
               {photo.resource.status === "published" && <Sections.ResourceUnpublish {...photo.resource} />}
-              {photo.resource.status === "scheduled" && (
-                <button className="c-button" data-variant="secondary" type="button">
-                  Cancel
-                </button>
-              )}
+              {photo.resource.status === "scheduled" && <Sections.ResourceCancel {...photo.resource} />}
             </div>
 
             <div data-fs="xs" data-color="neutral-500" suppressHydrationWarning data-ml="auto">
