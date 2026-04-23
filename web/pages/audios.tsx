@@ -11,6 +11,7 @@ export function Audios() {
       {...bg.Rhythm().times(60).style.maxWidth}
     >
       <Sections.AudioUpload />
+      <Sections.AudioList />
     </main>
   );
 }
