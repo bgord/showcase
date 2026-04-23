@@ -39,11 +39,7 @@ export function AudioList() {
                   Schedule
                 </button>
               )}
-              {audio.resource.status === "published" && (
-                <button className="c-button" data-variant="secondary" type="button">
-                  Unpublish
-                </button>
-              )}
+              {audio.resource.status === "published" && <Sections.ResourceUnpublish {...audio.resource} />}
               {audio.resource.status === "scheduled" && (
                 <button className="c-button" data-variant="secondary" type="button">
                   Cancel

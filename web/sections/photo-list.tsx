@@ -50,11 +50,7 @@ export function PhotoList() {
                   Schedule
                 </button>
               )}
-              {photo.resource.status === "published" && (
-                <button className="c-button" data-variant="secondary" type="button">
-                  Unpublish
-                </button>
-              )}
+              {photo.resource.status === "published" && <Sections.ResourceUnpublish {...photo.resource} />}
               {photo.resource.status === "scheduled" && (
                 <button className="c-button" data-variant="secondary" type="button">
                   Cancel
