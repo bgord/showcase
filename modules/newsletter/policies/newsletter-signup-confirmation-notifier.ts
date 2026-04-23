@@ -32,7 +32,7 @@ export class NewsletterSignupConfirmationNotifier {
 
   async onEvent(event: AcceptedEvent) {
     const composer = new Newsletter.Services.NewsletterSignupRequestConfirmationNotificationComposer(
-      { BASE_URL: this.deps.BASE_URL, newsletterSignup: event.payload },
+      { BASE_URL: this.deps.BASE_URL, newsletterSignup: { ...event.payload, revision: event.revision! } },
       this.deps,
     );
 

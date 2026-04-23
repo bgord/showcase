@@ -5,7 +5,7 @@ import * as v from "valibot";
 
 type Config = {
   BASE_URL: tools.UrlWithoutSlashType;
-  newsletterSignup: Pick<Newsletter.VO.NewsletterSignupSnapshot, "id" | "requestToken">;
+  newsletterSignup: Pick<Newsletter.VO.NewsletterSignupSnapshot, "id" | "requestToken" | "revision">;
 };
 
 type Dependencies = { Clock: bg.ClockPort };
@@ -46,6 +46,6 @@ export class NewsletterSignupRequestConfirmationNotificationComposer {
   }
 
   private getConfirmationLink() {
-    return `${this.config.BASE_URL}/api/newsletter/${this.config.newsletterSignup.id}/confirm/${this.config.newsletterSignup.requestToken}`;
+    return `${this.config.BASE_URL}/api/newsletter/${this.config.newsletterSignup.id}/confirm/${this.config.newsletterSignup.requestToken}/${this.config.newsletterSignup.revision}`;
   }
 }
