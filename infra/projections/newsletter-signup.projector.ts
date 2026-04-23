@@ -53,7 +53,7 @@ export class NewsletterSignupProjector {
         status: Newsletter.VO.NewsletterSignupStatusEnum.active,
         updatedAt: event.createdAt,
       })
-      .where(eq(Schema.resources.id, event.payload.id));
+      .where(eq(Schema.newsletterSignups.id, event.payload.id));
   }
 
   async onNewsletterSignupExpiredEvent(event: Newsletter.Events.NewsletterSignupExpiredEventType) {
@@ -70,6 +70,6 @@ export class NewsletterSignupProjector {
     await db
       .update(Schema.newsletterSignups)
       .set({ updatedAt: event.createdAt, revision: event.revision })
-      .where(eq(Schema.resources.id, event.payload.id));
+      .where(eq(Schema.newsletterSignups.id, event.payload.id));
   }
 }
