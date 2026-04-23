@@ -34,11 +34,7 @@ export function AudioList() {
           <div data-stack="y" data-ml="auto" data-main="between">
             <div data-stack="x" data-gap="3">
               {audio.resource.status === "draft" && <Sections.ResourcePublish {...audio.resource} />}
-              {audio.resource.status === "draft" && (
-                <button className="c-button" data-variant="bare" type="button">
-                  Schedule
-                </button>
-              )}
+              {audio.resource.status === "draft" && <Sections.ResourceSchedule {...audio.resource} />}
               {audio.resource.status === "published" && <Sections.ResourceUnpublish {...audio.resource} />}
               {audio.resource.status === "scheduled" && (
                 <button className="c-button" data-variant="secondary" type="button">

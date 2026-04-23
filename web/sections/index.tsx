@@ -10,3 +10,4 @@ export * from "./video-list";
 export * from "./video-upload";
 export * from "./resource-publish";
 export * from "./resource-unpublish";
+export * from "./resource-schedule";

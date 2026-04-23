@@ -37,11 +37,7 @@ export function VideoList() {
           <div data-stack="y" data-ml="auto" data-main="between">
             <div data-stack="x" data-gap="3">
               {video.resource.status === "draft" && <Sections.ResourcePublish {...video.resource} />}
-              {video.resource.status === "draft" && (
-                <button className="c-button" data-variant="bare" type="button">
-                  Schedule
-                </button>
-              )}
+              {video.resource.status === "draft" && <Sections.ResourceSchedule {...video.resource} />}
               {video.resource.status === "published" && <Sections.ResourceUnpublish {...video.resource} />}
               {video.resource.status === "scheduled" && (
                 <button className="c-button" data-variant="secondary" type="button">
