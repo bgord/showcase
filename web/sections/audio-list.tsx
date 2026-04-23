@@ -15,17 +15,19 @@ export function AudioList() {
           data-bs="solid"
           data-p="3"
         >
-          <audio src={`/api/ingest?key=${encodeURIComponent(audio.key)}`} />
+          <div data-stack="y" data-gap="5">
+            <div data-stack="y" data-gap="2" data-cross="start">
+              <div>{audio.title}</div>
+              <div data-fs="xs" data-color="neutral-400">
+                {audio.date}
+              </div>
 
-          <div data-stack="y" data-gap="2">
-            <div>{audio.title}</div>
-            <div data-fs="xs" data-color="neutral-400">
-              {audio.date}
+              <div className="c-badge" data-variant="primary">
+                {audio.resource.status}
+              </div>
             </div>
 
-            <div className="c-badge" data-variant="primary" data-mt="6">
-              {audio.resource.status}
-            </div>
+            <audio controls src={`/api/ingest?key=${encodeURIComponent(audio.key)}`} />
           </div>
 
           <div data-stack="y" data-ml="auto" data-main="between">
