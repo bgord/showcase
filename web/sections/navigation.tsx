@@ -30,6 +30,10 @@ function NavigationDesktop() {
         {t("app.videos")}
       </Link>
 
+      <Link className="c-link" data-focus-ring="neutral" data-fw="medium" to="/newsletter">
+        {t("app.newsletter")}
+      </Link>
+
       <Link className="c-link" data-focus-ring="neutral" data-fw="medium" to="/profile">
         {t("app.profile")}
       </Link>
@@ -110,6 +114,10 @@ function NavigationMobile() {
 
             <Link className="c-link" data-transform="uppercase" onClick={navigation.disable} to="/videos">
               {t("app.videos")}
+            </Link>
+
+            <Link className="c-link" data-transform="uppercase" onClick={navigation.disable} to="/newsletter">
+              {t("app.newsletter")}
             </Link>
 
             <Link className="c-link" data-transform="uppercase" onClick={navigation.disable} to="/profile">

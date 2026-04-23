@@ -64,13 +64,28 @@ export const videosRoute = createRoute({
 });
 
 /** @public */
+export const newsletterRoute = createRoute({
+  path: "/newsletter",
+  getParentRoute: () => rootRoute,
+  component: lazyRouteComponent(() => import("./pages/newsletter"), "Newsletter"),
+  loader: async ({ context }) => ({ signups: await API.Newsletter.getSignups(context.request) }),
+});
+
+/** @public */
 export const profileRoute = createRoute({
   path: "/profile",
   getParentRoute: () => rootRoute,
   component: lazyRouteComponent(() => import("./pages/profile"), "Profile"),
 });
 
-const routeTree = rootRoute.addChildren([homeRoute, profileRoute, photosRoute, audiosRoute, videosRoute]);
+const routeTree = rootRoute.addChildren([
+  homeRoute,
+  profileRoute,
+  photosRoute,
+  audiosRoute,
+  videosRoute,
+  newsletterRoute,
+]);
 
 export function createRouter(context: RouterContext) {
   return new Router({
