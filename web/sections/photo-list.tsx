@@ -1,5 +1,6 @@
 import * as bg from "@bgord/ui";
 import { photosRoute } from "../router";
+import * as Sections from "../sections";
 
 export function PhotoList() {
   const { photos } = photosRoute.useLoaderData();
@@ -43,11 +44,7 @@ export function PhotoList() {
 
           <div data-stack="y" data-ml="auto" data-main="between">
             <div data-stack="x" data-gap="3">
-              {photo.resource.status === "draft" && (
-                <button className="c-button" data-variant="secondary" type="button">
-                  Publish
-                </button>
-              )}
+              {photo.resource.status === "draft" && <Sections.ResourcePublish {...photo.resource} />}
               {photo.resource.status === "draft" && (
                 <button className="c-button" data-variant="bare" type="button">
                   Schedule

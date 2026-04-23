@@ -1,4 +1,5 @@
 import { audiosRoute } from "../router";
+import * as Sections from "../sections";
 
 export function AudioList() {
   const { audios } = audiosRoute.useLoaderData();
@@ -32,11 +33,7 @@ export function AudioList() {
 
           <div data-stack="y" data-ml="auto" data-main="between">
             <div data-stack="x" data-gap="3">
-              {audio.resource.status === "draft" && (
-                <button className="c-button" data-variant="secondary" type="button">
-                  Publish
-                </button>
-              )}
+              {audio.resource.status === "draft" && <Sections.ResourcePublish {...audio.resource} />}
               {audio.resource.status === "draft" && (
                 <button className="c-button" data-variant="bare" type="button">
                   Schedule

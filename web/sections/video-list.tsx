@@ -1,5 +1,6 @@
 import * as bg from "@bgord/ui";
 import { videosRoute } from "../router";
+import * as Sections from "../sections";
 
 export function VideoList() {
   const { videos } = videosRoute.useLoaderData();
@@ -35,11 +36,7 @@ export function VideoList() {
 
           <div data-stack="y" data-ml="auto" data-main="between">
             <div data-stack="x" data-gap="3">
-              {video.resource.status === "draft" && (
-                <button className="c-button" data-variant="secondary" type="button">
-                  Publish
-                </button>
-              )}
+              {video.resource.status === "draft" && <Sections.ResourcePublish {...video.resource} />}
               {video.resource.status === "draft" && (
                 <button className="c-button" data-variant="bare" type="button">
                   Schedule
