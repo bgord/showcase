@@ -6,3 +6,5 @@ export * from "./photo-upload";
 export * from "./photo-list";
 export * from "./audio-upload";
 export * from "./audio-list";
+export * from "./video-list";
+export * from "./video-upload";
