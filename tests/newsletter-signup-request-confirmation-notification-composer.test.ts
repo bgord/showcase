@@ -33,7 +33,7 @@ describe("NewsletterSignupRequestConfirmationNotificationComposer", async () => 
           <p>
             Click
             <a
-              href="https://showcase.bgord.me/newsletter-signup/${mocks.newsletterSignupId}/confirm/${mocks.newsletterSignupRequestToken}"
+              href="https://showcase.bgord.me/api/newsletter/${mocks.newsletterSignupId}/confirm/${mocks.newsletterSignupRequestToken}/${1}"
               >this link</a
             >
             to confirm the newsletter access.
