@@ -1,4 +1,5 @@
 import * as bg from "@bgord/ui";
+import * as Sections from "../sections";
 
 export function Audios() {
   return (
@@ -9,7 +10,7 @@ export function Audios() {
       data-md-px="3"
       {...bg.Rhythm().times(60).style.maxWidth}
     >
-      Audios
+      <Sections.AudioUpload />
     </main>
   );
 }

@@ -5,6 +5,6 @@ export const Form = {
   location: { pattern: { min: 1, max: 64 }, field: { name: "location", defaultValue: "" } },
   date: {
     pattern: { max: form.date.max.today() },
-    field: { name: "scheduledFor", defaultValue: form.date.min.today() },
+    field: { name: "date", defaultValue: form.date.min.today() },
   },
 };
