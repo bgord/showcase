@@ -46,6 +46,6 @@ export class NewsletterSignupRequestConfirmationNotificationComposer {
   }
 
   private getConfirmationLink() {
-    return `${this.config.BASE_URL}/newsletter-signup/${this.config.newsletterSignup.id}/confirm/${this.config.newsletterSignup.requestToken}`;
+    return `${this.config.BASE_URL}/api/newsletter/${this.config.newsletterSignup.id}/confirm/${this.config.newsletterSignup.requestToken}`;
   }
 }
