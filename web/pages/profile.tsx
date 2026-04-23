@@ -1,7 +1,7 @@
 import { useTranslations } from "@bgord/ui";
 import { Separator } from "../components";
 import { rootRoute } from "../router";
-import { ProfileAccountDelete, ProfileLanguageSelector, ProfilePasswordChange } from "../sections";
+import { ProfileLanguageSelector, ProfilePasswordChange } from "../sections";
 
 /** @public */
 export function Profile() {
@@ -31,8 +31,6 @@ export function Profile() {
       <ProfileLanguageSelector />
       <Separator />
       <ProfilePasswordChange />
-      <Separator />
-      <ProfileAccountDelete />
     </main>
   );
 }
