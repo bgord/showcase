@@ -34,7 +34,7 @@ export function VideoList() {
             </div>
           </div>
 
-          <div data-stack="y" data-ml="auto" data-main="between">
+          <div data-stack="y" data-ml="auto" data-gap="2">
             <div data-stack="x" data-gap="3">
               {video.resource.status === "draft" && <Sections.ResourcePublish {...video.resource} />}
               {video.resource.status === "draft" && <Sections.ResourceSchedule {...video.resource} />}
@@ -42,7 +42,9 @@ export function VideoList() {
               {video.resource.status === "scheduled" && <Sections.ResourceCancel {...video.resource} />}
             </div>
 
-            <div data-fs="xs" data-color="neutral-500" suppressHydrationWarning data-ml="auto">
+            {video.resource.status === "draft" && <Sections.ResourceDelete {...video.resource} />}
+
+            <div data-fs="xs" data-color="neutral-500" suppressHydrationWarning data-ml="auto" data-mt="auto">
               Updated at {new Date(video.resource.updatedAt).toDateString()}
             </div>
           </div>

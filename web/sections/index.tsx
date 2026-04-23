@@ -12,3 +12,4 @@ export * from "./resource-publish";
 export * from "./resource-unpublish";
 export * from "./resource-schedule";
 export * from "./resource-cancel";
+export * from "./resource-delete";

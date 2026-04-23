@@ -31,7 +31,7 @@ export function AudioList() {
             <audio controls src={`/api/ingest?key=${encodeURIComponent(audio.key)}`} />
           </div>
 
-          <div data-stack="y" data-ml="auto" data-main="between">
+          <div data-stack="y" data-ml="auto" data-gap="2">
             <div data-stack="x" data-gap="3">
               {audio.resource.status === "draft" && <Sections.ResourcePublish {...audio.resource} />}
               {audio.resource.status === "draft" && <Sections.ResourceSchedule {...audio.resource} />}
@@ -39,7 +39,9 @@ export function AudioList() {
               {audio.resource.status === "scheduled" && <Sections.ResourceCancel {...audio.resource} />}
             </div>
 
-            <div data-fs="xs" data-color="neutral-500" suppressHydrationWarning data-ml="auto">
+            {audio.resource.status === "draft" && <Sections.ResourceDelete {...audio.resource} />}
+
+            <div data-fs="xs" data-color="neutral-500" suppressHydrationWarning data-ml="auto" data-mt="auto">
               Updated at {new Date(audio.resource.updatedAt).toDateString()}
             </div>
           </div>

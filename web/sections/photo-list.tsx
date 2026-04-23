@@ -42,7 +42,7 @@ export function PhotoList() {
             </div>
           </div>
 
-          <div data-stack="y" data-ml="auto" data-main="between">
+          <div data-stack="y" data-ml="auto" data-gap="2">
             <div data-stack="x" data-gap="3">
               {photo.resource.status === "draft" && <Sections.ResourcePublish {...photo.resource} />}
               {photo.resource.status === "draft" && <Sections.ResourceSchedule {...photo.resource} />}
@@ -50,7 +50,9 @@ export function PhotoList() {
               {photo.resource.status === "scheduled" && <Sections.ResourceCancel {...photo.resource} />}
             </div>
 
-            <div data-fs="xs" data-color="neutral-500" suppressHydrationWarning data-ml="auto">
+            {photo.resource.status === "draft" && <Sections.ResourceDelete {...photo.resource} />}
+
+            <div data-fs="xs" data-color="neutral-500" suppressHydrationWarning data-ml="auto" data-mt="auto">
               Updated at {new Date(photo.resource.updatedAt).toDateString()}
             </div>
           </div>
