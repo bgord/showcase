@@ -79,7 +79,6 @@ export const videos = sqliteTable("videos", {
   id: text("id").primaryKey(),
   revision: integer("revision").notNull().default(0),
   key: text("key").notNull(),
-  thumbnailKey: text("thumbnail_key").notNull(),
   title: text("title").notNull(),
   date: text("date").notNull(),
 });
