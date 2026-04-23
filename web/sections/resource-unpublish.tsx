@@ -16,7 +16,7 @@ export function ResourceUnpublish(props: ResourceSnapshot) {
   });
 
   return (
-    <form onSubmit={mutation.handleSubmit}>
+    <form data-ml="auto" onSubmit={mutation.handleSubmit}>
       <button className="c-button" data-variant="secondary" disabled={mutation.isLoading} type="submit">
         Unpublish
       </button>

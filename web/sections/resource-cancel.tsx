@@ -16,8 +16,19 @@ export function ResourceCancel(props: ResourceSnapshot) {
   });
 
   return (
-    <form onSubmit={mutation.handleSubmit}>
-      <button className="c-button" data-variant="bare" disabled={mutation.isLoading} type="submit">
+    <form data-stack="y" data-gap="3" onSubmit={mutation.handleSubmit}>
+      {props.scheduledFor && (
+        <div data-fs="xs" data-color="neutral-400" suppressHydrationWarning>
+          Scheduled for {new Date(props.scheduledFor).toDateString()}
+        </div>
+      )}
+      <button
+        className="c-button"
+        data-variant="secondary"
+        disabled={mutation.isLoading}
+        type="submit"
+        data-ml="auto"
+      >
         Cancel
       </button>
     </form>
