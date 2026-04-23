@@ -25,6 +25,7 @@ export function Newsletter() {
               <div data-mr="auto">{signup.email}</div>
 
               {signup.status === "unconfirmed" && <Sections.NewsletterResend {...signup} />}
+              {signup.status === "active" && <Sections.NewsletterUnsubscribe {...signup} />}
             </div>
 
             <div data-fs="xs" data-color="neutral-400">

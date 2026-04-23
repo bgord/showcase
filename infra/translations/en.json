@@ -65,5 +65,6 @@
   "newsletter.status.draft": "draft",
   "newsletter.status.unconfirmed": "unconfirmed",
   "newsletter.status.active": "active",
-  "newsletter.resend": "Resend"
+  "newsletter.resend": "Resend",
+  "newsletter.unsubscribe": "Unsubscribe"
 }

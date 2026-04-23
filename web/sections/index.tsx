@@ -14,3 +14,4 @@ export * from "./resource-cancel";
 export * from "./resource-delete";
 export * from "./resource";
 export * from "./newsletter-resend";
+export * from "./newsletter-unsubscribe";
