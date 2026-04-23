@@ -20,7 +20,7 @@ export function AudioUpload() {
       form.append("title", title.value as string);
       form.append("date", date.value as string);
 
-      return fetch("/api/showcase/upload/upload", { method: "POST", body: form, credentials: "include" });
+      return fetch("/api/showcase/audio/upload", { method: "POST", body: form, credentials: "include" });
     },
     onSuccess: () => {
       router.invalidate({ filter: (r) => r.id === audiosRoute.id, sync: true });
