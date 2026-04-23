@@ -28,7 +28,8 @@ export async function createSystemAdapters(Env: EnvironmentResultType) {
   const FileRenamer = createFileRenamer(Env);
   const Sleeper = createSleeper(Env);
   const TimeoutRunner = createTimeoutRunner(Env);
-  const Mailer = await createMailer(Env, { Logger, Clock, Sleeper, TimeoutRunner });
+  const TemporaryFile = createTemporaryFile(Env, { FileCleaner, FileRenamer, FileWriter });
+  const Mailer = await createMailer(Env, { Logger, Clock, Sleeper, TimeoutRunner, TemporaryFile });
   const Timekeeper = createTimekeeper(Env, { Clock });
   const FileInspection = createFileInspection(Env);
   const HashFile = createHashFile({ FileInspection });
@@ -45,7 +46,7 @@ export async function createSystemAdapters(Env: EnvironmentResultType) {
     Timekeeper,
     FileCleaner,
     FileRenamer,
-    TemporaryFile: createTemporaryFile(Env, { FileCleaner, FileRenamer, FileWriter }),
+    TemporaryFile,
     ImageInfo: await createImageInfo({ FileInspection }),
     HashFile,
     ImageProcessor: await createImageProcessor(Env, { FileCleaner, FileRenamer, FileReaderJson }),

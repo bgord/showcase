@@ -7,10 +7,12 @@ type Dependencies = {
   Clock: bg.ClockPort;
   Sleeper: bg.SleeperPort;
   TimeoutRunner: bg.TimeoutRunnerPort;
+  TemporaryFile: bg.TemporaryFilePort;
 };
 
 export async function createMailer(Env: EnvironmentResultType, deps: Dependencies): Promise<bg.MailerPort> {
   const MailerNoop = new bg.MailerNoopAdapter();
+  const MailerFile = new bg.MailerFileAdapter(deps);
 
   const MailerSmtp = await bg.MailerSmtpAdapter.build({
     SMTP_HOST: Env.SMTP_HOST,
@@ -19,7 +21,7 @@ export async function createMailer(Env: EnvironmentResultType, deps: Dependencie
     SMTP_PASS: Env.SMTP_PASS,
   });
 
-  const local = bg.MailerBuilder.of(MailerNoop).withLogger(deps).build();
+  const local = bg.MailerBuilder.of(MailerFile).withLogger(deps).build();
 
   const production = bg.MailerBuilder.of(MailerSmtp)
     .withTimeout({ timeout: tools.Duration.Seconds(5) }, deps)
