@@ -71,7 +71,10 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     HTTP.Newsletter.NewsletterSignupConfirm(deps),
   );
   newsletter.get(
-    "/:newsletterSignupId/unsubscribe/:requestToken",
+    "/:newsletterSignupId/unsubscribe/:requestToken/:revision",
+    new bg.WeakETagExtractorHonoMiddleware({
+      strategy: new bg.WeakETagExtractorParamStrategy("revision"),
+    }).handle(),
     Tools.ShieldRateLimit.handle(),
     HTTP.Newsletter.NewsletterSignupUnsubscribe(deps),
   );

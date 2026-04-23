@@ -1,4 +1,5 @@
 import { describe, expect, spyOn, test } from "bun:test";
+import type * as tools from "@bgord/tools";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
@@ -6,7 +7,8 @@ import { createServer } from "../server";
 import * as mocks from "./mocks";
 import * as testcases from "./testcases";
 
-const url = `/api/newsletter/${mocks.newsletterSignupId}/unsubscribe/${mocks.newsletterSignupRequestToken}`;
+const url = (revision: tools.RevisionValueType = 0) =>
+  `/api/newsletter/${mocks.newsletterSignupId}/unsubscribe/${mocks.newsletterSignupRequestToken}/${revision}`;
 
 describe(`GET ${url}`, async () => {
   const di = await bootstrap();
@@ -16,7 +18,7 @@ describe(`GET ${url}`, async () => {
 
   test("newsletter signup id - validation - invalid", async () => {
     const response = await server.request(
-      `/api/newsletter/id/unsubscribe/${mocks.newsletterSignupRequestToken}`,
+      `/api/newsletter/id/unsubscribe/${mocks.newsletterSignupRequestToken}/1`,
       { method: "GET", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
@@ -28,7 +30,7 @@ describe(`GET ${url}`, async () => {
 
   test("newsletter signup request token - validation - invalid", async () => {
     const response = await server.request(
-      `/api/newsletter/${mocks.newsletterSignupId}/unsubscribe/request`,
+      `/api/newsletter/${mocks.newsletterSignupId}/unsubscribe/request/1`,
       { method: "GET", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
@@ -41,11 +43,7 @@ describe(`GET ${url}`, async () => {
   test("NewsletterSignupIsActive - draft", async () => {
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([]);
 
-    const response = await server.request(
-      url,
-      { method: "GET", headers: mocks.correlationIdAndRevisionHeaders() },
-      mocks.ip,
-    );
+    const response = await server.request(url(), { method: "GET" }, mocks.ip);
 
     await testcases.assertInvariantError(response, 403, "newsletter.signup.is.active");
   });
@@ -55,11 +53,7 @@ describe(`GET ${url}`, async () => {
       mocks.GenericNewsletterSignupRequestedEvent,
     ]);
 
-    const response = await server.request(
-      url,
-      { method: "GET", headers: mocks.correlationIdAndRevisionHeaders(1) },
-      mocks.ip,
-    );
+    const response = await server.request(url(1), { method: "GET" }, mocks.ip);
 
     await testcases.assertInvariantError(response, 403, "newsletter.signup.is.active");
   });
@@ -71,8 +65,8 @@ describe(`GET ${url}`, async () => {
     ]);
 
     const response = await server.request(
-      `/api/newsletter/${mocks.newsletterSignupId}/unsubscribe/${mocks.anotherNewsletterSignupRequestToken}`,
-      { method: "GET", headers: mocks.correlationIdAndRevisionHeaders(2) },
+      `/api/newsletter/${mocks.newsletterSignupId}/unsubscribe/${mocks.anotherNewsletterSignupRequestToken}/2`,
+      { method: "GET" },
       mocks.ip,
     );
 
@@ -87,8 +81,8 @@ describe(`GET ${url}`, async () => {
     ]);
 
     const response = await server.request(
-      url,
-      { method: "GET", headers: mocks.correlationIdAndRevisionHeaders(2) },
+      url(2),
+      { method: "GET", headers: mocks.correlationIdHeaders },
       mocks.ip,
     );
 
