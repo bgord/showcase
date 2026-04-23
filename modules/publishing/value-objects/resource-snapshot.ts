@@ -10,5 +10,5 @@ export type ResourceSnapshot = {
   status: ResourceStatusEnum;
   createdAt: tools.TimestampValueType;
   updatedAt: tools.TimestampValueType;
-  scheduledFor?: tools.TimestampValueType;
+  scheduledFor: tools.TimestampValueType | null;
 };

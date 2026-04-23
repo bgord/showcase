@@ -19,14 +19,17 @@ class ListResourcesScheduledForPublicationQueryDrizzle
         ),
       );
 
-    return result.map((row) => ({
-      id: v.parse(Publishing.VO.ResourceId, row.id),
-      revision: row.revision,
-      kind: row.kind as Publishing.VO.ResourceKindEnum,
-      status: row.status as Publishing.VO.ResourceStatusEnum,
-      createdAt: v.parse(tools.TimestampValue, row.createdAt),
-      updatedAt: v.parse(tools.TimestampValue, row.updatedAt),
-    }));
+    return result
+      .map((row) => ({
+        id: v.parse(Publishing.VO.ResourceId, row.id),
+        revision: row.revision,
+        kind: row.kind as Publishing.VO.ResourceKindEnum,
+        status: row.status as Publishing.VO.ResourceStatusEnum,
+        createdAt: v.parse(tools.TimestampValue, row.createdAt),
+        updatedAt: v.parse(tools.TimestampValue, row.updatedAt),
+        scheduledFor: row.scheduledFor ? v.parse(tools.TimestampValue, row.scheduledFor) : null,
+      }))
+      .filter((row) => row.scheduledFor !== null);
   }
 }
 

@@ -18,6 +18,7 @@ class GetResourceQueryDrizzle implements Publishing.Queries.GetResource {
       status: resource[0].status as Publishing.VO.ResourceStatusEnum,
       createdAt: v.parse(tools.TimestampValue, resource[0].createdAt),
       updatedAt: v.parse(tools.TimestampValue, resource[0].updatedAt),
+      scheduledFor: resource[0].scheduledFor ? v.parse(tools.TimestampValue, resource[0].scheduledFor) : null,
     };
   }
 }

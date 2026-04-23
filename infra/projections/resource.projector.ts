@@ -97,6 +97,7 @@ export class ResourceProjector {
         revision: event.revision,
         status: Publishing.VO.ResourceStatusEnum.scheduled,
         updatedAt: event.createdAt,
+        scheduledFor: event.payload.scheduledFor,
       })
       .where(eq(Schema.resources.id, event.payload.id));
   }

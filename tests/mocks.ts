@@ -544,6 +544,7 @@ export const resourceDraft: Publishing.VO.ResourceSnapshot = {
   status: Publishing.VO.ResourceStatusEnum.draft,
   createdAt: T0.ms,
   updatedAt: T0.ms,
+  scheduledFor: null,
 };
 
 export const resourcePublished: Publishing.VO.ResourceSnapshot = {
@@ -553,6 +554,7 @@ export const resourcePublished: Publishing.VO.ResourceSnapshot = {
   status: Publishing.VO.ResourceStatusEnum.published,
   createdAt: T0.ms,
   updatedAt: T0.ms,
+  scheduledFor: null,
 };
 
 export const resourceScheduled: Publishing.VO.ResourceSnapshot = {
@@ -578,6 +580,7 @@ export const videoResource: Showcase.VO.VideoSnapshot = {
     status: Publishing.VO.ResourceStatusEnum.published,
     createdAt: T0.ms,
     updatedAt: T0.ms,
+    scheduledFor: null,
   },
 };
 
@@ -594,6 +597,7 @@ export const audioResource: Showcase.VO.AudioSnapshot = {
     status: Publishing.VO.ResourceStatusEnum.published,
     createdAt: T0.ms,
     updatedAt: T0.ms,
+    scheduledFor: null,
   },
 };
 
@@ -612,5 +616,6 @@ export const photoResource: Showcase.VO.PhotoSnapshot = {
     status: Publishing.VO.ResourceStatusEnum.published,
     createdAt: T0.ms,
     updatedAt: T0.ms,
+    scheduledFor: null,
   },
 };

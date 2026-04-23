@@ -46,6 +46,9 @@ class ListPhotosQueryDrizzle implements Showcase.Queries.ListPhotos {
         status: row.resource.status as Publishing.VO.ResourceStatusEnum,
         createdAt: v.parse(tools.TimestampValue, row.resource.createdAt),
         updatedAt: v.parse(tools.TimestampValue, row.resource.updatedAt),
+        scheduledFor: row.resource.scheduledFor
+          ? v.parse(tools.TimestampValue, row.resource.scheduledFor)
+          : null,
       },
     }));
   }
