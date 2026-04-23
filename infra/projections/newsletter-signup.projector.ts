@@ -67,6 +67,9 @@ export class NewsletterSignupProjector {
   async onNewsletterSignupConfirmationResentEvent(
     event: Newsletter.Events.NewsletterSignupConfirmationResentEventType,
   ) {
-    await db.delete(Schema.newsletterSignups).where(eq(Schema.newsletterSignups.id, event.payload.id));
+    await db
+      .update(Schema.newsletterSignups)
+      .set({ updatedAt: event.createdAt, revision: event.revision })
+      .where(eq(Schema.resources.id, event.payload.id));
   }
 }

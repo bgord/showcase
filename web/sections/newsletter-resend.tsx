@@ -1,0 +1,27 @@
+import * as bg from "@bgord/ui";
+import { useRouter } from "@tanstack/react-router";
+import { newsletterRoute } from "../router";
+import type { NewsletterSignupSnapshot } from "../../modules/newsletter/value-objects/newsletter-signup.snapshot";
+
+export function NewsletterResend(props: NewsletterSignupSnapshot) {
+  const t = bg.useTranslations();
+  const router = useRouter();
+
+  const mutation = bg.useMutation({
+    perform: async () =>
+      fetch(`/api/newsletter/${props.id}/confirmation-resend/${props.requestToken}`, {
+        method: "POST",
+        credentials: "include",
+        headers: bg.WeakETag.fromRevision(props.revision),
+      }),
+    onSuccess: () => router.invalidate({ filter: (route) => route.id === newsletterRoute.id, sync: true }),
+  });
+
+  return (
+    <form data-ml="auto" onSubmit={mutation.handleSubmit}>
+      <button className="c-button" data-variant="secondary" disabled={mutation.isLoading} type="submit">
+        {t("newsletter.resend")}
+      </button>
+    </form>
+  );
+}

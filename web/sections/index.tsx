@@ -13,3 +13,4 @@ export * from "./resource-schedule";
 export * from "./resource-cancel";
 export * from "./resource-delete";
 export * from "./resource";
+export * from "./newsletter-resend";

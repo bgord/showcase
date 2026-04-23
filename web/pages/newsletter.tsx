@@ -1,5 +1,6 @@
 import * as bg from "@bgord/ui";
 import { newsletterRoute } from "../router";
+import * as Sections from "../sections";
 
 export function Newsletter() {
   const t = bg.useTranslations();
@@ -23,11 +24,7 @@ export function Newsletter() {
 
               <div data-mr="auto">{signup.email}</div>
 
-              {signup.status === "unconfirmed" && (
-                <button className="c-button" data-variant="secondary">
-                  {t("newsletter.resend")}
-                </button>
-              )}
+              {signup.status === "unconfirmed" && <Sections.NewsletterResend {...signup} />}
             </div>
 
             <div data-fs="xs" data-color="neutral-400">
