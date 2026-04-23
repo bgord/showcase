@@ -1,1 +1,20 @@
-{}
+{
+  "app.audios": "Audios",
+  "app.cancel": "Cancel",
+  "app.logout.cta": "Logout",
+  "app.menu.close": "Close navigation",
+  "app.menu.show": "Show navigation",
+  "app.name": "SHOWCASE",
+  "app.photos": "Photos",
+  "app.profile": "Profile",
+  "app.videos": "Videos",
+  "resource.cancel": "Cancel",
+  "resource.delete": "Delete",
+  "resource.publish": "Publish",
+  "resource.schedule": "Schedule",
+  "resource.schedule.description": "Schedule resource",
+  "resource.schedule.error": "Error while scheduling an error",
+  "resource.scheduled_for": "Scheduled for {{date}}",
+  "resource.unpublish": "Unpublish",
+  "resource.updated_at": "Updated at {{date}}"
+}

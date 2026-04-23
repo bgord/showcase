@@ -145,7 +145,7 @@ function NavigationLogout(props: React.JSX.IntrinsicElements["button"]) {
       type="button"
       {...props}
     >
-      {t("auth.logout.cta")}
+      {t("app.logout.cta")}
     </button>
   );
 }

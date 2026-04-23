@@ -3,6 +3,7 @@ import { useRouter } from "@tanstack/react-router";
 import type { ResourceSnapshot } from "../../modules/publishing/value-objects/resource-snapshot";
 
 export function ResourceCancel(props: ResourceSnapshot) {
+  const t = bg.useTranslations();
   const router = useRouter();
 
   const mutation = bg.useMutation({
@@ -19,7 +20,7 @@ export function ResourceCancel(props: ResourceSnapshot) {
     <form data-stack="y" data-gap="3" onSubmit={mutation.handleSubmit}>
       {props.scheduledFor && (
         <div data-fs="xs" data-color="neutral-400" suppressHydrationWarning>
-          Scheduled for {new Date(props.scheduledFor).toDateString()}
+          {t("resource.scheduled_for", { date: new Date(props.scheduledFor).toDateString() })}
         </div>
       )}
       <button
@@ -29,7 +30,7 @@ export function ResourceCancel(props: ResourceSnapshot) {
         type="submit"
         data-ml="auto"
       >
-        Cancel
+        {t("resource.cancel")}
       </button>
     </form>
   );

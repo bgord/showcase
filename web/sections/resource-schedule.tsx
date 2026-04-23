@@ -2,8 +2,10 @@ import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { Form } from "../../app/services/resource-schedule-form";
 import type { ResourceSnapshot } from "../../modules/publishing/value-objects/resource-snapshot";
+import * as Components from "../components";
 
 export function ResourceSchedule(props: ResourceSnapshot) {
+  const t = bg.useTranslations();
   const router = useRouter();
 
   const scheduledFor = bg.useDateField(Form.scheduledFor.field);
@@ -30,7 +32,7 @@ export function ResourceSchedule(props: ResourceSnapshot) {
         onClick={dialog.enable}
         {...dialog.props.controller}
       >
-        Schedule
+        {t("resource.schedule")}
       </button>
 
       <bg.Dialog
@@ -46,16 +48,9 @@ export function ResourceSchedule(props: ResourceSnapshot) {
       >
         <div data-cross="center" data-main="between" data-stack="x">
           <strong data-color="neutral-300" data-cross="center" data-gap="2" data-stack="x">
-            Schedule resource
+            {t("resource.schedule.description")}
           </strong>
-          <button
-            className="c-button"
-            data-variant="bare"
-            disabled={mutation.isLoading}
-            onClick={dialog.disable}
-          >
-            Close
-          </button>
+          <Components.ButtonClose disabled={mutation.isLoading} onClick={dialog.disable} />
         </div>
 
         <form data-gap="3" data-mt="5" data-stack="y" data-width="100%" onSubmit={mutation.handleSubmit}>
@@ -73,21 +68,14 @@ export function ResourceSchedule(props: ResourceSnapshot) {
           <div data-gap="5" data-main="end" data-stack="x">
             {mutation.isError && (
               <output data-my="auto" data-color="danger-400" data-mr="auto" data-fs="sm">
-                Error while scheduling a resource
+                {t("resource.schedule.error")}
               </output>
             )}
 
-            <button
-              className="c-button"
-              data-variant="bare"
-              disabled={mutation.isLoading}
-              onClick={dialog.disable}
-            >
-              Cancel
-            </button>
+            <Components.ButtonCancel disabled={mutation.isLoading} onClick={dialog.disable} />
 
             <button className="c-button" data-variant="primary" disabled={mutation.isLoading} type="submit">
-              Schedule
+              {t("resource.schedule")}
             </button>
           </div>
         </form>

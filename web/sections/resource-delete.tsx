@@ -3,6 +3,7 @@ import { useRouter } from "@tanstack/react-router";
 import type { ResourceSnapshot } from "../../modules/publishing/value-objects/resource-snapshot";
 
 export function ResourceDelete(props: ResourceSnapshot) {
+  const t = bg.useTranslations();
   const router = useRouter();
 
   const mutation = bg.useMutation({
@@ -24,7 +25,7 @@ export function ResourceDelete(props: ResourceSnapshot) {
         disabled={mutation.isLoading}
         type="submit"
       >
-        Delete
+        {t("resource.delete")}
       </button>
     </form>
   );

@@ -1,7 +1,10 @@
+import * as bg from "@bgord/ui";
 import * as Sections from "../sections";
 import type { ResourceSnapshot } from "../../modules/publishing/value-objects/resource-snapshot";
 
 export function Resource(props: ResourceSnapshot) {
+  const t = bg.useTranslations();
+
   return (
     <div data-stack="y" data-ml="auto" data-gap="2">
       <div data-stack="x" data-gap="3">
@@ -14,7 +17,7 @@ export function Resource(props: ResourceSnapshot) {
       {props.status === "draft" && <Sections.ResourceDelete {...props} />}
 
       <div data-fs="xs" data-color="neutral-500" suppressHydrationWarning data-ml="auto" data-mt="auto">
-        Updated at {new Date(props.updatedAt).toDateString()}
+        {t("resource.updated_at", { date: new Date(props.updatedAt).toDateString() })}
       </div>
     </div>
   );

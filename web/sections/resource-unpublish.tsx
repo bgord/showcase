@@ -3,6 +3,7 @@ import { useRouter } from "@tanstack/react-router";
 import type { ResourceSnapshot } from "../../modules/publishing/value-objects/resource-snapshot";
 
 export function ResourceUnpublish(props: ResourceSnapshot) {
+  const t = bg.useTranslations();
   const router = useRouter();
 
   const mutation = bg.useMutation({
@@ -18,7 +19,7 @@ export function ResourceUnpublish(props: ResourceSnapshot) {
   return (
     <form data-ml="auto" onSubmit={mutation.handleSubmit}>
       <button className="c-button" data-variant="secondary" disabled={mutation.isLoading} type="submit">
-        Unpublish
+        {t("resource.unpublish")}
       </button>
     </form>
   );
