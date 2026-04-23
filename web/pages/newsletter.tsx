@@ -1,3 +1,41 @@
+import * as bg from "@bgord/ui";
+import { newsletterRoute } from "../router";
+
 export function Newsletter() {
-  return <div>newsletter</div>;
+  const t = bg.useTranslations();
+  const { signups } = newsletterRoute.useLoaderData();
+
+  return (
+    <main
+      data-stack="y"
+      data-gap="12"
+      data-mx="auto"
+      data-md-px="3"
+      {...bg.Rhythm().times(60).style.maxWidth}
+    >
+      <ul data-stack="y" data-gap="5" data-mt="12">
+        {signups.map((signup) => (
+          <li data-stack="y" data-gap="3" key={signup.id}>
+            <div data-stack="x" data-cross="baseline" data-gap="3">
+              <div className="c-badge" data-variant="outline">
+                {t(`newsletter.status.${signup.status}`)}
+              </div>
+
+              <div data-mr="auto">{signup.email}</div>
+
+              {signup.status === "unconfirmed" && (
+                <button className="c-button" data-variant="secondary">
+                  {t("newsletter.resend")}
+                </button>
+              )}
+            </div>
+
+            <div data-fs="xs" data-color="neutral-400">
+              {t("newsletter.updated_at", { date: new Date(signup.updatedAt).toDateString() })}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
 }

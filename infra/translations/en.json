@@ -59,5 +59,11 @@
   "profile.change_password.header": "Change password",
   "profile.change_password.send_cta": "Change password",
   "profile.change_password.sending": "Sending...",
-  "profile.change_password.sent": "Check your inbox"
+  "profile.change_password.sent": "Check your inbox",
+
+  "newsletter.updated_at": "Updated at {{date}}",
+  "newsletter.status.draft": "draft",
+  "newsletter.status.unconfirmed": "unconfirmed",
+  "newsletter.status.active": "active",
+  "newsletter.resend": "Resend"
 }
