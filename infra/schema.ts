@@ -35,7 +35,7 @@ export const events = sqliteTable(
 
 export const newsletterSignups = sqliteTable("newsletter_signups", {
   id: text("id").primaryKey(),
-  revision: integer("revision").notNull(),
+  revision: integer("revision").notNull().default(0),
   email: text("email").notNull(),
   status: text("status").notNull(),
   requestToken: text("request_token").notNull(),

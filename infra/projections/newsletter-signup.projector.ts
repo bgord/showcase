@@ -1,5 +1,8 @@
 import type * as bg from "@bgord/bun";
 import * as Newsletter from "+newsletter";
+import { eq } from "drizzle-orm";
+import { db } from "+infra/db";
+import * as Schema from "+infra/schema";
 
 type Dependencies = {
   EventBus: bg.EventBusPort<Newsletter.Aggregates.NewsletterSignupEventType>;
@@ -30,13 +33,40 @@ export class NewsletterSignupProjector {
     );
   }
 
-  async onNewsletterSignupRequestedEvent(_event: Newsletter.Events.NewsletterSignupRequestedEventType) {}
-  async onNewsletterSignupConfirmedEvent(_event: Newsletter.Events.NewsletterSignupConfirmedEventType) {}
-  async onNewsletterSignupExpiredEvent(_event: Newsletter.Events.NewsletterSignupExpiredEventType) {}
-  async onNewsletterSignupUnsubscribedEvent(
-    _event: Newsletter.Events.NewsletterSignupUnsubscribedEventType,
-  ) {}
+  async onNewsletterSignupRequestedEvent(event: Newsletter.Events.NewsletterSignupRequestedEventType) {
+    await db.insert(Schema.newsletterSignups).values({
+      id: event.payload.id,
+      revision: event.revision,
+      email: event.payload.email,
+      status: Newsletter.VO.NewsletterSignupStatusEnum.unconfirmed,
+      requestToken: event.payload.requestToken,
+      createdAt: event.createdAt,
+      updatedAt: event.createdAt,
+    });
+  }
+
+  async onNewsletterSignupConfirmedEvent(event: Newsletter.Events.NewsletterSignupConfirmedEventType) {
+    await db
+      .update(Schema.newsletterSignups)
+      .set({
+        revision: event.revision,
+        status: Newsletter.VO.NewsletterSignupStatusEnum.active,
+        updatedAt: event.createdAt,
+      })
+      .where(eq(Schema.resources.id, event.payload.id));
+  }
+
+  async onNewsletterSignupExpiredEvent(event: Newsletter.Events.NewsletterSignupExpiredEventType) {
+    await db.delete(Schema.newsletterSignups).where(eq(Schema.newsletterSignups.id, event.payload.id));
+  }
+
+  async onNewsletterSignupUnsubscribedEvent(event: Newsletter.Events.NewsletterSignupUnsubscribedEventType) {
+    await db.delete(Schema.newsletterSignups).where(eq(Schema.newsletterSignups.id, event.payload.id));
+  }
+
   async onNewsletterSignupConfirmationResentEvent(
-    _event: Newsletter.Events.NewsletterSignupConfirmationResentEventType,
-  ) {}
+    event: Newsletter.Events.NewsletterSignupConfirmationResentEventType,
+  ) {
+    await db.delete(Schema.newsletterSignups).where(eq(Schema.newsletterSignups.id, event.payload.id));
+  }
 }
