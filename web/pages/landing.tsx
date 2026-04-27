@@ -1,3 +1,7 @@
+import { useTranslations } from "@bgord/ui";
+
 export function Landing() {
-  return <div></div>;
+  const t = useTranslations();
+
+  return <div>{t("app.name")}</div>;
 }
