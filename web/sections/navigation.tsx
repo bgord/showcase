@@ -148,7 +148,7 @@ function NavigationLogout(props: React.JSX.IntrinsicElements["button"]) {
       className="c-link"
       onClick={async () => {
         await fetch("/api/auth/sign-out", { method: "POST", credentials: "include" });
-        location.replace("/public/login.html");
+        location.replace("/");
       }}
       type="button"
       {...props}
