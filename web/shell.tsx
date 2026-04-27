@@ -5,7 +5,7 @@ import { rootRoute } from "./router";
 import { Navigation } from "./sections";
 
 export function Shell() {
-  const { i18n } = rootRoute.useLoaderData();
+  const { i18n, session } = rootRoute.useLoaderData();
 
   if (!i18n) return null;
   return (
@@ -16,7 +16,7 @@ export function Shell() {
       <body data-mx="auto">
         <div id="root">
           <TranslationsContext.Provider value={i18n}>
-            <Navigation />
+            {session && <Navigation />}
             <Outlet />
             <OnlineStatusBar />
           </TranslationsContext.Provider>
