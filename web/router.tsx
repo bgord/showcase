@@ -21,70 +21,100 @@ export const rootRoute = createRootRouteWithContext<RouterContext>()({
   component: Shell,
   staleTime: Number.POSITIVE_INFINITY,
   loader: async ({ context }) => {
-    const session = await API.Session.get(context.request);
-    const i18n = await API.I18N.get(context.request);
-
-    // @ts-expect-error
-    if (!(session && i18n)) throw redirect({ to: "/public/login.html" });
+    const [session, i18n] = await Promise.all([
+      API.Session.get(context.request),
+      API.I18N.get(context.request),
+    ]);
 
     return { session, i18n };
   },
   notFoundComponent: NotFound,
 });
 
-/** @public */
-export const homeRoute = createRoute({
+export const landingRoute = createRoute({
   path: "/",
   getParentRoute: () => rootRoute,
+  component: lazyRouteComponent(() => import("./pages/landing"), "Landing"),
+  beforeLoad: async ({ context }) => {
+    const session = await API.Session.get(context.request);
+
+    if (session) throw redirect({ to: "/dashboard" });
+  },
+});
+
+export const authenticatedRoute = createRoute({
+  id: "_authenticated",
+  getParentRoute: () => rootRoute,
+  beforeLoad: async ({ context }) => {
+    const [session, i18n] = await Promise.all([
+      API.Session.get(context.request),
+      API.I18N.get(context.request),
+    ]);
+
+    if (!session || !i18n) throw redirect({ href: "/public/login.html" });
+
+    return { session, i18n };
+  },
+});
+
+export const homeRoute = createRoute({
+  path: "/dashboard",
+  getParentRoute: () => authenticatedRoute,
   component: lazyRouteComponent(() => import("./pages/home"), "Home"),
 });
 
-/** @public */
 export const photosRoute = createRoute({
   path: "/photos",
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => authenticatedRoute,
   component: lazyRouteComponent(() => import("./pages/photos"), "Photos"),
-  loader: async ({ context }) => ({ photos: await API.Showcase.getPhotos(context.request) }),
+  loader: async ({ context }) => ({
+    photos: await API.Showcase.getPhotos(context.request),
+  }),
 });
 
-/** @public */
 export const audiosRoute = createRoute({
   path: "/audios",
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => authenticatedRoute,
   component: lazyRouteComponent(() => import("./pages/audios"), "Audios"),
-  loader: async ({ context }) => ({ audios: await API.Showcase.getAudios(context.request) }),
+  loader: async ({ context }) => ({
+    audios: await API.Showcase.getAudios(context.request),
+  }),
 });
 
-/** @public */
 export const videosRoute = createRoute({
   path: "/videos",
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => authenticatedRoute,
   component: lazyRouteComponent(() => import("./pages/videos"), "Videos"),
-  loader: async ({ context }) => ({ videos: await API.Showcase.getVideos(context.request) }),
+  loader: async ({ context }) => ({
+    videos: await API.Showcase.getVideos(context.request),
+  }),
 });
 
-/** @public */
 export const newsletterRoute = createRoute({
   path: "/newsletter",
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => authenticatedRoute,
   component: lazyRouteComponent(() => import("./pages/newsletter"), "Newsletter"),
-  loader: async ({ context }) => ({ signups: await API.Newsletter.getSignups(context.request) }),
+  loader: async ({ context }) => ({
+    signups: await API.Newsletter.getSignups(context.request),
+  }),
 });
 
-/** @public */
 export const profileRoute = createRoute({
   path: "/profile",
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => authenticatedRoute,
   component: lazyRouteComponent(() => import("./pages/profile"), "Profile"),
 });
 
 const routeTree = rootRoute.addChildren([
-  homeRoute,
-  profileRoute,
-  photosRoute,
-  audiosRoute,
-  videosRoute,
-  newsletterRoute,
+  landingRoute,
+  authenticatedRoute.addChildren([
+    homeRoute,
+    profileRoute,
+    photosRoute,
+    audiosRoute,
+    videosRoute,
+    newsletterRoute,
+  ]),
 ]);
 
 export function createRouter(context: RouterContext) {
