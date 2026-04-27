@@ -1,12 +1,12 @@
 import { useTranslations } from "@bgord/ui";
 import { Separator } from "../components";
-import { rootRoute } from "../router";
+import { authenticatedRoute } from "../router";
 import { ProfileLanguageSelector, ProfilePasswordChange } from "../sections";
 
 /** @public */
 export function Profile() {
   const t = useTranslations();
-  const { session } = rootRoute.useLoaderData();
+  const { session } = authenticatedRoute.useRouteContext();
 
   return (
     <main

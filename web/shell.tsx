@@ -7,6 +7,7 @@ import { Navigation } from "./sections";
 export function Shell() {
   const { i18n } = rootRoute.useLoaderData();
 
+  if (!i18n) return null;
   return (
     <html lang={i18n.language}>
       <head>

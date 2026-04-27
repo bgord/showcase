@@ -1,11 +1,11 @@
 import { useMutation, useTranslations } from "@bgord/ui";
 import { CheckCircle, Key, WarningCircle } from "iconoir-react";
-import { rootRoute } from "../router";
+import { authenticatedRoute } from "../router";
 
 export function ProfilePasswordChange() {
   const t = useTranslations();
 
-  const { session } = rootRoute.useLoaderData();
+  const { session } = authenticatedRoute.useRouteContext();
 
   const mutation = useMutation({
     perform: () =>
