@@ -3,6 +3,7 @@ import { useRouter } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { newsletterRoute } from "../router";
 import * as Sections from "../sections";
+import * as Components from "../components";
 
 export function Newsletter() {
   const t = bg.useTranslations();
@@ -31,6 +32,8 @@ export function Newsletter() {
       data-md-px="3"
       {...bg.Rhythm().times(60).style.maxWidth}
     >
+      {signups.length === 0 && <Components.Empty data-mt="5">{t("newsletter.empty")}</Components.Empty>}
+
       <ul data-stack="y" data-gap="5" data-mt="12">
         {signups.map((signup) => (
           <li data-stack="y" data-gap="3" key={signup.id}>

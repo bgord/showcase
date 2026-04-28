@@ -72,5 +72,6 @@
   "newsletter.sign_up": "Sign up",
   "newsletter.sign_up.loading": "Loading...",
   "newsletter.sign_up.success": "Please, check your email inbox to confirm the signup.",
-  "newsletter.sign_up.error": "Something went wrong, please try again later."
+  "newsletter.sign_up.error": "Something went wrong, please try again later.",
+  "newsletter.empty": "No newsletter signups yet"
 }
