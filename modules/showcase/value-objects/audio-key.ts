@@ -1,6 +1,6 @@
 import * as tools from "@bgord/tools";
-import * as Publishing from "+publishing";
 import * as v from "valibot";
+import type * as Publishing from "+publishing";
 import { BaseKeyFactory } from "./base-key";
 
 export class AudioKeyFactory extends BaseKeyFactory {

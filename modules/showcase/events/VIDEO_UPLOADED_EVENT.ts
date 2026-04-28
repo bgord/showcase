@@ -1,8 +1,8 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import * as Showcase from "+showcase";
 import * as Publishing from "+publishing";
+import * as VO from "+showcase/value-objects";
 
 export const VIDEO_UPLOADED_EVENT = "VIDEO_UPLOADED_EVENT";
 
@@ -12,7 +12,7 @@ export const VideoUploadedEvent = v.object({
   payload: v.object({
     id: Publishing.VO.ResourceId,
     key: tools.ObjectKey,
-    title: Showcase.VO.Title,
+    title: VO.Title,
     date: tools.DayIsoId,
   }),
 });

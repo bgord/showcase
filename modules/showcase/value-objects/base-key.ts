@@ -1,6 +1,6 @@
-import * as tools from "@bgord/tools";
-import * as Publishing from "+publishing";
+import type * as tools from "@bgord/tools";
 import * as v from "valibot";
+import * as Publishing from "+publishing";
 
 export class BaseKeyFactory {
   static extract(key: tools.ObjectKeyType): Publishing.VO.ResourceIdType {

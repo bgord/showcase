@@ -1,6 +1,6 @@
-import * as Publishing from "+publishing";
-import * as tools from "@bgord/tools";
-import * as Showcase from "+showcase";
+import type * as tools from "@bgord/tools";
+import type * as Publishing from "+publishing";
+import type * as Showcase from "+showcase";
 
 export type AudioSnapshot = {
   id: Publishing.VO.ResourceIdType;

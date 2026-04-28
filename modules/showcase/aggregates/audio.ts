@@ -1,9 +1,9 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
+import type * as Publishing from "+publishing";
 import * as Events from "+showcase/events";
 import * as Invariants from "+showcase/invariants";
 import * as VO from "+showcase/value-objects";
-import * as Publishing from "+publishing";
 
 export type AudioEventType = Events.AudioUploadedEventType | Events.AudioDeletedEventType;
 

@@ -1,5 +1,5 @@
-import * as Showcase from "+showcase";
 import type * as Publishing from "+publishing";
+import type * as Showcase from "+showcase";
 
 export type ShowcaseSnapshot =
   | (Omit<Showcase.VO.AudioSnapshot, "resource"> & { kind: Publishing.VO.ResourceKindEnum.audio })
