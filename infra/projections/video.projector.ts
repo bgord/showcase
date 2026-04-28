@@ -1,6 +1,6 @@
 import type * as bg from "@bgord/bun";
-import * as Showcase from "+showcase";
 import { eq } from "drizzle-orm";
+import * as Showcase from "+showcase";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 

@@ -1,6 +1,6 @@
-import * as Newsletter from "+newsletter";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
+import * as Newsletter from "+newsletter";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 

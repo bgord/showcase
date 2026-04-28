@@ -1,6 +1,6 @@
 import type * as bg from "@bgord/bun";
-import * as Showcase from "+showcase";
 import { eq } from "drizzle-orm";
+import * as Showcase from "+showcase";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
@@ -22,15 +22,13 @@ export class AudioProjector {
   }
 
   async onAudioUploadedEvent(event: Showcase.Events.AudioUploadedEventType) {
-    await db
-      .insert(Schema.audios)
-      .values({
-        id: event.payload.id,
-        revision: event.revision,
-        key: event.payload.key,
-        title: event.payload.title,
-        date: event.payload.date,
-      });
+    await db.insert(Schema.audios).values({
+      id: event.payload.id,
+      revision: event.revision,
+      key: event.payload.key,
+      title: event.payload.title,
+      date: event.payload.date,
+    });
   }
 
   async onAudioDeletedEvent(event: Showcase.Events.AudioDeletedEventType) {

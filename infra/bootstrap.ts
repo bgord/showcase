@@ -1,11 +1,11 @@
 import { createAuthAdapters } from "+infra/adapters/auth";
 import { createHistoryAdapters } from "+infra/adapters/history";
-import { createPreferencesAdapters } from "+infra/adapters/preferences";
-import { createSystemAdapters } from "+infra/adapters/system";
-import { createEnvironmentLoader } from "+infra/env";
 import { createNewsletterAdapters } from "+infra/adapters/newsletter";
+import { createPreferencesAdapters } from "+infra/adapters/preferences";
 import { createPublishingAdapters } from "+infra/adapters/publishing";
 import { createShowcaseAdapters } from "+infra/adapters/showcase";
+import { createSystemAdapters } from "+infra/adapters/system";
+import { createEnvironmentLoader } from "+infra/env";
 import { createTools } from "+infra/tools";
 
 export async function bootstrap() {

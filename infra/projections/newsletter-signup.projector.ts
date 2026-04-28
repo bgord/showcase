@@ -1,6 +1,6 @@
 import type * as bg from "@bgord/bun";
-import * as Newsletter from "+newsletter";
 import { eq } from "drizzle-orm";
+import * as Newsletter from "+newsletter";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 

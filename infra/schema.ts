@@ -1,7 +1,7 @@
 import { desc, relations, sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
-import { ResourceStatusEnum } from "../modules/publishing/value-objects/resource-status-enum";
 import { ResourceKindEnum } from "../modules/publishing/value-objects/resource-kind-enum";
+import { ResourceStatusEnum } from "../modules/publishing/value-objects/resource-status-enum";
 import { SupportedLanguages } from "../modules/supported-languages";
 
 const toEnumList = (value: Record<string, string>) => ({
@@ -17,9 +17,7 @@ export const events = sqliteTable(
   {
     id,
     correlationId: text("correlationId").notNull(),
-    createdAt: integer("createdAt")
-      .default(sql`now`)
-      .notNull(),
+    createdAt: integer("createdAt").default(sql`now`).notNull(),
     name: text("name").notNull(),
     stream: text("stream").notNull(),
     version: integer("version").notNull(),

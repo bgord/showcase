@@ -1,9 +1,9 @@
 import * as bg from "@bgord/bun";
 import { languages } from "+languages";
-import type { BootstrapType } from "+infra/bootstrap";
 import * as Newsletter from "+newsletter";
 import * as Publishing from "+publishing";
 import * as Showcase from "+showcase";
+import type { BootstrapType } from "+infra/bootstrap";
 
 export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   const deps = { ...Adapters.System, ...Tools };

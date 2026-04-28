@@ -1,6 +1,6 @@
 import type * as bg from "@bgord/bun";
+import type * as Publishing from "+publishing";
 import * as Showcase from "+showcase";
-import * as Publishing from "+publishing";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;

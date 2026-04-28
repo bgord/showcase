@@ -1,7 +1,7 @@
 import * as bg from "@bgord/bun";
-import * as Newsletter from "+newsletter";
-import * as Publishing from "+publishing";
-import * as Showcase from "+showcase";
+import type * as Newsletter from "+newsletter";
+import type * as Publishing from "+publishing";
+import type * as Showcase from "+showcase";
 
 type Dependencies = { Logger: bg.LoggerPort };
 

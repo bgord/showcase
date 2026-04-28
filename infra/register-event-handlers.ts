@@ -1,6 +1,6 @@
 import { languages } from "+languages";
-import * as Preferences from "+preferences";
 import * as Newsletter from "+newsletter";
+import * as Preferences from "+preferences";
 import * as Publishing from "+publishing";
 import type { BootstrapType } from "+infra/bootstrap";
 import type { EnvironmentResultType } from "+infra/env";

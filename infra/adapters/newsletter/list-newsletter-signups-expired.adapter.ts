@@ -1,7 +1,7 @@
-import * as Newsletter from "+newsletter";
-import * as tools from "@bgord/tools";
+import type * as tools from "@bgord/tools";
+import { and, eq, lte } from "drizzle-orm";
 import * as v from "valibot";
-import { eq, lte, and } from "drizzle-orm";
+import * as Newsletter from "+newsletter";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 

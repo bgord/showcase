@@ -1,5 +1,5 @@
-import * as Publishing from "+publishing";
 import { eq } from "drizzle-orm";
+import type * as Publishing from "+publishing";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 

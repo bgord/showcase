@@ -1,9 +1,9 @@
 import type * as bg from "@bgord/bun";
-import * as Publishing from "+publishing";
-import { createResourceRepository } from "./resource-repository.adapter";
-import { ResourceExistsQuery } from "./resource-exists.adapter";
-import { ListResourcesScheduledForPublicationQuery } from "./list-resources-scheduled-for-publication.adapter";
+import type * as Publishing from "+publishing";
 import { GetResourceQuery } from "./get-resource.adapter";
+import { ListResourcesScheduledForPublicationQuery } from "./list-resources-scheduled-for-publication.adapter";
+import { ResourceExistsQuery } from "./resource-exists.adapter";
+import { createResourceRepository } from "./resource-repository.adapter";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;

@@ -2,12 +2,12 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import { and, asc, desc, eq, gte, inArray, sql } from "drizzle-orm";
 import type { AccountCreatedEventType, AccountDeletedEventType } from "+auth/events";
-import type { NewsletterSignupEventType } from "+newsletter/aggregates";
-import type { ResourceEventType } from "+publishing/aggregates";
-import type { PhotoEventType, AudioEventType, VideoEventType } from "+showcase/aggregates";
 import { db } from "+infra/db";
 import type { EnvironmentResultType } from "+infra/env";
 import * as schema from "+infra/schema";
+import type { NewsletterSignupEventType } from "+newsletter/aggregates";
+import type { ResourceEventType } from "+publishing/aggregates";
+import type { AudioEventType, PhotoEventType, VideoEventType } from "+showcase/aggregates";
 
 type Dependencies = { EventBus: bg.EventBusPort<AcceptedEventType>; Logger: bg.LoggerPort };
 

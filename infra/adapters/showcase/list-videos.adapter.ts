@@ -1,10 +1,10 @@
-import { db } from "+infra/db";
 import * as tools from "@bgord/tools";
+import { desc, eq } from "drizzle-orm";
 import * as v from "valibot";
-import * as Schema from "+infra/schema";
-import { eq, desc } from "drizzle-orm";
-import * as Showcase from "+showcase";
 import * as Publishing from "+publishing";
+import * as Showcase from "+showcase";
+import { db } from "+infra/db";
+import * as Schema from "+infra/schema";
 
 class ListVideosQueryDrizzle implements Showcase.Queries.ListVideos {
   async execute(): Promise<ReadonlyArray<Showcase.VO.VideoSnapshot>> {
