@@ -4,6 +4,15 @@ import { Form } from "../../app/services/newsletter-signup-form";
 export function NewsletterSignup() {
   const email = bg.useTextField(Form.email.field);
 
+  const mutation = bg.useMutation({
+    perform: async () =>
+      fetch("/api/newsletter/request", {
+        method: "POST",
+        credentials: "include",
+        body: JSON.stringify({ email: email.value }),
+      }),
+  });
+
   return (
     <form
       data-stack="y"
@@ -13,6 +22,7 @@ export function NewsletterSignup() {
       data-bwt="hairline"
       data-bct="neutral-800"
       data-bst="solid"
+      onSubmit={mutation.handleSubmit}
       {...bg.Rhythm(768).times(1).width}
     >
       <legend data-color="neutral-400" data-transform="center" data-fs="sm">
@@ -43,7 +53,7 @@ export function NewsletterSignup() {
         </div>
 
         <button className="c-button" data-variant="primary" type="submit">
-          Sign up
+          {mutation.isLoading ? "Loading..." : "Sign up"}
         </button>
       </div>
 
