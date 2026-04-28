@@ -1,0 +1,62 @@
+import { desc, eq } from "drizzle-orm";
+import * as tools from "@bgord/tools";
+import * as v from "valibot";
+import { db } from "+infra/db";
+import * as Schema from "+infra/schema";
+import * as Showcase from "+showcase";
+import * as Publishing from "+publishing";
+
+export class ListShowcase implements ListShowcase {
+  async execute(): Promise<
+    ReadonlyArray<
+      | Omit<Showcase.VO.AudioSnapshot, "resource">
+      | Omit<Showcase.VO.VideoSnapshot, "resource">
+      | Omit<Showcase.VO.PhotoSnapshot, "resource">
+    >
+  > {
+    const rows = await db
+      .select()
+      .from(Schema.resources)
+      .leftJoin(Schema.audios, eq(Schema.resources.id, Schema.audios.id))
+      .leftJoin(Schema.videos, eq(Schema.resources.id, Schema.videos.id))
+      .leftJoin(Schema.photos, eq(Schema.resources.id, Schema.photos.id))
+      .where(eq(Schema.resources.status, Publishing.VO.ResourceStatusEnum.published))
+      .orderBy(desc(Schema.resources.createdAt));
+
+    return rows.map((row) => {
+      if (row.audios) {
+        return {
+          id: v.parse(Publishing.VO.ResourceId, row.audios.id),
+          revision: row.audios.revision,
+          key: v.parse(tools.ObjectKey, row.audios.key),
+          title: v.parse(Showcase.VO.Title, row.audios.title),
+          date: v.parse(tools.DayIsoId, row.audios.date),
+        };
+      }
+
+      if (row.videos) {
+        return {
+          id: v.parse(Publishing.VO.ResourceId, row.videos.id),
+          revision: row.videos.revision,
+          key: v.parse(tools.ObjectKey, row.videos.key),
+          title: v.parse(Showcase.VO.Title, row.videos.title),
+          date: v.parse(tools.DayIsoId, row.videos.date),
+        };
+      }
+
+      if (row.photos) {
+        return {
+          id: v.parse(Publishing.VO.ResourceId, row.photos.id),
+          revision: row.photos.revision,
+          original: v.parse(tools.ObjectKey, row.photos.original),
+          thumbnail: v.parse(tools.ObjectKey, row.photos.thumbnail),
+          title: v.parse(Showcase.VO.Title, row.photos.title),
+          location: v.parse(Showcase.VO.Location, row.photos.location),
+          date: v.parse(tools.DayIsoId, row.photos.date),
+        };
+      }
+
+      throw new Error("Invalid resource kind");
+    });
+  }
+}
