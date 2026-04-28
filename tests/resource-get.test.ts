@@ -38,9 +38,12 @@ describe(`GET ${url}`, async () => {
   });
 
   test("ResourceAccessPolicy - regular - draft", async () => {
-    using _ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(
-      mocks.resourceDraft,
-    );
+    const spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Publishing.GetResourceQuery, "execute"))
+      .mockResolvedValue(mocks.resourceDraft);
+    spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "head")).mockResolvedValue(mocks.head);
+    spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "getStream")).mockResolvedValue(mocks.stream());
 
     const response = await server.request(url, { method: "GET" }, mocks.ip);
 

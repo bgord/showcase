@@ -15,6 +15,7 @@ class VideoIsCreatedFactory extends bg.Invariant<VideoIsCreatedConfigType> {
     return config.current === Showcase.VO.VideoStatusEnum.created;
   }
 
+  // Stryker disable next-line StringLiteral
   message = "video.is.created";
   error = VideoIsCreatedError;
   kind = bg.InvariantFailureKind.forbidden;

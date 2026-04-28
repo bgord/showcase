@@ -2,12 +2,12 @@ import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Newsletter from "+newsletter";
+import * as Publishing from "+publishing";
 
 type Config = {
   BASE_URL: tools.UrlWithoutSlashType;
   newsletterSignup: Newsletter.VO.NewsletterSignupSnapshot;
-
-  resourceId: bg.UUIDType; // TODO
+  resourceId: Publishing.VO.ResourceIdType;
 };
 
 type Dependencies = { Clock: bg.ClockPort };

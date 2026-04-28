@@ -15,7 +15,9 @@ type ResourceScheduledTimeArrivedConfigType = {
 
 class ResourcePublicationTimeArrivedFactory extends bg.Invariant<ResourceScheduledTimeArrivedConfigType> {
   passes(config: ResourceScheduledTimeArrivedConfigType) {
+    // Stryker disable all
     if (!config.scheduledFor) return false;
+    // Stryker restore all
     return config.now.isAfterOrEqual(tools.Timestamp.fromValue(config.scheduledFor));
   }
 

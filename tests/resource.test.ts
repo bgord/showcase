@@ -66,6 +66,7 @@ describe("Publishing", async () => {
     await bg.CorrelationStorage.run(mocks.correlationId, () => resource.publish());
 
     expect(resource.pullEvents()).toEqual([mocks.GenericResourceRepublishedEvent]);
+    expect(resource["wasPublished"]).toEqual(true);
   });
 
   test("publish - ResourceIsNotPublished - created", async () => {
@@ -292,6 +293,7 @@ describe("Publishing", async () => {
     await bg.CorrelationStorage.run(mocks.correlationId, () => resource.cancelPublication());
 
     expect(resource.pullEvents()).toEqual([mocks.GenericResourcePublicationCanceledEvent]);
+    expect(resource["status"]).toEqual(Publishing.VO.ResourceStatusEnum.draft);
   });
 
   test("cancelPublication - ResourceIsScheduled - created", async () => {

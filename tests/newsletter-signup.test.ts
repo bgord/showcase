@@ -174,7 +174,9 @@ describe("NewsletterSignup", async () => {
       newsletterSignup.resend(mocks.newsletterSignupRequestToken),
     );
 
-    expect(newsletterSignup.pullEvents()).toEqual([mocks.GenericNewsletterSignupConfirmationResentAtTheLimitEvent]);
+    expect(newsletterSignup.pullEvents()).toEqual([
+      mocks.GenericNewsletterSignupConfirmationResentAtTheLimitEvent,
+    ]);
   });
 
   test("NewsletterSignupIsUnconfirmed - draft", async () => {
@@ -238,6 +240,7 @@ describe("NewsletterSignup", async () => {
     await bg.CorrelationStorage.run(mocks.correlationId, () => newsletterSignup.expire());
 
     expect(newsletterSignup.pullEvents()).toEqual([mocks.GenericNewsletterSignupExpiredEvent]);
+    expect(newsletterSignup["status"]).toEqual(Newsletter.VO.NewsletterSignupStatusEnum.draft);
   });
 
   test("expire - NewsletterSignupIsUnconfirmed - draft", async () => {

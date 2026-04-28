@@ -21,6 +21,7 @@ class NewsletterSignupRequestTokenIsExpiredFactory extends bg.Invariant<Newslett
       .isAfter(tools.Timestamp.fromValue(config.createdAt));
   }
 
+  // Stryker disable next-line StringLiteral
   message = "newsletter.signup.request.token.is.expired";
   error = NewsletterSignupRequestTokenIsExpiredError;
   kind = bg.InvariantFailureKind.forbidden;

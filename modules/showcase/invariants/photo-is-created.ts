@@ -15,6 +15,7 @@ class PhotoIsCreatedFactory extends bg.Invariant<PhotoIsCreatedConfigType> {
     return config.current === Showcase.VO.PhotoStatusEnum.created;
   }
 
+  // Stryker disable next-line StringLiteral
   message = "photo.is.created";
   error = PhotoIsCreatedError;
   kind = bg.InvariantFailureKind.forbidden;

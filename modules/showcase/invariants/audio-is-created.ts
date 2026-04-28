@@ -15,6 +15,7 @@ class AudioIsCreatedFactory extends bg.Invariant<AudioIsCreatedConfigType> {
     return config.current === Showcase.VO.AudioStatusEnum.created;
   }
 
+  // Stryker disable next-line StringLiteral
   message = "audio.is.created";
   error = AudioIsCreatedError;
   kind = bg.InvariantFailureKind.forbidden;

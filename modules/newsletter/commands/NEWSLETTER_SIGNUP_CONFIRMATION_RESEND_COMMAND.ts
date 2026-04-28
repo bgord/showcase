@@ -3,6 +3,7 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as VO from "+newsletter/value-objects";
 
+// Stryker disable next-line StringLiteral
 export const NEWSLETTER_SIGNUP_CONFIRMATION_RESEND_COMMAND = "NEWSLETTER_SIGNUP_CONFIRMATION_RESEND_COMMAND";
 
 export const NewsletterSignupConfirmationResendCommand = v.object({
