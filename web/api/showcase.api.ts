@@ -1,8 +1,8 @@
 import { absoluteUrl, Cookies } from "@bgord/ui";
-import type { PhotoSnapshot } from "../../modules/showcase/value-objects/photo-snapshot";
-import type { AudioSnapshot } from "../../modules/showcase/value-objects/audio-snapshot";
-import type { VideoSnapshot } from "../../modules/showcase/value-objects/video-snapshot";
 import type { ShowcaseSnapshot } from "../../modules/showcase/queries/list-showcase";
+import type { AudioSnapshot } from "../../modules/showcase/value-objects/audio-snapshot";
+import type { PhotoSnapshot } from "../../modules/showcase/value-objects/photo-snapshot";
+import type { VideoSnapshot } from "../../modules/showcase/value-objects/video-snapshot";
 
 export class Showcase {
   static async getPhotos(request: Request | null): Promise<ReadonlyArray<PhotoSnapshot>> {

@@ -28,8 +28,8 @@ export function ResourceSchedule(props: ResourceSnapshot) {
         className="c-button"
         data-variant="bare"
         disabled={mutation.isLoading}
-        type="button"
         onClick={dialog.enable}
+        type="button"
         {...dialog.props.controller}
       >
         {t("resource.schedule")}
@@ -67,7 +67,7 @@ export function ResourceSchedule(props: ResourceSnapshot) {
 
           <div data-gap="5" data-main="end" data-stack="x">
             {mutation.isError && (
-              <Components.Error data-my="auto" data-mr="auto">
+              <Components.Error data-mr="auto" data-my="auto">
                 {t("resource.schedule.error")}
               </Components.Error>
             )}

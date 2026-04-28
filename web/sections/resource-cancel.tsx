@@ -17,18 +17,18 @@ export function ResourceCancel(props: ResourceSnapshot) {
   });
 
   return (
-    <form data-stack="y" data-gap="3" onSubmit={mutation.handleSubmit}>
+    <form data-gap="3" data-stack="y" onSubmit={mutation.handleSubmit}>
       {props.scheduledFor && (
-        <div data-fs="xs" data-color="neutral-400" suppressHydrationWarning>
+        <div data-color="neutral-400" data-fs="xs" suppressHydrationWarning>
           {t("resource.scheduled_for", { date: new Date(props.scheduledFor).toDateString() })}
         </div>
       )}
       <button
         className="c-button"
+        data-ml="auto"
         data-variant="secondary"
         disabled={mutation.isLoading}
         type="submit"
-        data-ml="auto"
       >
         {t("resource.cancel")}
       </button>

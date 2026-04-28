@@ -20,8 +20,8 @@ export function ResourceDelete(props: ResourceSnapshot) {
     <form data-ml="auto" onSubmit={mutation.handleSubmit}>
       <button
         className="c-button"
-        data-variant="bare"
         data-color="danger-400"
+        data-variant="bare"
         disabled={mutation.isLoading}
         type="submit"
       >

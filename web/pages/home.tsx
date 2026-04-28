@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
-import * as Sections from "../sections";
 import { homeRoute } from "../router";
+import * as Sections from "../sections";
 
 export function Home() {
   const t = bg.useTranslations();
@@ -8,15 +8,15 @@ export function Home() {
 
   return (
     <main
-      data-stack="y"
       data-gap="12"
-      data-mx="auto"
-      data-md-px="3"
       data-mb="12"
+      data-md-px="3"
+      data-mx="auto"
+      data-stack="y"
       {...bg.Rhythm().times(45).style.maxWidth}
     >
-      <header data-stack="x" data-cross="center" data-gap="3" data-main="center" data-mt="8">
-        <h1 data-transform="uppercase" data-fs="xl" data-ls="wider" data-fw="medium">
+      <header data-cross="center" data-gap="3" data-main="center" data-mt="8" data-stack="x">
+        <h1 data-fs="xl" data-fw="medium" data-ls="wider" data-transform="uppercase">
           {t("app.name")}
         </h1>
         <div data-color="neutral-300" data-fs="xs">

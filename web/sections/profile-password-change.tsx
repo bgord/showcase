@@ -1,7 +1,7 @@
 import { useMutation, useTranslations } from "@bgord/ui";
 import { Key } from "iconoir-react";
-import { authenticatedRoute } from "../router";
 import * as Components from "../components";
+import { authenticatedRoute } from "../router";
 
 export function ProfilePasswordChange() {
   const t = useTranslations();

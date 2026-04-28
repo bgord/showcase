@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
+import * as Components from "../components";
 import { audiosRoute } from "../router";
 import * as Sections from "../sections";
-import * as Components from "../components";
 
 export function AudioList() {
   const t = bg.useTranslations();
@@ -11,21 +11,21 @@ export function AudioList() {
     <>
       {audios.length === 0 && <Components.Empty data-mx="auto">{t("audios.empty")}</Components.Empty>}
 
-      <ul data-stack="y" data-gap="5">
+      <ul data-gap="5" data-stack="y">
         {audios.map((audio) => (
           <li
-            data-stack="x"
-            data-gap="5"
-            key={audio.id}
             data-bc="neutral-700"
-            data-bw="hairline"
             data-bs="solid"
+            data-bw="hairline"
+            data-gap="5"
             data-p="3"
+            data-stack="x"
+            key={audio.id}
           >
-            <div data-stack="y" data-gap="5">
-              <div data-stack="y" data-gap="2" data-cross="start">
+            <div data-gap="5" data-stack="y">
+              <div data-cross="start" data-gap="2" data-stack="y">
                 <div>{audio.title}</div>
-                <div data-fs="xs" data-color="neutral-400">
+                <div data-color="neutral-400" data-fs="xs">
                   {audio.date}
                 </div>
 

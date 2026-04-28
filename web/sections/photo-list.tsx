@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
+import * as Components from "../components";
 import { photosRoute } from "../router";
 import * as Sections from "../sections";
-import * as Components from "../components";
 
 export function PhotoList() {
   const t = bg.useTranslations();
@@ -11,16 +11,16 @@ export function PhotoList() {
     <>
       {photos.length === 0 && <Components.Empty data-mx="auto">{t("photos.empty")}</Components.Empty>}
 
-      <ul data-stack="y" data-gap="5">
+      <ul data-gap="5" data-stack="y">
         {photos.map((photo) => (
           <li
-            data-stack="x"
-            data-gap="5"
-            key={photo.id}
             data-bc="neutral-700"
-            data-bw="hairline"
             data-bs="solid"
+            data-bw="hairline"
+            data-gap="5"
             data-p="3"
+            data-stack="x"
+            key={photo.id}
           >
             <img
               alt=""
@@ -33,16 +33,16 @@ export function PhotoList() {
               {...bg.Rhythm().times(12).style.square}
             />
 
-            <div data-stack="y" data-gap="2">
+            <div data-gap="2" data-stack="y">
               <div>{photo.title}</div>
-              <div data-fs="sm" data-color="neutral-300">
+              <div data-color="neutral-300" data-fs="sm">
                 {photo.location}
               </div>
-              <div data-fs="xs" data-color="neutral-400">
+              <div data-color="neutral-400" data-fs="xs">
                 {photo.date}
               </div>
 
-              <div className="c-badge" data-variant="primary" data-mt="6">
+              <div className="c-badge" data-mt="6" data-variant="primary">
                 {t(`resource.status.${photo.resource.status}`)}
               </div>
             </div>

@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { newsletterRoute } from "../router";
 import type { NewsletterSignupSnapshot } from "../../modules/newsletter/value-objects/newsletter-signup.snapshot";
+import { newsletterRoute } from "../router";
 
 export function NewsletterUnsubscribe(props: NewsletterSignupSnapshot) {
   const t = bg.useTranslations();

@@ -7,11 +7,11 @@ export function Success(props: React.JSX.IntrinsicElements["output"]) {
     <output
       aria-live="polite"
       data-animation="grow-fade-in"
-      data-fs="xs"
       data-color="positive-400"
+      data-fs="xs"
       data-gap="2"
-      data-stack="x"
       data-main="center"
+      data-stack="x"
       {...rest}
     >
       <CheckCircle data-size="sm" />

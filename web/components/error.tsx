@@ -7,11 +7,11 @@ export function Error(props: React.JSX.IntrinsicElements["output"]) {
     <output
       aria-live="assertive"
       data-animation="grow-fade-in"
-      data-fs="xs"
       data-color="danger-400"
+      data-fs="xs"
       data-gap="2"
-      data-stack="x"
       data-main="center"
+      data-stack="x"
       {...rest}
     >
       <WarningCircle data-size="sm" />

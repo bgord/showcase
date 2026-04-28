@@ -19,40 +19,40 @@ export function NewsletterSignup() {
 
   return (
     <form
-      data-stack="y"
-      data-cross="center"
-      data-mb="12"
-      data-gap="5"
-      data-pt="5"
-      data-bwt="hairline"
       data-bct="neutral-800"
       data-bst="solid"
+      data-bwt="hairline"
+      data-cross="center"
+      data-gap="5"
+      data-mb="12"
+      data-pt="5"
+      data-stack="y"
       onSubmit={mutation.handleSubmit}
       {...bg.Rhythm(768).times(1).width}
     >
-      <legend data-color="neutral-400" data-transform="center" data-fs="sm">
+      <legend data-color="neutral-400" data-fs="sm" data-transform="center">
         {t("newsletter.signup.description")}
       </legend>
 
       <div
-        data-stack="x"
+        data-cross="end"
         data-gap="5"
         data-main="center"
-        data-cross="end"
-        data-width="100%"
         data-mb="3"
+        data-stack="x"
+        data-width="100%"
         {...bg.Rhythm(420).times(1).style.maxWidth}
       >
-        <div data-stack="y" data-grow="1">
+        <div data-grow="1" data-stack="y">
           <label className="c-label" {...email.label.props}>
             {t("newsletter.email")}
           </label>
 
           <input
             className="c-input"
-            type="email"
             placeholder="joe@example.com"
             required
+            type="email"
             {...email.input.props}
             {...bg.Autocomplete.email}
           />
@@ -66,7 +66,7 @@ export function NewsletterSignup() {
       {mutation.isDone && <Components.Success>{t("newsletter.sign_up.success")}</Components.Success>}
       {mutation.isError && <Components.Error>{t("newsletter.sign_up.error")}</Components.Error>}
 
-      <div data-color="neutral-600" data-fs="xs" data-mx="auto" data-transform="center" data-lh="tight">
+      <div data-color="neutral-600" data-fs="xs" data-lh="tight" data-mx="auto" data-transform="center">
         This site is protected by hCaptcha and its{" "}
         <a
           className="c-link"

@@ -5,23 +5,23 @@ type Props = { publications: ReadonlyArray<ShowcaseSnapshot> };
 
 export function Publications(props: Props) {
   return (
-    <ul data-stack="y" data-gap="16">
+    <ul data-gap="16" data-stack="y">
       {props.publications.map((publication) => {
         if (publication.kind === "audio")
           return (
             <li key={publication.id}>
               <audio
                 controls
-                src={`/api/ingest?key=${encodeURIComponent(publication.key)}`}
                 data-width="100%"
-              ></audio>
+                src={`/api/ingest?key=${encodeURIComponent(publication.key)}`}
+              />
 
-              <div data-stack="x" data-gap="2" data-fs="sm" data-color="neutral-500" data-cross="baseline">
-                <strong data-mr="3" data-fw="bold" data-color="neutral-400">
+              <div data-color="neutral-500" data-cross="baseline" data-fs="sm" data-gap="2" data-stack="x">
+                <strong data-color="neutral-400" data-fw="bold" data-mr="3">
                   {publication.title}
                 </strong>
 
-                <div data-ml="auto" data-transform="nowrap" data-fs="xs">
+                <div data-fs="xs" data-ml="auto" data-transform="nowrap">
                   {publication.date}
                 </div>
               </div>
@@ -32,20 +32,20 @@ export function Publications(props: Props) {
             <li key={publication.id}>
               <video
                 controls
-                data-width="100%"
                 data-object-fit="contain"
                 data-object-position="center"
+                data-width="100%"
                 {...bg.Rhythm(540).times(1).style.maxWidth}
               >
                 <source src={`/api/ingest?key=${encodeURIComponent(publication.key)}`} type="video/mp4" />
               </video>
 
-              <div data-stack="x" data-gap="2" data-fs="sm" data-color="neutral-500" data-cross="baseline">
-                <strong data-mr="3" data-fw="bold" data-color="neutral-400">
+              <div data-color="neutral-500" data-cross="baseline" data-fs="sm" data-gap="2" data-stack="x">
+                <strong data-color="neutral-400" data-fw="bold" data-mr="3">
                   {publication.title}
                 </strong>
 
-                <div data-ml="auto" data-transform="nowrap" data-fs="xs">
+                <div data-fs="xs" data-ml="auto" data-transform="nowrap">
                   {publication.date}
                 </div>
               </div>
@@ -60,12 +60,12 @@ export function Publications(props: Props) {
               src={`/api/ingest?key=${encodeURIComponent(publication.original)}`}
             />
 
-            <div data-stack="x" data-gap="2" data-fs="sm" data-color="neutral-500" data-cross="baseline">
-              <strong data-mr="3" data-fw="bold" data-color="neutral-400">
+            <div data-color="neutral-500" data-cross="baseline" data-fs="sm" data-gap="2" data-stack="x">
+              <strong data-color="neutral-400" data-fw="bold" data-mr="3">
                 {publication.title}
               </strong>
 
-              <div data-ml="auto" data-transform="nowrap" data-fs="xs">
+              <div data-fs="xs" data-ml="auto" data-transform="nowrap">
                 <span>{publication.location}</span>
                 <span data-mx="2">//</span>
                 <span>{publication.date}</span>

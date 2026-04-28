@@ -52,7 +52,7 @@ export const authenticatedRoute = createRoute({
       API.I18N.get(context.request),
     ]);
 
-    if (!session || !i18n) throw redirect({ href: "/public/login.html" });
+    if (!(session && i18n)) throw redirect({ href: "/public/login.html" });
 
     return { session, i18n };
   },

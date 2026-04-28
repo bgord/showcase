@@ -1,8 +1,8 @@
-import { exec, useFile, useMutation } from "@bgord/ui";
-import * as Components from "../components";
 import * as bg from "@bgord/ui";
+import { exec, useFile, useMutation } from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { Form } from "../../app/services/audio-upload-form";
+import * as Components from "../components";
 import { audiosRoute } from "../router";
 
 const mimeTypes = ["audio/x-wav"];
@@ -35,7 +35,7 @@ export function AudioUpload() {
   return (
     <section data-gap="5" data-stack="y">
       <form data-gap="5" data-stack="y" encType="multipart/form-data" onSubmit={mutation.handleSubmit}>
-        <div data-stack="x" data-gap="5">
+        <div data-gap="5" data-stack="x">
           <div data-stack="y">
             <label className="c-label" {...title.label.props}>
               {t("audio.title")}

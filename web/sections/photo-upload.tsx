@@ -1,5 +1,5 @@
-import { exec, useFile, useMutation } from "@bgord/ui";
 import * as bg from "@bgord/ui";
+import { exec, useFile, useMutation } from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { Form } from "../../app/services/photo-upload-form";
 import * as Components from "../components";
@@ -38,7 +38,7 @@ export function PhotoUpload() {
   return (
     <section data-gap="5" data-stack="y">
       <form data-gap="5" data-stack="y" encType="multipart/form-data" onSubmit={mutation.handleSubmit}>
-        <div data-stack="x" data-gap="5">
+        <div data-gap="5" data-stack="x">
           <div data-stack="y">
             <label className="c-label" {...title.label.props}>
               {t("photo.title")}
@@ -58,8 +58,8 @@ export function PhotoUpload() {
             </label>
             <input
               className="c-input"
-              required
               placeholder={t("photo.location.placeholder")}
+              required
               {...bg.Form.input(Form.location.pattern)}
               {...location.input.props}
             />
