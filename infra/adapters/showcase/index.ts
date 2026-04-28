@@ -6,7 +6,7 @@ import { createVideoRepository } from "./video-repository.adapter";
 import { ListAudiosQuery } from "./list-audios.adapter";
 import { ListVideosQuery } from "./list-videos.adapter";
 import { ListPhotosQuery } from "./list-photos.adapter";
-import { ListShowcase } from "./list-showcase.adapter";
+import { ListShowcaseQuery } from "./list-showcase.adapter";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -22,6 +22,6 @@ export function createShowcaseAdapters(deps: Dependencies) {
     ListAudiosQuery,
     ListVideosQuery,
     ListPhotosQuery,
-    ListShowcase,
+    ListShowcaseQuery,
   };
 }

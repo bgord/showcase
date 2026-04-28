@@ -209,6 +209,10 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   server.route("/showcase", showcase);
 
   server.get(
+    "/publications",
+    HTTP.Showcase.Publications({ ListShowcaseQuery: Adapters.Showcase.ListShowcaseQuery }),
+  );
+  server.get(
     "/ingest",
     Tools.Auth.ShieldAuth.attach,
     Tools.ShieldRateLimit.handle(),

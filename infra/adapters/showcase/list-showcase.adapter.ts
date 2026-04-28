@@ -6,7 +6,7 @@ import * as Schema from "+infra/schema";
 import * as Showcase from "+showcase";
 import * as Publishing from "+publishing";
 
-export class ListShowcase implements ListShowcase {
+export class ListShowcaseQueryDrizzle implements Showcase.Queries.ListShowcase {
   async execute(): Promise<
     ReadonlyArray<
       | Omit<Showcase.VO.AudioSnapshot, "resource">
@@ -60,3 +60,5 @@ export class ListShowcase implements ListShowcase {
     });
   }
 }
+
+export const ListShowcaseQuery = new ListShowcaseQueryDrizzle();
