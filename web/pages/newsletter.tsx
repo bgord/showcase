@@ -1,10 +1,27 @@
 import * as bg from "@bgord/ui";
+import { useRouter } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { newsletterRoute } from "../router";
 import * as Sections from "../sections";
 
 export function Newsletter() {
   const t = bg.useTranslations();
   const { signups } = newsletterRoute.useLoaderData();
+  const router = useRouter();
+
+  // biome-ignore lint: lint/correctness/useExhaustiveDependencies
+  useEffect(() => {
+    const source = new EventSource("/api/sse/newsletter");
+
+    source.addEventListener("NEWSLETTER_SIGNUP_REQUESTED_EVENT", () =>
+      router.invalidate({ filter: (route) => route.id === newsletterRoute.id, sync: true }),
+    );
+    source.addEventListener("NEWSLETTER_SIGNUP_CONFIRMED_EVENT", () =>
+      router.invalidate({ filter: (route) => route.id === newsletterRoute.id, sync: true }),
+    );
+
+    return () => source.close();
+  }, []);
 
   return (
     <main

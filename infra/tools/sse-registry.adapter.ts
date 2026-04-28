@@ -2,7 +2,9 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type * as Newsletter from "+newsletter";
 
-type AcceptedEvent = Newsletter.Events.NewsletterSignupRequestedEventType;
+type AcceptedEvent =
+  | Newsletter.Events.NewsletterSignupRequestedEventType
+  | Newsletter.Events.NewsletterSignupConfirmedEventType;
 
 export function createSseRegistry(): bg.SseRegistryPort<AcceptedEvent> {
   const SseRegistry = new bg.SseRegistryAdapter<AcceptedEvent>();
