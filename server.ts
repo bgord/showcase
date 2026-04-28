@@ -1,4 +1,5 @@
 import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
 import * as Showcase from "+showcase";
 import * as Publishing from "+publishing";
 import { Hono } from "hono";
@@ -49,6 +50,25 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     ...new bg.HealthcheckHonoHandler(
       { Env: Env.type, prerequisites: Tools.Prerequisites.healthcheck },
       { ...Adapters.System, ...Tools, LoggerStatsProvider: Adapters.System.Logger },
+    ).handle(),
+  );
+  // =============================
+
+  // SSE =========================
+  server.get(
+    "/sse/newsletter",
+    Tools.Auth.ShieldAuth.attach,
+    Tools.Auth.ShieldAuth.verify,
+    ...new bg.SseHonoHandler(
+      { keepalive: tools.Duration.Seconds(5) },
+      {
+        resolver: new bg.SubjectRequestResolver(
+          [new bg.SubjectSegmentFixedStrategy("newsletter_signups")],
+          deps,
+        ),
+        registry: Tools.SseRegistry,
+        HashContent: Tools.HashContent,
+      },
     ).handle(),
   );
   // =============================

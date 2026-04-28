@@ -5,6 +5,7 @@ import { bootstrap } from "+infra/bootstrap";
 import { db } from "+infra/db";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerCronTasks } from "+infra/register-cron-tasks";
+import { registerSseHandlers } from "+infra/register-sse-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
 import { createServer } from "./server";
 import { handler } from "./web/entry-server";
@@ -21,6 +22,7 @@ import { AdminAccountCreator } from "./scripts/admin-account-creator";
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
   registerCronTasks(di);
+  registerSseHandlers(di);
 
   await new AdminAccountCreator({
     ...di.Adapters.System,
