@@ -1,8 +1,8 @@
-import { describe, test, expect, spyOn } from "bun:test";
+import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
-import * as mocks from "./mocks";
 import * as Publishing from "+publishing";
 import { bootstrap } from "+infra/bootstrap";
+import * as mocks from "./mocks";
 
 describe("ResourceManager", async () => {
   const di = await bootstrap();

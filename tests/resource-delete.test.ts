@@ -28,7 +28,7 @@ describe(`DELETE ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const response = await server.request(
-      `/api/publishing/id`,
+      "/api/publishing/id",
       { method: "DELETE", headers: mocks.revisionHeaders() },
       mocks.ip,
     );

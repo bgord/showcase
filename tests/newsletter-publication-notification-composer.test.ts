@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import * as mocks from "./mocks";
-import { bootstrap } from "+infra/bootstrap";
 import * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Newsletter from "+newsletter";
+import { bootstrap } from "+infra/bootstrap";
+import * as mocks from "./mocks";
 
 describe("NewsletterPublicationNotificationComposer", async () => {
   const di = await bootstrap();

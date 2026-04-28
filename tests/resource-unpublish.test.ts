@@ -28,7 +28,7 @@ describe(`POST ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const response = await server.request(
-      `/api/publishing/id/unpublish`,
+      "/api/publishing/id/unpublish",
       { method: "POST", headers: mocks.revisionHeaders() },
       mocks.ip,
     );

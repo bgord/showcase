@@ -30,7 +30,7 @@ describe(`POST ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const response = await server.request(
-      `/api/publishing/id/publication/cancel`,
+      "/api/publishing/id/publication/cancel",
       { method: "POST", headers: mocks.revisionHeaders() },
       mocks.ip,
     );

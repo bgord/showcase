@@ -4,7 +4,7 @@ import { bootstrap } from "+infra/bootstrap";
 import { createServer } from "../server";
 import * as mocks from "./mocks";
 
-const url = `/api/showcase/photo/list`;
+const url = "/api/showcase/photo/list";
 
 describe(`GET ${url}`, async () => {
   const di = await bootstrap();
@@ -21,7 +21,9 @@ describe(`GET ${url}`, async () => {
   test("happy path", async () => {
     const spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
-    spies.use(spyOn(di.Adapters.Showcase.ListPhotosQuery, "execute").mockResolvedValue([mocks.photoResource]));
+    spies.use(
+      spyOn(di.Adapters.Showcase.ListPhotosQuery, "execute").mockResolvedValue([mocks.photoResource]),
+    );
 
     const response = await server.request(url, { method: "GET", headers: mocks.revisionHeaders() }, mocks.ip);
     const json = await response.json();

@@ -1,7 +1,7 @@
-import { describe, expect, test, spyOn } from "bun:test";
-import * as mocks from "./mocks";
+import { describe, expect, spyOn, test } from "bun:test";
 import * as Publishing from "+publishing";
 import { bootstrap } from "+infra/bootstrap";
+import * as mocks from "./mocks";
 
 const admin = { isAdmin: true };
 const regular = { isAdmin: false };

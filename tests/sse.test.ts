@@ -5,7 +5,7 @@ import { registerSseHandlers } from "+infra/register-sse-handlers";
 import { createServer } from "../server";
 import * as mocks from "./mocks";
 
-const url = `/api/sse/newsletter`;
+const url = "/api/sse/newsletter";
 
 describe(`GET ${url}`, async () => {
   const di = await bootstrap();

@@ -4,7 +4,7 @@ import { bootstrap } from "+infra/bootstrap";
 import { createServer } from "../server";
 import * as mocks from "./mocks";
 
-const url = `/api/showcase/audio/list`;
+const url = "/api/showcase/audio/list";
 
 describe(`GET ${url}`, async () => {
   const di = await bootstrap();
