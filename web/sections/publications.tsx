@@ -1,12 +1,12 @@
 import * as bg from "@bgord/ui";
-import { landingRoute } from "../router";
+import type { ShowcaseSnapshot } from "../../modules/showcase/queries/list-showcase";
 
-export function Publications() {
-  const { publications } = landingRoute.useLoaderData();
+type Props = { publications: ReadonlyArray<ShowcaseSnapshot> };
 
+export function Publications(props: Props) {
   return (
     <ul data-stack="y" data-gap="16">
-      {publications.map((publication) => {
+      {props.publications.map((publication) => {
         if (publication.kind === "audio")
           return (
             <li key={publication.id}>
