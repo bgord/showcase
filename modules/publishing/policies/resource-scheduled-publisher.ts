@@ -1,6 +1,6 @@
 import * as bg from "@bgord/bun";
-import * as Publishing from "+publishing";
 import * as tools from "@bgord/tools";
+import * as Publishing from "+publishing";
 
 type AcceptedEvent = bg.System.Events.HourHasPassedEventType;
 type AcceptedCommand = Publishing.Commands.ResourcePublishCommandType;
