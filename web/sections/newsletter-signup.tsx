@@ -21,6 +21,7 @@ export function NewsletterSignup() {
     <form
       data-stack="y"
       data-cross="center"
+      data-mb="12"
       data-gap="5"
       data-pt="5"
       data-bwt="hairline"

@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm";
+import { sql, desc, eq } from "drizzle-orm";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import { db } from "+infra/db";
@@ -15,7 +15,7 @@ export class ListShowcaseQueryDrizzle implements Showcase.Queries.ListShowcase {
       .leftJoin(Schema.videos, eq(Schema.resources.id, Schema.videos.id))
       .leftJoin(Schema.photos, eq(Schema.resources.id, Schema.photos.id))
       .where(eq(Schema.resources.status, Publishing.VO.ResourceStatusEnum.published))
-      .orderBy(desc(Schema.resources.createdAt));
+      .orderBy(desc(sql`coalesce(${Schema.audios.date}, ${Schema.videos.date}, ${Schema.photos.date})`));
 
     return rows.map((row) => {
       if (row.audios) {
