@@ -5,9 +5,28 @@ export function Publications() {
   const { publications } = landingRoute.useLoaderData();
 
   return (
-    <ul data-stack="y" data-gap="12">
+    <ul data-stack="y" data-gap="16">
       {publications.map((publication) => {
-        if (publication.kind === "audio") return <li key={publication.id}>audio</li>;
+        if (publication.kind === "audio")
+          return (
+            <li key={publication.id}>
+              <audio
+                controls
+                src={`/api/ingest?key=${encodeURIComponent(publication.key)}`}
+                data-width="100%"
+              ></audio>
+
+              <div data-stack="x" data-gap="2" data-fs="sm" data-color="neutral-500" data-cross="baseline">
+                <strong data-mr="3" data-fw="bold" data-color="neutral-400">
+                  {publication.title}
+                </strong>
+
+                <div data-ml="auto" data-transform="nowrap" data-fs="xs">
+                  {publication.date}
+                </div>
+              </div>
+            </li>
+          );
         if (publication.kind === "video")
           return (
             <li key={publication.id}>
