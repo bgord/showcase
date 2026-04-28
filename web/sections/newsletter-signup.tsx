@@ -3,6 +3,7 @@ import { Form } from "../../app/services/newsletter-signup-form";
 import * as Components from "../components";
 
 export function NewsletterSignup() {
+  const t = bg.useTranslations();
   const email = bg.useTextField(Form.email.field);
 
   const mutation = bg.useMutation({
@@ -20,7 +21,7 @@ export function NewsletterSignup() {
     <form
       data-stack="y"
       data-cross="center"
-      data-gap="8"
+      data-gap="5"
       data-pt="5"
       data-bwt="hairline"
       data-bct="neutral-800"
@@ -29,7 +30,7 @@ export function NewsletterSignup() {
       {...bg.Rhythm(768).times(1).width}
     >
       <legend data-color="neutral-400" data-transform="center" data-fs="sm">
-        Subscribe to the newsletter to stay up to date
+        {t("newsletter.signup.description")}
       </legend>
 
       <div
@@ -38,11 +39,12 @@ export function NewsletterSignup() {
         data-main="center"
         data-cross="end"
         data-width="100%"
+        data-mb="3"
         {...bg.Rhythm(420).times(1).style.maxWidth}
       >
         <div data-stack="y" data-grow="1">
           <label className="c-label" {...email.label.props}>
-            Email
+            {t("newsletter.email")}
           </label>
 
           <input
@@ -56,14 +58,12 @@ export function NewsletterSignup() {
         </div>
 
         <button className="c-button" data-variant="primary" type="submit">
-          {mutation.isLoading ? "Loading..." : "Sign up"}
+          {mutation.isLoading ? t("newsletter.sign_up.loading") : t("newsletter.sign_up")}
         </button>
       </div>
 
-      {mutation.isDone && (
-        <Components.Success>Please, check your email inbox to confirm the signup.</Components.Success>
-      )}
-      {mutation.isError && <Components.Error>Something went wrong, please try again later.</Components.Error>}
+      {mutation.isDone && <Components.Success>{t("newsletter.sign_up.success")}</Components.Success>}
+      {mutation.isError && <Components.Error>{t("newsletter.sign_up.error")}</Components.Error>}
 
       <div
         data-color="neutral-600"

@@ -66,5 +66,11 @@
   "newsletter.status.unconfirmed": "unconfirmed",
   "newsletter.status.active": "active",
   "newsletter.resend": "Resend",
-  "newsletter.unsubscribe": "Unsubscribe"
+  "newsletter.unsubscribe": "Unsubscribe",
+  "newsletter.signup.description": "Subscribe to the newsletter to stay up to date",
+  "newsletter.email": "Email",
+  "newsletter.sign_up": "Sign up",
+  "newsletter.sign_up.loading": "Loading...",
+  "newsletter.sign_up.success": "Please, check your email inbox to confirm the signup.",
+  "newsletter.sign_up.error": "Something went wrong, please try again later."
 }
