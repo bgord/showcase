@@ -1,5 +1,5 @@
-import * as tools from "@bgord/tools";
-import * as Newsletter from "+newsletter";
+import type * as tools from "@bgord/tools";
+import type * as Newsletter from "+newsletter";
 
 export interface ListNewsletterSignupsExpired {
   execute(

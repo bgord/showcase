@@ -1,5 +1,5 @@
 import * as tools from "@bgord/tools";
-import * as v from "valibot";
+import type * as v from "valibot";
 
 export const NewsletterSignupEmail = tools.Email;
 

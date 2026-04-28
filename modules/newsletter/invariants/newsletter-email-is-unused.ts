@@ -1,5 +1,5 @@
 import * as bg from "@bgord/bun";
-import * as tools from "@bgord/tools";
+import type * as tools from "@bgord/tools";
 
 class NewsletterEmailIsUnusedError extends Error {
   constructor() {

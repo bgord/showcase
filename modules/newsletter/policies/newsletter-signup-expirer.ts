@@ -1,6 +1,6 @@
 import * as bg from "@bgord/bun";
-import * as Newsletter from "+newsletter";
 import * as tools from "@bgord/tools";
+import * as Newsletter from "+newsletter";
 
 type AcceptedEvent = bg.System.Events.HourHasPassedEventType;
 type AcceptedCommand = Newsletter.Commands.NewsletterSignupExpireCommandType;

@@ -1,10 +1,10 @@
 export * as Aggregates from "./aggregates";
-export * as Events from "./events";
-export * as VO from "./value-objects";
-export * as Services from "./services";
-export * as Invariants from "./invariants";
+export * as CommandHandlers from "./command-handlers";
 export * as Commands from "./commands";
+export * as Events from "./events";
+export * as Invariants from "./invariants";
+export * as Policies from "./policies";
 export * as Ports from "./ports";
 export * as Queries from "./queries";
-export * as CommandHandlers from "./command-handlers";
-export * as Policies from "./policies";
+export * as Services from "./services";
+export * as VO from "./value-objects";

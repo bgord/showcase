@@ -1,5 +1,5 @@
 import * as bg from "@bgord/bun";
-import * as Newsletter from "+newsletter";
+import type * as Newsletter from "+newsletter";
 
 class NewsletterSignupRequestTokenMatchesError extends Error {
   constructor() {

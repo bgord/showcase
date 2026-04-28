@@ -1,7 +1,7 @@
 import * as bg from "@bgord/bun";
-import * as Newsletter from "+newsletter";
 import type * as tools from "@bgord/tools";
 import * as v from "valibot";
+import type * as Newsletter from "+newsletter";
 
 type Config = {
   BASE_URL: tools.UrlWithoutSlashType;
