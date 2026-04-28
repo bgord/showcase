@@ -64,7 +64,7 @@ export function NewsletterSignup() {
       </div>
 
       {mutation.isDone && <Components.Success>{t("newsletter.sign_up.success")}</Components.Success>}
-      {mutation.isError && <Components.Error>{t("newsletter.sign_up.error")}</Components.Error>}
+      {mutation.isError && <Components.ErrorText>{t("newsletter.sign_up.error")}</Components.ErrorText>}
 
       <div data-color="neutral-600" data-fs="xs" data-lh="tight" data-mx="auto" data-transform="center">
         This site is protected by hCaptcha and its{" "}

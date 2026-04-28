@@ -111,7 +111,7 @@ export function AudioUpload() {
           </output>
         )}
 
-        {mutation.isError && <Components.Error>{t("audio.error")}</Components.Error>}
+        {mutation.isError && <Components.ErrorText>{t("audio.error")}</Components.ErrorText>}
       </form>
     </section>
   );

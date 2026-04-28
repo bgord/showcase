@@ -34,6 +34,7 @@ export function AudioList() {
                 </div>
               </div>
 
+              {/* biome-ignore lint: lint/a11y/useMediaCaption */}
               <audio controls src={`/api/ingest?key=${encodeURIComponent(audio.key)}`} />
             </div>
 

@@ -17,6 +17,8 @@ export function ResourceSchedule(props: ResourceSnapshot) {
         method: "POST",
         credentials: "include",
         headers: bg.WeakETag.fromRevision(props.revision),
+        // TODO
+        // biome-ignore lint: lint/style/noRestrictedGlobals
         body: JSON.stringify({ scheduledFor: new Date(scheduledFor.value as string).getTime() }),
       }),
     onSuccess: () => router.invalidate({ filter: () => true, sync: true }),
@@ -67,9 +69,9 @@ export function ResourceSchedule(props: ResourceSnapshot) {
 
           <div data-gap="5" data-main="end" data-stack="x">
             {mutation.isError && (
-              <Components.Error data-mr="auto" data-my="auto">
+              <Components.ErrorText data-mr="auto" data-my="auto">
                 {t("resource.schedule.error")}
-              </Components.Error>
+              </Components.ErrorText>
             )}
 
             <Components.ButtonCancel disabled={mutation.isLoading} onClick={dialog.disable} />

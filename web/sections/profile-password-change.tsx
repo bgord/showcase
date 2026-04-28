@@ -41,7 +41,9 @@ export function ProfilePasswordChange() {
         </button>
 
         {mutation.isDone && <Components.Success>{t("profile.change_password.sent")}</Components.Success>}
-        {mutation.isError && <Components.Error>{t("profile.change_password.error")}</Components.Error>}
+        {mutation.isError && (
+          <Components.ErrorText>{t("profile.change_password.error")}</Components.ErrorText>
+        )}
       </form>
     </section>
   );

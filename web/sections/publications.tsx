@@ -10,6 +10,7 @@ export function Publications(props: Props) {
         if (publication.kind === "audio")
           return (
             <li key={publication.id}>
+              {/* biome-ignore lint: lint/a11y/useMediaCaption */}
               <audio
                 controls
                 data-width="100%"
@@ -67,7 +68,7 @@ export function Publications(props: Props) {
 
               <div data-fs="xs" data-ml="auto" data-transform="nowrap">
                 <span>{publication.location}</span>
-                <span data-mx="2">//</span>
+                <span data-mx="2">{"//"}</span>
                 <span>{publication.date}</span>
               </div>
             </div>

@@ -49,6 +49,8 @@ export function Newsletter() {
             </div>
 
             <div data-color="neutral-400" data-fs="xs">
+              {/* TODO */}
+              {/* biome-ignore lint: lint/style/noRestrictedGlobals */}
               {t("newsletter.updated_at", { date: new Date(signup.updatedAt).toDateString() })}
             </div>
           </li>

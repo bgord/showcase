@@ -1,6 +1,6 @@
 import { WarningCircle } from "iconoir-react";
 
-export function Error(props: React.JSX.IntrinsicElements["output"]) {
+export function ErrorText(props: React.JSX.IntrinsicElements["output"]) {
   const { children, ...rest } = props;
 
   return (

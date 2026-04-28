@@ -141,7 +141,6 @@ export class NewsletterSignup {
 
   expire() {
     Invariants.NewsletterSignupIsUnconfirmed.enforce({ current: this.status });
-    // TODO matches
     Invariants.NewsletterSignupRequestTokenIsExpired.enforce({
       now: this.deps.Clock.now(),
       createdAt: this.createdAt!,
