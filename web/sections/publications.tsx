@@ -1,13 +1,37 @@
+import * as bg from "@bgord/ui";
 import { landingRoute } from "../router";
 
 export function Publications() {
   const { publications } = landingRoute.useLoaderData();
 
   return (
-    <ul>
+    <ul data-stack="y" data-gap="12">
       {publications.map((publication) => {
         if (publication.kind === "audio") return <li key={publication.id}>audio</li>;
-        if (publication.kind === "video") return <li key={publication.id}>video</li>;
+        if (publication.kind === "video")
+          return (
+            <li key={publication.id}>
+              <video
+                controls
+                data-width="100%"
+                data-object-fit="contain"
+                data-object-position="center"
+                {...bg.Rhythm(540).times(1).style.maxWidth}
+              >
+                <source src={`/api/ingest?key=${encodeURIComponent(publication.key)}`} type="video/mp4" />
+              </video>
+
+              <div data-stack="x" data-gap="2" data-fs="sm" data-color="neutral-500" data-cross="baseline">
+                <strong data-mr="3" data-fw="bold" data-color="neutral-400">
+                  {publication.title}
+                </strong>
+
+                <div data-ml="auto" data-transform="nowrap" data-fs="xs">
+                  {publication.date}
+                </div>
+              </div>
+            </li>
+          );
         return (
           <li key={publication.id}>
             <img
