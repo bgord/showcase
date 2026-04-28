@@ -16,3 +16,4 @@ export * from "./resource";
 export * from "./newsletter-resend";
 export * from "./newsletter-unsubscribe";
 export * from "./newsletter-signup";
+export * from "./publications";

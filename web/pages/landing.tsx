@@ -16,9 +16,11 @@ export function Landing() {
         <h1 data-transform="uppercase" data-fs="xl" data-ls="wider" data-fw="medium">
           {t("app.name")}
         </h1>
-        <div data-color="neutral-300" data-fs="xs">by bgord</div>
+        <div data-color="neutral-300" data-fs="xs">
+          by bgord
+        </div>
       </header>
-
+      <Sections.Publications />
       <Sections.NewsletterSignup />
     </main>
   );

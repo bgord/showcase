@@ -40,6 +40,7 @@ export const landingRoute = createRoute({
 
     if (session) throw redirect({ to: "/dashboard" });
   },
+  loader: async ({ context }) => ({ publications: await API.Showcase.getPublications(context.request) }),
 });
 
 export const authenticatedRoute = createRoute({
