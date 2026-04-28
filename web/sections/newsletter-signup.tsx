@@ -1,4 +1,82 @@
+import * as bg from "@bgord/ui";
+import { Form } from "../../app/services/newsletter-signup-form";
+
 export function NewsletterSignup() {
-  return <form>
-  </form>;
+  const email = bg.useTextField(Form.email.field);
+
+  return (
+    <form
+      data-stack="y"
+      data-cross="center"
+      data-gap="8"
+      data-pt="5"
+      data-bwt="hairline"
+      data-bct="neutral-800"
+      data-bst="solid"
+      {...bg.Rhythm(768).times(1).width}
+    >
+      <legend data-color="neutral-400" data-transform="center" data-fs="sm">
+        Subscribe to the newsletter to stay up to date
+      </legend>
+
+      <div
+        data-stack="x"
+        data-gap="5"
+        data-main="center"
+        data-cross="end"
+        data-width="100%"
+        {...bg.Rhythm(420).times(1).style.maxWidth}
+      >
+        <div data-stack="y" data-grow="1">
+          <label className="c-label" {...email.label.props}>
+            Email
+          </label>
+
+          <input
+            className="c-input"
+            type="email"
+            placeholder="joe@example.com"
+            required
+            {...email.input.props}
+            {...bg.Autocomplete.email}
+          />
+        </div>
+
+        <button className="c-button" data-variant="primary" type="submit">
+          Sign up
+        </button>
+      </div>
+
+      <div
+        data-color="neutral-600"
+        data-mt="5"
+        data-fs="xs"
+        data-mx="auto"
+        data-transform="center"
+        data-lh="tight"
+      >
+        This site is protected by hCaptcha and its{" "}
+        <a
+          className="c-link"
+          data-color="neutral-500"
+          data-fs="xs"
+          data-transform="nowrap"
+          href="https://www.hcaptcha.com/privacy"
+        >
+          Privacy Policy
+        </a>{" "}
+        and{" "}
+        <a
+          className="c-link"
+          data-color="neutral-500"
+          data-fs="xs"
+          data-transform="nowrap"
+          href="https://www.hcaptcha.com/terms"
+        >
+          Terms of Service
+        </a>{" "}
+        apply.
+      </div>
+    </form>
+  );
 }
