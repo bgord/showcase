@@ -5,7 +5,6 @@ import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
 import { createServer } from "../server";
 import * as mocks from "./mocks";
-import * as testcases from "./testcases";
 
 const url = (revision: tools.RevisionValueType = 0) =>
   `/api/newsletter/${mocks.newsletterSignupId}/unsubscribe/${mocks.newsletterSignupRequestToken}/${revision}`;
@@ -22,10 +21,10 @@ describe(`GET ${url}`, async () => {
       { method: "GET", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
-    const json = await response.json();
+    const text = await response.text();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type", _known: true });
+    expect(response.status).toEqual(200);
+    expect(text).toEqual("Something went wrong.");
   });
 
   test("newsletter signup request token - validation - invalid", async () => {
@@ -34,18 +33,20 @@ describe(`GET ${url}`, async () => {
       { method: "GET", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
-    const json = await response.json();
+    const text = await response.text();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type", _known: true });
+    expect(response.status).toEqual(200);
+    expect(text).toEqual("Something went wrong.");
   });
 
   test("NewsletterSignupIsActive - draft", async () => {
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([]);
 
     const response = await server.request(url(), { method: "GET" }, mocks.ip);
+    const text = await response.text();
 
-    await testcases.assertInvariantError(response, 403, "newsletter.signup.is.active");
+    expect(response.status).toEqual(200);
+    expect(text).toEqual("Something went wrong.");
   });
 
   test("NewsletterSignupIsActive - unconfirmed", async () => {
@@ -54,8 +55,10 @@ describe(`GET ${url}`, async () => {
     ]);
 
     const response = await server.request(url(1), { method: "GET" }, mocks.ip);
+    const text = await response.text();
 
-    await testcases.assertInvariantError(response, 403, "newsletter.signup.is.active");
+    expect(response.status).toEqual(200);
+    expect(text).toEqual("Something went wrong.");
   });
 
   test("NewsletterSignupRequestTokenMatches", async () => {
@@ -69,8 +72,10 @@ describe(`GET ${url}`, async () => {
       { method: "GET" },
       mocks.ip,
     );
+    const text = await response.text();
 
-    await testcases.assertInvariantError(response, 403, "newsletter.signup.request.token.matches");
+    expect(response.status).toEqual(200);
+    expect(text).toEqual("Something went wrong.");
   });
 
   test("happy path", async () => {
@@ -85,8 +90,10 @@ describe(`GET ${url}`, async () => {
       { method: "GET", headers: mocks.correlationIdHeaders },
       mocks.ip,
     );
+    const text = await response.text();
 
     expect(response.status).toEqual(200);
+    expect(text).toEqual("Unsubscribed from the newsletter.");
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewsletterSignupUnsubscribedEvent]);
   });
 });

@@ -5,7 +5,6 @@ import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
 import { createServer } from "../server";
 import * as mocks from "./mocks";
-import * as testcases from "./testcases";
 
 const url = (revision: tools.RevisionValueType = 0) =>
   `/api/newsletter/${mocks.newsletterSignupId}/confirm/${mocks.newsletterSignupRequestToken}/${revision}`;

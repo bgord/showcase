@@ -96,12 +96,12 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       strategy: new bg.WeakETagExtractorParamStrategy("revision"),
     }).handle(),
     Tools.ShieldRateLimit.handle(),
-    HTTP.Newsletter.NewsletterSignupUnsubscribe(deps),
+    HTTP.Newsletter.NewsletterSignupUnsubscribeGet(deps),
   );
   newsletter.post(
     "/:newsletterSignupId/unsubscribe/:requestToken",
     Tools.ShieldRateLimit.handle(),
-    HTTP.Newsletter.NewsletterSignupUnsubscribe(deps),
+    HTTP.Newsletter.NewsletterSignupUnsubscribePost(deps),
   );
   newsletter.post(
     "/:newsletterSignupId/confirmation-resend/:requestToken",
