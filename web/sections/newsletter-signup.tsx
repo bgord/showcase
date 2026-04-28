@@ -1,5 +1,6 @@
 import * as bg from "@bgord/ui";
 import { Form } from "../../app/services/newsletter-signup-form";
+import * as Components from "../components";
 
 export function NewsletterSignup() {
   const email = bg.useTextField(Form.email.field);
@@ -11,6 +12,8 @@ export function NewsletterSignup() {
         credentials: "include",
         body: JSON.stringify({ email: email.value }),
       }),
+    onSuccess: email.clear,
+    autoResetDelayMs: 5000,
   });
 
   return (
@@ -56,6 +59,11 @@ export function NewsletterSignup() {
           {mutation.isLoading ? "Loading..." : "Sign up"}
         </button>
       </div>
+
+      {mutation.isDone && (
+        <Components.Success>Please, check your email inbox to confirm the signup.</Components.Success>
+      )}
+      {mutation.isError && <Components.Error>Something went wrong, please try again later.</Components.Error>}
 
       <div
         data-color="neutral-600"

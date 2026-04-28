@@ -1,5 +1,5 @@
 import { useMutation, useTranslations } from "@bgord/ui";
-import { CheckCircle, Key, WarningCircle } from "iconoir-react";
+import { Key } from "iconoir-react";
 import { authenticatedRoute } from "../router";
 import * as Components from "../components";
 
@@ -40,20 +40,7 @@ export function ProfilePasswordChange() {
           {mutation.isLoading ? t("profile.change_password.sending") : t("profile.change_password.send_cta")}
         </button>
 
-        {mutation.isDone && (
-          <output
-            aria-live="polite"
-            data-color="positive-400"
-            data-cross="center"
-            data-fs="sm"
-            data-gap="2"
-            data-stack="x"
-          >
-            <CheckCircle data-size="sm" />
-            {t("profile.change_password.sent")}
-          </output>
-        )}
-
+        {mutation.isDone && <Components.Success>{t("profile.change_password.sent")}</Components.Success>}
         {mutation.isError && <Components.Error>{t("profile.change_password.error")}</Components.Error>}
       </form>
     </section>
