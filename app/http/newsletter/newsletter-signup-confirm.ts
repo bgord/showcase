@@ -2,8 +2,8 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type hono from "hono";
 import * as v from "valibot";
-import * as Newsletter from "+newsletter";
 import type * as infra from "+infra";
+import * as Newsletter from "+newsletter";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;

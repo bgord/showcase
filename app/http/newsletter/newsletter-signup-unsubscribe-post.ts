@@ -2,8 +2,8 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type hono from "hono";
 import * as v from "valibot";
-import * as Newsletter from "+newsletter";
 import type * as infra from "+infra";
+import * as Newsletter from "+newsletter";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -11,19 +11,20 @@ type Dependencies = {
   CommandBus: bg.CommandBusPort<Newsletter.Commands.NewsletterSignupUnsubscribeCommandType>;
 };
 
-export const NewsletterSignupUnsubscribePost = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-  const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
+export const NewsletterSignupUnsubscribePost =
+  (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
+    const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
 
-  const newsletterSignupId = v.parse(Newsletter.VO.NewsletterSignupId, c.req.param("newsletterSignupId"));
-  const requestToken = v.parse(Newsletter.VO.NewsletterSignupRequestToken, c.req.param("requestToken"));
+    const newsletterSignupId = v.parse(Newsletter.VO.NewsletterSignupId, c.req.param("newsletterSignupId"));
+    const requestToken = v.parse(Newsletter.VO.NewsletterSignupRequestToken, c.req.param("requestToken"));
 
-  const command = bg.command(
-    Newsletter.Commands.NewsletterSignupUnsubscribeCommand,
-    { revision, payload: { id: newsletterSignupId, requestToken } },
-    deps,
-  );
+    const command = bg.command(
+      Newsletter.Commands.NewsletterSignupUnsubscribeCommand,
+      { revision, payload: { id: newsletterSignupId, requestToken } },
+      deps,
+    );
 
-  await deps.CommandBus.emit(command);
+    await deps.CommandBus.emit(command);
 
-  return new Response();
-};
+    return new Response();
+  };

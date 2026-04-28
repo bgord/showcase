@@ -1,6 +1,6 @@
 import type hono from "hono";
-import type * as Newsletter from "+newsletter";
 import type * as infra from "+infra";
+import type * as Newsletter from "+newsletter";
 
 type Dependencies = { ListNewsletterSignupsQuery: Newsletter.Queries.ListNewsletterSignups };
 

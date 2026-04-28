@@ -1,6 +1,6 @@
 import type hono from "hono";
 import type * as infra from "+infra";
-import * as Showcase from "+showcase";
+import type * as Showcase from "+showcase";
 
 type Dependencies = { ListVideosQuery: Showcase.Queries.ListVideos };
 
