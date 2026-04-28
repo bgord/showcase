@@ -62,6 +62,7 @@ export const homeRoute = createRoute({
   path: "/dashboard",
   getParentRoute: () => authenticatedRoute,
   component: lazyRouteComponent(() => import("./pages/home"), "Home"),
+  loader: async ({ context }) => ({ publications: await API.Showcase.getPublications(context.request) }),
 });
 
 export const photosRoute = createRoute({
