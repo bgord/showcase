@@ -7,13 +7,7 @@ import * as Showcase from "+showcase";
 import * as Publishing from "+publishing";
 
 export class ListShowcaseQueryDrizzle implements Showcase.Queries.ListShowcase {
-  async execute(): Promise<
-    ReadonlyArray<
-      | Omit<Showcase.VO.AudioSnapshot, "resource">
-      | Omit<Showcase.VO.VideoSnapshot, "resource">
-      | Omit<Showcase.VO.PhotoSnapshot, "resource">
-    >
-  > {
+  async execute(): Promise<ReadonlyArray<Showcase.Queries.ShowcaseSnapshot>> {
     const rows = await db
       .select()
       .from(Schema.resources)
@@ -26,6 +20,7 @@ export class ListShowcaseQueryDrizzle implements Showcase.Queries.ListShowcase {
     return rows.map((row) => {
       if (row.audios) {
         return {
+          kind: Publishing.VO.ResourceKindEnum.audio,
           id: v.parse(Publishing.VO.ResourceId, row.audios.id),
           revision: row.audios.revision,
           key: v.parse(tools.ObjectKey, row.audios.key),
@@ -36,6 +31,7 @@ export class ListShowcaseQueryDrizzle implements Showcase.Queries.ListShowcase {
 
       if (row.videos) {
         return {
+          kind: Publishing.VO.ResourceKindEnum.video,
           id: v.parse(Publishing.VO.ResourceId, row.videos.id),
           revision: row.videos.revision,
           key: v.parse(tools.ObjectKey, row.videos.key),
@@ -46,6 +42,7 @@ export class ListShowcaseQueryDrizzle implements Showcase.Queries.ListShowcase {
 
       if (row.photos) {
         return {
+          kind: Publishing.VO.ResourceKindEnum.photo,
           id: v.parse(Publishing.VO.ResourceId, row.photos.id),
           revision: row.photos.revision,
           original: v.parse(tools.ObjectKey, row.photos.original),
