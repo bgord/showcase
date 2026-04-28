@@ -1,6 +1,6 @@
 import * as bg from "@bgord/bun";
-import * as v from "valibot";
 import * as tools from "@bgord/tools";
+import * as v from "valibot";
 import * as Newsletter from "+newsletter";
 import { bootstrap } from "+infra/bootstrap";
 import { db } from "+infra/db";

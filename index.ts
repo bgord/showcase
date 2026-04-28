@@ -5,11 +5,11 @@ import { bootstrap } from "+infra/bootstrap";
 import { db } from "+infra/db";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerCronTasks } from "+infra/register-cron-tasks";
-import { registerSseHandlers } from "+infra/register-sse-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
+import { registerSseHandlers } from "+infra/register-sse-handlers";
+import { AdminAccountCreator } from "./scripts/admin-account-creator";
 import { createServer } from "./server";
 import { handler } from "./web/entry-server";
-import { AdminAccountCreator } from "./scripts/admin-account-creator";
 
 (async function main() {
   const di = await bootstrap();

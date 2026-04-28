@@ -1,10 +1,10 @@
-import * as tools from "@bgord/tools";
-import * as Auth from "+auth";
 import * as bg from "@bgord/bun";
+import type * as tools from "@bgord/tools";
 import { eq } from "drizzle-orm";
+import * as Auth from "+auth";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
-import { AuthInstance } from "+infra/tools/shield-auth.strategy";
+import type { AuthInstance } from "+infra/tools/shield-auth.strategy";
 
 type Dependencies = {
   Logger: bg.LoggerPort;
