@@ -15,3 +15,4 @@ export * from "./resource-delete";
 export * from "./resource";
 export * from "./newsletter-resend";
 export * from "./newsletter-unsubscribe";
+export * from "./newsletter-signup";
