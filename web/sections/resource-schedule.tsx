@@ -67,9 +67,9 @@ export function ResourceSchedule(props: ResourceSnapshot) {
 
           <div data-gap="5" data-main="end" data-stack="x">
             {mutation.isError && (
-              <output data-my="auto" data-color="danger-400" data-mr="auto" data-fs="sm">
+              <Components.Error data-my="auto" data-mr="auto">
                 {t("resource.schedule.error")}
-              </output>
+              </Components.Error>
             )}
 
             <Components.ButtonCancel disabled={mutation.isLoading} onClick={dialog.disable} />

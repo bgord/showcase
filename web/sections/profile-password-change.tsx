@@ -1,6 +1,7 @@
 import { useMutation, useTranslations } from "@bgord/ui";
 import { CheckCircle, Key, WarningCircle } from "iconoir-react";
 import { authenticatedRoute } from "../router";
+import * as Components from "../components";
 
 export function ProfilePasswordChange() {
   const t = useTranslations();
@@ -53,19 +54,7 @@ export function ProfilePasswordChange() {
           </output>
         )}
 
-        {mutation.isError && (
-          <output
-            aria-live="assertive"
-            data-color="danger-400"
-            data-cross="center"
-            data-fs="sm"
-            data-gap="2"
-            data-stack="x"
-          >
-            <WarningCircle data-size="sm" />
-            {t("profile.change_password.error")}
-          </output>
-        )}
+        {mutation.isError && <Components.Error>{t("profile.change_password.error")}</Components.Error>}
       </form>
     </section>
   );

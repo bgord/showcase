@@ -111,11 +111,7 @@ export function VideoUpload() {
           </output>
         )}
 
-        {mutation.isError && (
-          <output data-animation="grow-fade-in" data-color="danger-400" data-fs="xs">
-            {t("video.error")}
-          </output>
-        )}
+        {mutation.isError && <Components.Error>{t("video.error")}</Components.Error>}
       </form>
     </section>
   );

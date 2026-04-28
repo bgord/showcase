@@ -111,11 +111,7 @@ export function AudioUpload() {
           </output>
         )}
 
-        {mutation.isError && (
-          <output data-animation="grow-fade-in" data-color="danger-400" data-fs="xs">
-            {t("audio.error")}
-          </output>
-        )}
+        {mutation.isError && <Components.Error>{t("audio.error")}</Components.Error>}
       </form>
     </section>
   );
