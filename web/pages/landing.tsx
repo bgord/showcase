@@ -10,7 +10,7 @@ export function Landing() {
       data-gap="12"
       data-mx="auto"
       data-md-px="3"
-      {...bg.Rhythm().times(60).style.maxWidth}
+      {...bg.Rhythm().times(45).style.maxWidth}
     >
       <header data-stack="x" data-cross="center" data-gap="3" data-main="center" data-mt="8">
         <h1 data-transform="uppercase" data-fs="xl" data-ls="wider" data-fw="medium">
