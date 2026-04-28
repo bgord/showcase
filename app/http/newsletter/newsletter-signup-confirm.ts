@@ -12,18 +12,22 @@ type Dependencies = {
 };
 
 export const NewsletterSignupConfirm = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-  const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
+  try {
+    const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
 
-  const newsletterSignupId = v.parse(Newsletter.VO.NewsletterSignupId, c.req.param("newsletterSignupId"));
-  const requestToken = v.parse(Newsletter.VO.NewsletterSignupRequestToken, c.req.param("requestToken"));
+    const newsletterSignupId = v.parse(Newsletter.VO.NewsletterSignupId, c.req.param("newsletterSignupId"));
+    const requestToken = v.parse(Newsletter.VO.NewsletterSignupRequestToken, c.req.param("requestToken"));
 
-  const command = bg.command(
-    Newsletter.Commands.NewsletterSignupConfirmCommand,
-    { revision, payload: { id: newsletterSignupId, requestToken } },
-    deps,
-  );
+    const command = bg.command(
+      Newsletter.Commands.NewsletterSignupConfirmCommand,
+      { revision, payload: { id: newsletterSignupId, requestToken } },
+      deps,
+    );
 
-  await deps.CommandBus.emit(command);
+    await deps.CommandBus.emit(command);
 
-  return new Response();
+    return c.text("Newsletter signup successful.");
+  } catch (error) {
+    return c.text("Something went wrong.");
+  }
 };
