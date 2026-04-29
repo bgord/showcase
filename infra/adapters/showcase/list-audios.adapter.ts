@@ -1,7 +1,6 @@
 import * as tools from "@bgord/tools";
 import { desc, eq } from "drizzle-orm";
 import * as v from "valibot";
-import * as Publishing from "+publishing";
 import * as Showcase from "+showcase";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
@@ -30,16 +29,16 @@ class ListAudiosQueryDrizzle implements Showcase.Queries.ListAudios {
       .orderBy(desc(Schema.resources.createdAt));
 
     return result.map((row) => ({
-      id: v.parse(Publishing.VO.ResourceId, row.id),
+      id: v.parse(Showcase.VO.ResourceId, row.id),
       revision: row.revision,
       key: v.parse(tools.ObjectKey, row.key),
       title: v.parse(Showcase.VO.Title, row.title),
       date: v.parse(tools.DayIsoId, row.date),
       resource: {
-        id: v.parse(Publishing.VO.ResourceId, row.resource.id),
+        id: v.parse(Showcase.VO.ResourceId, row.resource.id),
         revision: row.resource.revision,
-        kind: row.resource.kind as Publishing.VO.ResourceKindEnum,
-        status: row.resource.status as Publishing.VO.ResourceStatusEnum,
+        kind: row.resource.kind as Showcase.VO.ResourceKindEnum,
+        status: row.resource.status as Showcase.VO.ResourceStatusEnum,
         createdAt: v.parse(tools.TimestampValue, row.resource.createdAt),
         updatedAt: v.parse(tools.TimestampValue, row.resource.updatedAt),
         scheduledFor: row.resource.scheduledFor

@@ -2,7 +2,6 @@ import { createAuthAdapters } from "+infra/adapters/auth";
 import { createHistoryAdapters } from "+infra/adapters/history";
 import { createNewsletterAdapters } from "+infra/adapters/newsletter";
 import { createPreferencesAdapters } from "+infra/adapters/preferences";
-import { createPublishingAdapters } from "+infra/adapters/publishing";
 import { createShowcaseAdapters } from "+infra/adapters/showcase";
 import { createSystemAdapters } from "+infra/adapters/system";
 import { createEnvironmentLoader } from "+infra/env";
@@ -19,10 +18,9 @@ export async function bootstrap() {
   const History = createHistoryAdapters({ ...System, ...Tools });
   const Preferences = createPreferencesAdapters();
   const Newsletter = createNewsletterAdapters({ ...System, ...Tools });
-  const Publishing = createPublishingAdapters({ ...System, ...Tools });
   const Showcase = createShowcaseAdapters({ ...System, ...Tools });
 
-  return { Env, Adapters: { Auth, History, Preferences, System, Newsletter, Publishing, Showcase }, Tools };
+  return { Env, Adapters: { Auth, History, Preferences, System, Newsletter, Showcase }, Tools };
 }
 
 export type BootstrapType = Awaited<ReturnType<typeof bootstrap>>;

@@ -1,36 +1,36 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
-import * as Publishing from "+publishing";
+import * as Showcase from "+showcase";
 import { bootstrap } from "+infra/bootstrap";
 import * as mocks from "./mocks";
 
 describe("ResourceManager", async () => {
   const di = await bootstrap();
 
-  const ohs = new Publishing.OHS.ResourceManager({
+  const ohs = new Showcase.Services.ResourceManager({
     ...di.Adapters.System,
-    ResourceExistsQuery: di.Adapters.Publishing.ResourceExistsQuery,
-    repo: di.Adapters.Publishing.ResourceRepository,
+    ResourceExistsQuery: di.Adapters.Showcase.ResourceExistsQuery,
+    repo: di.Adapters.Showcase.ResourceRepository,
   });
 
   test("create - ResourceIsNotDuplicated", async () => {
-    using _ = spyOn(di.Adapters.Publishing.ResourceExistsQuery, "execute").mockResolvedValue(true);
+    using _ = spyOn(di.Adapters.Showcase.ResourceExistsQuery, "execute").mockResolvedValue(true);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      expect(async () => ohs.create(mocks.resourceId, Publishing.VO.ResourceKindEnum.audio)).toThrow(
-        Publishing.Invariants.ResourceIsNotDuplicated.error,
+      expect(async () => ohs.create(mocks.resourceId, Showcase.VO.ResourceKindEnum.audio)).toThrow(
+        Showcase.Invariants.ResourceIsNotDuplicated.error,
       ),
     );
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
   test("create", async () => {
-    using _ = spyOn(di.Adapters.Publishing.ResourceExistsQuery, "execute").mockResolvedValue(false);
+    using _ = spyOn(di.Adapters.Showcase.ResourceExistsQuery, "execute").mockResolvedValue(false);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      ohs.create(mocks.resourceId, Publishing.VO.ResourceKindEnum.audio),
+      ohs.create(mocks.resourceId, Showcase.VO.ResourceKindEnum.audio),
     );
 
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourceCreatedEvent]);

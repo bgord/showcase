@@ -1,5 +1,5 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import * as Publishing from "+publishing";
+import * as Showcase from "+showcase";
 import { bootstrap } from "+infra/bootstrap";
 import { createServer } from "../server";
 import * as mocks from "./mocks";
@@ -7,9 +7,9 @@ import * as mocks from "./mocks";
 const url = "/api/publications";
 
 const publications = [
-  { kind: Publishing.VO.ResourceKindEnum.audio, ...mocks.audioResource },
-  { kind: Publishing.VO.ResourceKindEnum.video, ...mocks.videoResource },
-  { kind: Publishing.VO.ResourceKindEnum.photo, ...mocks.photoResource },
+  { kind: Showcase.VO.ResourceKindEnum.audio, ...mocks.audioResource },
+  { kind: Showcase.VO.ResourceKindEnum.video, ...mocks.videoResource },
+  { kind: Showcase.VO.ResourceKindEnum.photo, ...mocks.photoResource },
 ] as const;
 
 describe(`GET ${url}`, async () => {

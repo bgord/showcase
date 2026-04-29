@@ -1,6 +1,6 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
-import * as Publishing from "+publishing";
+import * as Showcase from "+showcase";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
@@ -11,17 +11,16 @@ describe("ResourceScheduledPublisher", async () => {
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
 
-  const policy = new Publishing.Policies.ResourceScheduledPublisher({
+  const policy = new Showcase.Policies.ResourceScheduledPublisher({
     ...di.Tools,
     ...di.Adapters.System,
-    ListResourcesScheduledForPublicationQuery:
-      di.Adapters.Publishing.ListResourcesScheduledForPublicationQuery,
+    ListResourcesScheduledForPublicationQuery: di.Adapters.Showcase.ListResourcesScheduledForPublicationQuery,
   });
 
   test("onHourHasPassedEvent - empty", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using _ = spyOn(
-      di.Adapters.Publishing.ListResourcesScheduledForPublicationQuery,
+      di.Adapters.Showcase.ListResourcesScheduledForPublicationQuery,
       "execute",
     ).mockResolvedValue([]);
 
@@ -36,13 +35,13 @@ describe("ResourceScheduledPublisher", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using __ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([]);
     using _ = spyOn(
-      di.Adapters.Publishing.ListResourcesScheduledForPublicationQuery,
+      di.Adapters.Showcase.ListResourcesScheduledForPublicationQuery,
       "execute",
     ).mockResolvedValue([{ ...mocks.resourceScheduled, revision: 0 }]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       expect(async () => policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent)).toThrow(
-        Publishing.Invariants.ResourceIsNotPublished.error,
+        Showcase.Invariants.ResourceIsNotPublished.error,
       ),
     );
 
@@ -56,13 +55,13 @@ describe("ResourceScheduledPublisher", async () => {
       mocks.GenericResourcePublishedEvent,
     ]);
     using _ = spyOn(
-      di.Adapters.Publishing.ListResourcesScheduledForPublicationQuery,
+      di.Adapters.Showcase.ListResourcesScheduledForPublicationQuery,
       "execute",
     ).mockResolvedValue([{ ...mocks.resourceScheduled, revision: 2 }]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       expect(async () => policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent)).toThrow(
-        Publishing.Invariants.ResourceIsNotPublished.error,
+        Showcase.Invariants.ResourceIsNotPublished.error,
       ),
     );
 
@@ -77,13 +76,13 @@ describe("ResourceScheduledPublisher", async () => {
       mocks.GenericResourceDeletedAudioEvent,
     ]);
     using _ = spyOn(
-      di.Adapters.Publishing.ListResourcesScheduledForPublicationQuery,
+      di.Adapters.Showcase.ListResourcesScheduledForPublicationQuery,
       "execute",
     ).mockResolvedValue([{ ...mocks.resourceScheduled, revision: 3 }]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       expect(async () => policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent)).toThrow(
-        Publishing.Invariants.ResourceIsNotPublished.error,
+        Showcase.Invariants.ResourceIsNotPublished.error,
       ),
     );
 
@@ -97,13 +96,13 @@ describe("ResourceScheduledPublisher", async () => {
       mocks.GenericResourcePublicationScheduledEvent,
     ]);
     using _ = spyOn(
-      di.Adapters.Publishing.ListResourcesScheduledForPublicationQuery,
+      di.Adapters.Showcase.ListResourcesScheduledForPublicationQuery,
       "execute",
     ).mockResolvedValue([{ ...mocks.resourceScheduled, revision: 2 }]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       expect(async () => policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent)).toThrow(
-        Publishing.Invariants.ResourcePublicationTimeArrived.error,
+        Showcase.Invariants.ResourcePublicationTimeArrived.error,
       ),
     );
 
@@ -117,7 +116,7 @@ describe("ResourceScheduledPublisher", async () => {
       mocks.GenericResourcePublicationScheduledNowEvent,
     ]);
     using _ = spyOn(
-      di.Adapters.Publishing.ListResourcesScheduledForPublicationQuery,
+      di.Adapters.Showcase.ListResourcesScheduledForPublicationQuery,
       "execute",
     ).mockResolvedValue([{ ...mocks.resourceScheduled, revision: 2 }]);
 

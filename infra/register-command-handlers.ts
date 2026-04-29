@@ -1,7 +1,6 @@
 import * as bg from "@bgord/bun";
 import { languages } from "+languages";
 import * as Newsletter from "+newsletter";
-import * as Publishing from "+publishing";
 import * as Showcase from "+showcase";
 import type { BootstrapType } from "+infra/bootstrap";
 
@@ -50,26 +49,24 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   );
 
   Tools.CommandBus.on(
-    Publishing.Commands.RESOURCE_DELETE_COMMAND,
-    Publishing.CommandHandlers.handleResourceDeleteCommand(Adapters.Publishing.ResourceRepository),
+    Showcase.Commands.RESOURCE_DELETE_COMMAND,
+    Showcase.CommandHandlers.handleResourceDeleteCommand(Adapters.Showcase.ResourceRepository),
   );
   Tools.CommandBus.on(
-    Publishing.Commands.RESOURCE_PUBLICATION_CANCEL_COMMAND,
-    Publishing.CommandHandlers.handleResourcePublicationCancelCommand(Adapters.Publishing.ResourceRepository),
+    Showcase.Commands.RESOURCE_PUBLICATION_CANCEL_COMMAND,
+    Showcase.CommandHandlers.handleResourcePublicationCancelCommand(Adapters.Showcase.ResourceRepository),
   );
   Tools.CommandBus.on(
-    Publishing.Commands.RESOURCE_PUBLICATION_SCHEDULE_COMMAND,
-    Publishing.CommandHandlers.handleResourcePublicationScheduleCommand(
-      Adapters.Publishing.ResourceRepository,
-    ),
+    Showcase.Commands.RESOURCE_PUBLICATION_SCHEDULE_COMMAND,
+    Showcase.CommandHandlers.handleResourcePublicationScheduleCommand(Adapters.Showcase.ResourceRepository),
   );
   Tools.CommandBus.on(
-    Publishing.Commands.RESOURCE_PUBLISH_COMMAND,
-    Publishing.CommandHandlers.handleResourcePublishCommand(Adapters.Publishing.ResourceRepository),
+    Showcase.Commands.RESOURCE_PUBLISH_COMMAND,
+    Showcase.CommandHandlers.handleResourcePublishCommand(Adapters.Showcase.ResourceRepository),
   );
   Tools.CommandBus.on(
-    Publishing.Commands.RESOURCE_UNPUBLISH_COMMAND,
-    Publishing.CommandHandlers.handleResourceUnpublishCommand(Adapters.Publishing.ResourceRepository),
+    Showcase.Commands.RESOURCE_UNPUBLISH_COMMAND,
+    Showcase.CommandHandlers.handleResourceUnpublishCommand(Adapters.Showcase.ResourceRepository),
   );
 
   Tools.CommandBus.on(
@@ -77,10 +74,10 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     Showcase.CommandHandlers.handlePhotoUploadCommand({
       ...deps,
       PhotoRepository: Adapters.Showcase.PhotoRepository,
-      ResourceManager: new Publishing.OHS.ResourceManager({
+      ResourceManager: new Showcase.Services.ResourceManager({
         ...deps,
-        ResourceExistsQuery: Adapters.Publishing.ResourceExistsQuery,
-        repo: Adapters.Publishing.ResourceRepository,
+        ResourceExistsQuery: Adapters.Showcase.ResourceExistsQuery,
+        repo: Adapters.Showcase.ResourceRepository,
       }),
     }),
   );
@@ -94,10 +91,10 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     Showcase.CommandHandlers.handleAudioUploadCommand({
       ...deps,
       AudioRepository: Adapters.Showcase.AudioRepository,
-      ResourceManager: new Publishing.OHS.ResourceManager({
+      ResourceManager: new Showcase.Services.ResourceManager({
         ...deps,
-        ResourceExistsQuery: Adapters.Publishing.ResourceExistsQuery,
-        repo: Adapters.Publishing.ResourceRepository,
+        ResourceExistsQuery: Adapters.Showcase.ResourceExistsQuery,
+        repo: Adapters.Showcase.ResourceRepository,
       }),
     }),
   );
@@ -111,10 +108,10 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     Showcase.CommandHandlers.handleVideoUploadCommand({
       ...deps,
       VideoRepository: Adapters.Showcase.VideoRepository,
-      ResourceManager: new Publishing.OHS.ResourceManager({
+      ResourceManager: new Showcase.Services.ResourceManager({
         ...deps,
-        ResourceExistsQuery: Adapters.Publishing.ResourceExistsQuery,
-        repo: Adapters.Publishing.ResourceRepository,
+        ResourceExistsQuery: Adapters.Showcase.ResourceExistsQuery,
+        repo: Adapters.Showcase.ResourceRepository,
       }),
     }),
   );

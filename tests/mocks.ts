@@ -8,7 +8,6 @@ import * as v from "valibot";
 import type * as Auth from "+auth";
 import { languages } from "+languages";
 import * as Newsletter from "+newsletter";
-import * as Publishing from "+publishing";
 import * as Showcase from "+showcase";
 
 // IDs
@@ -21,7 +20,7 @@ export const newsletterSignupId = v.parse(
   Newsletter.VO.NewsletterSignupId,
   "11111111-1709-4c15-b40c-cd0fafaa0113",
 );
-export const resourceId = v.parse(Publishing.VO.ResourceId, "22222222-1709-4c15-b40c-cd0fafaa0113");
+export const resourceId = v.parse(Showcase.VO.ResourceId, "22222222-1709-4c15-b40c-cd0fafaa0113");
 export const temporaryFileId = "55555555-1709-4c15-b40c-cd0fafaa0113";
 
 export const newsletterSignupEmail = v.parse(Newsletter.VO.NewsletterSignupEmail, "user@example.com");
@@ -178,121 +177,121 @@ export const GenericResourceCreatedEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
   name: "RESOURCE_CREATED_EVENT",
-  payload: { id: resourceId, kind: Publishing.VO.ResourceKindEnum.audio },
-} satisfies Publishing.Events.ResourceCreatedEventType;
+  payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.audio },
+} satisfies Showcase.Events.ResourceCreatedEventType;
 
 export const GenericResourceCreatedPhotoEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
   name: "RESOURCE_CREATED_EVENT",
-  payload: { id: resourceId, kind: Publishing.VO.ResourceKindEnum.photo },
-} satisfies Publishing.Events.ResourceCreatedEventType;
+  payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.photo },
+} satisfies Showcase.Events.ResourceCreatedEventType;
 
 export const GenericResourceCreatedVideoEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
   name: "RESOURCE_CREATED_EVENT",
-  payload: { id: resourceId, kind: Publishing.VO.ResourceKindEnum.video },
-} satisfies Publishing.Events.ResourceCreatedEventType;
+  payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.video },
+} satisfies Showcase.Events.ResourceCreatedEventType;
 
 export const GenericResourcePublishedEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
   name: "RESOURCE_PUBLISHED_EVENT",
   payload: { id: resourceId },
-} satisfies Publishing.Events.ResourcePublishedEventType;
+} satisfies Showcase.Events.ResourcePublishedEventType;
 
 export const GenericResourceRepublishedEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
   name: "RESOURCE_REPUBLISHED_EVENT",
   payload: { id: resourceId },
-} satisfies Publishing.Events.ResourceRepublishedEventType;
+} satisfies Showcase.Events.ResourceRepublishedEventType;
 
 export const GenericResourceUnpublishedEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
   name: "RESOURCE_UNPUBLISHED_EVENT",
   payload: { id: resourceId },
-} satisfies Publishing.Events.ResourceUnpublishedEventType;
+} satisfies Showcase.Events.ResourceUnpublishedEventType;
 
 export const GenericResourceDeletedAudioEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
   name: "RESOURCE_DELETED_EVENT",
-  payload: { id: resourceId, kind: Publishing.VO.ResourceKindEnum.audio },
-} satisfies Publishing.Events.ResourceDeletedEventType;
+  payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.audio },
+} satisfies Showcase.Events.ResourceDeletedEventType;
 
 export const GenericResourceDeletedVideoEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
   name: "RESOURCE_DELETED_EVENT",
-  payload: { id: resourceId, kind: Publishing.VO.ResourceKindEnum.video },
-} satisfies Publishing.Events.ResourceDeletedEventType;
+  payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.video },
+} satisfies Showcase.Events.ResourceDeletedEventType;
 
 export const GenericResourceDeletedPhotoEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
   name: "RESOURCE_DELETED_EVENT",
-  payload: { id: resourceId, kind: Publishing.VO.ResourceKindEnum.photo },
-} satisfies Publishing.Events.ResourceDeletedEventType;
+  payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.photo },
+} satisfies Showcase.Events.ResourceDeletedEventType;
 
 export const GenericResourcePublicationScheduledEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
   name: "RESOURCE_PUBLICATION_SCHEDULED_EVENT",
   payload: { id: resourceId, scheduledFor: resourceScheduledFor.ms },
-} satisfies Publishing.Events.ResourcePublicationScheduledEventType;
+} satisfies Showcase.Events.ResourcePublicationScheduledEventType;
 
 export const GenericResourcePublicationCanceledEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
   name: "RESOURCE_PUBLICATION_CANCELED_EVENT",
   payload: { id: resourceId },
-} satisfies Publishing.Events.ResourcePublicationCanceledEventType;
+} satisfies Showcase.Events.ResourcePublicationCanceledEventType;
 
 export const GenericResourcePublicationScheduledNowEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Publishing.Aggregates.Resource.getStream(resourceId),
+  stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
   name: "RESOURCE_PUBLICATION_SCHEDULED_EVENT",
   payload: { id: resourceId, scheduledFor: resourceScheduledForNow.ms },
-} satisfies Publishing.Events.ResourcePublicationScheduledEventType;
+} satisfies Showcase.Events.ResourcePublicationScheduledEventType;
 
 export const GenericPhotoUploadedEvent = {
   id: expectAnyId,
@@ -538,31 +537,31 @@ export const newsletterSignup: Newsletter.VO.NewsletterSignupSnapshot = {
   updatedAt: T0.ms,
 };
 
-export const resourceDraft: Publishing.VO.ResourceSnapshot = {
+export const resourceDraft: Showcase.VO.ResourceSnapshot = {
   id: resourceId,
   revision: 1,
-  kind: Publishing.VO.ResourceKindEnum.audio,
-  status: Publishing.VO.ResourceStatusEnum.draft,
+  kind: Showcase.VO.ResourceKindEnum.audio,
+  status: Showcase.VO.ResourceStatusEnum.draft,
   createdAt: T0.ms,
   updatedAt: T0.ms,
   scheduledFor: null,
 };
 
-export const resourcePublished: Publishing.VO.ResourceSnapshot = {
+export const resourcePublished: Showcase.VO.ResourceSnapshot = {
   id: resourceId,
   revision: 1,
-  kind: Publishing.VO.ResourceKindEnum.audio,
-  status: Publishing.VO.ResourceStatusEnum.published,
+  kind: Showcase.VO.ResourceKindEnum.audio,
+  status: Showcase.VO.ResourceStatusEnum.published,
   createdAt: T0.ms,
   updatedAt: T0.ms,
   scheduledFor: null,
 };
 
-export const resourceScheduled: Publishing.VO.ResourceSnapshot = {
+export const resourceScheduled: Showcase.VO.ResourceSnapshot = {
   id: resourceId,
   revision: 1,
-  kind: Publishing.VO.ResourceKindEnum.audio,
-  status: Publishing.VO.ResourceStatusEnum.scheduled,
+  kind: Showcase.VO.ResourceKindEnum.audio,
+  status: Showcase.VO.ResourceStatusEnum.scheduled,
   createdAt: T0.ms,
   updatedAt: T0.ms,
   scheduledFor: resourceScheduledFor.ms,
@@ -577,8 +576,8 @@ export const videoResource: Showcase.VO.VideoSnapshot = {
   resource: {
     id: resourceId,
     revision: 1,
-    kind: Publishing.VO.ResourceKindEnum.video,
-    status: Publishing.VO.ResourceStatusEnum.published,
+    kind: Showcase.VO.ResourceKindEnum.video,
+    status: Showcase.VO.ResourceStatusEnum.published,
     createdAt: T0.ms,
     updatedAt: T0.ms,
     scheduledFor: null,
@@ -594,8 +593,8 @@ export const audioResource: Showcase.VO.AudioSnapshot = {
   resource: {
     id: resourceId,
     revision: 1,
-    kind: Publishing.VO.ResourceKindEnum.audio,
-    status: Publishing.VO.ResourceStatusEnum.published,
+    kind: Showcase.VO.ResourceKindEnum.audio,
+    status: Showcase.VO.ResourceStatusEnum.published,
     createdAt: T0.ms,
     updatedAt: T0.ms,
     scheduledFor: null,
@@ -613,8 +612,8 @@ export const photoResource: Showcase.VO.PhotoSnapshot = {
   resource: {
     id: resourceId,
     revision: 1,
-    kind: Publishing.VO.ResourceKindEnum.photo,
-    status: Publishing.VO.ResourceStatusEnum.published,
+    kind: Showcase.VO.ResourceKindEnum.photo,
+    status: Showcase.VO.ResourceStatusEnum.published,
     createdAt: T0.ms,
     updatedAt: T0.ms,
     scheduledFor: null,

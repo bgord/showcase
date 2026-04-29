@@ -1,7 +1,7 @@
 import { desc, relations, sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
-import { ResourceKindEnum } from "../modules/publishing/value-objects/resource-kind-enum";
-import { ResourceStatusEnum } from "../modules/publishing/value-objects/resource-status-enum";
+import { ResourceKindEnum } from "../modules/showcase/value-objects/resource-kind-enum";
+import { ResourceStatusEnum } from "../modules/showcase/value-objects/resource-status-enum";
 import { SupportedLanguages } from "../modules/supported-languages";
 
 const toEnumList = (value: Record<string, string>) => ({

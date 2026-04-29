@@ -120,7 +120,7 @@ describe(`POST ${url}`, async () => {
     const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
-    spies.use(spyOn(di.Adapters.Publishing.ResourceExistsQuery, "execute")).mockResolvedValue(true);
+    spies.use(spyOn(di.Adapters.Showcase.ResourceExistsQuery, "execute")).mockResolvedValue(true);
 
     const response = await server.request(
       url,
@@ -142,7 +142,7 @@ describe(`POST ${url}`, async () => {
       .use(spyOn(di.Adapters.System.IdProvider, "generate"))
       .mockReturnValueOnce(mocks.temporaryFileId)
       .mockReturnValueOnce(mocks.resourceId);
-    spies.use(spyOn(di.Adapters.Publishing.ResourceExistsQuery, "execute")).mockResolvedValue(false);
+    spies.use(spyOn(di.Adapters.Showcase.ResourceExistsQuery, "execute")).mockResolvedValue(false);
 
     const response = await server.request(
       url,

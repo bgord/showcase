@@ -1,5 +1,4 @@
 import type * as bg from "@bgord/bun";
-import type * as Publishing from "+publishing";
 import * as Showcase from "+showcase";
 
 type Dependencies = {
@@ -11,7 +10,7 @@ type Dependencies = {
 class AudioRepositoryInternal implements Showcase.Ports.AudioRepositoryPort {
   constructor(private readonly deps: Dependencies) {}
 
-  async load(id: Publishing.VO.ResourceIdType): Promise<Showcase.Aggregates.Audio> {
+  async load(id: Showcase.VO.ResourceIdType): Promise<Showcase.Aggregates.Audio> {
     const history = await this.deps.EventStore.find(
       Showcase.Aggregates.Audio.registry,
       Showcase.Aggregates.Audio.getStream(id),

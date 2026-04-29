@@ -30,7 +30,7 @@ describe(`GET ${url}`, async () => {
   });
 
   test("ResourceAccessPolicy - regular - null", async () => {
-    using _ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(null);
+    using _ = spyOn(di.Adapters.Showcase.GetResourceQuery, "execute").mockResolvedValue(null);
 
     const response = await server.request(url, { method: "GET" }, mocks.ip);
 
@@ -39,9 +39,7 @@ describe(`GET ${url}`, async () => {
 
   test("ResourceAccessPolicy - regular - draft", async () => {
     const spies = new DisposableStack();
-    spies
-      .use(spyOn(di.Adapters.Publishing.GetResourceQuery, "execute"))
-      .mockResolvedValue(mocks.resourceDraft);
+    spies.use(spyOn(di.Adapters.Showcase.GetResourceQuery, "execute")).mockResolvedValue(mocks.resourceDraft);
     spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "head")).mockResolvedValue(mocks.head);
     spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "getStream")).mockResolvedValue(mocks.stream());
 
@@ -51,7 +49,7 @@ describe(`GET ${url}`, async () => {
   });
 
   test("ResourceAccessPolicy - regular - scheduled", async () => {
-    using _ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(
+    using _ = spyOn(di.Adapters.Showcase.GetResourceQuery, "execute").mockResolvedValue(
       mocks.resourceScheduled,
     );
 
@@ -62,7 +60,7 @@ describe(`GET ${url}`, async () => {
 
   test("ResourceAccessPolicy - admin - null", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-    using __ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(null);
+    using __ = spyOn(di.Adapters.Showcase.GetResourceQuery, "execute").mockResolvedValue(null);
 
     const response = await server.request(url, { method: "GET" }, mocks.ip);
 
@@ -70,7 +68,7 @@ describe(`GET ${url}`, async () => {
   });
 
   test("no object", async () => {
-    using _ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(
+    using _ = spyOn(di.Adapters.Showcase.GetResourceQuery, "execute").mockResolvedValue(
       mocks.resourcePublished,
     );
     using remoteFileStorageHead = spyOn(di.Adapters.System.RemoteFileStorage, "head").mockResolvedValue({
@@ -84,7 +82,7 @@ describe(`GET ${url}`, async () => {
   });
 
   test("304", async () => {
-    using _ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(
+    using _ = spyOn(di.Adapters.Showcase.GetResourceQuery, "execute").mockResolvedValue(
       mocks.resourcePublished,
     );
     using remoteFileStorageGetStream = spyOn(di.Adapters.System.RemoteFileStorage, "getStream");
@@ -102,7 +100,7 @@ describe(`GET ${url}`, async () => {
   });
 
   test("stream unavailable", async () => {
-    using _ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(
+    using _ = spyOn(di.Adapters.Showcase.GetResourceQuery, "execute").mockResolvedValue(
       mocks.resourcePublished,
     );
     using spies = new DisposableStack();
@@ -115,7 +113,7 @@ describe(`GET ${url}`, async () => {
   });
 
   test("happy path - regular - published", async () => {
-    using _ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(
+    using _ = spyOn(di.Adapters.Showcase.GetResourceQuery, "execute").mockResolvedValue(
       mocks.resourcePublished,
     );
     using spies = new DisposableStack();
@@ -134,9 +132,7 @@ describe(`GET ${url}`, async () => {
 
   test("happy path - admin - draft", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-    using __ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(
-      mocks.resourceDraft,
-    );
+    using __ = spyOn(di.Adapters.Showcase.GetResourceQuery, "execute").mockResolvedValue(mocks.resourceDraft);
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "head").mockResolvedValue(mocks.head));
     spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "getStream").mockResolvedValue(mocks.stream()));
@@ -148,7 +144,7 @@ describe(`GET ${url}`, async () => {
 
   test("happy path - admin - published", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-    using __ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(
+    using __ = spyOn(di.Adapters.Showcase.GetResourceQuery, "execute").mockResolvedValue(
       mocks.resourcePublished,
     );
     using spies = new DisposableStack();
@@ -162,7 +158,7 @@ describe(`GET ${url}`, async () => {
 
   test("happy path - admin - scheduled", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-    using __ = spyOn(di.Adapters.Publishing.GetResourceQuery, "execute").mockResolvedValue(
+    using __ = spyOn(di.Adapters.Showcase.GetResourceQuery, "execute").mockResolvedValue(
       mocks.resourceScheduled,
     );
     using spies = new DisposableStack();

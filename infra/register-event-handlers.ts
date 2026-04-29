@@ -1,7 +1,7 @@
 import { languages } from "+languages";
 import * as Newsletter from "+newsletter";
 import * as Preferences from "+preferences";
-import * as Publishing from "+publishing";
+import * as Showcase from "+showcase";
 import type { BootstrapType } from "+infra/bootstrap";
 import type { EnvironmentResultType } from "+infra/env";
 import * as Projections from "+infra/projections";
@@ -29,8 +29,8 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
     ...deps,
     ListNewsletterSignupsExpiredQuery: Adapters.Newsletter.ListNewsletterSignupsExpiredQuery,
   });
-  new Publishing.Policies.ResourceScheduledPublisher({
+  new Showcase.Policies.ResourceScheduledPublisher({
     ...deps,
-    ListResourcesScheduledForPublicationQuery: Adapters.Publishing.ListResourcesScheduledForPublicationQuery,
+    ListResourcesScheduledForPublicationQuery: Adapters.Showcase.ListResourcesScheduledForPublicationQuery,
   });
 }

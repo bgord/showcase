@@ -221,7 +221,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     HTTP.Showcase.ResourceGet({
       ...deps,
       ResourceAccessPolicy: new Showcase.OHQ.ResourceAccessPolicy({
-        GetResourceQuery: Adapters.Publishing.GetResourceQuery,
+        GetResourceQuery: Adapters.Showcase.GetResourceQuery,
       }),
     }),
   );
