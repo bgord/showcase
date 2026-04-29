@@ -9,7 +9,7 @@ export function Publications(props: Props) {
       {props.publications.map((publication) => {
         if (publication.kind === "audio")
           return (
-            <li key={publication.id}>
+            <li id={publication.id} key={publication.id}>
               {/* biome-ignore lint: lint/a11y/useMediaCaption */}
               <audio
                 controls
@@ -30,7 +30,7 @@ export function Publications(props: Props) {
           );
         if (publication.kind === "video")
           return (
-            <li key={publication.id}>
+            <li id={publication.id} key={publication.id}>
               <video
                 controls
                 data-object-fit="contain"
@@ -53,7 +53,7 @@ export function Publications(props: Props) {
             </li>
           );
         return (
-          <li key={publication.id}>
+          <li id={publication.id} key={publication.id}>
             <img
               alt={publication.title}
               data-width="100%"
