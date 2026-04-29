@@ -1,4 +1,5 @@
 import * as bg from "@bgord/bun";
+import * as Campaigns from "+campaigns";
 import { languages } from "+languages";
 import * as Newsletter from "+newsletter";
 import * as Showcase from "+showcase";
@@ -118,5 +119,10 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   Tools.CommandBus.on(
     Showcase.Commands.VIDEO_DELETE_COMMAND,
     Showcase.CommandHandlers.handleVideoDeleteCommand({ ...deps, repo: Adapters.Showcase.VideoRepository }),
+  );
+
+  Tools.CommandBus.on(
+    Campaigns.Commands.CAMPAIGN_REQUEST_COMMAND,
+    Campaigns.CommandHandlers.handleCampaignRequestCommand(deps),
   );
 }
