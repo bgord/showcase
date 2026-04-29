@@ -1,3 +1,4 @@
+import * as Campaigns from "+campaigns";
 import { languages } from "+languages";
 import * as Newsletter from "+newsletter";
 import * as Preferences from "+preferences";
@@ -32,5 +33,22 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
   new Showcase.Policies.ResourceScheduledPublisher({
     ...deps,
     ListResourcesScheduledForPublicationQuery: Adapters.Showcase.ListResourcesScheduledForPublicationQuery,
+  });
+  new Campaigns.Policies.CampaignRequestedMailerPolicy({
+    ...deps,
+    MailingListOHQ: Adapters.Newsletter.MailingListOHQ,
+    EMAIL_FROM: Env.EMAIL_FROM,
+    resolver: new Campaigns.Services.CampaignContentResolverCompositeAdapter({
+      ResourcePublished: new Campaigns.Services.CampaignContentResolverResourcePublishedAdapter(
+        { BASE_URL: Env.BASE_URL },
+        {
+          PublishedAudioGet: Adapters.Showcase.PublishedAudioGetOHQ,
+          PublishedVideoGet: Adapters.Showcase.PublishedVideoGetOHQ,
+          PublishedPhotoGet: Adapters.Showcase.PublishedPhotoGetOHQ,
+          ...deps,
+        },
+      ),
+      OnDemand: new Campaigns.Services.CampaignContentResolverOnDemandAdapter(),
+    }),
   });
 }
