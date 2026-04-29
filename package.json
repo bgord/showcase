@@ -27,7 +27,7 @@
     "dependency-cruiser": "17.3.10",
     "drizzle-kit": "0.31.10",
     "gzip-cli": "1.2.0",
-    "knip": "6.8.0",
+    "knip": "6.9.0",
     "lefthook": "2.1.6",
     "lockfile-lint": "5.0.0",
     "only-allow": "1.2.2",
