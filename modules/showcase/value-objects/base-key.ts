@@ -1,11 +1,11 @@
 import type * as tools from "@bgord/tools";
 import * as v from "valibot";
-import * as Publishing from "+publishing";
+import * as Showcase from "+showcase";
 
 export class BaseKeyFactory {
-  static extract(key: tools.ObjectKeyType): Publishing.VO.ResourceIdType {
+  static extract(key: tools.ObjectKeyType): Showcase.VO.ResourceIdType {
     const segments = key.split("/");
 
-    return v.parse(Publishing.VO.ResourceId, segments[2]);
+    return v.parse(Showcase.VO.ResourceId, segments[2]);
   }
 }

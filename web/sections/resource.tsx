@@ -1,5 +1,5 @@
 import * as bg from "@bgord/ui";
-import type { ResourceSnapshot } from "../../modules/publishing/value-objects/resource-snapshot";
+import type { ResourceSnapshot } from "../../modules/showcase/value-objects/resource-snapshot";
 import * as Sections from "../sections";
 
 export function Resource(props: ResourceSnapshot) {

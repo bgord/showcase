@@ -1,8 +1,7 @@
 import * as bg from "@bgord/bun";
-import * as Publishing from "+publishing";
 import * as Showcase from "+showcase";
 
-type AcceptedEvent = Publishing.Events.ResourceDeletedEventType;
+type AcceptedEvent = Showcase.Events.ResourceDeletedEventType;
 type AcceptedCommand =
   | Showcase.Commands.PhotoDeleteCommandType
   | Showcase.Commands.AudioDeleteCommandType
@@ -23,14 +22,14 @@ export class ContentDeleter {
   // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
-      Publishing.Events.RESOURCE_DELETED_EVENT,
+      Showcase.Events.RESOURCE_DELETED_EVENT,
       deps.EventHandler.handle(this.onResourceDeletedEvent.bind(this)),
     );
   }
   // Stryker restore all
 
-  async onResourceDeletedEvent(event: Publishing.Events.ResourceDeletedEventType) {
-    if (event.payload.kind === Publishing.VO.ResourceKindEnum.photo) {
+  async onResourceDeletedEvent(event: Showcase.Events.ResourceDeletedEventType) {
+    if (event.payload.kind === Showcase.VO.ResourceKindEnum.photo) {
       const photo = await this.deps.PhotoRepository.load(event.payload.id);
 
       const command = bg.command(
@@ -42,7 +41,7 @@ export class ContentDeleter {
       await this.deps.CommandBus.emit(command);
     }
 
-    if (event.payload.kind === Publishing.VO.ResourceKindEnum.audio) {
+    if (event.payload.kind === Showcase.VO.ResourceKindEnum.audio) {
       const audio = await this.deps.AudioRepository.load(event.payload.id);
 
       const command = bg.command(
@@ -54,7 +53,7 @@ export class ContentDeleter {
       await this.deps.CommandBus.emit(command);
     }
 
-    if (event.payload.kind === Publishing.VO.ResourceKindEnum.video) {
+    if (event.payload.kind === Showcase.VO.ResourceKindEnum.video) {
       const video = await this.deps.VideoRepository.load(event.payload.id);
 
       const command = bg.command(
