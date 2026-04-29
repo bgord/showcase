@@ -1,8 +1,8 @@
 import * as bg from "@bgord/ui";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
-import React from "react";
 import { Form } from "../../app/services/newsletter-signup-form";
 import * as Components from "../components";
+import * as hooks from "../hooks";
 import { rootRoute } from "../router";
 
 export function NewsletterSignup() {
@@ -10,21 +10,21 @@ export function NewsletterSignup() {
   const { config } = rootRoute.useLoaderData();
 
   const email = bg.useTextField(Form.email.field);
-  const captchaRef = React.useRef<HCaptcha>(null);
+  const hcaptcha = hooks.useHcaptcha();
 
   const mutation = bg.useMutation({
     perform: async () => {
-      const result = await captchaRef.current!.execute({ async: true });
+      const token = await hcaptcha.execute();
 
       return fetch("/api/newsletter/request", {
         method: "POST",
         credentials: "include",
-        body: JSON.stringify({ email: email.value, ["h-captcha-response"]: result?.response }),
+        body: JSON.stringify({ email: email.value, ["h-captcha-response"]: token }),
       });
     },
     onSuccess: () => {
       email.clear();
-      captchaRef.current!.resetCaptcha();
+      hcaptcha.reset();
     },
     autoResetDelayMs: 5000,
   });
@@ -74,7 +74,7 @@ export function NewsletterSignup() {
         </button>
       </div>
 
-      <HCaptcha ref={captchaRef} sentry={false} sitekey={config.hcaptchaSitekey} size="invisible" />
+      <HCaptcha sitekey={config.hcaptchaSitekey} {...hcaptcha.attach} />
 
       {mutation.isDone && <Components.Success>{t("newsletter.sign_up.success")}</Components.Success>}
       {mutation.isError && <Components.ErrorText>{t("newsletter.sign_up.error")}</Components.ErrorText>}
