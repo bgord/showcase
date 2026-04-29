@@ -5,7 +5,7 @@ import type * as Newsletter from "+newsletter";
 export class CampaignContentResolverOnDemandAdapter implements Campaigns.Ports.CampaignContentResolverPort {
   async resolve(
     trigger: Campaigns.VO.CampaignTriggerOnDemandType,
-    _recipient: Newsletter.OHQ.Mailing,
+    _recipient: Newsletter.OHQ.Recipient,
   ): Promise<bg.MailerTemplateMessage> {
     return trigger.message;
   }

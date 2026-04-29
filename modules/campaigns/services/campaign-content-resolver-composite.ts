@@ -12,7 +12,7 @@ export class CampaignContentResolverCompositeAdapter implements Campaigns.Ports.
 
   async resolve(
     trigger: Campaigns.VO.CampaignTriggerType,
-    recipient: Newsletter.OHQ.Mailing,
+    recipient: Newsletter.OHQ.Recipient,
   ): Promise<bg.MailerTemplateMessage> {
     switch (trigger.name) {
       case "resource_published":

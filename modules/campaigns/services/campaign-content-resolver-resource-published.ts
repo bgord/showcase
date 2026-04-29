@@ -24,7 +24,7 @@ export class CampaignContentResolverResourcePublishedAdapter
 
   async resolve(
     trigger: Campaigns.VO.CampaignTriggerResourcePublishedType,
-    recipient: Newsletter.OHQ.Mailing,
+    recipient: Newsletter.OHQ.Recipient,
   ): Promise<bg.MailerTemplateMessage> {
     switch (trigger.kind) {
       case Showcase.VO.ResourceKindEnum.audio: {

@@ -5,6 +5,6 @@ import type * as Newsletter from "+newsletter";
 export interface CampaignContentResolverPort {
   resolve(
     trigger: Campaigns.VO.CampaignTriggerType,
-    recipient: Newsletter.OHQ.Mailing,
+    recipient: Newsletter.OHQ.Recipient,
   ): Promise<bg.MailerTemplateMessage>;
 }

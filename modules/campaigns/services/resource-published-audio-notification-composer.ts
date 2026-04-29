@@ -7,7 +7,7 @@ import type * as Showcase from "+showcase";
 type Config = {
   BASE_URL: tools.UrlWithoutSlashType;
   audio: Showcase.OHQ.PublishedAudio;
-  recipient: Newsletter.OHQ.Mailing;
+  recipient: Newsletter.OHQ.Recipient;
 };
 
 type Dependencies = { Clock: bg.ClockPort };
@@ -45,7 +45,7 @@ export class ResourcePublishedAudioNotificationComposer {
     return `${this.config.BASE_URL}/showcase#${this.config.audio.id}`;
   }
 
-  private getUnsubscribeLink(recipient: Newsletter.OHQ.Mailing) {
+  private getUnsubscribeLink(recipient: Newsletter.OHQ.Recipient) {
     return `${this.config.BASE_URL}/newsletter-signup/${recipient.id}/unsubscribe/${recipient.requestToken}/${recipient.requestToken}`;
   }
 }

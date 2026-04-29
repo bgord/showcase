@@ -5,7 +5,7 @@ import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
 class MailingListOHQDrizzle implements Newsletter.OHQ.MailingList {
-  async execute(): Promise<ReadonlyArray<Newsletter.OHQ.Mailing>> {
+  async execute(): Promise<ReadonlyArray<Newsletter.OHQ.Recipient>> {
     const result = await db
       .select({
         id: Schema.newsletterSignups.id,
