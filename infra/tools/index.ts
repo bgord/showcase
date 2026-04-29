@@ -8,6 +8,7 @@ import { createEventBus } from "./event-bus";
 import { createEventHandler } from "./event-handler";
 import { createEventStore } from "./event-store";
 import { HashContent } from "./hash-content.strategy";
+import { createJobQueue } from "./job-queue.adapter";
 import { createPrerequisites } from "./prerequisites";
 import { createShieldAuth } from "./shield-auth.strategy";
 import { createShieldBasicAuth } from "./shield-basic-auth.strategy";
@@ -34,6 +35,7 @@ type Dependencies = {
 };
 
 export async function createTools(Env: EnvironmentResultType, deps: Dependencies) {
+  const { JobQueue, JobQueueStatsProvider } = await createJobQueue(Env, deps);
   const EventBus = createEventBus(deps);
   const EventStore = createEventStore(Env, { ...deps, EventBus });
   const CronScheduler = await createCronScheduler(Env, deps);
@@ -55,5 +57,7 @@ export async function createTools(Env: EnvironmentResultType, deps: Dependencies
     BuildInfoConfig: createBuildInfoConfig(Env, deps),
     HashContent,
     SseRegistry: createSseRegistry(),
+    JobQueue,
+    JobQueueStatsProvider,
   };
 }
