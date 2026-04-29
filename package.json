@@ -40,7 +40,7 @@
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "1.6.9",
-    "@bgord/bun": "1.18.10",
+    "@bgord/bun": "1.18.11",
     "@bgord/design": "1.6.12",
     "@bgord/ui": "0.8.34",
     "@hcaptcha/react-hcaptcha": "2.0.2",
