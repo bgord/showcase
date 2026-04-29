@@ -1,17 +1,28 @@
-import type * as Campaigns from "+campaigns";
-import type * as Showcase from "+showcase";
+import * as v from "valibot";
+import * as Campaigns from "+campaigns";
+import * as Showcase from "+showcase";
 
-export type CampaignTriggerResourcePublished = {
-  name: "resource_published";
-  id: Showcase.VO.ResourceIdType;
-  kind: Showcase.VO.ResourceKindEnum;
-};
+export const CampaignTriggerResourcePublished = v.object({
+  name: v.literal("resource_published"),
+  id: Showcase.VO.ResourceId,
+  kind: v.enum(Showcase.VO.ResourceKindEnum),
+});
 
-export type CampaignTriggerOnDemand = { name: "on_demand"; content: Campaigns.VO.CampaignContent };
+export const CampaignTriggerOnDemand = v.object({
+  name: v.literal("on_demand"),
+  content: Campaigns.VO.CampaignContent,
+});
 
-export type CampaignTriggerMonthlyDigest = { name: "monthly_digest" };
+export const CampaignTriggerMonthlyDigest = v.object({ name: v.literal("monthly_digest") });
 
-export type CampaignTrigger =
-  | CampaignTriggerResourcePublished
-  | CampaignTriggerOnDemand
-  | CampaignTriggerMonthlyDigest;
+export const CampaignTrigger = v.variant("name", [
+  CampaignTriggerResourcePublished,
+  CampaignTriggerOnDemand,
+  CampaignTriggerMonthlyDigest,
+]);
+
+export type CampaignTriggerResourcePublishedType = v.InferOutput<typeof CampaignTriggerResourcePublished>;
+export type CampaignTriggerOnDemandType = v.InferOutput<typeof CampaignTriggerOnDemand>;
+export type CampaignTriggerMonthlyDigestType = v.InferOutput<typeof CampaignTriggerMonthlyDigest>;
+
+export type CampaignTriggerType = v.InferOutput<typeof CampaignTrigger>;
