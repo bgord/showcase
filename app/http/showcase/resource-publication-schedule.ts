@@ -3,23 +3,23 @@ import * as tools from "@bgord/tools";
 import type hono from "hono";
 import * as v from "valibot";
 import type * as infra from "+infra";
-import * as Publishing from "+publishing";
+import * as Showcase from "+showcase";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
-  CommandBus: bg.CommandBusPort<Publishing.Commands.ResourcePublicationScheduleCommandType>;
+  CommandBus: bg.CommandBusPort<Showcase.Commands.ResourcePublicationScheduleCommandType>;
 };
 
 export const ResourcePublicationSchedule = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
   const body = await c.req.json();
   const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
 
-  const resourceId = v.parse(Publishing.VO.ResourceId, c.req.param("resourceId"));
+  const resourceId = v.parse(Showcase.VO.ResourceId, c.req.param("resourceId"));
   const scheduledFor = v.parse(tools.TimestampValue, body.scheduledFor);
 
   const command = bg.command(
-    Publishing.Commands.ResourcePublicationScheduleCommand,
+    Showcase.Commands.ResourcePublicationScheduleCommand,
     { revision, payload: { id: resourceId, scheduledFor } },
     deps,
   );

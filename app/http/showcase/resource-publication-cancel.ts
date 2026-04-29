@@ -3,21 +3,21 @@ import * as tools from "@bgord/tools";
 import type hono from "hono";
 import * as v from "valibot";
 import type * as infra from "+infra";
-import * as Publishing from "+publishing";
+import * as Showcase from "+showcase";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
-  CommandBus: bg.CommandBusPort<Publishing.Commands.ResourcePublicationCancelCommandType>;
+  CommandBus: bg.CommandBusPort<Showcase.Commands.ResourcePublicationCancelCommandType>;
 };
 
 export const ResourcePublicationCancel = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
   const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
 
-  const resourceId = v.parse(Publishing.VO.ResourceId, c.req.param("resourceId"));
+  const resourceId = v.parse(Showcase.VO.ResourceId, c.req.param("resourceId"));
 
   const command = bg.command(
-    Publishing.Commands.ResourcePublicationCancelCommand,
+    Showcase.Commands.ResourcePublicationCancelCommand,
     { revision, payload: { id: resourceId } },
     deps,
   );

@@ -3,7 +3,6 @@ import * as tools from "@bgord/tools";
 import { Hono } from "hono";
 import type * as infra from "+infra";
 import { languages } from "+languages";
-import * as Publishing from "+publishing";
 import * as Showcase from "+showcase";
 import * as HTTP from "+app/http";
 import type { BootstrapType } from "+infra/bootstrap";
@@ -132,23 +131,23 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     "/:resourceId/publish",
     Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
-    HTTP.Publishing.ResourcePublish(deps),
+    HTTP.Showcase.ResourcePublish(deps),
   );
   publishing.post(
     "/:resourceId/unpublish",
     Tools.ShieldRateLimit.handle(),
-    HTTP.Publishing.ResourceUnpublish(deps),
+    HTTP.Showcase.ResourceUnpublish(deps),
   );
-  publishing.delete("/:resourceId", Tools.ShieldRateLimit.handle(), HTTP.Publishing.ResourceDelete(deps));
+  publishing.delete("/:resourceId", Tools.ShieldRateLimit.handle(), HTTP.Showcase.ResourceDelete(deps));
   publishing.post(
     "/:resourceId/publication/schedule",
     Tools.ShieldRateLimit.handle(),
-    HTTP.Publishing.ResourcePublicationSchedule(deps),
+    HTTP.Showcase.ResourcePublicationSchedule(deps),
   );
   publishing.post(
     "/:resourceId/publication/cancel",
     Tools.ShieldRateLimit.handle(),
-    HTTP.Publishing.ResourcePublicationCancel(deps),
+    HTTP.Showcase.ResourcePublicationCancel(deps),
   );
 
   server.route("/publishing", publishing);
@@ -221,7 +220,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.ShieldRateLimit.handle(),
     HTTP.Showcase.ResourceGet({
       ...deps,
-      ResourceAccessPolicy: new Publishing.OHQ.ResourceAccessPolicy({
+      ResourceAccessPolicy: new Showcase.OHQ.ResourceAccessPolicy({
         GetResourceQuery: Adapters.Publishing.GetResourceQuery,
       }),
     }),

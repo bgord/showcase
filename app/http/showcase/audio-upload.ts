@@ -3,7 +3,6 @@ import * as tools from "@bgord/tools";
 import type hono from "hono";
 import * as v from "valibot";
 import type * as infra from "+infra";
-import * as Publishing from "+publishing";
 import * as Showcase from "+showcase";
 
 type Dependencies = {
@@ -21,7 +20,7 @@ export const AudioUpload = (deps: Dependencies) => async (c: hono.Context<infra.
     v.parse(tools.Basename, deps.IdProvider.generate()),
   );
 
-  const id = v.parse(Publishing.VO.ResourceId, deps.IdProvider.generate());
+  const id = v.parse(Showcase.VO.ResourceId, deps.IdProvider.generate());
   const title = v.parse(Showcase.VO.Title, body.get("title"));
   const date = v.parse(tools.DayIsoId, body.get("date"));
 

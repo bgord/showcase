@@ -5,7 +5,6 @@ import { HTTPException } from "hono/http-exception";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 import * as v from "valibot";
 import * as Newsletter from "+newsletter";
-import * as Publishing from "+publishing";
 import * as Showcase from "+showcase";
 
 type Dependencies = { Logger: bg.LoggerPort };
@@ -27,7 +26,6 @@ const validationErrors = [
 const invariants = Object.values({
   ...bg.Preferences.Invariants,
   ...Newsletter.Invariants,
-  ...Publishing.Invariants,
   ...Showcase.Invariants,
 });
 

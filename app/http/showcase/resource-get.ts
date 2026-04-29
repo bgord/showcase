@@ -3,12 +3,11 @@ import * as tools from "@bgord/tools";
 import type hono from "hono";
 import * as v from "valibot";
 import type * as infra from "+infra";
-import type * as Publishing from "+publishing";
 import * as Showcase from "+showcase";
 
 type Dependencies = {
   RemoteFileStorage: bg.RemoteFileStoragePort;
-  ResourceAccessPolicy: Publishing.OHQ.ResourceAccessPolicy;
+  ResourceAccessPolicy: Showcase.OHQ.ResourceAccessPolicy;
 };
 
 export const ResourceGet = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
