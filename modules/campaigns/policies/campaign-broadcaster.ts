@@ -1,23 +1,33 @@
 import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
-import type * as Campaigns from "+campaigns";
+import * as Campaigns from "+campaigns";
 import type * as Newsletter from "+newsletter";
 
 type AcceptedJob = bg.System.Jobs.SendEmailJobType;
+type AcceptedEvent = Campaigns.Events.CampaignRequestedEventType;
 
 type Dependencies = {
+  EventBus: bg.EventBusPort<AcceptedEvent>;
+  EventHandler: bg.EventHandlerStrategy;
   Clock: bg.ClockPort;
   IdProvider: bg.IdProviderPort;
-  MailingListOHQ: Newsletter.OHQ.MailingList;
   JobQueue: bg.JobQueuePort<AcceptedJob>;
+  MailingListOHQ: Newsletter.OHQ.MailingList;
   resolver: Campaigns.Ports.CampaignContentResolverPort;
   EMAIL_FROM: tools.EmailType;
 };
 
 export class CampaignRequestedMailerPolicy {
-  constructor(private readonly deps: Dependencies) {}
+  // Stryker disable all
+  constructor(private readonly deps: Dependencies) {
+    deps.EventBus.on(
+      Campaigns.Events.CAMPAIGN_REQUESTED_EVENT,
+      deps.EventHandler.handle(this.onCampaignRequestedEvent.bind(this)),
+    );
+  }
+  // Stryker restore all
 
-  async handle(event: Campaigns.Events.CampaignRequestedEventType): Promise<void> {
+  async onCampaignRequestedEvent(event: Campaigns.Events.CampaignRequestedEventType) {
     const recipients = await this.deps.MailingListOHQ.execute();
 
     for (const recipient of recipients) {
