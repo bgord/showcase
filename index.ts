@@ -44,7 +44,7 @@ import { handler } from "./web/entry-server";
           : bg.StaticFileStrategyNoop,
       ),
       "/api/*": server.fetch,
-      "/*": bg.SSRBun.essentials(handler, di.Adapters.System),
+      "/*": bg.SSRBun.essentials(handler, di.Adapters.System, { csp: bg.SsrCsp.hcaptcha }),
     },
   });
 
