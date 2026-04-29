@@ -8,6 +8,7 @@ import { ListResourcesScheduledForPublicationQuery } from "./list-resources-sche
 import { ListShowcaseQuery } from "./list-showcase.adapter";
 import { ListVideosQuery } from "./list-videos.adapter";
 import { createPhotoRepository } from "./photo-repository.adapter";
+import { PublishedVideoGetOHQ } from "./published-video-get.adapter";
 import { ResourceExistsQuery } from "./resource-exists.adapter";
 import { createResourceRepository } from "./resource-repository.adapter";
 import { createVideoRepository } from "./video-repository.adapter";
@@ -31,5 +32,6 @@ export function createShowcaseAdapters(deps: Dependencies) {
     ListResourcesScheduledForPublicationQuery,
     ResourceExistsQuery,
     ResourceRepository: createResourceRepository(deps),
+    PublishedVideoGetOHQ,
   };
 }
