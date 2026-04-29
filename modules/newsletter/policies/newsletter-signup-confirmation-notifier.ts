@@ -2,6 +2,7 @@ import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import * as Newsletter from "+newsletter";
 
+type AcceptedJob = bg.System.Jobs.SendEmailJobType;
 type AcceptedEvent =
   | Newsletter.Events.NewsletterSignupRequestedEventType
   | Newsletter.Events.NewsletterSignupConfirmationResentEventType;
@@ -13,7 +14,7 @@ type Dependencies = {
   Clock: bg.ClockPort;
   BASE_URL: tools.UrlWithoutSlashType;
   EMAIL_FROM: tools.EmailType;
-  JobQueue: bg.JobQueuePort<bg.System.Jobs.SendEmailJobType>;
+  JobQueue: bg.JobQueuePort<AcceptedJob>;
 };
 
 export class NewsletterSignupConfirmationNotifier {
