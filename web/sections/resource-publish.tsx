@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import type { ResourceSnapshot } from "../../modules/publishing/value-objects/resource-snapshot";
+import type { ResourceSnapshot } from "../../modules/showcase/value-objects/resource-snapshot";
 
 export function ResourcePublish(props: ResourceSnapshot) {
   const t = bg.useTranslations();

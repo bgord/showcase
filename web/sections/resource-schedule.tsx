@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { Form } from "../../app/services/resource-schedule-form";
-import type { ResourceSnapshot } from "../../modules/publishing/value-objects/resource-snapshot";
+import type { ResourceSnapshot } from "../../modules/showcase/value-objects/resource-snapshot";
 import * as Components from "../components";
 
 export function ResourceSchedule(props: ResourceSnapshot) {
