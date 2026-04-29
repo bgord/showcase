@@ -1,7 +1,6 @@
 import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import * as Publishing from "+publishing";
 import * as Showcase from "+showcase";
 
 type Dependencies = {
@@ -11,7 +10,7 @@ type Dependencies = {
   ImageProcessor: bg.ImageProcessorPort;
   TemporaryFile: bg.TemporaryFilePort;
   RemoteFileStorage: bg.RemoteFileStoragePort;
-  ResourceManager: Publishing.OHS.ResourceManager;
+  ResourceManager: Showcase.Services.ResourceManager;
   PhotoRepository: Showcase.Ports.PhotoRepositoryPort;
 };
 
@@ -44,7 +43,7 @@ export const handlePhotoUploadCommand =
       maxSide: Showcase.VO.PhotoThumbnailSide,
     });
 
-    await deps.ResourceManager.create(command.payload.id, Publishing.VO.ResourceKindEnum.photo);
+    await deps.ResourceManager.create(command.payload.id, Showcase.VO.ResourceKindEnum.photo);
 
     const originalKey = Showcase.VO.PhotoKeyFactory.stable(command.payload.id);
     await deps.RemoteFileStorage.putFromPath({ key: originalKey, path: original });

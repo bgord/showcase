@@ -1,6 +1,5 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import type * as Publishing from "+publishing";
 import * as Events from "+showcase/events";
 import * as Invariants from "+showcase/invariants";
 import * as VO from "+showcase/value-objects";
@@ -17,7 +16,7 @@ export class Audio {
   });
   // Stryker restore all
 
-  readonly id: Publishing.VO.ResourceIdType;
+  readonly id: VO.ResourceIdType;
   public status: VO.AudioStatusEnum = VO.AudioStatusEnum.draft;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
   public key?: tools.ObjectKeyType;
@@ -25,17 +24,13 @@ export class Audio {
   private readonly pending: Array<AudioEventType> = [];
 
   private constructor(
-    id: Publishing.VO.ResourceIdType,
+    id: VO.ResourceIdType,
     readonly deps: Dependencies,
   ) {
     this.id = id;
   }
 
-  static build(
-    id: Publishing.VO.ResourceIdType,
-    events: ReadonlyArray<AudioEventType>,
-    deps: Dependencies,
-  ): Audio {
+  static build(id: VO.ResourceIdType, events: ReadonlyArray<AudioEventType>, deps: Dependencies): Audio {
     const audio = new Audio(id, deps);
 
     events.forEach((event) => audio.apply(event));
@@ -44,7 +39,7 @@ export class Audio {
   }
 
   static upload(
-    id: Publishing.VO.ResourceIdType,
+    id: VO.ResourceIdType,
     key: tools.ObjectKeyType,
     description: { title: VO.TitleType; date: tools.DayIsoIdType },
     deps: Dependencies,
@@ -107,7 +102,7 @@ export class Audio {
     }
   }
 
-  static getStream(id: Publishing.VO.ResourceIdType) {
+  static getStream(id: VO.ResourceIdType) {
     return `audio_${id}`;
   }
 }

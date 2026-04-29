@@ -1,6 +1,5 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import type * as Publishing from "+publishing";
 import * as Events from "+showcase/events";
 import * as Invariants from "+showcase/invariants";
 import * as VO from "+showcase/value-objects";
@@ -17,7 +16,7 @@ export class Video {
   });
   // Stryker restore all
 
-  readonly id: Publishing.VO.ResourceIdType;
+  readonly id: VO.ResourceIdType;
   public status: VO.VideoStatusEnum = VO.VideoStatusEnum.draft;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
   public key?: tools.ObjectKeyType;
@@ -25,17 +24,13 @@ export class Video {
   private readonly pending: Array<VideoEventType> = [];
 
   private constructor(
-    id: Publishing.VO.ResourceIdType,
+    id: VO.ResourceIdType,
     readonly deps: Dependencies,
   ) {
     this.id = id;
   }
 
-  static build(
-    id: Publishing.VO.ResourceIdType,
-    events: ReadonlyArray<VideoEventType>,
-    deps: Dependencies,
-  ): Video {
+  static build(id: VO.ResourceIdType, events: ReadonlyArray<VideoEventType>, deps: Dependencies): Video {
     const video = new Video(id, deps);
 
     events.forEach((event) => video.apply(event));
@@ -44,7 +39,7 @@ export class Video {
   }
 
   static upload(
-    id: Publishing.VO.ResourceIdType,
+    id: VO.ResourceIdType,
     key: tools.ObjectKeyType,
     description: { title: VO.TitleType; date: tools.DayIsoIdType },
     deps: Dependencies,
@@ -107,7 +102,7 @@ export class Video {
     }
   }
 
-  static getStream(id: Publishing.VO.ResourceIdType) {
+  static getStream(id: VO.ResourceIdType) {
     return `video_${id}`;
   }
 }

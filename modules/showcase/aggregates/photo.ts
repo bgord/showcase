@@ -1,6 +1,5 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import type * as Publishing from "+publishing";
 import * as Events from "+showcase/events";
 import * as Invariants from "+showcase/invariants";
 import * as VO from "+showcase/value-objects";
@@ -17,7 +16,7 @@ export class Photo {
   });
   // Stryker restore all
 
-  readonly id: Publishing.VO.ResourceIdType;
+  readonly id: VO.ResourceIdType;
   public status: VO.PhotoStatusEnum = VO.PhotoStatusEnum.draft;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
   public original?: tools.ObjectKeyType;
@@ -26,17 +25,13 @@ export class Photo {
   private readonly pending: Array<PhotoEventType> = [];
 
   private constructor(
-    id: Publishing.VO.ResourceIdType,
+    id: VO.ResourceIdType,
     readonly deps: Dependencies,
   ) {
     this.id = id;
   }
 
-  static build(
-    id: Publishing.VO.ResourceIdType,
-    events: ReadonlyArray<PhotoEventType>,
-    deps: Dependencies,
-  ): Photo {
+  static build(id: VO.ResourceIdType, events: ReadonlyArray<PhotoEventType>, deps: Dependencies): Photo {
     const photo = new Photo(id, deps);
 
     events.forEach((event) => photo.apply(event));
@@ -45,7 +40,7 @@ export class Photo {
   }
 
   static upload(
-    id: Publishing.VO.ResourceIdType,
+    id: VO.ResourceIdType,
     original: tools.ObjectKeyType,
     thumbnail: tools.ObjectKeyType,
     description: { title: VO.TitleType; location: VO.LocationType; date: tools.DayIsoIdType },
@@ -118,7 +113,7 @@ export class Photo {
     }
   }
 
-  static getStream(id: Publishing.VO.ResourceIdType) {
+  static getStream(id: VO.ResourceIdType) {
     return `photo_${id}`;
   }
 }

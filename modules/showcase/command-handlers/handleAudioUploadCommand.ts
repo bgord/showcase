@@ -1,6 +1,5 @@
 import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import * as Publishing from "+publishing";
 import * as Showcase from "+showcase";
 
 type Dependencies = {
@@ -8,7 +7,7 @@ type Dependencies = {
   Clock: bg.ClockPort;
   TemporaryFile: bg.TemporaryFilePort;
   RemoteFileStorage: bg.RemoteFileStoragePort;
-  ResourceManager: Publishing.OHS.ResourceManager;
+  ResourceManager: Showcase.Services.ResourceManager;
   AudioRepository: Showcase.Ports.AudioRepositoryPort;
 };
 
@@ -16,7 +15,7 @@ export const handleAudioUploadCommand =
   (deps: Dependencies) => async (command: Showcase.Commands.AudioUploadCommandType) => {
     const temporary = tools.FilePathAbsolute.fromString(command.payload.absoluteFilePath);
 
-    await deps.ResourceManager.create(command.payload.id, Publishing.VO.ResourceKindEnum.audio);
+    await deps.ResourceManager.create(command.payload.id, Showcase.VO.ResourceKindEnum.audio);
 
     const key = Showcase.VO.AudioKeyFactory.stable(command.payload.id);
     await deps.RemoteFileStorage.putFromPath({ key, path: temporary });
