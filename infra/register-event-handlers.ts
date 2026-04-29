@@ -48,7 +48,6 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
           ...deps,
         },
       ),
-      OnDemand: new Campaigns.Services.CampaignContentResolverOnDemandAdapter(),
     }),
   });
 }

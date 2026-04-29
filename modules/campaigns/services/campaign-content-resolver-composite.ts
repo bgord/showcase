@@ -2,10 +2,7 @@ import type * as bg from "@bgord/bun";
 import type * as Campaigns from "+campaigns";
 import type * as Newsletter from "+newsletter";
 
-type Dependencies = {
-  ResourcePublished: Campaigns.Ports.CampaignContentResolverPort;
-  OnDemand: Campaigns.Ports.CampaignContentResolverPort;
-};
+type Dependencies = { ResourcePublished: Campaigns.Ports.CampaignContentResolverPort };
 
 export class CampaignContentResolverCompositeAdapter implements Campaigns.Ports.CampaignContentResolverPort {
   constructor(private readonly deps: Dependencies) {}
@@ -17,8 +14,6 @@ export class CampaignContentResolverCompositeAdapter implements Campaigns.Ports.
     switch (trigger.name) {
       case "resource_published":
         return this.deps.ResourcePublished.resolve(trigger, recipient);
-      case "on_demand":
-        return this.deps.OnDemand.resolve(trigger, recipient);
     }
   }
 }
