@@ -1,1 +1,2 @@
-export * from "./campain-trigger";
+export * from "./campaign-content";
+export * from "./campaign-trigger";
