@@ -1,49 +1,62 @@
-import * as bg from "@bgord/bun";
-import * as v from "valibot";
+import type * as bg from "@bgord/bun";
+import type * as tools from "@bgord/tools";
 import type * as Campaigns from "+campaigns";
 import * as Showcase from "+showcase";
+import * as Services from "+campaigns/services";
+
+type Config = { BASE_URL: tools.UrlWithoutSlashType };
 
 type Dependencies = {
   PublishedAudioGet: Showcase.OHQ.PublishedAudioGet;
   PublishedVideoGet: Showcase.OHQ.PublishedVideoGet;
   PublishedPhotoGet: Showcase.OHQ.PublishedPhotoGet;
+  Clock: bg.ClockPort;
 };
 
 export class CampaignContentResolverResourcePublishedAdapter
   implements Campaigns.Ports.CampaignContentResolverPort
 {
-  constructor(private readonly deps: Dependencies) {}
+  constructor(
+    private readonly config: Config,
+    private readonly deps: Dependencies,
+  ) {}
 
   async resolve(
     trigger: Campaigns.VO.CampaignTriggerResourcePublishedType,
   ): Promise<bg.MailerTemplateMessage> {
     switch (trigger.kind) {
       case Showcase.VO.ResourceKindEnum.audio: {
-        const metadata = await this.deps.PublishedAudioGet.execute(trigger.id);
+        const audio = await this.deps.PublishedAudioGet.execute(trigger.id);
+        if (!audio) throw new Error("Missing audio");
 
-        if (!metadata) throw new Error("Missing audio");
-        return {
-          subject: v.parse(bg.MailerSubject, metadata.key),
-          html: v.parse(bg.MailerContentHtml, "ok"),
-        };
+        const composer = new Services.ResourcePublishedAudioNotificationComposer(
+          { ...this.config, audio },
+          this.deps,
+        );
+
+        return composer.compose();
       }
       case Showcase.VO.ResourceKindEnum.video: {
-        const metadata = await this.deps.PublishedVideoGet.execute(trigger.id);
+        const video = await this.deps.PublishedVideoGet.execute(trigger.id);
+        if (!video) throw new Error("Missing video");
 
-        if (!metadata) throw new Error("Missing video");
-        return {
-          subject: v.parse(bg.MailerSubject, metadata.key),
-          html: v.parse(bg.MailerContentHtml, "ok"),
-        };
+        const composer = new Services.ResourcePublishedVideoNotificationComposer(
+          { ...this.config, video },
+          this.deps,
+        );
+
+        return composer.compose();
       }
       case Showcase.VO.ResourceKindEnum.photo: {
-        const metadata = await this.deps.PublishedPhotoGet.execute(trigger.id);
+        const photo = await this.deps.PublishedPhotoGet.execute(trigger.id);
+        if (!photo) throw new Error("Missing photo");
 
-        if (!metadata) throw new Error("Missing photo");
-        return {
-          subject: v.parse(bg.MailerSubject, metadata.thumbnail),
-          html: v.parse(bg.MailerContentHtml, "ok"),
-        };
+        const composer = new Services.ResourcePublishedPhotoNotificationComposer(
+          { ...this.config, photo },
+          this.deps,
+        );
+
+        return composer.compose();
       }
     }
   }
