@@ -10,7 +10,6 @@ class PublishedPhotoGetOHQDrizzle implements Showcase.OHQ.PublishedPhotoGet {
     const result = await db
       .select({
         id: Schema.photos.id,
-        thumbnail: Schema.photos.thumbnail,
         title: Schema.photos.title,
         date: Schema.photos.date,
         location: Schema.photos.location,
@@ -23,7 +22,6 @@ class PublishedPhotoGetOHQDrizzle implements Showcase.OHQ.PublishedPhotoGet {
     if (!result[0]) return null;
     return {
       id: v.parse(Showcase.VO.ResourceId, result[0].id),
-      thumbnail: v.parse(tools.ObjectKey, result[0].thumbnail),
       title: v.parse(Showcase.VO.Title, result[0].title),
       date: v.parse(tools.DayIsoId, result[0].date),
       location: v.parse(Showcase.VO.Location, result[0].location),
