@@ -9,6 +9,7 @@ import { ListShowcaseQuery } from "./list-showcase.adapter";
 import { ListVideosQuery } from "./list-videos.adapter";
 import { createPhotoRepository } from "./photo-repository.adapter";
 import { PublishedAudioGetOHQ } from "./published-audio-get.adapter";
+import { PublishedPhotoGetOHQ } from "./published-photo-get.adapter";
 import { PublishedVideoGetOHQ } from "./published-video-get.adapter";
 import { ResourceExistsQuery } from "./resource-exists.adapter";
 import { createResourceRepository } from "./resource-repository.adapter";
@@ -35,5 +36,6 @@ export function createShowcaseAdapters(deps: Dependencies) {
     ResourceRepository: createResourceRepository(deps),
     PublishedVideoGetOHQ,
     PublishedAudioGetOHQ,
+    PublishedPhotoGetOHQ,
   };
 }

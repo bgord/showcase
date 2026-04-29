@@ -10,7 +10,6 @@ class PublishedAudioGetOHQDrizzle implements Showcase.OHQ.PublishedAudioGet {
     const result = await db
       .select({
         id: Schema.audios.id,
-        revision: Schema.audios.revision,
         key: Schema.audios.key,
         title: Schema.audios.title,
         date: Schema.audios.date,

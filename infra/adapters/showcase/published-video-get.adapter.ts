@@ -10,7 +10,6 @@ class PublishedVideoGetOHQDrizzle implements Showcase.OHQ.PublishedVideoGet {
     const result = await db
       .select({
         id: Schema.videos.id,
-        revision: Schema.videos.revision,
         key: Schema.videos.key,
         title: Schema.videos.title,
         date: Schema.videos.date,
