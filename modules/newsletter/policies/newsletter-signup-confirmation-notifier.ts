@@ -11,9 +11,9 @@ type Dependencies = {
   EventHandler: bg.EventHandlerStrategy;
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
-  Mailer: bg.MailerPort;
   BASE_URL: tools.UrlWithoutSlashType;
   EMAIL_FROM: tools.EmailType;
+  JobQueue: bg.JobQueuePort<bg.System.Jobs.SendEmailJobType>;
 };
 
 export class NewsletterSignupConfirmationNotifier {
@@ -36,12 +36,12 @@ export class NewsletterSignupConfirmationNotifier {
       this.deps,
     );
 
-    const template = new bg.MailerTemplate(
-      { from: this.deps.EMAIL_FROM, to: event.payload.email },
-      composer.compose(),
+    const job = bg.job(
+      bg.System.Jobs.SendEmailJobSchema,
+      { from: this.deps.EMAIL_FROM, to: event.payload.email, ...composer.compose() },
+      this.deps,
     );
 
-    // TODO: Make it a job
-    await this.deps.Mailer.send(template);
+    await this.deps.JobQueue.enqueue(job);
   }
 }

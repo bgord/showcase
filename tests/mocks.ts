@@ -620,3 +620,17 @@ export const photoResource: Showcase.VO.PhotoSnapshot = {
     scheduledFor: null,
   },
 };
+
+export const GenericSendEmailJob = {
+  id: expectAnyId,
+  correlationId: correlationId,
+  createdAt: T0.ms,
+  name: bg.System.Jobs.SEND_EMAIL_JOB,
+  revision: 0,
+  payload: {
+    subject: expect.any(String),
+    html: expect.any(String),
+    to: email,
+    from: v.parse(tools.Email, "abc@example.com"),
+  },
+} satisfies bg.System.Jobs.SendEmailJobType;

@@ -19,16 +19,12 @@ describe("NewsletterSignupConfirmationNotifier", async () => {
   });
 
   test("onEvent", async () => {
-    using mailerSend = spyOn(di.Adapters.System.Mailer, "send");
+    using jobEnqueue = spyOn(di.Tools.JobQueue, "enqueue");
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       policy.onEvent(mocks.GenericNewsletterSignupRequestedEvent),
     );
 
-    expect(mailerSend).toHaveBeenCalledWith({
-      attachments: undefined,
-      config: { from: di.Env.EMAIL_FROM, to: mocks.GenericNewsletterSignupRequestedEvent.payload.email },
-      message: { subject: expect.any(String), html: expect.any(String) },
-    });
+    expect(jobEnqueue).toHaveBeenCalledWith(mocks.GenericSendEmailJob);
   });
 });
