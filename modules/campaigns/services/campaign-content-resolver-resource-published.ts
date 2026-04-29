@@ -1,10 +1,11 @@
 import type * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import type * as Campaigns from "+campaigns";
+import type * as Newsletter from "+newsletter";
 import * as Showcase from "+showcase";
 import * as Services from "+campaigns/services";
 
-type Config = { BASE_URL: tools.UrlWithoutSlashType };
+type Config = { BASE_URL: tools.UrlWithoutSlashType; recipient: Newsletter.OHQ.Mailing };
 
 type Dependencies = {
   PublishedAudioGet: Showcase.OHQ.PublishedAudioGet;
