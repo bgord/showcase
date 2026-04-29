@@ -26,6 +26,8 @@
       "+preferences/*": ["./modules/preferences/*"],
       "+newsletter": ["./modules/newsletter/index"],
       "+newsletter/*": ["./modules/newsletter/*"],
+      "+campaigns": ["./modules/campaigns/index"],
+      "+campaigns/*": ["./modules/campaigns/*"],
       "+showcase": ["./modules/showcase/index"],
       "+showcase/*": ["./modules/showcase/*"]
     },
