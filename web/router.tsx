@@ -10,7 +10,11 @@ import * as API from "./api";
 import { NotFound } from "./not-found";
 import { Shell } from "./shell";
 
-type RouterContext = { request: Request | null; nonce: string; config: { hcaptchaSitekey: string } };
+type RouterContext = {
+  request: Request | null;
+  nonce: string;
+  config: { hcaptchaSitekey: string; NEWSLETTER_SIGNUP_ENABLED: boolean };
+};
 
 export const rootRoute = createRootRouteWithContext<RouterContext>()({
   head: () => ({

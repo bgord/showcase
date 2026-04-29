@@ -1,9 +1,10 @@
 import * as bg from "@bgord/ui";
-import { landingRoute } from "../router";
+import { landingRoute, rootRoute } from "../router";
 import * as Sections from "../sections";
 
 export function Landing() {
   const t = bg.useTranslations();
+  const { config } = rootRoute.useLoaderData();
   const { publications } = landingRoute.useLoaderData();
 
   return (
@@ -23,7 +24,7 @@ export function Landing() {
         </div>
       </header>
       <Sections.Publications publications={publications} />
-      <Sections.NewsletterSignup />
+      {config.NEWSLETTER_SIGNUP_ENABLED && <Sections.NewsletterSignup />}
     </main>
   );
 }
