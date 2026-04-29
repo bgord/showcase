@@ -5,7 +5,7 @@ import type * as Newsletter from "+newsletter";
 import * as Showcase from "+showcase";
 import * as Services from "+campaigns/services";
 
-type Config = { BASE_URL: tools.UrlWithoutSlashType; recipient: Newsletter.OHQ.Mailing };
+type Config = { BASE_URL: tools.UrlWithoutSlashType };
 
 type Dependencies = {
   PublishedAudioGet: Showcase.OHQ.PublishedAudioGet;
@@ -24,6 +24,7 @@ export class CampaignContentResolverResourcePublishedAdapter
 
   async resolve(
     trigger: Campaigns.VO.CampaignTriggerResourcePublishedType,
+    recipient: Newsletter.OHQ.Mailing,
   ): Promise<bg.MailerTemplateMessage> {
     switch (trigger.kind) {
       case Showcase.VO.ResourceKindEnum.audio: {
@@ -31,7 +32,7 @@ export class CampaignContentResolverResourcePublishedAdapter
         if (!audio) throw new Error("Missing audio");
 
         const composer = new Services.ResourcePublishedAudioNotificationComposer(
-          { ...this.config, audio },
+          { ...this.config, recipient, audio },
           this.deps,
         );
 
@@ -42,7 +43,7 @@ export class CampaignContentResolverResourcePublishedAdapter
         if (!video) throw new Error("Missing video");
 
         const composer = new Services.ResourcePublishedVideoNotificationComposer(
-          { ...this.config, video },
+          { ...this.config, recipient, video },
           this.deps,
         );
 
@@ -53,7 +54,7 @@ export class CampaignContentResolverResourcePublishedAdapter
         if (!photo) throw new Error("Missing photo");
 
         const composer = new Services.ResourcePublishedPhotoNotificationComposer(
-          { ...this.config, photo },
+          { ...this.config, recipient, photo },
           this.deps,
         );
 
