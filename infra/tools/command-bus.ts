@@ -1,4 +1,5 @@
 import * as bg from "@bgord/bun";
+import type * as Campaigns from "+campaigns";
 import type * as Newsletter from "+newsletter";
 import type * as Showcase from "+showcase";
 
@@ -21,6 +22,7 @@ type AcceptedCommand =
   | Showcase.Commands.ResourceUnpublishCommandType
   | Showcase.Commands.ResourcePublicationScheduleCommandType
   | Showcase.Commands.ResourcePublicationCancelCommandType
+  | Campaigns.Commands.CampaignRequestCommandType
   | bg.Preferences.Commands.SetUserLanguageCommandType;
 
 export function createCommandBus(deps: Dependencies): bg.CommandBusPort<AcceptedCommand> {
