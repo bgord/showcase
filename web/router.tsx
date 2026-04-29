@@ -10,7 +10,7 @@ import * as API from "./api";
 import { NotFound } from "./not-found";
 import { Shell } from "./shell";
 
-type RouterContext = { request: Request | null; nonce: string };
+type RouterContext = { request: Request | null; nonce: string; config: { hcaptchaSitekey: string } };
 
 export const rootRoute = createRootRouteWithContext<RouterContext>()({
   head: () => ({
@@ -26,7 +26,7 @@ export const rootRoute = createRootRouteWithContext<RouterContext>()({
       API.I18N.get(context.request),
     ]);
 
-    return { session, i18n };
+    return { session, i18n, config: context.config };
   },
   notFoundComponent: NotFound,
 });

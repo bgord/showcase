@@ -9,7 +9,7 @@ import { registerEventHandlers } from "+infra/register-event-handlers";
 import { registerSseHandlers } from "+infra/register-sse-handlers";
 import { AdminAccountCreator } from "./scripts/admin-account-creator";
 import { createServer } from "./server";
-import { handler } from "./web/entry-server";
+import { createHandler } from "./web/entry-server";
 
 (async function main() {
   const di = await bootstrap();
@@ -44,7 +44,11 @@ import { handler } from "./web/entry-server";
           : bg.StaticFileStrategyNoop,
       ),
       "/api/*": server.fetch,
-      "/*": bg.SSRBun.essentials(handler, di.Adapters.System, { csp: bg.SsrCsp.hcaptcha }),
+      "/*": bg.SSRBun.essentials(
+        createHandler({ hcaptchaSitekey: di.Env.HCAPTCHA_SITE_KEY }),
+        di.Adapters.System,
+        { csp: bg.SsrCsp.hcaptcha },
+      ),
     },
   });
 
