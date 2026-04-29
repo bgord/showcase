@@ -9,7 +9,7 @@ export class CampaignContentResolverCompositeAdapter implements Campaigns.Ports.
     },
   ) {}
 
-  resolve(trigger: Campaigns.VO.CampaignTriggerType): Promise<Campaigns.VO.CampaignContentType> {
+  async resolve(trigger: Campaigns.VO.CampaignTriggerType): Promise<Campaigns.VO.CampaignContentType> {
     switch (trigger.name) {
       case "resource_published":
         return this.deps.resourcePublished.resolve(trigger);
