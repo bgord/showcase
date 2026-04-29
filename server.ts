@@ -78,6 +78,9 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
 
   newsletter.post(
     "/request",
+    new bg.ShieldFeatureFlagHonoStrategy({
+      flag: tools.FeatureFlag.from(Env.NEWSLETTER_SIGNUP_ENABLED),
+    }).handle(),
     Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
     HTTP.Newsletter.NewsletterSignupRequest(deps),
