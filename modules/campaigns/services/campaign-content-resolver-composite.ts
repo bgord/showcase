@@ -1,3 +1,4 @@
+import type * as bg from "@bgord/bun";
 import type * as Campaigns from "+campaigns";
 
 export class CampaignContentResolverCompositeAdapter implements Campaigns.Ports.CampaignContentResolverPort {
@@ -8,7 +9,7 @@ export class CampaignContentResolverCompositeAdapter implements Campaigns.Ports.
     },
   ) {}
 
-  async resolve(trigger: Campaigns.VO.CampaignTriggerType): Promise<Campaigns.VO.CampaignContentType> {
+  async resolve(trigger: Campaigns.VO.CampaignTriggerType): Promise<bg.MailerTemplateMessage> {
     switch (trigger.name) {
       case "resource_published":
         return this.deps.resourcePublished.resolve(trigger);

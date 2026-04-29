@@ -1,5 +1,5 @@
+import * as bg from "@bgord/bun";
 import * as v from "valibot";
-import * as Campaigns from "+campaigns";
 import * as Showcase from "+showcase";
 
 export const CampaignTriggerResourcePublished = v.object({
@@ -10,7 +10,7 @@ export const CampaignTriggerResourcePublished = v.object({
 
 export const CampaignTriggerOnDemand = v.object({
   name: v.literal("on_demand"),
-  content: Campaigns.VO.CampaignContent,
+  message: v.object({ subject: bg.MailerSubject, html: bg.MailerContentHtml }),
 });
 
 export const CampaignTrigger = v.variant("name", [CampaignTriggerResourcePublished, CampaignTriggerOnDemand]);

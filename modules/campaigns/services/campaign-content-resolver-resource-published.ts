@@ -1,5 +1,6 @@
+import * as bg from "@bgord/bun";
 import * as v from "valibot";
-import * as Campaigns from "+campaigns";
+import type * as Campaigns from "+campaigns";
 import * as Showcase from "+showcase";
 
 type Dependencies = {
@@ -15,23 +16,35 @@ export class CampaignContentResolverResourcePublishedAdapter
 
   async resolve(
     trigger: Campaigns.VO.CampaignTriggerResourcePublishedType,
-  ): Promise<Campaigns.VO.CampaignContentType> {
-    if (trigger.kind === Showcase.VO.ResourceKindEnum.audio) {
-      const metadata = await this.deps.PublishedAudioGet.execute(trigger.id);
+  ): Promise<bg.MailerTemplateMessage> {
+    switch (trigger.kind) {
+      case Showcase.VO.ResourceKindEnum.audio: {
+        const metadata = await this.deps.PublishedAudioGet.execute(trigger.id);
 
-      if (!metadata) throw new Error("Missing audio");
-      return v.parse(Campaigns.VO.CampaignContent, { subject: metadata.key, html: "ok" });
+        if (!metadata) throw new Error("Missing audio");
+        return {
+          subject: v.parse(bg.MailerSubject, metadata.key),
+          html: v.parse(bg.MailerContentHtml, "ok"),
+        };
+      }
+      case Showcase.VO.ResourceKindEnum.video: {
+        const metadata = await this.deps.PublishedVideoGet.execute(trigger.id);
+
+        if (!metadata) throw new Error("Missing video");
+        return {
+          subject: v.parse(bg.MailerSubject, metadata.key),
+          html: v.parse(bg.MailerContentHtml, "ok"),
+        };
+      }
+      case Showcase.VO.ResourceKindEnum.photo: {
+        const metadata = await this.deps.PublishedPhotoGet.execute(trigger.id);
+
+        if (!metadata) throw new Error("Missing photo");
+        return {
+          subject: v.parse(bg.MailerSubject, metadata.thumbnail),
+          html: v.parse(bg.MailerContentHtml, "ok"),
+        };
+      }
     }
-    if (trigger.kind === Showcase.VO.ResourceKindEnum.video) {
-      const metadata = await this.deps.PublishedVideoGet.execute(trigger.id);
-
-      if (!metadata) throw new Error("Missing video");
-      return v.parse(Campaigns.VO.CampaignContent, { subject: metadata.key, html: "ok" });
-    }
-
-    const metadata = await this.deps.PublishedPhotoGet.execute(trigger.id);
-
-    if (!metadata) throw new Error("Missing photo");
-    return v.parse(Campaigns.VO.CampaignContent, { subject: metadata.thumbnail, html: "ok" });
   }
 }
