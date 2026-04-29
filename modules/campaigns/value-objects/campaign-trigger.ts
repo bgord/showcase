@@ -13,16 +13,9 @@ export const CampaignTriggerOnDemand = v.object({
   content: Campaigns.VO.CampaignContent,
 });
 
-export const CampaignTriggerMonthlyDigest = v.object({ name: v.literal("monthly_digest") });
-
-export const CampaignTrigger = v.variant("name", [
-  CampaignTriggerResourcePublished,
-  CampaignTriggerOnDemand,
-  CampaignTriggerMonthlyDigest,
-]);
+export const CampaignTrigger = v.variant("name", [CampaignTriggerResourcePublished, CampaignTriggerOnDemand]);
 
 export type CampaignTriggerResourcePublishedType = v.InferOutput<typeof CampaignTriggerResourcePublished>;
 export type CampaignTriggerOnDemandType = v.InferOutput<typeof CampaignTriggerOnDemand>;
-export type CampaignTriggerMonthlyDigestType = v.InferOutput<typeof CampaignTriggerMonthlyDigest>;
 
 export type CampaignTriggerType = v.InferOutput<typeof CampaignTrigger>;

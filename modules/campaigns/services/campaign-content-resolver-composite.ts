@@ -5,7 +5,6 @@ export class CampaignContentResolverCompositeAdapter implements Campaigns.Ports.
     private readonly deps: {
       resourcePublished: Campaigns.Ports.CampaignContentResolverPort;
       onDemand: Campaigns.Ports.CampaignContentResolverPort;
-      monthlyDigest: Campaigns.Ports.CampaignContentResolverPort;
     },
   ) {}
 
@@ -15,8 +14,6 @@ export class CampaignContentResolverCompositeAdapter implements Campaigns.Ports.
         return this.deps.resourcePublished.resolve(trigger);
       case "on_demand":
         return this.deps.onDemand.resolve(trigger);
-      case "monthly_digest":
-        return this.deps.monthlyDigest.resolve(trigger);
     }
   }
 }
