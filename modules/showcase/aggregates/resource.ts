@@ -86,7 +86,7 @@ export class Resource {
       bg.event(
         this.wasPublished ? Events.ResourceRepublishedEvent : Events.ResourcePublishedEvent,
         Resource.getStream(this.id),
-        { id: this.id },
+        { id: this.id, kind: this.kind! },
         this.deps,
       ),
     );

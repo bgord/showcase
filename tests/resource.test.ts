@@ -5,7 +5,7 @@ import * as Showcase from "+showcase";
 import { bootstrap } from "+infra/bootstrap";
 import * as mocks from "./mocks";
 
-describe("Publishing", async () => {
+describe("Resource", async () => {
   const di = await bootstrap();
 
   test("build new aggregate", () => {

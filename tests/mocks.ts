@@ -210,7 +210,7 @@ export const GenericResourcePublishedEvent = {
   stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
   name: "RESOURCE_PUBLISHED_EVENT",
-  payload: { id: resourceId },
+  payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.audio },
 } satisfies Showcase.Events.ResourcePublishedEventType;
 
 export const GenericResourceRepublishedEvent = {
@@ -220,7 +220,7 @@ export const GenericResourceRepublishedEvent = {
   stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
   name: "RESOURCE_REPUBLISHED_EVENT",
-  payload: { id: resourceId },
+  payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.audio },
 } satisfies Showcase.Events.ResourceRepublishedEventType;
 
 export const GenericResourceUnpublishedEvent = {
