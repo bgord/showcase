@@ -50,4 +50,5 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
       ),
     }),
   });
+  new Campaigns.Policies.ResourcePublishedCampaignScheduler(deps);
 }
