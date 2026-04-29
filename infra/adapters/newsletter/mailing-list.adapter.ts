@@ -5,13 +5,21 @@ import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
 class MailingListOHQDrizzle implements Newsletter.OHQ.MailingList {
-  async execute(): Promise<ReadonlyArray<Newsletter.VO.NewsletterSignupEmailType>> {
+  async execute(): Promise<ReadonlyArray<Newsletter.OHQ.Mailing>> {
     const result = await db
-      .select({ email: Schema.newsletterSignups.email })
+      .select({
+        id: Schema.newsletterSignups.id,
+        email: Schema.newsletterSignups.email,
+        requestToken: Schema.newsletterSignups.requestToken,
+      })
       .from(Schema.newsletterSignups)
       .where(eq(Schema.newsletterSignups.status, Newsletter.VO.NewsletterSignupStatusEnum.active));
 
-    return result.map((row) => v.parse(Newsletter.VO.NewsletterSignupEmail, row.email));
+    return result.map((row) => ({
+      id: v.parse(Newsletter.VO.NewsletterSignupId, row.id),
+      email: v.parse(Newsletter.VO.NewsletterSignupEmail, row.email),
+      requestToken: v.parse(Newsletter.VO.NewsletterSignupRequestToken, row.requestToken),
+    }));
   }
 }
 
