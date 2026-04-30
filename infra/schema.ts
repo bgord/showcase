@@ -1,5 +1,6 @@
 import { desc, relations, sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { CampaignTriggerName } from "../modules/campaigns/value-objects/campaign-trigger-name";
 import { ResourceKindEnum } from "../modules/showcase/value-objects/resource-kind-enum";
 import { ResourceStatusEnum } from "../modules/showcase/value-objects/resource-status-enum";
 import { SupportedLanguages } from "../modules/supported-languages";
@@ -86,7 +87,7 @@ export const campaigns = sqliteTable(
   {
     id: text("id").primaryKey(),
     createdAt: integer("created_at", { mode: "number" }).notNull(),
-    triggerName: text("trigger_name").notNull(),
+    triggerName: text("trigger_name", toEnumList(CampaignTriggerName)).notNull(),
     trigger: text("trigger").notNull(),
   },
   (table) => [
