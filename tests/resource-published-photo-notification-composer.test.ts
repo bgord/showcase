@@ -24,7 +24,7 @@ describe("ResourcePublishedPhotoNotificationComposer", async () => {
 
           <p>New SHOWCASE photo just dropped.</p>
 
-          <a href="https://showcase.bgord.me/showcase#${mocks.photoResource.id}">VISIT</a>.
+          <a href="https://showcase.bgord.me#${mocks.photoResource.id}">VISIT</a>.
 
           <p>
             If you no longer want to receive this emails, you can

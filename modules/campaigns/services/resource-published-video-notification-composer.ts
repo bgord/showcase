@@ -42,7 +42,7 @@ export class ResourcePublishedVideoNotificationComposer {
   }
 
   private getShowcaseLink() {
-    return `${this.config.BASE_URL}/showcase#${this.config.video.id}`;
+    return `${this.config.BASE_URL}#${this.config.video.id}`;
   }
 
   private getUnsubscribeLink(recipient: Newsletter.OHQ.Recipient) {

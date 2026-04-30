@@ -24,7 +24,7 @@ describe("ResourcePublishedAudioNotificationComposer", async () => {
 
           <p>New SHOWCASE audio just dropped.</p>
 
-          <a href="https://showcase.bgord.me/showcase#${mocks.audioResource.id}">VISIT</a>.
+          <a href="https://showcase.bgord.me#${mocks.audioResource.id}">VISIT</a>.
 
           <p>
             If you no longer want to receive this emails, you can

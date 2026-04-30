@@ -42,7 +42,7 @@ export class ResourcePublishedAudioNotificationComposer {
   }
 
   private getShowcaseLink() {
-    return `${this.config.BASE_URL}/showcase#${this.config.audio.id}`;
+    return `${this.config.BASE_URL}#${this.config.audio.id}`;
   }
 
   private getUnsubscribeLink(recipient: Newsletter.OHQ.Recipient) {
