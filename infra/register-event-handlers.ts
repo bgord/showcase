@@ -18,6 +18,7 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
   new Projections.PhotoProjector(deps);
   new Projections.AudioProjector(deps);
   new Projections.VideoProjector(deps);
+  new Projections.CampaignsProjector(deps);
 
   // Policies
   new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
