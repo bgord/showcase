@@ -13,11 +13,16 @@ type Dependencies = {
 
 export const handleCampaignRequestCommand =
   (deps: Dependencies) => async (command: Campaigns.Commands.CampaignRequestCommandType) => {
-    const count = await deps.MailingListRecipientsCountOHQ.execute();
+    const recipients = await deps.MailingListRecipientsCountOHQ.execute();
 
-    if (!Campaigns.Invariants.MailingListHasRecipients.passes({ count })) return;
+    if (!Campaigns.Invariants.MailingListHasRecipients.passes({ recipients })) return;
 
-    const event = bg.event(Campaigns.Events.CampaignRequestedEvent, "campaigns", command.payload, deps);
+    const event = bg.event(
+      Campaigns.Events.CampaignRequestedEvent,
+      "campaigns",
+      { recipients, trigger: command.payload.trigger },
+      deps,
+    );
 
     await deps.EventStore.save([event]);
   };

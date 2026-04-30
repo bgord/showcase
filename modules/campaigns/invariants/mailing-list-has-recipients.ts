@@ -8,11 +8,11 @@ class MailingListHasRecipientsError extends Error {
   }
 }
 
-type MailingListHasRecipientsConfigType = { count: tools.IntegerNonNegativeType };
+type MailingListHasRecipientsConfigType = { recipients: tools.IntegerNonNegativeType };
 
 class MailingListHasRecipientsFactory extends bg.Invariant<MailingListHasRecipientsConfigType> {
   passes(config: MailingListHasRecipientsConfigType) {
-    return config.count === 0;
+    return config.recipients > 0;
   }
 
   message = "mailing.list.has.recipients";
