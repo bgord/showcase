@@ -102,6 +102,7 @@ export const newsletterRoute = createRoute({
   component: lazyRouteComponent(() => import("./pages/newsletter"), "Newsletter"),
   loader: async ({ context }) => ({
     signups: await API.Newsletter.getSignups(context.request),
+    campaigns: await API.Campaigns.list(context.request),
   }),
 });
 
