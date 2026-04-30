@@ -123,6 +123,16 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   server.route("/newsletter", newsletter);
   // =============================
 
+  const campaigns = new Hono<infra.Config>();
+  campaigns.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
+
+  campaigns.get(
+    "/list",
+    HTTP.Campaigns.CampaignList({ CampaignListQuery: Adapters.Campaigns.CampaignListQuery }),
+  );
+
+  server.route("/campaigns", campaigns);
+
   // Publishing ==================
   const publishing = new Hono<infra.Config>();
 
