@@ -1,0 +1,402 @@
+# showcase
+
+[![Deploy](https://github.com/bgord/showcase/actions/workflows/deploy-server.yml/badge.svg)](https://github.com/bgord/showcase/actions/workflows/deploy-server.yml)
+
+[![Healthcheck](https://github.com/bgord/showcase/actions/workflows/healthcheck.yml/badge.svg)](https://github.com/bgord/showcase/actions/workflows/healthcheck.yml)
+
+[Check status](https://bgord.github.io/statuses/history/showcase)
+
+## Configuration:
+
+Clone the repository
+
+```
+git clone git@github.com:bgord/showcase.git --recurse-submodules
+```
+
+Install packages
+
+```
+bun i
+```
+
+Create env files
+
+```
+cp .env.example .env.local
+cp .env.example .env.test
+```
+
+Start the app
+
+```
+./bgord-scripts/local-server-start.sh
+```
+
+Run the tests
+
+```
+./bgord-scripts/test-run.sh
+```
+
+Generate production master key
+
+Master key fils hould include 64 hex characters
+
+```
+bun run bgord-scripts/secrets-encrypt.ts --master-key /run/master-key.txt --input /project/path/.env.production --output /project/path/infra/secrets.enc
+```
+
+## Domain:
+
+```
+modules/
+├── auth
+│   ├── events
+│   │   ├── ACCOUNT_CREATED_EVENT.ts
+│   │   ├── ACCOUNT_DELETED_EVENT.ts
+│   ├── open-host-queries
+│   │   ├── user-contact.ts
+│   │   └── user-directory.ts
+│   ├── services
+│   │   ├── email-verification-notification-composer.ts
+│   │   └── password-reset-notification-composer.ts
+│   └── value-objects
+│       ├── password.ts
+│       └── user-id.ts
+├── campaigns
+│   ├── command-handlers
+│   │   ├── handleCampaignRequestCommand.ts
+│   ├── commands
+│   │   ├── CAMPAIGN_REQUEST_COMMAND.ts
+│   ├── events
+│   │   ├── CAMPAIGN_REQUESTED_EVENT.ts
+│   ├── invariants
+│   │   ├── mailing-list-has-recipients.ts
+│   │   └── no-campaign-requested-today.ts
+│   ├── policies
+│   │   ├── campaign-broadcaster.ts
+│   │   └── resource-published-campaign-scheduler.ts
+│   ├── ports
+│   │   ├── campaign-content-resolver.ts
+│   ├── queries
+│   │   ├── campaign-list.ts
+│   │   ├── campaign-requested-today-count.ts
+│   ├── services
+│   │   ├── campaign-content-resolver-resource-published.ts
+│   │   ├── resource-published-audio-notification-composer.ts
+│   │   ├── resource-published-notification-composer.ts
+│   │   ├── resource-published-photo-notification-composer.ts
+│   │   └── resource-published-video-notification-composer.ts
+│   └── value-objects
+│       ├── campaign-id.ts
+│       ├── campaign-snapshot.ts
+│       ├── campaign-trigger-name.ts
+│       ├── campaign-trigger.ts
+├── languages.ts
+├── newsletter
+│   ├── aggregates
+│   │   └── newsletter-signup.ts
+│   ├── command-handlers
+│   │   ├── handleNewsletterSignupConfirmCommand.ts
+│   │   ├── handleNewsletterSignupConfirmationResendCommand.ts
+│   │   ├── handleNewsletterSignupExpireCommand.ts
+│   │   ├── handleNewsletterSignupRequestCommand.ts
+│   │   ├── handleNewsletterSignupUnsubscribeCommand.ts
+│   ├── commands
+│   │   ├── NEWSLETTER_SIGNUP_CONFIRMATION_RESEND_COMMAND.ts
+│   │   ├── NEWSLETTER_SIGNUP_CONFIRM_COMMAND.ts
+│   │   ├── NEWSLETTER_SIGNUP_EXPIRE_COMMAND.ts
+│   │   ├── NEWSLETTER_SIGNUP_REQUEST_COMMAND.ts
+│   │   ├── NEWSLETTER_SIGNUP_UNSUBSCRIBE_COMMAND.ts
+│   ├── events
+│   │   ├── NEWSLETTER_SIGNUP_CONFIRMATION_RESENT_EVENT.ts
+│   │   ├── NEWSLETTER_SIGNUP_CONFIRMED_EVENT.ts
+│   │   ├── NEWSLETTER_SIGNUP_EXPIRED_EVENT.ts
+│   │   ├── NEWSLETTER_SIGNUP_REQUESTED_EVENT.ts
+│   │   ├── NEWSLETTER_SIGNUP_UNSUBSCRIBED_EVENT.ts
+│   ├── invariants
+│   │   ├── newsletter-email-is-unused.ts
+│   │   ├── newsletter-signup-confirmation-resend-cap.ts
+│   │   ├── newsletter-signup-is-active.ts
+│   │   ├── newsletter-signup-is-unconfirmed.ts
+│   │   ├── newsletter-signup-request-token-is-active.ts
+│   │   ├── newsletter-signup-request-token-is-expired.ts
+│   │   └── newsletter-signup-request-token-matches.ts
+│   ├── open-host-queries
+│   │   ├── mailing-list-recipients-count.ts
+│   │   └── mailing-list.ts
+│   ├── policies
+│   │   ├── newsletter-signup-confirmation-notifier.ts
+│   │   └── newsletter-signup-expirer.ts
+│   ├── ports
+│   │   └── newsletter-signup-repository.ts
+│   ├── queries
+│   │   ├── get-email-count.ts
+│   │   ├── list-newsletter-signups-expired.ts
+│   │   └── list-newsletter-signups.ts
+│   ├── services
+│   │   └── newsletter-signup-request-confirmation-notification-composer.ts
+│   └── value-objects
+│       ├── newsletter-signup-email.ts
+│       ├── newsletter-signup-id.ts
+│       ├── newsletter-signup-request-token.ts
+│       ├── newsletter-signup-status-enum.ts
+│       └── newsletter-signup.snapshot.ts
+├── preferences
+│   └── policies
+│       └── set-default-user-language.ts
+├── showcase
+│   ├── aggregates
+│   │   ├── audio.ts
+│   │   ├── photo.ts
+│   │   ├── resource.ts
+│   │   └── video.ts
+│   ├── command-handlers
+│   │   ├── handleAudioDeleteCommand.ts
+│   │   ├── handleAudioUploadCommand.ts
+│   │   ├── handlePhotoDeleteCommand.ts
+│   │   ├── handlePhotoUploadCommand.ts
+│   │   ├── handleResourceDeleteCommand.ts
+│   │   ├── handleResourcePublicationCancelCommand.ts
+│   │   ├── handleResourcePublicationScheduleCommand.ts
+│   │   ├── handleResourcePublishCommand.ts
+│   │   ├── handleResourceUnpublishCommand.ts
+│   │   ├── handleVideoDeleteCommand.ts
+│   │   ├── handleVideoUploadCommand.ts
+│   ├── commands
+│   │   ├── AUDIO_DELETE_COMMAND.ts
+│   │   ├── AUDIO_UPLOAD_COMMAND.ts
+│   │   ├── PHOTO_DELETE_COMMAND.ts
+│   │   ├── PHOTO_UPLOAD_COMMAND.ts
+│   │   ├── RESOURCE_DELETE_COMMAND.ts
+│   │   ├── RESOURCE_PUBLICATION_CANCEL_COMMAND.ts
+│   │   ├── RESOURCE_PUBLICATION_SCHEDULE_COMMAND.ts
+│   │   ├── RESOURCE_PUBLISH_COMMAND.ts
+│   │   ├── RESOURCE_UNPUBLISH_COMMAND.ts
+│   │   ├── VIDEO_DELETE_COMMAND.ts
+│   │   ├── VIDEO_UPLOAD_COMMAND.ts
+│   ├── events
+│   │   ├── AUDIO_DELETED_EVENT.ts
+│   │   ├── AUDIO_UPLOADED_EVENT.ts
+│   │   ├── PHOTO_DELETED_EVENT.ts
+│   │   ├── PHOTO_UPLOADED_EVENT.ts
+│   │   ├── RESOURCE_CREATED_EVENT.ts
+│   │   ├── RESOURCE_DELETED_EVENT.ts
+│   │   ├── RESOURCE_PUBLICATION_CANCELED_EVENT.ts
+│   │   ├── RESOURCE_PUBLICATION_SCHEDULED_EVENT.ts
+│   │   ├── RESOURCE_PUBLISHED_EVENT.ts
+│   │   ├── RESOURCE_REPUBLISHED_EVENT.ts
+│   │   ├── RESOURCE_UNPUBLISHED_EVENT.ts
+│   │   ├── VIDEO_DELETED_EVENT.ts
+│   │   ├── VIDEO_UPLOADED_EVENT.ts
+│   ├── invariants
+│   │   ├── audio-is-created.ts
+│   │   ├── photo-constraints.ts
+│   │   ├── photo-is-created.ts
+│   │   ├── resource-is-draft.ts
+│   │   ├── resource-is-not-duplicated.ts
+│   │   ├── resource-is-not-published.ts
+│   │   ├── resource-is-published.ts
+│   │   ├── resource-is-scheduled.ts
+│   │   ├── resource-publication-in-the-future.ts
+│   │   ├── resource-publication-time-arrived.ts
+│   │   └── video-is-created.ts
+│   ├── open-host-queries
+│   │   ├── published-audio-get.ts
+│   │   ├── published-photo-get.ts
+│   │   ├── published-video-get.ts
+│   │   └── resource-access-policy.ts
+│   ├── policies
+│   │   ├── content-deleter.ts
+│   │   └── resource-scheduled-publisher.ts
+│   ├── ports
+│   │   ├── audio-repository.ts
+│   │   ├── photo-repository.ts
+│   │   ├── resource-repository.ts
+│   │   └── video-repository.ts
+│   ├── queries
+│   │   ├── get-resource.ts
+│   │   ├── list-audios.ts
+│   │   ├── list-photos.ts
+│   │   ├── list-resources-scheduled-for-publication.ts
+│   │   ├── list-showcase.ts
+│   │   ├── list-videos.ts
+│   │   └── resource-exists.ts
+│   ├── services
+│   │   └── resource-manager.ts
+│   └── value-objects
+│       ├── audio-key.ts
+│       ├── audio-max-size.ts
+│       ├── audio-mime-registry.ts
+│       ├── audio-snapshot.ts
+│       ├── audio-status-enum.ts
+│       ├── base-key.ts
+│       ├── location.ts
+│       ├── photo-key.ts
+│       ├── photo-max-side.ts
+│       ├── photo-max-size.ts
+│       ├── photo-mime-registry.ts
+│       ├── photo-side.ts
+│       ├── photo-snapshot.ts
+│       ├── photo-status-enum.ts
+│       ├── photo-thumbnail-key.ts
+│       ├── photo-thumbnail-side.ts
+│       ├── resource-id.ts
+│       ├── resource-kind-enum.ts
+│       ├── resource-snapshot.ts
+│       ├── resource-status-enum.ts
+│       ├── title.ts
+│       ├── video-key.ts
+│       ├── video-max-size.ts
+│       ├── video-mime-registry.ts
+│       ├── video-snapshot.ts
+│       └── video-status-enum.ts
+└── supported-languages.ts
+```
+
+## App:
+
+```
+app/
+├── http
+│   ├── campaigns
+│   │   ├── campaign-list.ts
+│   ├── error-handler.ts
+│   ├── history
+│   │   ├── history-list.ts
+│   ├── newsletter
+│   │   ├── newsletter-signup-confirm.ts
+│   │   ├── newsletter-signup-confirmation-resend.ts
+│   │   ├── newsletter-signup-list.ts
+│   │   ├── newsletter-signup-request.ts
+│   │   ├── newsletter-signup-unsubscribe-get.ts
+│   │   └── newsletter-signup-unsubscribe-post.ts
+│   ├── preferences
+│   │   └── update-user-language.ts
+│   └── showcase
+│       ├── audio-upload.ts
+│       ├── list-audios.ts
+│       ├── list-photos.ts
+│       ├── list-videos.ts
+│       ├── photo-upload.ts
+│       ├── publications.ts
+│       ├── resource-delete.ts
+│       ├── resource-get.ts
+│       ├── resource-publication-cancel.ts
+│       ├── resource-publication-schedule.ts
+│       ├── resource-publish.ts
+│       ├── resource-unpublish.ts
+│       └── video-upload.ts
+└── services
+    ├── audio-upload-form.ts
+    ├── newsletter-signup-form.ts
+    ├── photo-upload-form.ts
+    ├── resource-schedule-form.ts
+    └── video-upload-form.ts
+```
+
+## Infra:
+
+```
+infra/
+├── adapters
+│   ├── auth
+│   │   ├── user-contact.adapter.ts
+│   │   └── user-directory.adapter.ts
+│   ├── campaigns
+│   │   ├── campaign-list.adapter.ts
+│   │   ├── campaign-requested-today-count.adapter.ts
+│   ├── history
+│   │   ├── history-projection.adapter.ts
+│   │   ├── history-reader.adapter.ts
+│   │   ├── history-writer.adapter.ts
+│   ├── newsletter
+│   │   ├── get-email-count.adapter.ts
+│   │   ├── list-newsletter-signups-expired.adapter.ts
+│   │   ├── list-newsletter-signups.adapter.ts
+│   │   ├── mailing-list-recipients-count.adapter.ts
+│   │   ├── mailing-list.adapter.ts
+│   │   └── newsletter-signup-repository.adapter.ts
+│   ├── preferences
+│   │   ├── user-language-ohq.adapter.ts
+│   │   └── user-language-query.adapter.ts
+│   ├── showcase
+│   │   ├── audio-repository.adapter.ts
+│   │   ├── get-resource.adapter.ts
+│   │   ├── list-audios.adapter.ts
+│   │   ├── list-photos.adapter.ts
+│   │   ├── list-resources-scheduled-for-publication.adapter.ts
+│   │   ├── list-showcase.adapter.ts
+│   │   ├── list-videos.adapter.ts
+│   │   ├── photo-repository.adapter.ts
+│   │   ├── published-audio-get.adapter.ts
+│   │   ├── published-photo-get.adapter.ts
+│   │   ├── published-video-get.adapter.ts
+│   │   ├── resource-exists.adapter.ts
+│   │   ├── resource-repository.adapter.ts
+│   │   └── video-repository.adapter.ts
+│   └── system
+│       ├── certificate-inspector.adapter.ts
+│       ├── clock.adapter.ts
+│       ├── disk-space-checker.adapter.ts
+│       ├── file-cleaner.adapter.ts
+│       ├── file-inspection.adapter.ts
+│       ├── file-reader-json.adapter.ts
+│       ├── file-renamer.adapter.ts
+│       ├── file-writer.adapter.ts
+│       ├── hash-file.adapter.ts
+│       ├── id-provider.adapter.ts
+│       ├── image-info.adapter.ts
+│       ├── image-processor.adapter.ts
+│       ├── logger.adapter.ts
+│       ├── mailer.adapter.ts
+│       ├── nonce-provider.adapter.ts
+│       ├── remote-file-storage.adapter.ts
+│       ├── secure-key-generator.ts
+│       ├── sleeper.adapter.ts
+│       ├── temporary-file.adapter.ts
+│       ├── timekeeper.adapter.ts
+│       └── timeout-runner.adapter.ts
+├── bootstrap.ts
+├── db.ts
+├── e2e
+│   └── home.spec.ts
+├── env.ts
+├── projections
+│   ├── audio.projector.ts
+│   ├── campaigns.projector.ts
+│   ├── history.projector.ts
+│   ├── newsletter-signup.projector.ts
+│   ├── photo.projector.ts
+│   ├── preferences.projector.ts
+│   ├── resource.projector.ts
+│   └── video.projector.ts
+├── register-command-handlers.ts
+├── register-cron-tasks.ts
+├── register-event-handlers.ts
+├── register-sse-handlers.ts
+├── schema.ts
+├── tools
+│   ├── build-info-config.adapter.ts
+│   ├── cache-response.ts
+│   ├── command-bus.ts
+│   ├── cron-scheduler.adapter.ts
+│   ├── event-bus.ts
+│   ├── event-handler.ts
+│   ├── event-store.ts
+│   ├── hash-content.strategy.ts
+│   ├── job-queue.adapter.ts
+│   ├── prerequisites.ts
+│   ├── shield-auth.strategy.ts
+│   ├── shield-basic-auth.strategy.ts
+│   ├── shield-captcha.strategy.ts
+│   ├── shield-rate-limit.strategy.ts
+│   ├── shield-security.strategy.ts
+│   ├── shield-timeout.strategy.ts
+│   ├── sitemap.ts
+│   └── sse-registry.adapter.ts
+└── translations
+    ├── en.json
+    └── pl.json
+```
