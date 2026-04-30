@@ -1,5 +1,6 @@
 import * as bg from "@bgord/ui";
-import { Group } from "iconoir-react";
+import { Link } from "@tanstack/react-router";
+import { Eye, Group } from "iconoir-react";
 import * as Components from "../components";
 import { newsletterRoute } from "../router";
 
@@ -23,6 +24,10 @@ export function CampaignList() {
             <div className="c-badge" data-variant="primary">
               {t(`campaign.trigger.name.${campaign.trigger.name}`)}
             </div>
+
+            <Link className="c-link" data-color="neutral-0" hash={campaign.trigger.id} to="/dashboard">
+              <Eye {...bg.Rhythm(16).times(1).style.square} />
+            </Link>
 
             <div className="c-badge" data-variant="bare">
               {t(`campaign.trigger.resource_published.kind.${campaign.trigger.kind}`)}
