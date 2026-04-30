@@ -15,6 +15,7 @@ class MailingListHasRecipientsFactory extends bg.Invariant<MailingListHasRecipie
     return config.recipients > 0;
   }
 
+  // Stryker disable next-line StringLiteral
   message = "mailing.list.has.recipients";
   error = MailingListHasRecipientsError;
   kind = bg.InvariantFailureKind.forbidden;

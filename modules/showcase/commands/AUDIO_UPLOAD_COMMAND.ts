@@ -3,9 +3,8 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Showcase from "+showcase";
 
-// Stryker disable all
+// Stryker disable next-line StringLiteral
 export const AUDIO_UPLOAD_COMMAND = "AUDIO_UPLOAD_COMMAND";
-// Stryker restore all
 
 export const AudioUploadCommand = v.object({
   ...bg.CommandEnvelopeSchema,
