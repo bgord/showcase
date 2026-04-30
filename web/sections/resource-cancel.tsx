@@ -1,6 +1,7 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import type { ResourceSnapshot } from "../../modules/showcase/value-objects/resource-snapshot";
+import * as Components from "../components";
 
 export function ResourceCancel(props: ResourceSnapshot) {
   const t = bg.useTranslations();
@@ -19,11 +20,10 @@ export function ResourceCancel(props: ResourceSnapshot) {
   return (
     <form data-gap="3" data-stack="y" onSubmit={mutation.handleSubmit}>
       {props.scheduledFor && (
-        <div data-color="neutral-400" data-fs="xs" suppressHydrationWarning>
-          {/* TODO */}
+        <Components.Timestamp>
           {/* biome-ignore lint: lint/style/noRestrictedGlobals */}
           {t("resource.scheduled_for", { date: new Date(props.scheduledFor).toDateString() })}
-        </div>
+        </Components.Timestamp>
       )}
       <button
         className="c-button"

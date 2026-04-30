@@ -10,3 +10,4 @@ export * from "./online-status-bar";
 export * from "./select";
 export * from "./separator";
 export * from "./success";
+export * from "./timestamp";

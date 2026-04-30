@@ -38,11 +38,10 @@ export function CampaignList() {
               <Group {...bg.Rhythm(16).times(1).style.square} />
             </div>
 
-            <div data-color="neutral-400" data-fs="xs">
-              {/* TODO */}
+            <Components.Timestamp>
               {/* biome-ignore lint: lint/style/noRestrictedGlobals */}
               {t("campaign.created_at", { date: new Date(campaign.createdAt).toDateString() })}
-            </div>
+            </Components.Timestamp>
           </li>
         ))}
       </ul>

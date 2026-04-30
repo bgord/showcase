@@ -1,5 +1,6 @@
 import * as bg from "@bgord/ui";
 import type { ResourceSnapshot } from "../../modules/showcase/value-objects/resource-snapshot";
+import * as Components from "../components";
 import * as Sections from "../sections";
 
 export function Resource(props: ResourceSnapshot) {
@@ -16,11 +17,10 @@ export function Resource(props: ResourceSnapshot) {
 
       {props.status === "draft" && <Sections.ResourceDelete {...props} />}
 
-      <div data-color="neutral-500" data-fs="xs" data-ml="auto" data-mt="auto" suppressHydrationWarning>
-        {/* TODO */}
+      <Components.Timestamp data-ml="auto" data-mt="auto">
         {/* biome-ignore lint: lint/style/noRestrictedGlobals */}
         {t("resource.updated_at", { date: new Date(props.updatedAt).toDateString() })}
-      </div>
+      </Components.Timestamp>
     </div>
   );
 }
