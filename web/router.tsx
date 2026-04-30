@@ -18,7 +18,7 @@ type RouterContext = {
 
 export const rootRoute = createRootRouteWithContext<RouterContext>()({
   head: () => ({
-    meta: [...META, { title: "panopticon" }],
+    meta: [...META, { title: "SHOWCASE | by bgord" }],
     links: [...CSS("/public/main.min.css"), ...CSS("/public/custom.css")],
     scripts: [JS("/public/entry-client.js")],
   }),
@@ -45,6 +45,17 @@ export const landingRoute = createRoute({
     if (session) throw redirect({ to: "/dashboard" });
   },
   loader: async ({ context }) => ({ publications: await API.Showcase.getPublications(context.request) }),
+  head: () => ({
+    meta: [
+      { title: "SHOWCASE | by bgord" },
+      { name: "description", content: "Curated media." },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://showcase.bgord.dev/" },
+      { property: "og:title", content: "SHOWCASE | by bgord" },
+      { property: "og:description", content: "Curated media." },
+      { property: "og:image", content: "https://showcase.bgord.dev/public/og-image.webp" },
+    ],
+  }),
 });
 
 export const authenticatedRoute = createRoute({
