@@ -15,21 +15,21 @@
     "paths": {
       "+infra": ["./infra/index"],
       "+infra/*": ["./infra/*"],
-      "+auth": ["./modules/auth/index"],
-      "+auth/*": ["./modules/auth/*"],
       "+app": ["./app/index"],
       "+app/*": ["./app/*"],
       "+languages": ["./modules/languages.ts"],
-      "+system": ["./modules/system/index"],
-      "+system/*": ["./modules/system/*"],
-      "+preferences": ["./modules/preferences/index"],
-      "+preferences/*": ["./modules/preferences/*"],
+      "+auth": ["./modules/auth/index"],
+      "+auth/*": ["./modules/auth/*"],
       "+newsletter": ["./modules/newsletter/index"],
       "+newsletter/*": ["./modules/newsletter/*"],
       "+campaigns": ["./modules/campaigns/index"],
       "+campaigns/*": ["./modules/campaigns/*"],
       "+showcase": ["./modules/showcase/index"],
-      "+showcase/*": ["./modules/showcase/*"]
+      "+showcase/*": ["./modules/showcase/*"],
+      "+system": ["./modules/system/index"],
+      "+system/*": ["./modules/system/*"],
+      "+preferences": ["./modules/preferences/index"],
+      "+preferences/*": ["./modules/preferences/*"]
     },
     "types": ["./node_modules/@bgord/design/dist/index.d.ts", "@types/bun"]
   },
