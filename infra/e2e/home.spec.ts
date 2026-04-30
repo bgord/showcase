@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 test("Sign in - layout", async ({ page }) => {
-  await page.goto("/login");
+  await page.goto("/public/login.html");
 
-  const header = page.getByText("showcase");
+  const header = page.getByText("SHOWCASE");
   await expect(header).toBeVisible();
 });
