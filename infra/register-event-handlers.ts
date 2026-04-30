@@ -35,6 +35,12 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
     ...deps,
     ListResourcesScheduledForPublicationQuery: Adapters.Showcase.ListResourcesScheduledForPublicationQuery,
   });
+  new Showcase.Policies.ContentDeleter({
+    ...deps,
+    AudioRepository: Adapters.Showcase.AudioRepository,
+    VideoRepository: Adapters.Showcase.VideoRepository,
+    PhotoRepository: Adapters.Showcase.PhotoRepository,
+  });
   new Campaigns.Policies.CampaignBroadcaster({
     ...deps,
     MailingListOHQ: Adapters.Newsletter.MailingListOHQ,
