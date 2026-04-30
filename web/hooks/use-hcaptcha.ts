@@ -5,7 +5,7 @@ export function useHcaptcha() {
   const ref = React.useRef<HCaptcha>(null);
 
   async function execute(): Promise<string> {
-    const result = await ref.current!.execute({ async: true });
+    const result = await ref.current?.execute({ async: true });
     return result!.response;
   }
 
