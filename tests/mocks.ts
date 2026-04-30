@@ -53,10 +53,22 @@ export const videoObjectKey = v.parse(tools.ObjectKey, `resource/videos/${resour
 export const videoTitle = v.parse(Showcase.VO.Title, "video title");
 export const videoDate = v.parse(tools.DayIsoId, "2025-01-01");
 
-export const triggerResourcePublished: Campaigns.VO.CampaignTriggerResourcePublishedType = {
+export const triggerResourcePublishedAudio: Campaigns.VO.CampaignTriggerResourcePublishedType = {
   id: resourceId,
   name: Campaigns.VO.CampaignTriggerName.resource_published,
   kind: Showcase.VO.ResourceKindEnum.audio,
+};
+
+export const triggerResourcePublishedVideo: Campaigns.VO.CampaignTriggerResourcePublishedType = {
+  id: resourceId,
+  name: Campaigns.VO.CampaignTriggerName.resource_published,
+  kind: Showcase.VO.ResourceKindEnum.video,
+};
+
+export const triggerResourcePublishedPhoto: Campaigns.VO.CampaignTriggerResourcePublishedType = {
+  id: resourceId,
+  name: Campaigns.VO.CampaignTriggerName.resource_published,
+  kind: Showcase.VO.ResourceKindEnum.photo,
 };
 
 // Timestamps
@@ -629,7 +641,7 @@ export const photoResource: Showcase.VO.PhotoSnapshot = {
 
 export const campaign: Campaigns.VO.CampaignSnapshot = {
   id: campaignId,
-  trigger: triggerResourcePublished,
+  trigger: triggerResourcePublishedAudio,
   recipients: tools.Int.nonNegative(1),
   createdAt: T0.ms,
 };

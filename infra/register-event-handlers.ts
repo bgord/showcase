@@ -43,9 +43,9 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
       ResourcePublished: new Campaigns.Services.CampaignContentResolverResourcePublishedAdapter(
         { BASE_URL: Env.BASE_URL },
         {
-          PublishedAudioGet: Adapters.Showcase.PublishedAudioGetOHQ,
-          PublishedVideoGet: Adapters.Showcase.PublishedVideoGetOHQ,
-          PublishedPhotoGet: Adapters.Showcase.PublishedPhotoGetOHQ,
+          PublishedAudioGetOHQ: Adapters.Showcase.PublishedAudioGetOHQ,
+          PublishedVideoGetOHQ: Adapters.Showcase.PublishedVideoGetOHQ,
+          PublishedPhotoGetOHQ: Adapters.Showcase.PublishedPhotoGetOHQ,
           ...deps,
         },
       ),

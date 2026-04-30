@@ -8,10 +8,16 @@ import * as Services from "+campaigns/services";
 type Config = { BASE_URL: tools.UrlWithoutSlashType };
 
 type Dependencies = {
-  PublishedAudioGet: Showcase.OHQ.PublishedAudioGet;
-  PublishedVideoGet: Showcase.OHQ.PublishedVideoGet;
-  PublishedPhotoGet: Showcase.OHQ.PublishedPhotoGet;
+  PublishedAudioGetOHQ: Showcase.OHQ.PublishedAudioGet;
+  PublishedVideoGetOHQ: Showcase.OHQ.PublishedVideoGet;
+  PublishedPhotoGetOHQ: Showcase.OHQ.PublishedPhotoGet;
   Clock: bg.ClockPort;
+};
+
+export const CampaignContentResolverResourcePublishedAdapterError = {
+  MissingAudio: "campaign.content.resolver.resource.published.missing.audio",
+  MissingVideo: "campaign.content.resolver.resource.published.missing.video",
+  MissingPhoto: "campaign.content.resolver.resource.published.missing.photo",
 };
 
 export class CampaignContentResolverResourcePublishedAdapter
@@ -28,8 +34,8 @@ export class CampaignContentResolverResourcePublishedAdapter
   ): Promise<bg.MailerTemplateMessage> {
     switch (trigger.kind) {
       case Showcase.VO.ResourceKindEnum.audio: {
-        const audio = await this.deps.PublishedAudioGet.execute(trigger.id);
-        if (!audio) throw new Error("Missing audio");
+        const audio = await this.deps.PublishedAudioGetOHQ.execute(trigger.id);
+        if (!audio) throw new Error(CampaignContentResolverResourcePublishedAdapterError.MissingAudio);
 
         const composer = new Services.ResourcePublishedAudioNotificationComposer(
           { ...this.config, recipient, audio },
@@ -39,8 +45,8 @@ export class CampaignContentResolverResourcePublishedAdapter
         return composer.compose();
       }
       case Showcase.VO.ResourceKindEnum.video: {
-        const video = await this.deps.PublishedVideoGet.execute(trigger.id);
-        if (!video) throw new Error("Missing video");
+        const video = await this.deps.PublishedVideoGetOHQ.execute(trigger.id);
+        if (!video) throw new Error(CampaignContentResolverResourcePublishedAdapterError.MissingVideo);
 
         const composer = new Services.ResourcePublishedVideoNotificationComposer(
           { ...this.config, recipient, video },
@@ -50,8 +56,8 @@ export class CampaignContentResolverResourcePublishedAdapter
         return composer.compose();
       }
       case Showcase.VO.ResourceKindEnum.photo: {
-        const photo = await this.deps.PublishedPhotoGet.execute(trigger.id);
-        if (!photo) throw new Error("Missing photo");
+        const photo = await this.deps.PublishedPhotoGetOHQ.execute(trigger.id);
+        if (!photo) throw new Error(CampaignContentResolverResourcePublishedAdapterError.MissingPhoto);
 
         const composer = new Services.ResourcePublishedPhotoNotificationComposer(
           { ...this.config, recipient, photo },
