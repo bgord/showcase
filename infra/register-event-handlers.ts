@@ -35,21 +35,19 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
     ...deps,
     ListResourcesScheduledForPublicationQuery: Adapters.Showcase.ListResourcesScheduledForPublicationQuery,
   });
-  new Campaigns.Policies.CampaignRequestedMailerPolicy({
+  new Campaigns.Policies.CampaignBroadcaster({
     ...deps,
     MailingListOHQ: Adapters.Newsletter.MailingListOHQ,
     EMAIL_FROM: Env.EMAIL_FROM,
-    resolver: new Campaigns.Services.CampaignContentResolverCompositeAdapter({
-      ResourcePublished: new Campaigns.Services.CampaignContentResolverResourcePublishedAdapter(
-        { BASE_URL: Env.BASE_URL },
-        {
-          PublishedAudioGetOHQ: Adapters.Showcase.PublishedAudioGetOHQ,
-          PublishedVideoGetOHQ: Adapters.Showcase.PublishedVideoGetOHQ,
-          PublishedPhotoGetOHQ: Adapters.Showcase.PublishedPhotoGetOHQ,
-          ...deps,
-        },
-      ),
-    }),
+    resolver: new Campaigns.Services.CampaignContentResolverResourcePublishedAdapter(
+      { BASE_URL: Env.BASE_URL },
+      {
+        PublishedAudioGetOHQ: Adapters.Showcase.PublishedAudioGetOHQ,
+        PublishedVideoGetOHQ: Adapters.Showcase.PublishedVideoGetOHQ,
+        PublishedPhotoGetOHQ: Adapters.Showcase.PublishedPhotoGetOHQ,
+        ...deps,
+      },
+    ),
   });
   new Campaigns.Policies.ResourcePublishedCampaignScheduler(deps);
 }
