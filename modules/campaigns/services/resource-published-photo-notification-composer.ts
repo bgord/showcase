@@ -3,6 +3,7 @@ import type * as tools from "@bgord/tools";
 import * as v from "valibot";
 import type * as Newsletter from "+newsletter";
 import type * as Showcase from "+showcase";
+import { ResourcePublishedNotificationComposer } from "./resource-published-notification-composer";
 
 type Config = {
   BASE_URL: tools.UrlWithoutSlashType;
@@ -12,11 +13,13 @@ type Config = {
 
 type Dependencies = { Clock: bg.ClockPort };
 
-export class ResourcePublishedPhotoNotificationComposer {
+export class ResourcePublishedPhotoNotificationComposer extends ResourcePublishedNotificationComposer {
   constructor(
     private readonly config: Config,
     private readonly deps: Dependencies,
-  ) {}
+  ) {
+    super();
+  }
 
   compose(): bg.MailerTemplateMessage {
     return {
@@ -28,24 +31,16 @@ export class ResourcePublishedPhotoNotificationComposer {
 
           <p>New SHOWCASE photo just dropped.</p>
 
-          <a href="${this.getShowcaseLink()}">VISIT</a>.
+          <a href="${this.getShowcaseLink(this.config.BASE_URL, this.config.photo.id)}">VISIT</a>.
 
           <p>
             If you no longer want to receive this emails, you can
-            <a href="${this.getUnsubscribeLink(this.config.recipient)}">unsubscribe</a>.
+            <a href="${this.getUnsubscribeLink(this.config.BASE_URL, this.config.recipient)}">unsubscribe</a>.
           </p>
 
           <footer>SHOWCASE ${this.deps.Clock.now().toInstant().toZonedDateTimeISO("UTC").year}</footer>
         `,
       ),
     };
-  }
-
-  private getShowcaseLink() {
-    return `${this.config.BASE_URL}#${this.config.photo.id}`;
-  }
-
-  private getUnsubscribeLink(recipient: Newsletter.OHQ.Recipient) {
-    return `${this.config.BASE_URL}/api/newsletter/${recipient.id}/unsubscribe/${recipient.requestToken}/${recipient.revision}`;
   }
 }
