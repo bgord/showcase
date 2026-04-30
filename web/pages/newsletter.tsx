@@ -32,9 +32,11 @@ export function Newsletter() {
       data-stack="y"
       {...bg.Rhythm().times(60).style.maxWidth}
     >
+      <Sections.CampaignList />
+
       {signups.length === 0 && <Components.Empty data-mt="5">{t("newsletter.empty")}</Components.Empty>}
 
-      <ul data-gap="5" data-mt="12" data-stack="y">
+      <ul data-gap="5" data-stack="y">
         {signups.map((signup) => (
           <li data-gap="3" data-stack="y" key={signup.id}>
             <div data-cross="baseline" data-gap="3" data-stack="x">

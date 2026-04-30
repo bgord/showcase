@@ -16,6 +16,7 @@ const tables = [
   Schema.audios,
   Schema.videos,
   Schema.history,
+  Schema.campaigns,
   Schema.userPreferences,
   Schema.users,
   Schema.sessions,
