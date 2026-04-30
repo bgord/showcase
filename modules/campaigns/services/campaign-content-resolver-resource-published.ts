@@ -20,6 +20,7 @@ export const CampaignContentResolverResourcePublishedAdapterError = {
   MissingPhoto: "campaign.content.resolver.resource.published.missing.photo",
 };
 
+/** @public */
 export class CampaignContentResolverResourcePublishedAdapter
   implements Campaigns.Ports.CampaignContentResolverPort
 {

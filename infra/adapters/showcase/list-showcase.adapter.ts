@@ -5,7 +5,7 @@ import * as Showcase from "+showcase";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
-export class ListShowcaseQueryDrizzle implements Showcase.Queries.ListShowcase {
+class ListShowcaseQueryDrizzle implements Showcase.Queries.ListShowcase {
   async execute(): Promise<ReadonlyArray<Showcase.Queries.ShowcaseSnapshot>> {
     const rows = await db
       .select()
