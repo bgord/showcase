@@ -4,6 +4,7 @@ import { GetEmailCountQuery } from "./get-email-count.adapter";
 import { ListNewsletterSignupsQuery } from "./list-newsletter-signups.adapter";
 import { ListNewsletterSignupsExpiredQuery } from "./list-newsletter-signups-expired.adapter";
 import { MailingListOHQ } from "./mailing-list.adapter";
+import { MailingListRecipientsCountOHQ } from "./mailing-list-recipients-count.adapter";
 import { createNewsletterSignupRepository } from "./newsletter-signup-repository.adapter";
 
 type Dependencies = {
@@ -19,5 +20,6 @@ export function createNewsletterAdapters(deps: Dependencies) {
     NewsletterSignupRepository: createNewsletterSignupRepository(deps),
     ListNewsletterSignupsQuery,
     MailingListOHQ,
+    MailingListRecipientsCountOHQ,
   };
 }
