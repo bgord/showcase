@@ -1,11 +1,11 @@
 // cspell:disable
-
 import { expect } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type { Session, User } from "better-auth";
 import * as v from "valibot";
 import type * as Auth from "+auth";
+import * as Campaigns from "+campaigns";
 import { languages } from "+languages";
 import * as Newsletter from "+newsletter";
 import * as Showcase from "+showcase";
@@ -21,6 +21,7 @@ export const newsletterSignupId = v.parse(
   "11111111-1709-4c15-b40c-cd0fafaa0113",
 );
 export const resourceId = v.parse(Showcase.VO.ResourceId, "22222222-1709-4c15-b40c-cd0fafaa0113");
+export const campaignId = v.parse(Campaigns.VO.CampaignId, "66666666-1709-4c15-b40c-cd0fafaa0113");
 export const temporaryFileId = "55555555-1709-4c15-b40c-cd0fafaa0113";
 
 export const newsletterSignupEmail = v.parse(Newsletter.VO.NewsletterSignupEmail, "user@example.com");
@@ -51,6 +52,12 @@ export const audioDate = v.parse(tools.DayIsoId, "2025-01-01");
 export const videoObjectKey = v.parse(tools.ObjectKey, `resource/videos/${resourceId}/original.mp4`);
 export const videoTitle = v.parse(Showcase.VO.Title, "video title");
 export const videoDate = v.parse(tools.DayIsoId, "2025-01-01");
+
+export const triggerResourcePublished: Campaigns.VO.CampaignTriggerResourcePublishedType = {
+  id: resourceId,
+  name: Campaigns.VO.CampaignTriggerName.resource_published,
+  kind: Showcase.VO.ResourceKindEnum.audio,
+};
 
 // Timestamps
 export const T0 = tools.Timestamp.fromInstant(tools.Temporal.Instant.from("2025-01-01T00:00:00Z"));
@@ -618,6 +625,13 @@ export const photoResource: Showcase.VO.PhotoSnapshot = {
     updatedAt: T0.ms,
     scheduledFor: null,
   },
+};
+
+export const campaign: Campaigns.VO.CampaignSnapshot = {
+  id: campaignId,
+  trigger: triggerResourcePublished,
+  recipients: tools.Int.nonNegative(1),
+  createdAt: T0.ms,
 };
 
 export const GenericSendEmailJob = {
