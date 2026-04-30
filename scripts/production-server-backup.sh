@@ -11,17 +11,20 @@ BACKUPS_PATH="/var/backups/$PROJECT_NAME"
 DATABASE_PATH="/var/www/$PROJECT_NAME/sqlite.db"
 DATABASE_BACKUP_PATH="$BACKUPS_PATH/$CURRENT_TIME.sqlite.backup"
 
-STATIC_PATH="/var/www/$PROJECT_NAME/static/"
-STATIC_BACKUP_PATH="$BACKUPS_PATH/$CURRENT_TIME.static.tar.gz"
+JOBS_PATH="/var/www/$PROJECT_NAME/jobs.db"
+JOBS_BACKUP_PATH="$BACKUPS_PATH/$CURRENT_TIME.jobs.backup"
+
+STORAGE_DIR="/var/www/$PROJECT_NAME/infra/storage"
+STORAGE_ARCHIVE_PATH="$BACKUPS_PATH/$CURRENT_TIME.storage.tar.gz"
 
 trap 'catch $? $LINENO' ERR
 
 catch() {
-  http POST https://lobbygow.bgord.me/notification-send \
+  http POST https://lobbygow.bgord.dev/api/notification-send \
     kind="error" \
     subject="[$PROJECT_NAME] production server backup error" \
     content="Error occurred on $2 with status code $1" \
-    bgord-api-key:"$LOBBYGOW_API_KEY"
+    api-key:"$LOBBYGOW_API_KEY"
   exit 1
 }
 
@@ -33,9 +36,17 @@ tar -czf "$DATABASE_BACKUP_PATH.tar.gz" "$DATABASE_BACKUP_PATH"
 echo "Database backup compressed"
 rm "$DATABASE_BACKUP_PATH"
 
-echo "Creating a static backup: $STATIC_PATH"
-tar -czf "$STATIC_BACKUP_PATH" "$STATIC_PATH"
-echo "Database backup created and compressed to: $STATIC_BACKUP_PATH"
+echo "Creating a jobs backup: $JOBS_PATH"
+sqlite3 "$JOBS_PATH" ".backup $JOBS_BACKUP_PATH"
+echo "Jobs backup created to: $JOBS_BACKUP_PATH"
 
-find "$BACKUPS_PATH" -mtime +3 -exec rm {} \;
-echo "Backups older than 3 days deleted"
+tar -czf "$JOBS_BACKUP_PATH.tar.gz" "$JOBS_BACKUP_PATH"
+echo "Jobs backup compressed"
+rm "$JOBS_BACKUP_PATH"
+
+echo "Archiving storage from: $STORAGE_DIR"
+tar -czf "$STORAGE_ARCHIVE_PATH" -C "$STORAGE_DIR" .
+echo "Storage archived to: $STORAGE_ARCHIVE_PATH"
+
+find "$BACKUPS_PATH" -mtime +7 -exec rm {} \;
+echo "Backups older than 7 days deleted"
