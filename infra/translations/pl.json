@@ -77,5 +77,11 @@
   "newsletter.sign_up.success": "Please, check your email inbox to confirm the signup.",
   "newsletter.sign_up.error": "Something went wrong, please try again later.",
   "newsletter.empty": "No newsletter signups yet",
-  "campaigns.empty": "No campaigns triggered yet"
+  "campaigns.empty": "No campaigns triggered yet",
+  "campaigns.header": "Campaigns",
+  "campaign.created_at": "{{date}}",
+  "campaign.trigger.name.resource_published": "Resource published",
+  "campaign.trigger.resource_published.kind.audio": "audio",
+  "campaign.trigger.resource_published.kind.video": "video",
+  "campaign.trigger.resource_published.kind.photo": "photo"
 }

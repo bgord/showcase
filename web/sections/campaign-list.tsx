@@ -1,4 +1,5 @@
 import * as bg from "@bgord/ui";
+import { Group } from "iconoir-react";
 import * as Components from "../components";
 import { newsletterRoute } from "../router";
 
@@ -14,11 +15,30 @@ export function CampaignList() {
         </Components.Empty>
       )}
 
-      {campaigns.length > 0 && <header>OK</header>}
+      {campaigns.length > 0 && <header data-fw="bold">{t("campaigns.header")}</header>}
 
       <ul data-gap="5" data-stack="y">
         {campaigns.map((campaign) => (
-          <li key={campaign.id}>{campaign.id}</li>
+          <li data-cross="center" data-gap="3" data-stack="x" key={campaign.id}>
+            <div className="c-badge" data-variant="primary">
+              {t(`campaign.trigger.name.${campaign.trigger.name}`)}
+            </div>
+
+            <div className="c-badge" data-variant="bare">
+              {t(`campaign.trigger.resource_published.kind.${campaign.trigger.kind}`)}
+            </div>
+
+            <div className="c-badge" data-gap="3" data-ml="auto" data-variant="primary">
+              {campaign.recipients}
+              <Group {...bg.Rhythm(16).times(1).style.square} />
+            </div>
+
+            <div data-color="neutral-400" data-fs="xs">
+              {/* TODO */}
+              {/* biome-ignore lint: lint/style/noRestrictedGlobals */}
+              {t("campaign.created_at", { date: new Date(campaign.createdAt).toDateString() })}
+            </div>
+          </li>
         ))}
       </ul>
     </>
