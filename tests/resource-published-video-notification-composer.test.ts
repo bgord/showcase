@@ -29,9 +29,9 @@ describe("ResourcePublishedVideoNotificationComposer", async () => {
           <p>
             If you no longer want to receive this emails, you can
             <a
-              href="https://showcase.bgord.me/newsletter-signup/${
-                mocks.newsletterSignup.id
-              }/unsubscribe/${mocks.newsletterSignup.requestToken}/${mocks.newsletterSignup.requestToken}"
+              href="https://showcase.bgord.me/api/newsletter/${mocks.newsletterSignup.id}/unsubscribe/${
+                mocks.newsletterSignup.requestToken
+              }/${mocks.newsletterSignup.revision}"
               >unsubscribe</a
             >.
           </p>

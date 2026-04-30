@@ -46,6 +46,6 @@ export class ResourcePublishedVideoNotificationComposer {
   }
 
   private getUnsubscribeLink(recipient: Newsletter.OHQ.Recipient) {
-    return `${this.config.BASE_URL}/newsletter-signup/${recipient.id}/unsubscribe/${recipient.requestToken}/${recipient.requestToken}`;
+    return `${this.config.BASE_URL}/api/newsletter/${recipient.id}/unsubscribe/${recipient.requestToken}/${recipient.revision}`;
   }
 }
