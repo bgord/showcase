@@ -1,6 +1,7 @@
 # Changelog
+- 2026-05-01 00:23 85ace79 **step: unify local envs**
+## 2026-05-01 00:23 
 - 2026-05-01 00:13 ac1d0df **fix: home e2e spec**
-## 2026-05-01 00:13 
 - 2026-05-01 00:11 defed27 **step: add gitleaks ignore**
 - 2026-05-01 00:08 0b4bb94 **step: remove depcruise**
 - 2026-04-30 23:57 c87b857 **step: update depcruiser**
@@ -14,6 +15,8 @@
 - 2026-04-30 23:14 f0dee3f **step: setup landing page og**
 - 2026-04-30 23:01 ca574f3 **step: setup sitemap**
 - 2026-04-30 22:52 4a6a536 **step: update packages**
+- 2026-04-30 22:16 bc057e2 **docs: generate CHANGELOG**
+- 2026-04-30 22:16 73e55f5 **docs: generate readme**
 - 2026-04-30 14:34 723687a **step: add timestamp component**
 - 2026-04-30 13:02 32e3944 **step: add resource link**
 - 2026-04-30 12:57 1217a36 **step: implement campaign list**
