@@ -25,7 +25,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
         {
           csrf: { origin },
           cors: { origin },
-          httpLogger: { skip: ["/api/translations", "/api/auth/get-session"] },
+          httpLogger: { skip: ["/api/translations", "/api/auth/get-session", "api/sitemap.xml"] },
           I18n: { languages, strategies: [new bg.LanguageDetectorCookieStrategy("language")] },
         },
         { ...Adapters.System, ...Tools, CacheResolver },
@@ -33,6 +33,9 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       WeakETagExtractor.handle(),
     )
     .use(Tools.ShieldSecurity.handle());
+
+  // Sitemap
+  server.get("/sitemap.xml", ...new bg.SitemapHonoHandler({ sitemap: Tools.Sitemap }).handle());
 
   // Probes =================
   server.get("/liveness", ...new bg.LivenessHonoHandler().handle());

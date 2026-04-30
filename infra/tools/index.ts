@@ -16,6 +16,7 @@ import { createShieldCaptcha } from "./shield-captcha.strategy";
 import { createShieldRateLimit } from "./shield-rate-limit.strategy";
 import { createShieldSecurity } from "./shield-security.strategy";
 import { ShieldTimeout } from "./shield-timeout.strategy";
+import { createSitemap } from "./sitemap";
 import { createSseRegistry } from "./sse-registry.adapter";
 
 type Dependencies = {
@@ -59,5 +60,6 @@ export async function createTools(Env: EnvironmentResultType, deps: Dependencies
     SseRegistry: createSseRegistry(),
     JobQueue,
     JobQueueStatsProvider,
+    Sitemap: createSitemap(Env),
   };
 }
