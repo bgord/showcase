@@ -1,4 +1,5 @@
 import * as bg from "@bgord/bun";
+import * as v from "valibot";
 import * as Campaigns from "+campaigns";
 import type * as Newsletter from "+newsletter";
 
@@ -22,10 +23,12 @@ export const handleCampaignRequestCommand =
 
     Campaigns.Invariants.NoCampaignRequestedToday.enforce({ campaigns });
 
+    const id = v.parse(Campaigns.VO.CampaignId, deps.IdProvider.generate());
+
     const event = bg.event(
       Campaigns.Events.CampaignRequestedEvent,
       "campaigns",
-      { recipients, trigger: command.payload.trigger },
+      { id, recipients, trigger: command.payload.trigger },
       deps,
     );
 
