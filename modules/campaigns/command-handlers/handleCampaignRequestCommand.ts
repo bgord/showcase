@@ -27,7 +27,7 @@ export const handleCampaignRequestCommand =
 
     const event = bg.event(
       Campaigns.Events.CampaignRequestedEvent,
-      "campaigns",
+      `campaigns_${id}`,
       { id, recipients, trigger: command.payload.trigger },
       deps,
     );
