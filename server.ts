@@ -48,7 +48,12 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.ShieldBasicAuth.handle(),
     ...new bg.HealthcheckHonoHandler(
       { Env: Env.type, prerequisites: Tools.Prerequisites.healthcheck },
-      { ...Adapters.System, ...Tools, LoggerStatsProvider: Adapters.System.Logger },
+      {
+        ...Adapters.System,
+        ...Tools,
+        LoggerStatsProvider: Adapters.System.Logger,
+        JobQueueStatsProvider: Tools.JobQueueStatsProvider,
+      },
     ).handle(),
   );
   // =============================
