@@ -1,4 +1,5 @@
 import { createAuthAdapters } from "+infra/adapters/auth";
+import { createCampaignsAdapters } from "+infra/adapters/campaigns";
 import { createHistoryAdapters } from "+infra/adapters/history";
 import { createNewsletterAdapters } from "+infra/adapters/newsletter";
 import { createPreferencesAdapters } from "+infra/adapters/preferences";
@@ -19,8 +20,9 @@ export async function bootstrap() {
   const Preferences = createPreferencesAdapters();
   const Newsletter = createNewsletterAdapters({ ...System, ...Tools });
   const Showcase = createShowcaseAdapters({ ...System, ...Tools });
+  const Campaigns = createCampaignsAdapters();
 
-  return { Env, Adapters: { Auth, History, Preferences, System, Newsletter, Showcase }, Tools };
+  return { Env, Adapters: { Auth, History, Preferences, System, Newsletter, Showcase, Campaigns }, Tools };
 }
 
 export type BootstrapType = Awaited<ReturnType<typeof bootstrap>>;
