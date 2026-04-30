@@ -24,12 +24,12 @@ describe("ResourcePublishedPhotoNotificationComposer", async () => {
 
           <p>New SHOWCASE photo just dropped.</p>
 
-          <a href="https://showcase.bgord.me#${mocks.photoResource.id}">VISIT</a>.
+          <a href="${di.Env.BASE_URL}#${mocks.photoResource.id}">VISIT</a>.
 
           <p>
             If you no longer want to receive this emails, you can
             <a
-              href="https://showcase.bgord.me/api/newsletter/${mocks.newsletterSignup.id}/unsubscribe/${
+              href="${di.Env.BASE_URL}/api/newsletter/${mocks.newsletterSignup.id}/unsubscribe/${
                 mocks.newsletterSignup.requestToken
               }/${mocks.newsletterSignup.revision}"
               >unsubscribe</a

@@ -24,12 +24,12 @@ describe("ResourcePublishedAudioNotificationComposer", async () => {
 
           <p>New SHOWCASE audio just dropped.</p>
 
-          <a href="https://showcase.bgord.me#${mocks.audioResource.id}">VISIT</a>.
+          <a href="${di.Env.BASE_URL}#${mocks.audioResource.id}">VISIT</a>.
 
           <p>
             If you no longer want to receive this emails, you can
             <a
-              href="https://showcase.bgord.me/api/newsletter/${mocks.newsletterSignup.id}/unsubscribe/${
+              href="${di.Env.BASE_URL}/api/newsletter/${mocks.newsletterSignup.id}/unsubscribe/${
                 mocks.newsletterSignup.requestToken
               }/${mocks.newsletterSignup.revision}"
               >unsubscribe</a
