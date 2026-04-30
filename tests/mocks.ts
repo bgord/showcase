@@ -222,7 +222,7 @@ export const GenericResourceCreatedVideoEvent = {
   payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.video },
 } satisfies Showcase.Events.ResourceCreatedEventType;
 
-export const GenericResourcePublishedEvent = {
+export const GenericResourcePublishedAudioEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
@@ -230,6 +230,26 @@ export const GenericResourcePublishedEvent = {
   version: 1,
   name: "RESOURCE_PUBLISHED_EVENT",
   payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.audio },
+} satisfies Showcase.Events.ResourcePublishedEventType;
+
+export const GenericResourcePublishedVideoEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Showcase.Aggregates.Resource.getStream(resourceId),
+  version: 1,
+  name: "RESOURCE_PUBLISHED_EVENT",
+  payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.video },
+} satisfies Showcase.Events.ResourcePublishedEventType;
+
+export const GenericResourcePublishedPhotoEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: Showcase.Aggregates.Resource.getStream(resourceId),
+  version: 1,
+  name: "RESOURCE_PUBLISHED_EVENT",
+  payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.photo },
 } satisfies Showcase.Events.ResourcePublishedEventType;
 
 export const GenericResourceRepublishedEvent = {

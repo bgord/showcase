@@ -90,7 +90,7 @@ describe(`POST ${url}`, async () => {
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericResourceCreatedEvent,
-        mocks.GenericResourcePublishedEvent,
+        mocks.GenericResourcePublishedAudioEvent,
       ]),
     );
 

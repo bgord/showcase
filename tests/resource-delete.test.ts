@@ -57,7 +57,9 @@ describe(`DELETE ${url}`, async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
-    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericResourcePublishedEvent]));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericResourcePublishedAudioEvent]),
+    );
 
     const response = await server.request(
       url,

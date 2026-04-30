@@ -52,7 +52,7 @@ describe("ResourceScheduledPublisher", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using __ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
       mocks.GenericResourceCreatedEvent,
-      mocks.GenericResourcePublishedEvent,
+      mocks.GenericResourcePublishedAudioEvent,
     ]);
     using _ = spyOn(
       di.Adapters.Showcase.ListResourcesScheduledForPublicationQuery,
@@ -72,7 +72,7 @@ describe("ResourceScheduledPublisher", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using __ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
       mocks.GenericResourceCreatedEvent,
-      mocks.GenericResourcePublishedEvent,
+      mocks.GenericResourcePublishedAudioEvent,
       mocks.GenericResourceDeletedAudioEvent,
     ]);
     using _ = spyOn(
@@ -92,7 +92,7 @@ describe("ResourceScheduledPublisher", async () => {
   test("onHourHasPassedEvent - ResourcePublicationTimeArrived", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using __ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-      mocks.GenericResourcePublishedEvent,
+      mocks.GenericResourcePublishedAudioEvent,
       mocks.GenericResourcePublicationScheduledEvent,
     ]);
     using _ = spyOn(
@@ -124,6 +124,6 @@ describe("ResourceScheduledPublisher", async () => {
       policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent),
     );
 
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourcePublishedEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourcePublishedAudioEvent]);
   });
 });

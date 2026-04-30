@@ -27,7 +27,13 @@ export class ResourcePublishedCampaignScheduler {
     const command = bg.command(
       Campaigns.Commands.CampaignRequestCommand,
       {
-        payload: { trigger: { name: Campaigns.VO.CampaignTriggerName.resource_published, ...event.payload } },
+        payload: {
+          trigger: {
+            id: event.payload.id,
+            name: Campaigns.VO.CampaignTriggerName.resource_published,
+            kind: event.payload.kind,
+          },
+        },
       },
       this.deps,
     );

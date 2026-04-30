@@ -60,7 +60,7 @@ describe(`POST ${url}`, async () => {
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericResourceCreatedEvent,
-        mocks.GenericResourcePublishedEvent,
+        mocks.GenericResourcePublishedAudioEvent,
       ]),
     );
 
@@ -80,7 +80,7 @@ describe(`POST ${url}`, async () => {
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericResourceCreatedEvent,
-        mocks.GenericResourcePublishedEvent,
+        mocks.GenericResourcePublishedAudioEvent,
         mocks.GenericResourceDeletedAudioEvent,
       ]),
     );
@@ -100,7 +100,7 @@ describe(`POST ${url}`, async () => {
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-        mocks.GenericResourcePublishedEvent,
+        mocks.GenericResourcePublishedAudioEvent,
         mocks.GenericResourcePublicationScheduledEvent,
       ]),
     );
@@ -128,7 +128,7 @@ describe(`POST ${url}`, async () => {
     );
 
     expect(response.status).toEqual(200);
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourcePublishedEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourcePublishedAudioEvent]);
   });
 
   test("happy path - scheduled", async () => {
@@ -150,7 +150,7 @@ describe(`POST ${url}`, async () => {
     );
 
     expect(response.status).toEqual(200);
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourcePublishedEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourcePublishedAudioEvent]);
   });
 
   test("happy path - republished", async () => {
@@ -160,7 +160,7 @@ describe(`POST ${url}`, async () => {
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericResourceCreatedEvent,
-        mocks.GenericResourcePublishedEvent,
+        mocks.GenericResourcePublishedAudioEvent,
         mocks.GenericResourceUnpublishedEvent,
       ]),
     );

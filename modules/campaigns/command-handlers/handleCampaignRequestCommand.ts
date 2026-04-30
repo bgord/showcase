@@ -17,7 +17,7 @@ export const handleCampaignRequestCommand =
   (deps: Dependencies) => async (command: Campaigns.Commands.CampaignRequestCommandType) => {
     const recipients = await deps.MailingListRecipientsCountOHQ.execute();
 
-    if (!Campaigns.Invariants.MailingListHasRecipients.passes({ recipients })) return;
+    Campaigns.Invariants.MailingListHasRecipients.enforce({ recipients });
 
     const campaigns = await deps.CampaignRequestedTodayCountQuery.execute(deps.Clock.now());
 
