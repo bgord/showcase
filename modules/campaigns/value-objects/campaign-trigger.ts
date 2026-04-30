@@ -1,9 +1,9 @@
 import * as v from "valibot";
 import * as Showcase from "+showcase";
-import * as VO from "+campaigns/value-objects";
+import { CampaignTriggerName } from "./campaign-trigger-name";
 
 export const CampaignTriggerResourcePublished = v.object({
-  name: v.literal(VO.CampaignTriggerName.resource_published),
+  name: v.literal(CampaignTriggerName.resource_published),
   id: Showcase.VO.ResourceId,
   kind: v.enum(Showcase.VO.ResourceKindEnum),
 });
