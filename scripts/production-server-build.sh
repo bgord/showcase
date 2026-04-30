@@ -1,127 +1,76 @@
 #!/usr/bin/env bash
 
-# Preload base bash configuration and functions
 source bgord-scripts/base.sh
 setup_base_config
 
-OUT_DIR="build"
+OUTPUT_DIRECTORY="output"
 
 info "Environment: production"
 export NODE_ENV="production"
 
-check_if_file_exists .env.production
 check_if_directory_exists node_modules
 check_if_file_exists scripts/production-server-start.sh
-check_if_file_exists scripts/production-server-backup.sh
-validate_environment_file
 
-# ==========================================================
+step_start "Build cache clean"
+rm -rf $OUTPUT_DIRECTORY
+step_end "Build cache clean"
 
-info "Building project!"
+step_start "Build directory create"
+mkdir -p $OUTPUT_DIRECTORY
+step_end "Build directory create"
 
-# ==========================================================
+step_start "Packages install"
+bun install --production --no-save --exact
+step_end "Packages install"
 
-rm -rf $OUT_DIR
-info "Cleaned previous build cache"
+step_start "scripts/production-server-{start,backup}.sh copy"
+cp scripts/production-server-{start,backup}.sh $OUTPUT_DIRECTORY
+step_end "scripts/production-server-{start,backup}.sh copy"
 
-# ==========================================================
+step_start "package.json copy"
+cp package.json $OUTPUT_DIRECTORY
+step_end "package.json copy"
 
-cp node_modules/@bgord/design/dist/main.min.css static/
-cp node_modules/@bgord/design/dist/normalize.min.css static/
-info "Copied CSS"
+step_start "Infra directory create"
+mkdir -p "$OUTPUT_DIRECTORY/infra"
+step_end "Infra directory create"
 
-# ==========================================================
+step_start "Translations copy"
+cp -r infra/translations "$OUTPUT_DIRECTORY/infra"
+step_end "Translations copy"
+
+step_start "Migrations copy"
+cp -r infra/drizzle "$OUTPUT_DIRECTORY/infra"
+step_end "Migrations copy"
+
+step_start "Drizzle config copy"
+cp bgord-scripts/templates/drizzle.config.ts "$OUTPUT_DIRECTORY"
+step_end "Drizzle config copy"
+
+step_start "Remote file storage directory create"
+mkdir -p "$OUTPUT_DIRECTORY/infra/storage"
+step_end "Remote file storage directory create"
+
+step_start "Temporary file directory directory create"
+mkdir -p "$OUTPUT_DIRECTORY/infra/tmp"
+step_end "Temporary file directory directory create"
+
+./bgord-scripts/web-build-vite.sh
+
+step_start "App compile"
+bun build index.ts --outdir "$OUTPUT_DIRECTORY" --target bun --production --minify --sourcemap --metafile
+step_end "App compile"
 
 ./bgord-scripts/css-purge.sh
 
-# ==========================================================
+step_start "Copy public"
+cp -r public "$OUTPUT_DIRECTORY"
+step_end "Copy public"
 
-npx tsc --strict --esModuleInterop --outDir $OUT_DIR
-info "Compiled TypeScript"
-
-# ==========================================================
-
-cp package.json $OUT_DIR
-cp package-lock.json $OUT_DIR
-cd $OUT_DIR
-HUSKY=0 npm ci --omit=dev --ignore-scripts
-cd ../
-info "Installed packages"
-
-# ==========================================================
-
-./bgord-scripts/frontend-build.sh
-info "Built frontend"
-
-# ==========================================================
-
-mkdir -p $OUT_DIR/static
-
-if test -d static
-then
-  cp static/favicon-16x16.png $OUT_DIR/static
-  cp static/favicon.ico $OUT_DIR/static
-  cp static/index.js $OUT_DIR/static
-  cp static/main.min.css $OUT_DIR/static
-  cp static/normalize.min.css $OUT_DIR/static
-  cp static/og-image.png $OUT_DIR/static
-  cp static/robots.txt $OUT_DIR/static
-  cp static/site.webmanifest $OUT_DIR/static
-
-  info "Copied static files"
-else
-  info "static/ directory doesn't exist, step skipped"
-fi
-
-# ==========================================================
-
-cp .env.production $OUT_DIR
-info "Copied .env.production"
-
-# ==========================================================
-
-if test -d prisma
-then
-  cp -r prisma/migrations $OUT_DIR
-  cp prisma/schema.prisma $OUT_DIR
-  info "Copied prisma files"
-else
-  info "prisma/ directory doesn't exist, step skipped"
-fi
-
-# ==========================================================
-
-cp scripts/production-server-{start,backup}.sh $OUT_DIR
-info "Copied production-server-start and backup script"
-
-# ==========================================================
-
-if test -d frontend/views
-then
-  cp -r frontend/views $OUT_DIR/frontend/views
-  info "Copied Handlebars views"
-else
-  info "frontend/views directory doesn't exist, step skipped"
-fi
-
-# ==========================================================
-
-if test -d infra/translations
-then
-  cp -r infra/translations $OUT_DIR/infra
-  info "Copied infra/translations"
-else
-  info "infra/translations/ directory doesn't exist, step skipped"
-fi
-
-# ==========================================================
-
-npx gzip build/static/*.js --extension=gz --extension=br
-npx gzip build/static/*.css --extension=gz --extension=br
-npx gzip build/static/*.png --extension=gz --extension=br
-npx gzip build/static/*.html --extension=gz --extension=br
-npx gzip build/static/*.ico --extension=gz --extension=br
-info "Compressing static files"
-
-# ==========================================================
-success "Project built correctly!"
+step_start "Compress public assets"
+bunx gzip output/public/*.js --extension=gz --extension=br
+bunx gzip output/public/*.css --extension=gz --extension=br
+bunx gzip output/public/*.png --extension=gz --extension=br
+bunx gzip output/public/*.html --extension=gz --extension=br
+bunx gzip output/public/*.ico --extension=gz --extension=br
+step_end "Compress public assets"
