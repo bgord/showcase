@@ -104,7 +104,7 @@ export function createPrerequisites(
       new bg.Prerequisite(
         "ssl",
         new bg.PrerequisiteVerifierSSLCertificateExpiryAdapter(
-          { hostname: "panopticon.bgord.dev", minimum: tools.Duration.Days(7) },
+          { hostname: "showcase.bgord.dev", minimum: tools.Duration.Days(7) },
           deps,
         ),
         { enabled: production, decorators: [withFailSafe, withRetry, withTimeout] },
