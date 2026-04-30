@@ -10,7 +10,7 @@ class CampaignListQueryDrizzle implements Campaigns.Queries.CampaignList {
 
     return result.map((row) => ({
       id: v.parse(Campaigns.VO.CampaignId, row.id),
-      trigger: v.parse(Campaigns.VO.CampaignTrigger, row.trigger),
+      trigger: v.parse(Campaigns.VO.CampaignTrigger, JSON.parse(row.trigger)),
       recipients: tools.Int.nonNegative(row.recipients),
       createdAt: v.parse(tools.TimestampValue, row.createdAt),
     }));
