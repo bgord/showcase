@@ -379,7 +379,7 @@ export const GenericVideoDeletedEvent = {
   payload: { id: resourceId },
 } satisfies Showcase.Events.VideoDeletedEventType;
 
-export const GenericCampaignRequestedEvent = {
+export const GenericCampaignRequestedAudioEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
@@ -387,6 +387,26 @@ export const GenericCampaignRequestedEvent = {
   version: 1,
   name: "CAMPAIGN_REQUESTED_EVENT",
   payload: { id: campaignId, recipients: tools.Int.nonNegative(1), trigger: triggerResourcePublishedAudio },
+} satisfies Campaigns.Events.CampaignRequestedEventType;
+
+export const GenericCampaignRequestedVideoEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `campaign_${campaignId}`,
+  version: 1,
+  name: "CAMPAIGN_REQUESTED_EVENT",
+  payload: { id: campaignId, recipients: tools.Int.nonNegative(1), trigger: triggerResourcePublishedVideo },
+} satisfies Campaigns.Events.CampaignRequestedEventType;
+
+export const GenericCampaignRequestedPhotoEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `campaign_${campaignId}`,
+  version: 1,
+  name: "CAMPAIGN_REQUESTED_EVENT",
+  payload: { id: campaignId, recipients: tools.Int.nonNegative(1), trigger: triggerResourcePublishedPhoto },
 } satisfies Campaigns.Events.CampaignRequestedEventType;
 
 export const GenericHourHasPassedEvent = {

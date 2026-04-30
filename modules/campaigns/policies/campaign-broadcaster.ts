@@ -17,7 +17,7 @@ type Dependencies = {
   EMAIL_FROM: tools.EmailType;
 };
 
-export class CampaignRequestedMailerPolicy {
+export class CampaignBroadcaster {
   // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
