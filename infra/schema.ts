@@ -86,9 +86,10 @@ export const campaigns = sqliteTable(
   "campaigns",
   {
     id: text("id").primaryKey(),
-    createdAt: integer("created_at", { mode: "number" }).notNull(),
     triggerName: text("trigger_name", toEnumList(CampaignTriggerName)).notNull(),
     trigger: text("trigger").notNull(),
+    recipients: integer("recipients", { mode: "number" }).notNull(),
+    createdAt: integer("created_at", { mode: "number" }).notNull(),
   },
   (table) => [
     index("campaigns_created_at_idx").on(table.createdAt),

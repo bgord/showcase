@@ -21,6 +21,7 @@ export class CampaignsProjector {
       id: event.payload.id,
       triggerName: event.payload.trigger.name,
       trigger: JSON.stringify(event.payload.trigger),
+      recipients: event.payload.recipients,
       createdAt: event.createdAt,
     });
   }

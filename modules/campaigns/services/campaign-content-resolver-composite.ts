@@ -11,9 +11,6 @@ export class CampaignContentResolverCompositeAdapter implements Campaigns.Ports.
     trigger: Campaigns.VO.CampaignTriggerType,
     recipient: Newsletter.OHQ.Recipient,
   ): Promise<bg.MailerTemplateMessage> {
-    switch (trigger.name) {
-      case "resource_published":
-        return this.deps.ResourcePublished.resolve(trigger, recipient);
-    }
+    return this.deps.ResourcePublished.resolve(trigger, recipient);
   }
 }

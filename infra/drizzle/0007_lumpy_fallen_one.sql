@@ -1,0 +1,1 @@
+ALTER TABLE `campaigns` ADD `recipients` integer NOT NULL;

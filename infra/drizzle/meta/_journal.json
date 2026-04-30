@@ -50,6 +50,13 @@
       "when": 1777532614391,
       "tag": "0006_cool_matthew_murdock",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1777533424286,
+      "tag": "0007_lumpy_fallen_one",
+      "breakpoints": true
     }
   ]
 }

@@ -26,7 +26,9 @@ export class ResourcePublishedCampaignScheduler {
   async onResourcePublishedEvent(event: Showcase.Events.ResourcePublishedEventType) {
     const command = bg.command(
       Campaigns.Commands.CampaignRequestCommand,
-      { payload: { trigger: { name: "resource_published", ...event.payload } } },
+      {
+        payload: { trigger: { name: Campaigns.VO.CampaignTriggerName.resource_published, ...event.payload } },
+      },
       this.deps,
     );
 

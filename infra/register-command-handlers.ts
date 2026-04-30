@@ -123,6 +123,10 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
 
   Tools.CommandBus.on(
     Campaigns.Commands.CAMPAIGN_REQUEST_COMMAND,
-    Campaigns.CommandHandlers.handleCampaignRequestCommand(deps),
+    Campaigns.CommandHandlers.handleCampaignRequestCommand({
+      ...deps,
+      CampaignRequestedTodayCountQuery: Adapters.Campaigns.CampaignRequestedTodayCountQuery,
+      MailingListRecipientsCountOHQ: Adapters.Newsletter.MailingListRecipientsCountOHQ,
+    }),
   );
 }
