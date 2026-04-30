@@ -105,7 +105,7 @@ export const newsletterRoute = createRoute({
   }),
 });
 
-export const profileRoute = createRoute({
+const profileRoute = createRoute({
   path: "/profile",
   getParentRoute: () => authenticatedRoute,
   component: lazyRouteComponent(() => import("./pages/profile"), "Profile"),

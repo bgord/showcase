@@ -14,13 +14,12 @@ type Dependencies = {
   Clock: bg.ClockPort;
 };
 
-export const CampaignContentResolverResourcePublishedAdapterError = {
+const CampaignContentResolverResourcePublishedAdapterError = {
   MissingAudio: "campaign.content.resolver.resource.published.missing.audio",
   MissingVideo: "campaign.content.resolver.resource.published.missing.video",
   MissingPhoto: "campaign.content.resolver.resource.published.missing.photo",
 };
 
-/** @public */
 export class CampaignContentResolverResourcePublishedAdapter
   implements Campaigns.Ports.CampaignContentResolverPort
 {
