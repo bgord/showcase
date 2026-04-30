@@ -19,7 +19,7 @@ export const handleCampaignRequestCommand =
 
     if (!Campaigns.Invariants.MailingListHasRecipients.passes({ recipients })) return;
 
-    const campaigns = await deps.CampaignRequestedTodayCountQuery.execute();
+    const campaigns = await deps.CampaignRequestedTodayCountQuery.execute(deps.Clock.now());
 
     Campaigns.Invariants.NoCampaignRequestedToday.enforce({ campaigns });
 
