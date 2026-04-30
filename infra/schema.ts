@@ -81,6 +81,20 @@ export const videos = sqliteTable("videos", {
   date: text("date").notNull(),
 });
 
+export const campaigns = sqliteTable(
+  "campaigns",
+  {
+    id: text("id").primaryKey(),
+    createdAt: integer("created_at", { mode: "number" }).notNull(),
+    triggerName: text("trigger_name").notNull(),
+    trigger: text("trigger").notNull(),
+  },
+  (table) => [
+    index("campaigns_created_at_idx").on(table.createdAt),
+    index("campaigns_trigger_name_idx").on(table.triggerName),
+  ],
+);
+
 export const history = sqliteTable(
   "history",
   {
