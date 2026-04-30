@@ -1,7 +1,395 @@
 # Changelog
+- 2026-05-01 00:13 ac1d0df **fix: home e2e spec**
+## 2026-05-01 00:13 
+- 2026-05-01 00:11 defed27 **step: add gitleaks ignore**
+- 2026-05-01 00:08 0b4bb94 **step: remove depcruise**
+- 2026-04-30 23:57 c87b857 **step: update depcruiser**
+- 2026-04-30 23:45 ec39cdd **step: update workflow**
+- 2026-04-30 23:44 0711912 **step: update build**
+- 2026-04-30 23:43 dd3411d **step: update backup**
+- 2026-04-30 23:23 2e1b1d8 **step: update hardcoded strings**
+- 2026-04-30 23:21 51fd345 **step: update prod server start**
+- 2026-04-30 23:18 aa3d588 **step: cleanup public**
+- 2026-04-30 23:18 0678504 **step: add og image**
+- 2026-04-30 23:14 f0dee3f **step: setup landing page og**
+- 2026-04-30 23:01 ca574f3 **step: setup sitemap**
+- 2026-04-30 22:52 4a6a536 **step: update packages**
+- 2026-04-30 14:34 723687a **step: add timestamp component**
+- 2026-04-30 13:02 32e3944 **step: add resource link**
+- 2026-04-30 12:57 1217a36 **step: implement campaign list**
+- 2026-04-30 12:46 824f5c8 **step: add job queue stats provider to healthcheck**
+- 2026-04-30 12:46 4c903df **step: switch to jobs.db instead of memory**
+- 2026-04-30 12:37 9a0e6bd **fix: trigger parsing**
+- 2026-04-30 12:34 ab0935c **step: add base campaign composer**
+- 2026-04-30 12:25 ed6aea8 **fix: showcase link**
+- 2026-04-30 12:22 686290d **fix: unsub link**
+- 2026-04-30 12:20 d8bc1fe **step: add revision to recipient**
+- 2026-04-30 12:11 b29c48a **step: implement empty campaign list**
+- 2026-04-30 12:10 f421768 **step: setup campaign list**
+- 2026-04-30 12:06 2f07f79 **step: add campaigns to newsletter page**
+- 2026-04-30 12:05 883a39a **step: add campaigns api**
+- 2026-04-30 11:11 811a786 **fix: exports**
+- 2026-04-30 11:11 34b50ed **step: setup content deleter policy**
+- 2026-04-30 11:09 a14a439 **fix: exports**
+- 2026-04-30 11:08 670c92a **step: update packages**
+- 2026-04-30 10:48 f2e644f **fix: mutants**
+- 2026-04-30 10:37 f49d228 **step: test ResourcePublishedCampaignScheduler**
+- 2026-04-30 10:31 6f000e7 **step: test campaign broadcaster**
+- 2026-04-30 10:24 873eecc **step: remove composite resolver**
+- 2026-04-30 10:17 bb809e2 **step: define generic event**
+- 2026-04-30 10:13 a61589c **step: add campaign stream id**
+- 2026-04-30 10:12 7a55f71 **step: test campaign content content resolver composite**
+- 2026-04-30 10:10 55eaf7e **step: test campaign content content resolver resource published**
+- 2026-04-30 09:49 2b7a598 **step: test resource notification composers**
+- 2026-04-30 09:37 9cdcfac **step: test campaign list endpoint**
+- 2026-04-30 09:30 3535e3d **step: add campaign list endpoint**
+- 2026-04-30 09:25 1827bf6 **step: define campaign list adapter**
+- 2026-04-30 09:21 76c088a **step: define campaign list query**
+- 2026-04-30 09:17 ee0b1af **step: add recipients to schema**
+- 2026-04-30 09:16 23dd7e8 **step: add campaign projector**
+- 2026-04-30 09:11 c8897aa **step: implement campaign adapters**
+- 2026-04-30 09:07 a48f7d4 **step: use enum in campaign trigger**
+- 2026-04-30 09:07 8d89ae9 **step: add campaign snapshot**
+- 2026-04-30 09:06 2e92307 **step: add campaign trigger name enum**
+- 2026-04-30 09:03 681d1c9 **step: add campaigns schema**
+- 2026-04-30 08:59 2f4ec6f **step: pass campaign id to event**
+- 2026-04-30 08:57 b85332a **step: add campaign id to event**
+- 2026-04-30 08:57 3b97b6c **step: add campaign id vo**
+- 2026-04-30 08:39 285c49b **step: use NoCampaignRequestedToday in the command handler**
+- 2026-04-30 08:38 ffbfc02 **step: add NoCampaignRequestedToday invariant**
+- 2026-04-30 08:34 ee46360 **step: define campaign requested today count**
+- 2026-04-30 08:31 4423830 **step: add recipient count to campaign requested event**
+- 2026-04-30 08:28 8cf4000 **step: use the invariant in the handle campaign request command**
+- 2026-04-30 08:22 810546f **step: add mailing list recipients count newsletter ohq**
+- 2026-04-30 08:21 44c00cb **step: add mailing list has recipients invariant**
+- 2026-04-30 00:19 6f33aac **step: add ResourcePublishedCampaignScheduler**
+- 2026-04-29 23:42 b5f3e2d **fix: broadcaster**
+- 2026-04-29 23:38 888dcd3 **refactor: remove on demand**
+- 2026-04-29 23:37 fe72528 **refactor: rename recipient**
+- 2026-04-29 23:36 128ec27 **fix: recipient type issuE**
+- 2026-04-29 23:31 c5ca057 **step: add campaign broadcaster policy**
+- 2026-04-29 23:15 a80b579 **step: add recipient to CampaignContentResolver**
+- 2026-04-29 23:09 f6e956f **step: add recipient to resource published composers**
+- 2026-04-29 22:57 8c66751 **step: enrich mailing list ohq**
+- 2026-04-29 22:53 1c9ca25 **step: add CampaignRequestCommand handler**
+- 2026-04-29 22:46 db513ea **step: add campaign requested event**
+- 2026-04-29 22:36 c6e1c22 **step: make published dtos smaller**
+- 2026-04-29 22:35 b8b431f **step: add composers**
+- 2026-04-29 22:34 4ba0a4f **step: add photo notification**
+- 2026-04-29 22:33 ef95c15 **step: add audio notification**
+- 2026-04-29 22:33 59acad5 **step: add video notification**
+- 2026-04-29 22:30 7e99062 **step: remove old publication notification**
+- 2026-04-29 22:13 9b1b35f **step: remove campaign content**
+- 2026-04-29 22:10 76eea38 **step: define campaign-content-resolver-resource-published.ts**
+- 2026-04-29 21:40 ad9b710 **step: add published photo get ohq**
+- 2026-04-29 21:36 de53106 **step: add published audio get ohq**
+- 2026-04-29 21:34 4994633 **step: add published video get ohq**
+- 2026-04-29 20:47 90bfa61 **step: add on demand resolver**
+- 2026-04-29 20:47 4292bf1 **step: remove monthly digest**
+- 2026-04-29 20:45 db83576 **step: add composite resolver**
+- 2026-04-29 20:22 34d5dac **step: update packages**
+- 2026-04-29 20:21 996d338 **step: add mailing list adapter**
+- 2026-04-29 20:18 67521fe **step: define mailing list ohq**
+- 2026-04-29 20:15 4e7edfe **step: add campaign content resolver**
+- 2026-04-29 20:14 2c263c1 **step: define campaign request command**
+- 2026-04-29 20:11 734641a **step: add schemas for campaign vos**
+- 2026-04-29 20:05 4f9b5c9 **step: add campaign content**
+- 2026-04-29 20:00 7473aca **step: add campaign trigger**
+- 2026-04-29 19:54 290de30 **step: add resource kind to resource published event**
+- 2026-04-29 19:01 87f480d **step: adjust infra**
+- 2026-04-29 15:58 be39496 **step: adjust app**
+- 2026-04-29 15:56 b498b51 **step: adjust vos**
+- 2026-04-29 15:54 f0c0b19 **step: adjust events**
+- 2026-04-29 15:53 4cde052 **step: adjust commands**
+- 2026-04-29 15:49 30bcd8e **step: adjust web**
+- 2026-04-29 15:48 0e00807 **step: merge publications into showcase bc**
+- 2026-04-29 15:11 1952cef **step: add resource id linking**
+- 2026-04-29 15:03 2961138 **step: add be ff**
+- 2026-04-29 14:59 0cec029 **step: add frontend ff**
+- 2026-04-29 14:38 cccb239 **step: setup newsletter signup enabled ff**
+- 2026-04-29 14:36 6b70d02 **step: update packages**
+- 2026-04-29 13:55 5ae7aee **step: add use hcaptcha hook**
+- 2026-04-29 13:51 3702ed3 **step: use hcaptcha in newsletter signup**
+- 2026-04-29 13:47 c7eac04 **step: pass config to fe**
+- 2026-04-29 13:36 f066d65 **step: update packages**
+- 2026-04-29 13:24 1368465 **step: setup hcaptcha local strategy**
+- 2026-04-29 13:20 d45ad46 **step: add csp hcaptcha overrides**
+- 2026-04-29 12:49 03f5aba **step: update packages**
+- 2026-04-29 11:47 da59a62 **step: install hcaptcha**
+- 2026-04-29 10:24 082159e **step: use send email job in newsletter signup confirmation notifier**
+- 2026-04-29 10:15 9affb9e **step: setup job queue**
+- 2026-04-29 00:47 61ef1c5 **fix: biome checks**
+- 2026-04-29 00:39 9db01f9 **step: reformat showcase files**
+- 2026-04-29 00:38 9d59d4f **step: reformat script files**
+- 2026-04-29 00:38 99477d3 **step: reformat test files**
+- 2026-04-29 00:37 d6b6580 **step: reformat infra files**
+- 2026-04-29 00:37 8c55d7c **step: reformat publshing files**
+- 2026-04-29 00:37 5766261 **step: reformat newsletter files**
+- 2026-04-29 00:36 fb48faa **step: reformat web files**
+- 2026-04-29 00:36 f7856c1 **step: reformat app files**
+- 2026-04-28 16:59 12b0e21 **fix: mutants**
+- 2026-04-28 16:32 1f129f3 **step: add empty audio video photo lists**
+- 2026-04-28 16:28 2fc4983 **step: add empty newsletter component**
+- 2026-04-28 16:23 71b6baf **step: add publications to home**
+- 2026-04-28 16:22 f7c38cb **step: separate publications section from data fetching**
+- 2026-04-28 16:19 322b3d0 **step: change showcase ordering**
+- 2026-04-28 16:18 2d94b2f **step: display audio**
+- 2026-04-28 16:14 dbd7a96 **step: display video**
+- 2026-04-28 16:09 6dee25e **step: display photo**
+- 2026-04-28 15:59 3aea985 **step: make photo side smaller**
+- 2026-04-28 14:47 c5027bd **step: add resource kinds**
+- 2026-04-28 14:42 5adaaae **step: setup publications section**
+- 2026-04-28 14:31 0d10997 **step: add list showcase route**
+- 2026-04-28 14:19 077e835 **step: define list showcase query**
+- 2026-04-28 14:08 2366b9b **step: split newsletter signup unsub pages**
+- 2026-04-28 14:04 c58491b **step: add newsletter signup confirmation text**
+- 2026-04-28 13:48 6aa7102 **step: setup sse fe**
+- 2026-04-28 13:43 51cac96 **step: setup newsletter sse**
+- 2026-04-28 13:40 2c63e44 **step: add sse registry**
+- 2026-04-28 13:32 6b886da **step: add landing header**
+- 2026-04-28 13:26 4fe6b4e **step: add translations**
+- 2026-04-28 13:22 389e1db **step: add success component**
+- 2026-04-28 13:17 2da77e5 **step: use error component**
+- 2026-04-28 13:12 c93772c **step: add error component**
+- 2026-04-28 13:03 ae62ee6 **step: setup newsletter request mutation**
+- 2026-04-28 12:59 bebc044 **step: implement newsletter signup**
+- 2026-04-28 12:54 6bfad8a **step: update packages**
+- 2026-04-28 12:54 078e0d8 **step: remove prisma**
+- 2026-04-28 12:35 67baff9 **step: setup newsletter signup**
+- 2026-04-28 12:22 cb65cf6 **step: switch to tsgo**
+- 2026-04-28 12:22 46d3f2e **step: bump bgord/scripts**
+- 2026-04-28 12:22 20e3939 **step: update packages**
+- 2026-04-28 11:31 a436e57 **step: update packages**
+- 2026-04-28 10:07 4100055 **step: update packages**
+- 2026-04-27 22:45 18544e3 **step: render the navigation only for the logged in user**
+- 2026-04-27 22:45 08de40e **step: redirect to the landing page on logout**
+- 2026-04-27 22:40 7b6734e **step: use translations in landing**
+- 2026-04-27 22:40 16aa503 **step: adjust types**
+- 2026-04-27 22:32 db14464 **step: redirect to dashboard from login**
+- 2026-04-27 22:32 ad7991c **step: adjust router for the landing page**
+- 2026-04-23 22:14 46efa90 **step: add unsubscribe section**
+- 2026-04-23 22:12 985e6be **step: add unsub post**
+- 2026-04-23 21:35 b13f01e **step: add newsletter signup unsub revision**
+- 2026-04-23 21:31 372f68c **step: rename unsub get**
+- 2026-04-23 20:37 3e6135a **fix: unsub tests**
+- 2026-04-23 20:35 9578652 **step: adjust newsletter signup confirm**
+- 2026-04-23 20:27 34472e9 **step: adjust composer tests**
+- 2026-04-23 20:26 2ec0a4a **step: define explicit weak etag extractor**
+- 2026-04-23 20:25 dd5ded8 **step: update packages**
+- 2026-04-23 19:35 d7da9a3 **fix: projector**
+- 2026-04-23 19:29 8c9434f **step: add revision to the confirmation link**
+- 2026-04-23 19:18 65962fb **fix: newsletter signup confirmation link**
+- 2026-04-23 18:50 6bc8e06 **step: add mailer file adapter for local development**
+- 2026-04-23 18:44 1969544 **step: update packages**
+- 2026-04-23 15:32 c47c512 **step: add newsletter resend section**
+- 2026-04-23 15:27 84e3265 **step: setup newsletter list**
+- 2026-04-23 14:50 e2efe70 **step: implement newsletter signup projector**
+- 2026-04-23 14:43 f8dd67c **step: add db seed**
+- 2026-04-23 14:35 2307a2c **step: setup newsletter page**
+- 2026-04-23 13:51 8847a20 **step: add photo translations**
+- 2026-04-23 13:42 5f5f413 **step: setup navigation translations**
+- 2026-04-23 13:38 d08967f **step: clean translations**
+- 2026-04-23 13:29 f323268 **step: remove profile account delete section**
+- 2026-04-23 13:27 528c9ac **step: extract resource**
+- 2026-04-23 13:22 b84033e **step: add resource delete section**
+- 2026-04-23 13:17 51289e0 **step: improve resource ui**
+- 2026-04-23 13:12 930fa00 **step: add nullable scheduled for to resource snapshot**
+- 2026-04-23 13:09 cf3fa3f **step: add resource schedule dialog**
+- 2026-04-23 12:46 edef40d **step: add resource cancel**
+- 2026-04-23 12:45 cdd0d08 **step: setup resource schedule**
+- 2026-04-23 12:42 70c6557 **step: add resource unpublish**
+- 2026-04-23 12:40 5391393 **step: add resource publish**
+- 2026-04-23 12:33 395873a **step: add video list**
+- 2026-04-23 12:30 dea380c **step: add video upload**
+- 2026-04-23 12:29 8ee2cc3 **step: add videos route**
+- 2026-04-23 12:28 a514dd1 **fix: photo upload**
+- 2026-04-23 12:21 e19438f **step: audio layout**
+- 2026-04-23 12:18 b8e3b14 **step: add video projector**
+- 2026-04-23 12:16 b552928 **step: add audio projector**
+- 2026-04-23 12:14 d9d2579 **step: add audio list**
+- 2026-04-23 12:11 53fa927 **step: add all mimes to hash file registry**
+- 2026-04-23 12:10 0601400 **step: update packages**
+- 2026-04-23 12:01 2c3e88e **step: add audio upload form**
+- 2026-04-23 11:57 616615e **step: add audios route**
+- 2026-04-23 11:43 db5d364 **step: test resource get properly**
+- 2026-04-23 00:30 c0c698c **step: use resource access policy in the resource get endpoint**
+- 2026-04-23 00:26 d895224 **step: define base key**
+- 2026-04-23 00:20 69788bf **step: define resource access policy**
+- 2026-04-23 00:17 019d197 **step: add get resource query adapter**
+- 2026-04-23 00:15 e14c111 **step: add get resource query**
+- 2026-04-23 00:08 a184e14 **step: remove etags**
+- 2026-04-23 00:02 5544669 **step: unify keys**
+- 2026-04-22 23:16 b27daec **step: add  ingest route**
+- 2026-04-22 23:05 c7b9dc1 **step: add resource get route**
+- 2026-04-22 23:05 4a738e2 **step: increase thumbnail side**
+- 2026-04-22 22:46 616640c **step: display photo list**
+- 2026-04-22 22:34 f4b9392 **step: add photo projector**
+- 2026-04-22 22:30 9ca01fc **step: implement resource projector**
+- 2026-04-22 22:25 c787c78 **fix: photo mime registry**
+- 2026-04-22 22:24 cda2ff5 **step: update packages**
+- 2026-04-22 22:10 115c9a9 **step: setup photo upload**
+- 2026-04-22 21:55 6c00d8c **step: setup photo upload form**
+- 2026-04-22 21:55 01f8e14 **step: rename showcase api**
+- 2026-04-22 21:45 63859d2 **step: add photos api**
+- 2026-04-22 21:44 713d8ec **step: cleanup frontend photos**
+- 2026-04-22 20:57 f9bff64 **step: setup photos page**
+- 2026-04-22 20:55 44fec17 **step: cleanup home**
+- 2026-04-22 20:49 e25724e **step: add admin account creator**
+- 2026-04-22 20:32 2f0150d **step: remove signup flag**
+- 2026-04-22 20:30 7fe3788 **step: cleanup**
+- 2026-04-22 20:24 97ebdfe **step: add tests**
+- 2026-04-22 20:17 6627acd **step: setup list routes**
+- 2026-04-22 20:15 a00b40e **step: add resource lists**
+- 2026-04-22 20:03 6db61ac **step: add list photos query**
+- 2026-04-22 19:59 399fda4 **step: add list videos query**
+- 2026-04-22 19:50 3fb2458 **step: add list audios query**
+- 2026-04-22 19:47 cae0b60 **step: add photo snapshot**
+- 2026-04-22 19:45 f2b6832 **step: add video snapshot**
+- 2026-04-22 19:44 3e5fa00 **step: add audio snapshot**
+- 2026-04-22 19:31 4163472 **step: implement newsletter adapters**
+- 2026-04-22 19:29 7101cf3 **step: add newsletter schema**
+- 2026-04-22 19:27 a76ffba **step: implement db adapters**
+- 2026-04-22 19:24 8898227 **step: change schema**
+- 2026-04-22 19:15 7e22c2a **step: setup drizzle migrations**
+- 2026-04-22 19:11 528d012 **step: cleanup env**
+- 2026-04-22 19:02 1ff6cb1 **step: add schema**
+- 2026-04-22 18:32 5a10db1 **step: add video upload route**
+- 2026-04-22 18:26 020d091 **step: add handle video delete command**
+- 2026-04-22 18:22 80bebed **step: add video repository**
+- 2026-04-22 18:20 c1c67f9 **step: add video commands**
+- 2026-04-22 18:18 3c26a8c **step: add video aggregate**
+- 2026-04-22 18:14 0e61ef2 **step: define video events**
+- 2026-04-22 18:08 c93b0e1 **step: add video vos**
+- 2026-04-22 18:07 8f18243 **step: add video key**
+- 2026-04-22 17:26 d0d82e6 **step: add audio upload route**
+- 2026-04-22 17:25 9a33456 **step: add handle audio upload command**
+- 2026-04-22 17:08 e948f0a **step: add audio to content cleaner**
+- 2026-04-22 17:04 ceccfb2 **step: add handle audio delete command**
+- 2026-04-22 17:00 e7a6a98 **step: define audio repo**
+- 2026-04-22 16:58 cde3bf4 **step: define audio commands**
+- 2026-04-22 16:06 1b64823 **step: add audio aggregate**
+- 2026-04-22 15:59 6b0066a **step: define audio deleted event**
+- 2026-04-22 15:58 9732852 **step: define audio uploaded event**
+- 2026-04-22 15:54 61f52fe **step: define audio vos**
+- 2026-04-22 15:48 30a03c5 **step: unify common vos**
+- 2026-04-22 15:44 fa1f33b **step: content deleter**
+- 2026-04-22 15:38 9877fc5 **step: update mocks**
+- 2026-04-22 15:30 315d849 **step: define handle photo delete command**
+- 2026-04-22 15:29 883a94f **step: define photo delete command**
+- 2026-04-22 15:19 c47d6ba **step: add photo is created invariant**
+- 2026-04-22 15:15 b3c2205 **step: add photo deleted event**
+- 2026-04-22 14:32 bd92083 **step: setup audio upload tests**
+- 2026-04-22 14:14 3f2f7ba **step: add audio upload route**
+- 2026-04-22 14:06 1affcd8 **step: cleanup**
+- 2026-04-22 13:53 7066d04 **step: add handlePhotoUploadCommand**
+- 2026-04-22 13:44 b591e97 **step: update photo aggregate**
+- 2026-04-22 13:43 dd1e384 **step: update photo messages**
+- 2026-04-22 13:43 9cf58b5 **step: define photo thumbnail side**
+- 2026-04-22 13:19 2652239 **step: define photo repo**
+- 2026-04-22 13:07 2a087b2 **step: define photo upload command**
+- 2026-04-22 13:04 ceb21d4 **step: define photo constraints**
+- 2026-04-22 13:02 afcd6ba **step: define photo constraints**
+- 2026-04-22 12:58 3acaa8b **step: define photo thumbnail key factory**
+- 2026-04-22 12:57 bbfe5cb **step: define photo key factory**
+- 2026-04-22 12:52 1be209b **step: add aggregate photo**
+- 2026-04-22 12:42 1840e4d **step: add photo uploaded event**
+- 2026-04-22 12:26 c796c5d **step: setup showcase vo**
+- 2026-04-22 12:23 f9b8f7c **step: remove showcase module**
+- 2026-04-22 11:45 0bb2481 **step: remove separate history module**
+- 2026-04-22 11:11 a0d79a6 **step: test routes**
+- 2026-04-22 10:59 0cec59a **step: add publishing routes**
+- 2026-04-21 23:46 9876514 **step: setup routes**
+- 2026-04-21 23:41 c39328e **step: cleanup old resource aggregate**
+- 2026-04-21 23:29 ca78682 **step: create ohs resource manager**
+- 2026-04-21 22:38 395293e **step: add resource scheduled publisher tests**
+- 2026-04-21 22:22 48d4ec9 **step: add resource projector**
+- 2026-04-21 22:12 626a173 **step: add resource scheduled publisher policy**
+- 2026-04-21 22:02 db99fa0 **step: add resource exists invariant in handle resource create**
+- 2026-04-21 21:50 011aae2 **step: setup command handlers**
+- 2026-04-21 21:43 0df1925 **step: add resource repo**
+- 2026-04-21 21:38 4cef303 **step: add resource commands**
+- 2026-04-21 17:29 1b321a7 **step: test resource**
+- 2026-04-21 17:16 ec2ceca **step: cleanup publishing**
+- 2026-04-21 16:55 d5d2233 **step: add was published attribute**
+- 2026-04-21 16:47 304b1d9 **step: rewrite methods**
+- 2026-04-21 16:27 a83f796 **step: rewrite invariants**
+- 2026-04-21 16:25 9a072af **step: implement resource apply**
+- 2026-04-21 16:20 5e55346 **step: setup resource aggregate**
+- 2026-04-21 16:05 4610caa **step: setup publishing events**
+- 2026-04-21 15:57 d3fffb3 **step: cleanup publishing vos**
+- 2026-04-21 15:56 78d8157 **step: setup events**
+- 2026-04-21 15:55 56609f2 **step: rename resource aggregate**
+- 2026-04-21 15:42 1a36825 **step: setup newsletter signup projector**
+- 2026-04-21 15:37 3930c8d **step: setup newsletter signup list**
+- 2026-04-21 15:34 55d646e **step: add list newsletter signups query**
+- 2026-04-21 14:51 9389837 **step: make newsletter signup confirmation notifier handle resends**
+- 2026-04-21 14:45 e317e5c **refactor: improve naming**
+- 2026-04-21 14:33 7aa1e61 **step: setup NewsletterSignupConfirmationResend**
+- 2026-04-21 14:28 45f74c5 **step: add command handler**
+- 2026-04-21 14:27 4db0ea3 **step: add NEWSLETTER_SIGNUP_CONFIRMATION_RESEND_COMMAND**
+- 2026-04-21 14:16 34dbaba **step: implement newsletter signup resend method**
+- 2026-04-21 14:12 5ddfdee **step: apply Events.NEWSLETTER_SIGNUP_CONFIRMATION_RESENT_EVENT**
+- 2026-04-21 14:11 1ea769d **step: add NEWSLETTER_SIGNUP_CONFIRMATION_RESENT_EVENT**
+- 2026-04-21 13:59 cc037a9 **step: test newsletter signup unsubscribe**
+- 2026-04-21 13:53 393c287 **step: test newsletter signup confirm**
+- 2026-04-21 13:42 2dea731 **step: test newsletter signup request**
+- 2026-04-21 13:15 b95a627 **step: test newsletter signup request notifier**
+- 2026-04-21 13:15 9fbdf0d **step: test newsletter-signup-request-confirmation-notification-composer.ts**
+- 2026-04-21 09:52 aa8e546 **step: test newsletter signup expirer**
+- 2026-04-21 09:46 d297ba4 **step: setup command handlers**
+- 2026-04-21 09:40 671438e **step: add newsletter query adapters**
+- 2026-04-20 22:25 b4608e0 **step: test newsletter signup aggregate**
+- 2026-04-20 19:20 ec3e6ba **step: migrate routes**
+- 2026-04-20 19:19 270b974 **step: policies**
+- 2026-04-20 18:57 e5cbb57 **step: add ListNewsletterSignupsExpired**
+- 2026-04-20 18:49 5b568c2 **step: refactor services**
+- 2026-04-20 15:28 612d235 **step: add command handlers**
+- 2026-04-20 15:28 2bb3f21 **step: add get email count query**
+- 2026-04-20 15:20 36c8312 **step: define newsletter signup repo**
+- 2026-04-20 15:15 ba02522 **step: cleanup repos**
+- 2026-04-20 15:13 237f053 **step: define commands**
+- 2026-04-20 14:37 45f67d4 **refactor: aggregate**
+- 2026-04-20 14:15 f838002 **refactor: invariants**
+- 2026-04-20 14:00 5f46344 **step: refactor newsletter value objects**
+- 2026-04-20 13:54 23d03f4 **step: refactor newsletter events**
+- 2026-04-20 13:16 6164e28 **step: setup public**
+- 2026-04-20 13:13 91f88bc **step: cleanup prisma**
+- 2026-04-20 13:11 12fd373 **step: make tests pass**
+- 2026-04-20 13:05 b915be7 **step: setup app**
+- 2026-04-20 13:02 a004a6c **step: setup tests**
+- 2026-04-20 12:57 0918f2e **step: cleanup infra**
+- 2026-04-20 12:50 98b352c **step: setup new server**
+- 2026-04-20 12:43 1516e8f **step: setup web**
+- 2026-04-20 12:40 b76acbd **step: setup server**
+- 2026-04-20 12:40 431970a **step: setup schema**
+- 2026-04-20 12:39 bbd7471 **step: setup whole infra**
+- 2026-04-20 12:38 6b1dd50 **step: setup system adapters**
+- 2026-04-20 12:37 b48846b **step: setup infra tools**
+- 2026-04-20 12:37 6a27228 **step: register command handlers**
+- 2026-04-20 12:36 bcb45bb **step: setup languages**
+- 2026-04-20 12:35 3613c9d **step: cleanup projections**
+- 2026-04-20 12:34 6601639 **step: setup preferences adapters**
+- 2026-04-20 12:33 d391c3f **step: setup history adapter**
+- 2026-04-20 12:33 9bdbcdc **step: setup preferences**
+- 2026-04-20 12:28 93f9428 **step: add bootstrap**
+- 2026-04-20 12:27 d4bfa1f **step: setup db**
+- 2026-04-20 12:27 d20c2f2 **step: setup depcriuse**
+- 2026-04-20 12:26 878eb8c **step: setup e2e smoke test**
+- 2026-04-20 12:26 48d490d **step: add auth adapters**
+- 2026-04-20 12:25 a98ef51 **refactor: env**
+- 2026-04-20 12:25 3b52621 **step: add auth module**
+- 2026-04-20 12:21 82af2bf **step: cleanup old infra**
+- 2026-04-20 12:19 4e7cb00 **step: split index and server**
+- 2026-04-20 12:16 9b92ae0 **step: setup lefthook**
+- 2026-04-20 12:16 2e7f521 **step: update playwright**
+- 2026-04-20 12:15 07ba74e **step: setup tsconfig**
+- 2026-04-20 12:14 a5693e5 **step: setup github workflows**
+- 2026-04-20 12:14 36ff68b **step: remove husky**
+- 2026-04-20 12:13 02b23d6 **step: bump bgord/scripts**
+- 2026-04-20 12:12 e30ac96 **step: switch to bgord/bun**
 - 2024-11-08 08:21 b9f561c **Merge pull request #557 from bgord/dependabot/npm_and_yarn/knip-5.36.3**
 - 2024-11-08 08:21 aa2818b **Merge pull request #558 from bgord/dependabot/npm_and_yarn/cspell-8.16.0**
-## 2024-11-08 08:21 
+- 2024-11-08 07:22 23635ac **docs: generate CHANGELOG**
 - 2024-11-08 00:35 a7c7097 **build(deps-dev): bump cspell from 8.15.7 to 8.16.0**
 - 2024-11-07 00:13 94e0166 **build(deps-dev): bump knip from 5.36.2 to 5.36.3**
 - 2024-11-04 08:06 d3b2db7 **Merge pull request #552 from bgord/dependabot/npm_and_yarn/knip-5.36.2**
