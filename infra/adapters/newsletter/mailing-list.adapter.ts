@@ -1,3 +1,4 @@
+import * as tools from "@bgord/tools";
 import { eq } from "drizzle-orm";
 import * as v from "valibot";
 import * as Newsletter from "+newsletter";
@@ -9,6 +10,7 @@ class MailingListOHQDrizzle implements Newsletter.OHQ.MailingList {
     const result = await db
       .select({
         id: Schema.newsletterSignups.id,
+        revision: Schema.newsletterSignups.revision,
         email: Schema.newsletterSignups.email,
         requestToken: Schema.newsletterSignups.requestToken,
       })
@@ -19,6 +21,7 @@ class MailingListOHQDrizzle implements Newsletter.OHQ.MailingList {
       id: v.parse(Newsletter.VO.NewsletterSignupId, row.id),
       email: v.parse(Newsletter.VO.NewsletterSignupEmail, row.email),
       requestToken: v.parse(Newsletter.VO.NewsletterSignupRequestToken, row.requestToken),
+      revision: v.parse(tools.RevisionValue, row.revision),
     }));
   }
 }
