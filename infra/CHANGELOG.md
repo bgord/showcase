@@ -1,7 +1,9 @@
 # Changelog
+- 2026-05-01 11:18 e1a4802 **step: remove dependabot workflow**
+## 2026-05-01 11:18 
 - 2026-05-01 11:17 a524464 **step: setup pruner**
-## 2026-05-01 11:17 
 - 2026-05-01 11:01 a0e3ca0 **step: update packages**
+- 2026-05-01 09:18 577ac15 **docs: generate CHANGELOG**
 - 2026-05-01 01:13 4691f44 **step: remove non-login auth pages**
 - 2026-05-01 00:23 85ace79 **step: unify local envs**
 - 2026-05-01 00:13 ac1d0df **fix: home e2e spec**
