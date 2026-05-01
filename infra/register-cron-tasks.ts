@@ -10,11 +10,27 @@ export function registerCronTasks({ Tools, Adapters }: BootstrapType) {
   );
   Tools.CronScheduler.schedule(PassageOfTimeHourly);
 
-  const JobWorker = CronTaskHandler.handle(
-    bg.JobWorker(
-      { label: "Job queue", cron: bg.CronExpressionSchedules.EVERY_MINUTE, limit: tools.Int.positive(1) },
+  const JobQueueWorker = CronTaskHandler.handle(
+    bg.JobQueueWorker(
+      {
+        label: "Job queue worker",
+        cron: bg.CronExpressionSchedules.EVERY_MINUTE,
+        limit: tools.Int.positive(1),
+      },
       { ...Tools },
     ),
   );
-  Tools.CronScheduler.schedule(JobWorker);
+  Tools.CronScheduler.schedule(JobQueueWorker);
+
+  const JobPrunerWorker = CronTaskHandler.handle(
+    bg.JobPrunerWorker(
+      {
+        label: "Job pruner worker",
+        cron: bg.CronExpressionSchedules.EVERY_MINUTE,
+        olderThan: tools.Duration.Days(1),
+      },
+      { ...Tools },
+    ),
+  );
+  Tools.CronScheduler.schedule(JobPrunerWorker);
 }
