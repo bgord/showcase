@@ -1,6 +1,8 @@
 # Changelog
+- 2026-05-01 11:17 a524464 **step: setup pruner**
+## 2026-05-01 11:17 
+- 2026-05-01 11:01 a0e3ca0 **step: update packages**
 - 2026-05-01 01:13 4691f44 **step: remove non-login auth pages**
-## 2026-05-01 01:13 
 - 2026-05-01 00:23 85ace79 **step: unify local envs**
 - 2026-05-01 00:13 ac1d0df **fix: home e2e spec**
 - 2026-05-01 00:11 defed27 **step: add gitleaks ignore**
@@ -14,6 +16,7 @@
 - 2026-04-30 23:18 aa3d588 **step: cleanup public**
 - 2026-04-30 23:18 0678504 **step: add og image**
 - 2026-04-30 23:14 f0dee3f **step: setup landing page og**
+- 2026-04-30 23:13 c9b97b1 **docs: generate CHANGELOG**
 - 2026-04-30 23:01 ca574f3 **step: setup sitemap**
 - 2026-04-30 22:52 4a6a536 **step: update packages**
 - 2026-04-30 22:34 c5894ab **docs: generate CHANGELOG**
