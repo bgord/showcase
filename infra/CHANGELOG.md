@@ -1,6 +1,8 @@
 # Changelog
+- 2026-05-08 18:13 0099c93 **step: update packages**
+## 2026-05-08 18:13 
 - 2026-05-03 09:45 e1595e4 **step: update packages**
-## 2026-05-03 09:45 
+- 2026-05-03 07:45 73dea7f **docs: generate CHANGELOG**
 - 2026-05-01 11:18 e1a4802 **step: remove dependabot workflow**
 - 2026-05-01 11:17 a524464 **step: setup pruner**
 - 2026-05-01 11:01 a0e3ca0 **step: update packages**
