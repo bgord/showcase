@@ -1,10 +1,12 @@
 # Changelog
+- 2026-05-13 22:38 6a16b91 **step: bump bgord/scripts**
+## 2026-05-13 22:38 
 - 2026-05-13 22:28 b72c85c **step: bump bgord/scripts**
 - 2026-05-13 22:28 10c4873 **step: update workflows**
-## 2026-05-13 22:28 
 - 2026-05-13 22:06 830a78c **step: update image adapters**
 - 2026-05-13 22:06 76e80d8 **step: remove sharp**
 - 2026-05-13 22:05 a7b7915 **step: update packages**
+- 2026-05-13 20:29 00ffd90 **docs: generate CHANGELOG**
 - 2026-05-13 20:07 b55602d **docs: generate CHANGELOG**
 - 2026-05-13 15:03 bdaee8c **step: bump bgord/scripts**
 - 2026-05-13 15:03 8cd8191 **step: update workflows**
