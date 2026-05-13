@@ -1,6 +1,17 @@
 # Changelog
+- 2026-05-13 15:03 bdaee8c **step: bump bgord/scripts**
+- 2026-05-13 15:03 8cd8191 **step: update workflows**
+## 2026-05-13 15:03 
+- 2026-05-13 13:45 bbf99d4 **step: update docs app**
+- 2026-05-13 13:45 197c996 **step: bump bgord/scripts**
+- 2026-05-13 13:38 da55aa8 **step: update packages**
+- 2026-05-13 13:38 c61e332 **step: bump bgord/scripts**
+- 2026-05-13 13:38 3913c95 **step: add bunfig**
+- 2026-05-13 13:37 dc3abb7 **step: update packages**
+- 2026-05-13 13:36 8cf6bc9 **step: update bun**
+- 2026-05-13 13:20 a52e379 **step: add zizmor prereq**
 - 2026-05-08 18:13 0099c93 **step: update packages**
-## 2026-05-08 18:13 
+- 2026-05-08 16:14 c89f91d **docs: generate CHANGELOG**
 - 2026-05-03 09:45 e1595e4 **step: update packages**
 - 2026-05-03 07:45 73dea7f **docs: generate CHANGELOG**
 - 2026-05-01 11:18 e1a4802 **step: remove dependabot workflow**
