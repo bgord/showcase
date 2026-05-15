@@ -1,6 +1,9 @@
 # Changelog
+- 2026-05-15 15:15 5058939 **step: update packages**
+- 2026-05-15 15:15 13791ae **step: update packages**
+## 2026-05-15 15:15 
 - 2026-05-15 11:30 dacdcc9 **refactor: remove sharp name**
-## 2026-05-15 11:30 
+- 2026-05-15 09:30 1305991 **docs: generate CHANGELOG**
 - 2026-05-13 22:46 d9f9af5 **step: bump bgord/scripts**
 - 2026-05-13 22:46 9491c61 **step: update workflows**
 - 2026-05-13 22:38 6a16b91 **step: bump bgord/scripts**
