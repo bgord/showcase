@@ -98,23 +98,23 @@ modules/
 │   ├── aggregates
 │   │   └── newsletter-signup.ts
 │   ├── command-handlers
-│   │   ├── handleNewsletterSignupConfirmCommand.ts
 │   │   ├── handleNewsletterSignupConfirmationResendCommand.ts
+│   │   ├── handleNewsletterSignupConfirmCommand.ts
 │   │   ├── handleNewsletterSignupExpireCommand.ts
 │   │   ├── handleNewsletterSignupRequestCommand.ts
 │   │   ├── handleNewsletterSignupUnsubscribeCommand.ts
 │   ├── commands
-│   │   ├── NEWSLETTER_SIGNUP_CONFIRMATION_RESEND_COMMAND.ts
 │   │   ├── NEWSLETTER_SIGNUP_CONFIRM_COMMAND.ts
+│   │   ├── NEWSLETTER_SIGNUP_CONFIRMATION_RESEND_COMMAND.ts
 │   │   ├── NEWSLETTER_SIGNUP_EXPIRE_COMMAND.ts
 │   │   ├── NEWSLETTER_SIGNUP_REQUEST_COMMAND.ts
-│   │   ├── NEWSLETTER_SIGNUP_UNSUBSCRIBE_COMMAND.ts
+│   │   └── NEWSLETTER_SIGNUP_UNSUBSCRIBE_COMMAND.ts
 │   ├── events
 │   │   ├── NEWSLETTER_SIGNUP_CONFIRMATION_RESENT_EVENT.ts
 │   │   ├── NEWSLETTER_SIGNUP_CONFIRMED_EVENT.ts
 │   │   ├── NEWSLETTER_SIGNUP_EXPIRED_EVENT.ts
 │   │   ├── NEWSLETTER_SIGNUP_REQUESTED_EVENT.ts
-│   │   ├── NEWSLETTER_SIGNUP_UNSUBSCRIBED_EVENT.ts
+│   │   └── NEWSLETTER_SIGNUP_UNSUBSCRIBED_EVENT.ts
 │   ├── invariants
 │   │   ├── newsletter-email-is-unused.ts
 │   │   ├── newsletter-signup-confirmation-resend-cap.ts
@@ -175,7 +175,7 @@ modules/
 │   │   ├── RESOURCE_PUBLISH_COMMAND.ts
 │   │   ├── RESOURCE_UNPUBLISH_COMMAND.ts
 │   │   ├── VIDEO_DELETE_COMMAND.ts
-│   │   ├── VIDEO_UPLOAD_COMMAND.ts
+│   │   └── VIDEO_UPLOAD_COMMAND.ts
 │   ├── events
 │   │   ├── AUDIO_DELETED_EVENT.ts
 │   │   ├── AUDIO_UPLOADED_EVENT.ts
@@ -189,7 +189,7 @@ modules/
 │   │   ├── RESOURCE_REPUBLISHED_EVENT.ts
 │   │   ├── RESOURCE_UNPUBLISHED_EVENT.ts
 │   │   ├── VIDEO_DELETED_EVENT.ts
-│   │   ├── VIDEO_UPLOADED_EVENT.ts
+│   │   └── VIDEO_UPLOADED_EVENT.ts
 │   ├── invariants
 │   │   ├── audio-is-created.ts
 │   │   ├── photo-constraints.ts
@@ -274,6 +274,7 @@ app/
 │   │   └── newsletter-signup-unsubscribe-post.ts
 │   ├── preferences
 │   │   └── update-user-language.ts
+│   ├── publishing
 │   └── showcase
 │       ├── audio-upload.ts
 │       ├── list-audios.ts
@@ -288,6 +289,7 @@ app/
 │       ├── resource-publish.ts
 │       ├── resource-unpublish.ts
 │       └── video-upload.ts
+├── routes
 └── services
     ├── audio-upload-form.ts
     ├── newsletter-signup-form.ts
@@ -357,7 +359,30 @@ infra/
 │       ├── sleeper.adapter.ts
 │       ├── temporary-file.adapter.ts
 │       ├── timekeeper.adapter.ts
-│       └── timeout-runner.adapter.ts
+│       ├── timeout-runner.adapter.ts
+│       └── tmp
+│           ├── 09e031d4-0b0d-4c49-9967-e9c690ec0fec.webp
+│           ├── 1777589522524.html
+│           ├── 20a4312e-3f48-4d6d-a6e2-2c7ad4f80604.webp
+│           ├── 27d67abd-cb04-4b51-aa7f-c43a6153965f.webp
+│           ├── 51ef67e8-5678-4cac-a4b2-d1b7844a438c.webp
+│           ├── 5545a1fe-9a8d-4d29-9265-0f13390f1f19.wav
+│           ├── 5c4796b5-4c5b-484a-9d71-831c0e879eff.webp
+│           ├── 7ee59af2-8c80-474d-b548-915418693972.webp
+│           ├── 8fac8ddb-c5cf-4dc9-a1fe-188a8cd0bfb0.webp
+│           ├── 9725db34-dde5-4562-92fb-889d14ecd071.webp
+│           ├── c201fab9-3c7d-4ec6-8419-a6c43d514eb3.webp
+│           ├── f868e424-c0bf-4003-934e-abc79545202c.webp
+│           ├── thumbnail-09e031d4-0b0d-4c49-9967-e9c690ec0fec.webp
+│           ├── thumbnail-20a4312e-3f48-4d6d-a6e2-2c7ad4f80604.webp
+│           ├── thumbnail-27d67abd-cb04-4b51-aa7f-c43a6153965f.webp
+│           ├── thumbnail-51ef67e8-5678-4cac-a4b2-d1b7844a438c.webp
+│           ├── thumbnail-5c4796b5-4c5b-484a-9d71-831c0e879eff.webp
+│           ├── thumbnail-7ee59af2-8c80-474d-b548-915418693972.webp
+│           ├── thumbnail-8fac8ddb-c5cf-4dc9-a1fe-188a8cd0bfb0.webp
+│           ├── thumbnail-9725db34-dde5-4562-92fb-889d14ecd071.webp
+│           ├── thumbnail-c201fab9-3c7d-4ec6-8419-a6c43d514eb3.webp
+│           └── thumbnail-f868e424-c0bf-4003-934e-abc79545202c.webp
 ├── bootstrap.ts
 ├── db.ts
 ├── e2e
