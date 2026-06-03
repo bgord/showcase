@@ -4,13 +4,13 @@ import * as v from "valibot";
 import * as VO from "+newsletter/value-objects";
 
 // Stryker disable next-line StringLiteral
-export const NEWSLETTER_SIGNUP_CONFIRM_COMMAND = "NEWSLETTER_SIGNUP_CONFIRM_COMMAND";
+export const NEWSLETTER_SIGN_UP_UNSUBSCRIBE_COMMAND = "NEWSLETTER_SIGN_UP_UNSUBSCRIBE_COMMAND";
 
-export const NewsletterSignupConfirmCommand = v.object({
+export const NewsletterSignUpUnsubscribeCommand = v.object({
   ...bg.CommandEnvelopeSchema,
-  name: v.literal(NEWSLETTER_SIGNUP_CONFIRM_COMMAND),
+  name: v.literal(NEWSLETTER_SIGN_UP_UNSUBSCRIBE_COMMAND),
   revision: v.instance(tools.Revision),
   payload: v.object({ id: VO.NewsletterSignUpId, requestToken: VO.NewsletterSignUpRequestToken }),
 });
 
-export type NewsletterSignupConfirmCommandType = v.InferOutput<typeof NewsletterSignupConfirmCommand>;
+export type NewsletterSignUpUnsubscribeCommandType = v.InferOutput<typeof NewsletterSignUpUnsubscribeCommand>;

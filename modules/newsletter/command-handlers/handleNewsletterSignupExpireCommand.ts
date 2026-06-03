@@ -2,7 +2,7 @@ import type * as Newsletter from "+newsletter";
 
 export const handleNewsletterSignupExpireCommand =
   (repo: Newsletter.Ports.NewsletterSignUpRepositoryPort) =>
-  async (command: Newsletter.Commands.NewsletterSignupExpireCommandType) => {
+  async (command: Newsletter.Commands.NewsletterSignUpExpireCommandType) => {
     const newsletterSignup = await repo.load(command.payload.id);
     command.revision.validate(newsletterSignup.revision.value);
     newsletterSignup.expire();

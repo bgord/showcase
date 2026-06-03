@@ -6,11 +6,11 @@ import type * as Showcase from "+showcase";
 type Dependencies = { Logger: bg.LoggerPort };
 
 type AcceptedCommand =
-  | Newsletter.Commands.NewsletterSignupRequestCommandType
-  | Newsletter.Commands.NewsletterSignupConfirmCommandType
-  | Newsletter.Commands.NewsletterSignupExpireCommandType
-  | Newsletter.Commands.NewsletterSignupUnsubscribeCommandType
-  | Newsletter.Commands.NewsletterSignupConfirmationResendCommandType
+  | Newsletter.Commands.NewsletterSignUpRequestCommandType
+  | Newsletter.Commands.NewsletterSignUpConfirmCommandType
+  | Newsletter.Commands.NewsletterSignUpExpireCommandType
+  | Newsletter.Commands.NewsletterSignUpUnsubscribeCommandType
+  | Newsletter.Commands.NewsletterSignUpConfirmationResendCommandType
   | Showcase.Commands.PhotoUploadCommandType
   | Showcase.Commands.PhotoDeleteCommandType
   | Showcase.Commands.AudioUploadCommandType

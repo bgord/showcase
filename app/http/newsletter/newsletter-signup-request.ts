@@ -7,7 +7,7 @@ import * as Newsletter from "+newsletter";
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
-  CommandBus: bg.CommandBusPort<Newsletter.Commands.NewsletterSignupRequestCommandType>;
+  CommandBus: bg.CommandBusPort<Newsletter.Commands.NewsletterSignUpRequestCommandType>;
 };
 
 export const NewsletterSignupRequest = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
@@ -19,7 +19,7 @@ export const NewsletterSignupRequest = (deps: Dependencies) => async (c: hono.Co
   const createdAt = deps.Clock.now().ms;
 
   const command = bg.command(
-    Newsletter.Commands.NewsletterSignupRequestCommand,
+    Newsletter.Commands.NewsletterSignUpRequestCommand,
     { payload: { id: newsletterSignupId, email, requestToken, createdAt } },
     deps,
   );

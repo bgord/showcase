@@ -8,7 +8,7 @@ import * as Newsletter from "+newsletter";
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
-  CommandBus: bg.CommandBusPort<Newsletter.Commands.NewsletterSignupConfirmationResendCommandType>;
+  CommandBus: bg.CommandBusPort<Newsletter.Commands.NewsletterSignUpConfirmationResendCommandType>;
 };
 
 export const NewsletterSignupConfirmationResend =
@@ -19,7 +19,7 @@ export const NewsletterSignupConfirmationResend =
     const requestToken = v.parse(Newsletter.VO.NewsletterSignUpRequestToken, c.req.param("requestToken"));
 
     const command = bg.command(
-      Newsletter.Commands.NewsletterSignupConfirmationResendCommand,
+      Newsletter.Commands.NewsletterSignUpConfirmationResendCommand,
       { revision, payload: { id: newsletterSignupId, requestToken } },
       deps,
     );

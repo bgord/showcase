@@ -3,7 +3,7 @@ import * as tools from "@bgord/tools";
 import * as Newsletter from "+newsletter";
 
 type AcceptedEvent = bg.System.Events.HourHasPassedEventType;
-type AcceptedCommand = Newsletter.Commands.NewsletterSignupExpireCommandType;
+type AcceptedCommand = Newsletter.Commands.NewsletterSignUpExpireCommandType;
 
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEvent>;
@@ -33,7 +33,7 @@ export class NewsletterSignUpExpirer {
 
     for (const newsletterSignup of newsletterSignups) {
       const command = bg.command(
-        Newsletter.Commands.NewsletterSignupExpireCommand,
+        Newsletter.Commands.NewsletterSignUpExpireCommand,
         { revision: new tools.Revision(newsletterSignup.revision), payload: { id: newsletterSignup.id } },
         this.deps,
       );

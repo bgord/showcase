@@ -9,7 +9,7 @@ type Dependencies = {
 };
 
 export const handleNewsletterSignupRequestCommand =
-  (deps: Dependencies) => async (command: Newsletter.Commands.NewsletterSignupRequestCommandType) => {
+  (deps: Dependencies) => async (command: Newsletter.Commands.NewsletterSignUpRequestCommandType) => {
     const count = await deps.GetEmailCountQuery.execute(command.payload.email);
 
     Newsletter.Invariants.NewsletterEmailIsUnused.enforce({ count });
