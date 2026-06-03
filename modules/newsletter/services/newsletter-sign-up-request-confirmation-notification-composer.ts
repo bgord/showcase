@@ -5,12 +5,12 @@ import type * as Newsletter from "+newsletter";
 
 type Config = {
   BASE_URL: tools.UrlWithoutSlashType;
-  newsletterSignup: Pick<Newsletter.VO.NewsletterSignUpSnapshot, "id" | "requestToken" | "revision">;
+  newsletterSignUp: Pick<Newsletter.VO.NewsletterSignUpSnapshot, "id" | "requestToken" | "revision">;
 };
 
 type Dependencies = { Clock: bg.ClockPort };
 
-export class NewsletterSignupRequestConfirmationNotificationComposer {
+export class NewsletterSignUpRequestConfirmationNotificationComposer {
   constructor(
     private readonly config: Config,
     private readonly deps: Dependencies,
@@ -18,7 +18,7 @@ export class NewsletterSignupRequestConfirmationNotificationComposer {
 
   compose(): bg.MailerTemplateMessage {
     return {
-      subject: v.parse(bg.MailerSubject, "SHOWCASE newsletter signup confirmation"),
+      subject: v.parse(bg.MailerSubject, "SHOWCASE newsletter sign up confirmation"),
       html: v.parse(
         bg.MailerContentHtml,
         /* HTML */ `
@@ -46,6 +46,6 @@ export class NewsletterSignupRequestConfirmationNotificationComposer {
   }
 
   private getConfirmationLink() {
-    return `${this.config.BASE_URL}/api/newsletter/${this.config.newsletterSignup.id}/confirm/${this.config.newsletterSignup.requestToken}/${this.config.newsletterSignup.revision}`;
+    return `${this.config.BASE_URL}/api/newsletter/${this.config.newsletterSignUp.id}/confirm/${this.config.newsletterSignUp.requestToken}/${this.config.newsletterSignUp.revision}`;
   }
 }

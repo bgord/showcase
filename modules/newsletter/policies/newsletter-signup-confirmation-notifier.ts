@@ -32,8 +32,8 @@ export class NewsletterSignupConfirmationNotifier {
   // Stryker restore all
 
   async onEvent(event: AcceptedEvent) {
-    const composer = new Newsletter.Services.NewsletterSignupRequestConfirmationNotificationComposer(
-      { BASE_URL: this.deps.BASE_URL, newsletterSignup: { ...event.payload, revision: event.revision! } },
+    const composer = new Newsletter.Services.NewsletterSignUpRequestConfirmationNotificationComposer(
+      { BASE_URL: this.deps.BASE_URL, newsletterSignUp: { ...event.payload, revision: event.revision! } },
       this.deps,
     );
 

@@ -1,1 +1,1 @@
-export * from "./newsletter-signup-request-confirmation-notification-composer";
+export * from "./newsletter-sign-up-request-confirmation-notification-composer";

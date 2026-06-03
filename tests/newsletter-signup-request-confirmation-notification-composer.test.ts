@@ -9,8 +9,8 @@ describe("NewsletterSignupRequestConfirmationNotificationComposer", async () => 
   const di = await bootstrap();
 
   test("compose", () => {
-    const composer = new Newsletter.Services.NewsletterSignupRequestConfirmationNotificationComposer(
-      { BASE_URL: di.Env.BASE_URL, newsletterSignup: mocks.newsletterSignup },
+    const composer = new Newsletter.Services.NewsletterSignUpRequestConfirmationNotificationComposer(
+      { BASE_URL: di.Env.BASE_URL, newsletterSignUp: mocks.newsletterSignup },
       di.Adapters.System,
     );
     const notification = composer.compose();
