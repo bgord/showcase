@@ -11,7 +11,7 @@ type Dependencies = {
   Clock: bg.ClockPort;
   IdProvider: bg.IdProviderPort;
   EventHandler: bg.EventHandlerStrategy;
-  ListNewsletterSignupsExpiredQuery: Newsletter.Queries.ListNewsletterSignupsExpired;
+  ListNewsletterSignupsExpiredQuery: Newsletter.Queries.ListNewsletterSignUpsExpired;
 };
 
 export class NewsletterSignupExpirer {

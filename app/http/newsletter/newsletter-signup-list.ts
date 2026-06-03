@@ -2,7 +2,7 @@ import type hono from "hono";
 import type * as infra from "+infra";
 import type * as Newsletter from "+newsletter";
 
-type Dependencies = { ListNewsletterSignupsQuery: Newsletter.Queries.ListNewsletterSignups };
+type Dependencies = { ListNewsletterSignupsQuery: Newsletter.Queries.ListNewsletterSignUps };
 
 export const NewsletterSignupList = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
   const list = await deps.ListNewsletterSignupsQuery.execute();
