@@ -18,7 +18,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
 
   Tools.CommandBus.on(
     Newsletter.Commands.NEWSLETTER_SIGN_UP_REQUEST_COMMAND,
-    Newsletter.CommandHandlers.handleNewsletterSignupRequestCommand({
+    Newsletter.CommandHandlers.handleNewsletterSignUpRequestCommand({
       ...deps,
       GetEmailCountQuery: Adapters.Newsletter.GetEmailCountQuery,
       repo: Adapters.Newsletter.NewsletterSignupRepository,
@@ -26,25 +26,25 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   );
   Tools.CommandBus.on(
     Newsletter.Commands.NEWSLETTER_SIGN_UP_CONFIRM_COMMAND,
-    Newsletter.CommandHandlers.handleNewsletterSignupConfirmCommand(
+    Newsletter.CommandHandlers.handleNewsletterSignUpConfirmCommand(
       Adapters.Newsletter.NewsletterSignupRepository,
     ),
   );
   Tools.CommandBus.on(
     Newsletter.Commands.NEWSLETTER_SIGN_UP_EXPIRE_COMMAND,
-    Newsletter.CommandHandlers.handleNewsletterSignupExpireCommand(
+    Newsletter.CommandHandlers.handleNewsletterSignUpExpireCommand(
       Adapters.Newsletter.NewsletterSignupRepository,
     ),
   );
   Tools.CommandBus.on(
     Newsletter.Commands.NEWSLETTER_SIGN_UP_UNSUBSCRIBE_COMMAND,
-    Newsletter.CommandHandlers.handleNewsletterSignupUnsubscribeCommand(
+    Newsletter.CommandHandlers.handleNewsletterSignUpUnsubscribeCommand(
       Adapters.Newsletter.NewsletterSignupRepository,
     ),
   );
   Tools.CommandBus.on(
     Newsletter.Commands.NEWSLETTER_SIGN_UP_CONFIRMATION_RESEND_COMMAND,
-    Newsletter.CommandHandlers.handleNewsletterSignupConfirmationResendCommand(
+    Newsletter.CommandHandlers.handleNewsletterSignUpConfirmationResendCommand(
       Adapters.Newsletter.NewsletterSignupRepository,
     ),
   );

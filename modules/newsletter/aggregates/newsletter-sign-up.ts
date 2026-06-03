@@ -50,32 +50,32 @@ export class NewsletterSignUp {
     events: ReadonlyArray<NewsletterSignUpEventType>,
     deps: Dependencies,
   ): NewsletterSignUp {
-    const newsletterSignup = new NewsletterSignUp(id, deps);
+    const newsletterSignUp = new NewsletterSignUp(id, deps);
 
-    events.forEach((event) => newsletterSignup.apply(event));
+    events.forEach((event) => newsletterSignUp.apply(event));
 
-    return newsletterSignup;
+    return newsletterSignUp;
   }
 
   static request(
-    newsletterSignupId: VO.NewsletterSignUpIdType,
+    newsletterSignUpId: VO.NewsletterSignUpIdType,
     email: VO.NewsletterSignUpEmailType,
     createdAt: tools.TimestampValueType,
     requestToken: VO.NewsletterSignUpRequestTokenType,
     deps: Dependencies,
   ) {
-    const newsletterSignup = new NewsletterSignUp(newsletterSignupId, deps);
+    const newsletterSignUp = new NewsletterSignUp(newsletterSignUpId, deps);
 
     const NewsletterSignupRequestedEvent = bg.event(
       Events.NewsletterSignUpRequestedEvent,
-      NewsletterSignUp.getStream(newsletterSignupId),
-      { id: newsletterSignupId, email, createdAt, requestToken },
+      NewsletterSignUp.getStream(newsletterSignUpId),
+      { id: newsletterSignUpId, email, createdAt, requestToken },
       deps,
     );
 
-    newsletterSignup.record(NewsletterSignupRequestedEvent);
+    newsletterSignUp.record(NewsletterSignupRequestedEvent);
 
-    return newsletterSignup;
+    return newsletterSignUp;
   }
 
   confirm(requestToken: VO.NewsletterSignUpRequestTokenType) {
@@ -89,14 +89,14 @@ export class NewsletterSignUp {
       createdAt: this.createdAt!,
     });
 
-    const NewsletterSignupConfirmedEvent = bg.event(
+    const NewsletterSignUpConfirmedEvent = bg.event(
       Events.NewsletterSignUpConfirmedEvent,
       NewsletterSignUp.getStream(this.id),
       { id: this.id },
       this.deps,
     );
 
-    this.record(NewsletterSignupConfirmedEvent);
+    this.record(NewsletterSignUpConfirmedEvent);
   }
 
   unsubscribe(requestToken: VO.NewsletterSignUpRequestTokenType) {
@@ -106,14 +106,14 @@ export class NewsletterSignUp {
       incoming: requestToken,
     });
 
-    const NewsletterSignupUnsubscribedEvent = bg.event(
+    const NewsletterSignUpUnsubscribedEvent = bg.event(
       Events.NewsletterSignUpUnsubscribedEvent,
       NewsletterSignUp.getStream(this.id),
       { id: this.id },
       this.deps,
     );
 
-    this.record(NewsletterSignupUnsubscribedEvent);
+    this.record(NewsletterSignUpUnsubscribedEvent);
   }
 
   resend(requestToken: VO.NewsletterSignUpRequestTokenType) {
@@ -124,7 +124,7 @@ export class NewsletterSignUp {
     });
     Invariants.NewsletterSignUpConfirmationResendCap.enforce({ current: this.resendCount });
 
-    const NewsletterSignupConfirmationResentEvent = bg.event(
+    const NewsletterSignUpConfirmationResentEvent = bg.event(
       Events.NewsletterSignUpConfirmationResentEvent,
       NewsletterSignUp.getStream(this.id),
       {
@@ -136,7 +136,7 @@ export class NewsletterSignUp {
       this.deps,
     );
 
-    this.record(NewsletterSignupConfirmationResentEvent);
+    this.record(NewsletterSignUpConfirmationResentEvent);
   }
 
   expire() {
@@ -146,14 +146,14 @@ export class NewsletterSignUp {
       createdAt: this.createdAt!,
     });
 
-    const NewsletterSignupExpiredEvent = bg.event(
+    const NewsletterSignUpExpiredEvent = bg.event(
       Events.NewsletterSignUpExpiredEvent,
       NewsletterSignUp.getStream(this.id),
       { id: this.id },
       this.deps,
     );
 
-    this.record(NewsletterSignupExpiredEvent);
+    this.record(NewsletterSignUpExpiredEvent);
   }
 
   pullEvents(): ReadonlyArray<NewsletterSignUpEventType> {
@@ -204,6 +204,6 @@ export class NewsletterSignUp {
   }
 
   static getStream(id: VO.NewsletterSignUpIdType) {
-    return `newsletter_signup_${id}`;
+    return `newsletter_sign_up_${id}`;
   }
 }

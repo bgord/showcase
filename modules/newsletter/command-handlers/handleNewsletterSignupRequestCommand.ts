@@ -8,7 +8,7 @@ type Dependencies = {
   GetEmailCountQuery: Newsletter.Queries.GetEmailCount;
 };
 
-export const handleNewsletterSignupRequestCommand =
+export const handleNewsletterSignUpRequestCommand =
   (deps: Dependencies) => async (command: Newsletter.Commands.NewsletterSignUpRequestCommandType) => {
     const count = await deps.GetEmailCountQuery.execute(command.payload.email);
 
