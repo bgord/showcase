@@ -56,7 +56,7 @@ describe("NewsletterSignup", async () => {
     );
 
     expect(() => newsletterSignup.confirm(mocks.anotherNewsletterSignupRequestToken)).toThrow(
-      Newsletter.Invariants.NewsletterSignupIsUnconfirmed.error,
+      Newsletter.Invariants.NewsletterSignUpIsUnconfirmed.error,
     );
   });
 
@@ -68,7 +68,7 @@ describe("NewsletterSignup", async () => {
     );
 
     expect(() => newsletterSignup.confirm(mocks.newsletterSignupRequestToken)).toThrow(
-      Newsletter.Invariants.NewsletterSignupIsUnconfirmed.error,
+      Newsletter.Invariants.NewsletterSignUpIsUnconfirmed.error,
     );
   });
 
@@ -80,7 +80,7 @@ describe("NewsletterSignup", async () => {
     );
 
     expect(() => newsletterSignup.confirm(mocks.anotherNewsletterSignupRequestToken)).toThrow(
-      Newsletter.Invariants.NewsletterSignupRequestTokenMatches.error,
+      Newsletter.Invariants.NewsletterSignUpRequestTokenMatches.error,
     );
   });
 
@@ -92,7 +92,7 @@ describe("NewsletterSignup", async () => {
     );
 
     expect(() => newsletterSignup.confirm(mocks.newsletterSignupRequestToken)).toThrow(
-      Newsletter.Invariants.NewsletterSignupRequestTokenIsActive.error,
+      Newsletter.Invariants.NewsletterSignUpRequestTokenIsActive.error,
     );
   });
 
@@ -118,7 +118,7 @@ describe("NewsletterSignup", async () => {
     );
 
     expect(() => newsletterSignup.unsubscribe(mocks.newsletterSignupRequestToken)).toThrow(
-      Newsletter.Invariants.NewsletterSignupIsActive.error,
+      Newsletter.Invariants.NewsletterSignUpIsActive.error,
     );
   });
 
@@ -130,7 +130,7 @@ describe("NewsletterSignup", async () => {
     );
 
     expect(() => newsletterSignup.unsubscribe(mocks.newsletterSignupRequestToken)).toThrow(
-      Newsletter.Invariants.NewsletterSignupIsActive.error,
+      Newsletter.Invariants.NewsletterSignUpIsActive.error,
     );
   });
 
@@ -142,7 +142,7 @@ describe("NewsletterSignup", async () => {
     );
 
     expect(() => newsletterSignup.unsubscribe(mocks.anotherNewsletterSignupRequestToken)).toThrow(
-      Newsletter.Invariants.NewsletterSignupRequestTokenMatches.error,
+      Newsletter.Invariants.NewsletterSignUpRequestTokenMatches.error,
     );
   });
 
@@ -187,7 +187,7 @@ describe("NewsletterSignup", async () => {
     );
 
     expect(() => newsletterSignup.resend(mocks.newsletterSignupRequestToken)).toThrow(
-      Newsletter.Invariants.NewsletterSignupIsUnconfirmed.error,
+      Newsletter.Invariants.NewsletterSignUpIsUnconfirmed.error,
     );
   });
 
@@ -199,7 +199,7 @@ describe("NewsletterSignup", async () => {
     );
 
     expect(() => newsletterSignup.resend(mocks.newsletterSignupRequestToken)).toThrow(
-      Newsletter.Invariants.NewsletterSignupIsUnconfirmed.error,
+      Newsletter.Invariants.NewsletterSignUpIsUnconfirmed.error,
     );
   });
 
@@ -211,7 +211,7 @@ describe("NewsletterSignup", async () => {
     );
 
     expect(() => newsletterSignup.resend(mocks.anotherNewsletterSignupRequestToken)).toThrow(
-      Newsletter.Invariants.NewsletterSignupRequestTokenMatches.error,
+      Newsletter.Invariants.NewsletterSignUpRequestTokenMatches.error,
     );
   });
 
@@ -226,7 +226,7 @@ describe("NewsletterSignup", async () => {
     );
 
     expect(() => newsletterSignup.resend(mocks.newsletterSignupRequestToken)).toThrow(
-      Newsletter.Invariants.NewsletterSignupConfirmationResendCap.error,
+      Newsletter.Invariants.NewsletterSignUpConfirmationResendCap.error,
     );
   });
 
@@ -251,7 +251,7 @@ describe("NewsletterSignup", async () => {
     );
 
     expect(() => newsletterSignup.expire()).toThrow(
-      Newsletter.Invariants.NewsletterSignupIsUnconfirmed.error,
+      Newsletter.Invariants.NewsletterSignUpIsUnconfirmed.error,
     );
   });
 
@@ -263,7 +263,7 @@ describe("NewsletterSignup", async () => {
     );
 
     expect(() => newsletterSignup.expire()).toThrow(
-      Newsletter.Invariants.NewsletterSignupIsUnconfirmed.error,
+      Newsletter.Invariants.NewsletterSignUpIsUnconfirmed.error,
     );
   });
 
@@ -275,7 +275,7 @@ describe("NewsletterSignup", async () => {
     );
 
     expect(() => newsletterSignup.expire()).toThrow(
-      Newsletter.Invariants.NewsletterSignupRequestTokenIsExpired.error,
+      Newsletter.Invariants.NewsletterSignUpRequestTokenIsExpired.error,
     );
   });
 });

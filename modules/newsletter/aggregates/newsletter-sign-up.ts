@@ -79,12 +79,12 @@ export class NewsletterSignUp {
   }
 
   confirm(requestToken: VO.NewsletterSignUpRequestTokenType) {
-    Invariants.NewsletterSignupIsUnconfirmed.enforce({ current: this.status });
-    Invariants.NewsletterSignupRequestTokenMatches.enforce({
+    Invariants.NewsletterSignUpIsUnconfirmed.enforce({ current: this.status });
+    Invariants.NewsletterSignUpRequestTokenMatches.enforce({
       current: this.requestToken!,
       incoming: requestToken,
     });
-    Invariants.NewsletterSignupRequestTokenIsActive.enforce({
+    Invariants.NewsletterSignUpRequestTokenIsActive.enforce({
       now: this.deps.Clock.now(),
       createdAt: this.createdAt!,
     });
@@ -100,8 +100,8 @@ export class NewsletterSignUp {
   }
 
   unsubscribe(requestToken: VO.NewsletterSignUpRequestTokenType) {
-    Invariants.NewsletterSignupIsActive.enforce({ current: this.status });
-    Invariants.NewsletterSignupRequestTokenMatches.enforce({
+    Invariants.NewsletterSignUpIsActive.enforce({ current: this.status });
+    Invariants.NewsletterSignUpRequestTokenMatches.enforce({
       current: this.requestToken!,
       incoming: requestToken,
     });
@@ -117,12 +117,12 @@ export class NewsletterSignUp {
   }
 
   resend(requestToken: VO.NewsletterSignUpRequestTokenType) {
-    Invariants.NewsletterSignupIsUnconfirmed.enforce({ current: this.status });
-    Invariants.NewsletterSignupRequestTokenMatches.enforce({
+    Invariants.NewsletterSignUpIsUnconfirmed.enforce({ current: this.status });
+    Invariants.NewsletterSignUpRequestTokenMatches.enforce({
       current: this.requestToken!,
       incoming: requestToken,
     });
-    Invariants.NewsletterSignupConfirmationResendCap.enforce({ current: this.resendCount });
+    Invariants.NewsletterSignUpConfirmationResendCap.enforce({ current: this.resendCount });
 
     const NewsletterSignupConfirmationResentEvent = bg.event(
       Events.NewsletterSignUpConfirmationResentEvent,
@@ -140,8 +140,8 @@ export class NewsletterSignUp {
   }
 
   expire() {
-    Invariants.NewsletterSignupIsUnconfirmed.enforce({ current: this.status });
-    Invariants.NewsletterSignupRequestTokenIsExpired.enforce({
+    Invariants.NewsletterSignUpIsUnconfirmed.enforce({ current: this.status });
+    Invariants.NewsletterSignUpRequestTokenIsExpired.enforce({
       now: this.deps.Clock.now(),
       createdAt: this.createdAt!,
     });

@@ -42,7 +42,7 @@ describe("NewsletterSignupExpirer", async () => {
       bg.CorrelationStorage.run(mocks.correlationId, async () =>
         policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent),
       ),
-    ).toThrow(Newsletter.Invariants.NewsletterSignupRequestTokenIsExpired.error);
+    ).toThrow(Newsletter.Invariants.NewsletterSignUpRequestTokenIsExpired.error);
   });
 
   test("onHourHasPassedEvent", async () => {
