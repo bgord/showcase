@@ -7,8 +7,8 @@ import * as Schema from "+infra/schema";
 class MailingListRecipientsCountOHQDrizzle implements Newsletter.OHQ.MailingListRecipientsCount {
   async execute(): Promise<tools.IntegerNonNegativeType> {
     const count = await db.$count(
-      Schema.newsletterSignups,
-      eq(Schema.newsletterSignups.status, Newsletter.VO.NewsletterSignupStatusEnum.active),
+      Schema.newsletterSignUps,
+      eq(Schema.newsletterSignUps.status, Newsletter.VO.NewsletterSignupStatusEnum.active),
     );
 
     return tools.Int.nonNegative(count);

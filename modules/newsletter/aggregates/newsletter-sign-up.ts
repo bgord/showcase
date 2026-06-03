@@ -32,7 +32,7 @@ export class NewsletterSignUp {
   private email?: VO.NewsletterSignupEmailType;
   private createdAt?: tools.TimestampValueType;
   private requestToken?: VO.NewsletterSignupRequestTokenType;
-  private resends: tools.IntegerNonNegativeType = tools.Int.nonNegative(0);
+  private resendCount: tools.IntegerNonNegativeType = tools.Int.nonNegative(0);
 
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
 
@@ -122,7 +122,7 @@ export class NewsletterSignUp {
       current: this.requestToken!,
       incoming: requestToken,
     });
-    Invariants.NewsletterSignupConfirmationResendCap.enforce({ current: this.resends });
+    Invariants.NewsletterSignupConfirmationResendCap.enforce({ current: this.resendCount });
 
     const NewsletterSignupConfirmationResentEvent = bg.event(
       Events.NewsletterSignUpConfirmationResentEvent,
@@ -131,7 +131,7 @@ export class NewsletterSignUp {
         id: this.id,
         email: this.email!,
         requestToken: this.requestToken!,
-        resend: tools.Int.nonNegative(this.resends + 1),
+        resend: tools.Int.nonNegative(this.resendCount + 1),
       },
       this.deps,
     );
@@ -197,7 +197,7 @@ export class NewsletterSignUp {
 
       case Events.NEWSLETTER_SIGN_UP_CONFIRMATION_RESENT_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
-        this.resends++;
+        this.resendCount++;
         break;
       }
     }

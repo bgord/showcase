@@ -6,7 +6,7 @@ import * as Schema from "+infra/schema";
 
 class ListNewsletterSignupsQueryDrizzle implements Newsletter.Queries.ListNewsletterSignups {
   async execute(): Promise<ReadonlyArray<Newsletter.VO.NewsletterSignupSnapshot>> {
-    const result = await db.select().from(Schema.newsletterSignups);
+    const result = await db.select().from(Schema.newsletterSignUps);
 
     return result.map((row) => ({
       id: v.parse(Newsletter.VO.NewsletterSignupId, row.id),

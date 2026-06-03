@@ -6,7 +6,7 @@ import * as Schema from "+infra/schema";
 
 class GetEmailCountQueryDrizzle implements Newsletter.Queries.GetEmailCount {
   async execute(email: tools.EmailType): Promise<tools.IntegerNonNegativeType> {
-    const count = await db.$count(Schema.newsletterSignups, eq(Schema.newsletterSignups.email, email));
+    const count = await db.$count(Schema.newsletterSignUps, eq(Schema.newsletterSignUps.email, email));
 
     return tools.Int.nonNegative(count);
   }

@@ -57,6 +57,13 @@
       "when": 1777533424286,
       "tag": "0007_lumpy_fallen_one",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1780510986429,
+      "tag": "0008_crazy_joseph",
+      "breakpoints": true
     }
   ]
 }

@@ -9,13 +9,13 @@ class MailingListOHQDrizzle implements Newsletter.OHQ.MailingList {
   async execute(): Promise<ReadonlyArray<Newsletter.OHQ.Recipient>> {
     const result = await db
       .select({
-        id: Schema.newsletterSignups.id,
-        revision: Schema.newsletterSignups.revision,
-        email: Schema.newsletterSignups.email,
-        requestToken: Schema.newsletterSignups.requestToken,
+        id: Schema.newsletterSignUps.id,
+        revision: Schema.newsletterSignUps.revision,
+        email: Schema.newsletterSignUps.email,
+        requestToken: Schema.newsletterSignUps.requestToken,
       })
-      .from(Schema.newsletterSignups)
-      .where(eq(Schema.newsletterSignups.status, Newsletter.VO.NewsletterSignupStatusEnum.active));
+      .from(Schema.newsletterSignUps)
+      .where(eq(Schema.newsletterSignUps.status, Newsletter.VO.NewsletterSignupStatusEnum.active));
 
     return result.map((row) => ({
       id: v.parse(Newsletter.VO.NewsletterSignupId, row.id),

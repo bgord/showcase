@@ -110,11 +110,11 @@ modules/
 │   │   ├── NEWSLETTER_SIGNUP_REQUEST_COMMAND.ts
 │   │   └── NEWSLETTER_SIGNUP_UNSUBSCRIBE_COMMAND.ts
 │   ├── events
-│   │   ├── NEWSLETTER_SIGNUP_CONFIRMATION_RESENT_EVENT.ts
-│   │   ├── NEWSLETTER_SIGNUP_CONFIRMED_EVENT.ts
-│   │   ├── NEWSLETTER_SIGNUP_EXPIRED_EVENT.ts
-│   │   ├── NEWSLETTER_SIGNUP_REQUESTED_EVENT.ts
-│   │   └── NEWSLETTER_SIGNUP_UNSUBSCRIBED_EVENT.ts
+│   │   ├── NEWSLETTER_SIGN_UP_CONFIRMATION_RESENT_EVENT.ts
+│   │   ├── NEWSLETTER_SIGN_UP_CONFIRMED_EVENT.ts
+│   │   ├── NEWSLETTER_SIGN_UP_EXPIRED_EVENT.ts
+│   │   ├── NEWSLETTER_SIGN_UP_REQUESTED_EVENT.ts
+│   │   └── NEWSLETTER_SIGN_UP_UNSUBSCRIBED_EVENT.ts
 │   ├── invariants
 │   │   ├── newsletter-email-is-unused.ts
 │   │   ├── newsletter-signup-confirmation-resend-cap.ts

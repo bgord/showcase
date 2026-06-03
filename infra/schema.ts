@@ -32,7 +32,7 @@ export const events = sqliteTable(
   ],
 );
 
-export const newsletterSignups = sqliteTable("newsletter_signups", {
+export const newsletterSignUps = sqliteTable("newsletter_sign_ups", {
   id: text("id").primaryKey(),
   revision: integer("revision").notNull().default(0),
   email: text("email").notNull(),

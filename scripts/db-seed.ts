@@ -10,7 +10,7 @@ import * as Schema from "+infra/schema";
 
 const tables = [
   Schema.events,
-  Schema.newsletterSignups,
+  Schema.newsletterSignUps,
   Schema.resources,
   Schema.photos,
   Schema.audios,

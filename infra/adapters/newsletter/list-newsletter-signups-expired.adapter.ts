@@ -11,11 +11,11 @@ class ListNewsletterSignupsExpiredQueryDrizzle implements Newsletter.Queries.Lis
   ): Promise<ReadonlyArray<Pick<Newsletter.VO.NewsletterSignupSnapshot, "id" | "revision">>> {
     const result = await db
       .select()
-      .from(Schema.newsletterSignups)
+      .from(Schema.newsletterSignUps)
       .where(
         and(
-          eq(Schema.newsletterSignups.status, Newsletter.VO.NewsletterSignupStatusEnum.unconfirmed),
-          lte(Schema.newsletterSignups.createdAt, cutoff.ms),
+          eq(Schema.newsletterSignUps.status, Newsletter.VO.NewsletterSignupStatusEnum.unconfirmed),
+          lte(Schema.newsletterSignUps.createdAt, cutoff.ms),
         ),
       );
 

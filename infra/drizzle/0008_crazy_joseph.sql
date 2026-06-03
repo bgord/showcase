@@ -1,0 +1,1 @@
+ALTER TABLE `newsletter_signups` RENAME TO `newsletter_sign_ups`;
