@@ -1,7 +1,7 @@
 import type * as Newsletter from "+newsletter";
 
 export const handleNewsletterSignupConfirmCommand =
-  (repo: Newsletter.Ports.NewsletterSignupRepositoryPort) =>
+  (repo: Newsletter.Ports.NewsletterSignUpRepositoryPort) =>
   async (command: Newsletter.Commands.NewsletterSignupConfirmCommandType) => {
     const newsletterSignup = await repo.load(command.payload.id);
     command.revision.validate(newsletterSignup.revision.value);

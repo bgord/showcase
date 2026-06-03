@@ -2,7 +2,7 @@ import type * as bg from "@bgord/bun";
 import * as Newsletter from "+newsletter";
 
 type Dependencies = {
-  repo: Newsletter.Ports.NewsletterSignupRepositoryPort;
+  repo: Newsletter.Ports.NewsletterSignUpRepositoryPort;
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
   GetEmailCountQuery: Newsletter.Queries.GetEmailCount;

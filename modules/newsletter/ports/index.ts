@@ -1,1 +1,1 @@
-export * from "./newsletter-signup-repository";
+export * from "./newsletter-sign-up-repository";
