@@ -7,17 +7,17 @@ import * as Sections from "../sections";
 
 export function Newsletter() {
   const t = bg.useTranslations();
-  const { signups } = newsletterRoute.useLoaderData();
+  const { signUps } = newsletterRoute.useLoaderData();
   const router = useRouter();
 
   // biome-ignore lint: lint/correctness/useExhaustiveDependencies
   useEffect(() => {
     const source = new EventSource("/api/sse/newsletter");
 
-    source.addEventListener("NEWSLETTER_SIGNUP_REQUESTED_EVENT", () =>
+    source.addEventListener("NEWSLETTER_SIGN_UP_REQUESTED_EVENT", () =>
       router.invalidate({ filter: (route) => route.id === newsletterRoute.id, sync: true }),
     );
-    source.addEventListener("NEWSLETTER_SIGNUP_CONFIRMED_EVENT", () =>
+    source.addEventListener("NEWSLETTER_SIGN_UP_CONFIRMED_EVENT", () =>
       router.invalidate({ filter: (route) => route.id === newsletterRoute.id, sync: true }),
     );
 
@@ -34,25 +34,25 @@ export function Newsletter() {
     >
       <Sections.CampaignList />
 
-      {signups.length === 0 && <Components.Empty data-mt="5">{t("newsletter.empty")}</Components.Empty>}
+      {signUps.length === 0 && <Components.Empty data-mt="5">{t("newsletter.empty")}</Components.Empty>}
 
       <ul data-gap="5" data-stack="y">
-        {signups.map((signup) => (
-          <li data-gap="3" data-stack="y" key={signup.id}>
+        {signUps.map((signUp) => (
+          <li data-gap="3" data-stack="y" key={signUp.id}>
             <div data-cross="baseline" data-gap="3" data-stack="x">
               <div className="c-badge" data-variant="outline">
-                {t(`newsletter.status.${signup.status}`)}
+                {t(`newsletter.status.${signUp.status}`)}
               </div>
 
-              <div data-mr="auto">{signup.email}</div>
+              <div data-mr="auto">{signUp.email}</div>
 
-              {signup.status === "unconfirmed" && <Sections.NewsletterResend {...signup} />}
-              {signup.status === "active" && <Sections.NewsletterUnsubscribe {...signup} />}
+              {signUp.status === "unconfirmed" && <Sections.NewsletterResend {...signUp} />}
+              {signUp.status === "active" && <Sections.NewsletterUnsubscribe {...signUp} />}
             </div>
 
             <Components.Timestamp>
               {/* biome-ignore lint: lint/style/noRestrictedGlobals */}
-              {t("newsletter.updated_at", { date: new Date(signup.updatedAt).toDateString() })}
+              {t("newsletter.updated_at", { date: new Date(signUp.updatedAt).toDateString() })}
             </Components.Timestamp>
           </li>
         ))}

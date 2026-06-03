@@ -13,7 +13,7 @@ import { Shell } from "./shell";
 type RouterContext = {
   request: Request | null;
   nonce: string;
-  config: { hcaptchaSitekey: string; NEWSLETTER_SIGNUP_ENABLED: boolean };
+  config: { hcaptchaSitekey: string; NEWSLETTER_SIGN_UP_ENABLED: boolean };
 };
 
 export const rootRoute = createRootRouteWithContext<RouterContext>()({
@@ -112,7 +112,7 @@ export const newsletterRoute = createRoute({
   getParentRoute: () => authenticatedRoute,
   component: lazyRouteComponent(() => import("./pages/newsletter"), "Newsletter"),
   loader: async ({ context }) => ({
-    signups: await API.Newsletter.getSignups(context.request),
+    signUps: await API.Newsletter.getSignUps(context.request),
     campaigns: await API.Campaigns.list(context.request),
   }),
 });

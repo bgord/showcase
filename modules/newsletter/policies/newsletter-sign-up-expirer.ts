@@ -25,16 +25,16 @@ export class NewsletterSignUpExpirer {
   // Stryker restore all
 
   async onHourHasPassedEvent(event: bg.System.Events.HourHasPassedEventType) {
-    const newsletterSignups = await this.deps.ListNewsletterSignUpsExpiredQuery.execute(
+    const newsletterSignUps = await this.deps.ListNewsletterSignUpsExpiredQuery.execute(
       tools.Timestamp.fromValue(event.payload.timestamp).subtract(
         Newsletter.Aggregates.NewsletterSignUp.CUTOFF,
       ),
     );
 
-    for (const newsletterSignup of newsletterSignups) {
+    for (const newsletterSignUp of newsletterSignUps) {
       const command = bg.command(
         Newsletter.Commands.NewsletterSignUpExpireCommand,
-        { revision: new tools.Revision(newsletterSignup.revision), payload: { id: newsletterSignup.id } },
+        { revision: new tools.Revision(newsletterSignUp.revision), payload: { id: newsletterSignUp.id } },
         this.deps,
       );
 
