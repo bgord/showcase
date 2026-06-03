@@ -27,7 +27,7 @@ describe(`GET ${url}`, async () => {
       di.Tools.EventBus.emit(mocks.GenericNewsletterSignupRequestedEvent),
     );
 
-    const identity = await di.Tools.HashContent.hash("newsletter_signups");
+    const identity = await di.Tools.HashContent.hash("newsletter_sign_ups");
 
     expect(sseRegistryEmit).toHaveBeenCalledWith(identity.get(), mocks.GenericNewsletterSignupRequestedEvent);
   });
