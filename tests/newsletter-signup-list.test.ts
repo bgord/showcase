@@ -20,7 +20,7 @@ describe(`GET ${url}`, async () => {
 
   test("happy path", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-    using __ = spyOn(di.Adapters.Newsletter.ListNewsletterSignupsQuery, "execute").mockResolvedValue([
+    using __ = spyOn(di.Adapters.Newsletter.ListNewsletterSignUpsQuery, "execute").mockResolvedValue([
       mocks.newsletterSignup,
     ]);
 

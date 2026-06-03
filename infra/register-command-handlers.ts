@@ -21,31 +21,31 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     Newsletter.CommandHandlers.handleNewsletterSignUpRequestCommand({
       ...deps,
       GetEmailCountQuery: Adapters.Newsletter.GetEmailCountQuery,
-      repo: Adapters.Newsletter.NewsletterSignupRepository,
+      repo: Adapters.Newsletter.NewsletterSignUpRepository,
     }),
   );
   Tools.CommandBus.on(
     Newsletter.Commands.NEWSLETTER_SIGN_UP_CONFIRM_COMMAND,
     Newsletter.CommandHandlers.handleNewsletterSignUpConfirmCommand(
-      Adapters.Newsletter.NewsletterSignupRepository,
+      Adapters.Newsletter.NewsletterSignUpRepository,
     ),
   );
   Tools.CommandBus.on(
     Newsletter.Commands.NEWSLETTER_SIGN_UP_EXPIRE_COMMAND,
     Newsletter.CommandHandlers.handleNewsletterSignUpExpireCommand(
-      Adapters.Newsletter.NewsletterSignupRepository,
+      Adapters.Newsletter.NewsletterSignUpRepository,
     ),
   );
   Tools.CommandBus.on(
     Newsletter.Commands.NEWSLETTER_SIGN_UP_UNSUBSCRIBE_COMMAND,
     Newsletter.CommandHandlers.handleNewsletterSignUpUnsubscribeCommand(
-      Adapters.Newsletter.NewsletterSignupRepository,
+      Adapters.Newsletter.NewsletterSignUpRepository,
     ),
   );
   Tools.CommandBus.on(
     Newsletter.Commands.NEWSLETTER_SIGN_UP_CONFIRMATION_RESEND_COMMAND,
     Newsletter.CommandHandlers.handleNewsletterSignUpConfirmationResendCommand(
-      Adapters.Newsletter.NewsletterSignupRepository,
+      Adapters.Newsletter.NewsletterSignUpRepository,
     ),
   );
 

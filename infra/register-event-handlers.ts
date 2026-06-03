@@ -29,7 +29,7 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
   });
   new Newsletter.Policies.NewsletterSignUpExpirer({
     ...deps,
-    ListNewsletterSignUpsExpiredQuery: Adapters.Newsletter.ListNewsletterSignupsExpiredQuery,
+    ListNewsletterSignUpsExpiredQuery: Adapters.Newsletter.ListNewsletterSignUpsExpiredQuery,
   });
   new Showcase.Policies.ResourceScheduledPublisher({
     ...deps,

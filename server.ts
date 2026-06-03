@@ -70,7 +70,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       { keepalive: tools.Duration.Seconds(5) },
       {
         resolver: new bg.SubjectRequestResolver(
-          [new bg.SubjectSegmentFixedStrategy("newsletter_signups")],
+          [new bg.SubjectSegmentFixedStrategy("newsletter_sign_ups")],
           deps,
         ),
         registry: Tools.SseRegistry,
@@ -124,7 +124,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.Auth.ShieldAuth.verify,
     HTTP.Newsletter.NewsletterSignUpList({
       ...deps,
-      ListNewsletterSignUpsQuery: Adapters.Newsletter.ListNewsletterSignupsQuery,
+      ListNewsletterSignUpsQuery: Adapters.Newsletter.ListNewsletterSignUpsQuery,
     }),
   );
 

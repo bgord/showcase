@@ -4,7 +4,7 @@ import * as Newsletter from "+newsletter";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
-class ListNewsletterSignupsQueryDrizzle implements Newsletter.Queries.ListNewsletterSignUps {
+class ListNewsletterSignUpsQueryDrizzle implements Newsletter.Queries.ListNewsletterSignUps {
   async execute(): Promise<ReadonlyArray<Newsletter.VO.NewsletterSignUpSnapshot>> {
     const result = await db.select().from(Schema.newsletterSignUps);
 
@@ -20,4 +20,4 @@ class ListNewsletterSignupsQueryDrizzle implements Newsletter.Queries.ListNewsle
   }
 }
 
-export const ListNewsletterSignupsQuery = new ListNewsletterSignupsQueryDrizzle();
+export const ListNewsletterSignUpsQuery = new ListNewsletterSignUpsQueryDrizzle();

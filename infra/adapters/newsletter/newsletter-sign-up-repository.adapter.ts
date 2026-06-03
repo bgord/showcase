@@ -7,7 +7,7 @@ type Dependencies = {
   EventStore: bg.EventStorePort<Newsletter.Aggregates.NewsletterSignUpEventType>;
 };
 
-class NewsletterSignupRepositoryInternal implements Newsletter.Ports.NewsletterSignUpRepositoryPort {
+class NewsletterSignUpRepositoryInternal implements Newsletter.Ports.NewsletterSignUpRepositoryPort {
   constructor(private readonly deps: Dependencies) {}
 
   async load(id: Newsletter.VO.NewsletterSignUpIdType): Promise<Newsletter.Aggregates.NewsletterSignUp> {
@@ -23,8 +23,8 @@ class NewsletterSignupRepositoryInternal implements Newsletter.Ports.NewsletterS
   }
 }
 
-export function createNewsletterSignupRepository(
+export function createNewsletterSignUpRepository(
   deps: Dependencies,
 ): Newsletter.Ports.NewsletterSignUpRepositoryPort {
-  return new NewsletterSignupRepositoryInternal(deps);
+  return new NewsletterSignUpRepositoryInternal(deps);
 }

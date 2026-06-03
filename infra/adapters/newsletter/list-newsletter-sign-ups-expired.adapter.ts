@@ -5,7 +5,7 @@ import * as Newsletter from "+newsletter";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
-class ListNewsletterSignupsExpiredQueryDrizzle implements Newsletter.Queries.ListNewsletterSignUpsExpired {
+class ListNewsletterSignUpsExpiredQueryDrizzle implements Newsletter.Queries.ListNewsletterSignUpsExpired {
   async execute(
     cutoff: tools.Timestamp,
   ): Promise<ReadonlyArray<Pick<Newsletter.VO.NewsletterSignUpSnapshot, "id" | "revision">>> {
@@ -26,4 +26,4 @@ class ListNewsletterSignupsExpiredQueryDrizzle implements Newsletter.Queries.Lis
   }
 }
 
-export const ListNewsletterSignupsExpiredQuery = new ListNewsletterSignupsExpiredQueryDrizzle();
+export const ListNewsletterSignUpsExpiredQuery = new ListNewsletterSignUpsExpiredQueryDrizzle();
