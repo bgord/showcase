@@ -10,7 +10,7 @@ import { createNewsletterSignupRepository } from "./newsletter-signup-repository
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
-  EventStore: bg.EventStorePort<Newsletter.Aggregates.NewsletterSignupEventType>;
+  EventStore: bg.EventStorePort<Newsletter.Aggregates.NewsletterSignUpEventType>;
 };
 
 export function createNewsletterAdapters(deps: Dependencies) {

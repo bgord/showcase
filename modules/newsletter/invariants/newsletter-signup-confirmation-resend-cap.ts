@@ -13,7 +13,7 @@ type NewsletterSignupConfirmationResendCapConfigType = { current: tools.IntegerN
 
 class NewsletterSignupConfirmationResendCapFactory extends bg.Invariant<NewsletterSignupConfirmationResendCapConfigType> {
   passes(config: NewsletterSignupConfirmationResendCapConfigType) {
-    return config.current < Newsletter.Aggregates.NewsletterSignup.RESEND_CAP;
+    return config.current < Newsletter.Aggregates.NewsletterSignUp.RESEND_CAP;
   }
 
   message = "newsletter.signup.confirmation.resend.cap";

@@ -14,7 +14,7 @@ export const handleNewsletterSignupRequestCommand =
 
     Newsletter.Invariants.NewsletterEmailIsUnused.enforce({ count });
 
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.request(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.request(
       command.payload.id,
       command.payload.email,
       command.payload.createdAt,

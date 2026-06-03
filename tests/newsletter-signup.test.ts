@@ -9,7 +9,7 @@ describe("NewsletterSignup", async () => {
   const di = await bootstrap();
 
   test("build new aggregate", () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [],
       di.Adapters.System,
@@ -22,7 +22,7 @@ describe("NewsletterSignup", async () => {
     using _ = spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision);
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => {
-      const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.request(
+      const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.request(
         mocks.newsletterSignupId,
         mocks.newsletterSignupEmail,
         mocks.T0.ms,
@@ -35,7 +35,7 @@ describe("NewsletterSignup", async () => {
   });
 
   test("confirm", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [mocks.GenericNewsletterSignupRequestedEvent],
       di.Adapters.System,
@@ -49,7 +49,7 @@ describe("NewsletterSignup", async () => {
   });
 
   test("confirm - NewsletterSignupIsUnconfirmed - draft", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [],
       di.Adapters.System,
@@ -61,7 +61,7 @@ describe("NewsletterSignup", async () => {
   });
 
   test("confirm - NewsletterSignupIsUnconfirmed - active", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [mocks.GenericNewsletterSignupRequestedEvent, mocks.GenericNewsletterSignupConfirmedEvent],
       di.Adapters.System,
@@ -73,7 +73,7 @@ describe("NewsletterSignup", async () => {
   });
 
   test("confirm - NewsletterSignupRequestTokenMatches", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [mocks.GenericNewsletterSignupRequestedEvent],
       di.Adapters.System,
@@ -85,7 +85,7 @@ describe("NewsletterSignup", async () => {
   });
 
   test("confirm - NewsletterSignupRequestTokenIsActive", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [mocks.GenericNewsletterSignupRequestedInactiveEvent],
       di.Adapters.System,
@@ -97,7 +97,7 @@ describe("NewsletterSignup", async () => {
   });
 
   test("unsubscribe", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [mocks.GenericNewsletterSignupRequestedEvent, mocks.GenericNewsletterSignupConfirmedEvent],
       di.Adapters.System,
@@ -111,7 +111,7 @@ describe("NewsletterSignup", async () => {
   });
 
   test("unsubscribe - NewsletterSignupIsActive - draft", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [],
       di.Adapters.System,
@@ -123,7 +123,7 @@ describe("NewsletterSignup", async () => {
   });
 
   test("unsubscribe - NewsletterSignupIsActive - unconfirmed", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [mocks.GenericNewsletterSignupRequestedEvent],
       di.Adapters.System,
@@ -135,7 +135,7 @@ describe("NewsletterSignup", async () => {
   });
 
   test("unsubscribe - NewsletterSignupRequestTokenMatches", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [mocks.GenericNewsletterSignupRequestedInactiveEvent, mocks.GenericNewsletterSignupConfirmedEvent],
       di.Adapters.System,
@@ -147,7 +147,7 @@ describe("NewsletterSignup", async () => {
   });
 
   test("resend", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [mocks.GenericNewsletterSignupRequestedEvent],
       di.Adapters.System,
@@ -161,7 +161,7 @@ describe("NewsletterSignup", async () => {
   });
 
   test("resend - at the limit", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [
         mocks.GenericNewsletterSignupRequestedEvent,
@@ -180,7 +180,7 @@ describe("NewsletterSignup", async () => {
   });
 
   test("NewsletterSignupIsUnconfirmed - draft", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [],
       di.Adapters.System,
@@ -192,7 +192,7 @@ describe("NewsletterSignup", async () => {
   });
 
   test("NewsletterSignupIsUnconfirmed - active", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [mocks.GenericNewsletterSignupRequestedEvent, mocks.GenericNewsletterSignupConfirmedEvent],
       di.Adapters.System,
@@ -204,7 +204,7 @@ describe("NewsletterSignup", async () => {
   });
 
   test("NewsletterSignupRequestTokenMatches", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [mocks.GenericNewsletterSignupRequestedEvent],
       di.Adapters.System,
@@ -216,7 +216,7 @@ describe("NewsletterSignup", async () => {
   });
 
   test("NewsletterSignupConfirmationResendCap", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [
         mocks.GenericNewsletterSignupRequestedEvent,
@@ -231,7 +231,7 @@ describe("NewsletterSignup", async () => {
   });
 
   test("expire", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [mocks.GenericNewsletterSignupRequestedInactiveEvent],
       di.Adapters.System,
@@ -244,7 +244,7 @@ describe("NewsletterSignup", async () => {
   });
 
   test("expire - NewsletterSignupIsUnconfirmed - draft", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [],
       di.Adapters.System,
@@ -256,7 +256,7 @@ describe("NewsletterSignup", async () => {
   });
 
   test("expire - NewsletterSignupIsUnconfirmed - active", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [mocks.GenericNewsletterSignupRequestedEvent, mocks.GenericNewsletterSignupConfirmedEvent],
       di.Adapters.System,
@@ -268,7 +268,7 @@ describe("NewsletterSignup", async () => {
   });
 
   test("expire - NewsletterSignupRequestTokenIsExpired", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignup.build(
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignupId,
       [mocks.GenericNewsletterSignupRequestedEvent],
       di.Adapters.System,

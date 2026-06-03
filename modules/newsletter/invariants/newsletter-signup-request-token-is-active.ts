@@ -17,7 +17,7 @@ type NewsletterSignupRequestTokenIsActiveConfigType = {
 class NewsletterSignupRequestTokenIsActiveFactory extends bg.Invariant<NewsletterSignupRequestTokenIsActiveConfigType> {
   passes(config: NewsletterSignupRequestTokenIsActiveConfigType) {
     return config.now
-      .subtract(Newsletter.Aggregates.NewsletterSignup.CUTOFF)
+      .subtract(Newsletter.Aggregates.NewsletterSignUp.CUTOFF)
       .isBeforeOrEqual(tools.Timestamp.fromValue(config.createdAt));
   }
 

@@ -1,1 +1,1 @@
-export * from "./newsletter-signup";
+export * from "./newsletter-sign-up";

@@ -4,7 +4,7 @@ import * as Events from "+newsletter/events";
 import * as Invariants from "+newsletter/invariants";
 import * as VO from "+newsletter/value-objects";
 
-export type NewsletterSignupEventType =
+export type NewsletterSignUpEventType =
   | Events.NewsletterSignupRequestedEventType
   | Events.NewsletterSignupConfirmedEventType
   | Events.NewsletterSignupExpiredEventType
@@ -13,9 +13,9 @@ export type NewsletterSignupEventType =
 
 type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 
-export class NewsletterSignup {
+export class NewsletterSignUp {
   // Stryker disable all
-  static readonly registry = new bg.EventValidatorRegistryAdapter<NewsletterSignupEventType>({
+  static readonly registry = new bg.EventValidatorRegistryAdapter<NewsletterSignUpEventType>({
     [Events.NEWSLETTER_SIGNUP_REQUESTED_EVENT]: Events.NewsletterSignupRequestedEvent,
     [Events.NEWSLETTER_SIGNUP_CONFIRMED_EVENT]: Events.NewsletterSignupConfirmedEvent,
     [Events.NEWSLETTER_SIGNUP_EXPIRED_EVENT]: Events.NewsletterSignupExpiredEvent,
@@ -36,7 +36,7 @@ export class NewsletterSignup {
 
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
 
-  private readonly pending: Array<NewsletterSignupEventType> = [];
+  private readonly pending: Array<NewsletterSignUpEventType> = [];
 
   private constructor(
     id: VO.NewsletterSignupIdType,
@@ -47,10 +47,10 @@ export class NewsletterSignup {
 
   static build(
     id: VO.NewsletterSignupIdType,
-    events: ReadonlyArray<NewsletterSignupEventType>,
+    events: ReadonlyArray<NewsletterSignUpEventType>,
     deps: Dependencies,
-  ): NewsletterSignup {
-    const newsletterSignup = new NewsletterSignup(id, deps);
+  ): NewsletterSignUp {
+    const newsletterSignup = new NewsletterSignUp(id, deps);
 
     events.forEach((event) => newsletterSignup.apply(event));
 
@@ -64,11 +64,11 @@ export class NewsletterSignup {
     requestToken: VO.NewsletterSignupRequestTokenType,
     deps: Dependencies,
   ) {
-    const newsletterSignup = new NewsletterSignup(newsletterSignupId, deps);
+    const newsletterSignup = new NewsletterSignUp(newsletterSignupId, deps);
 
     const NewsletterSignupRequestedEvent = bg.event(
       Events.NewsletterSignupRequestedEvent,
-      NewsletterSignup.getStream(newsletterSignupId),
+      NewsletterSignUp.getStream(newsletterSignupId),
       { id: newsletterSignupId, email, createdAt, requestToken },
       deps,
     );
@@ -91,7 +91,7 @@ export class NewsletterSignup {
 
     const NewsletterSignupConfirmedEvent = bg.event(
       Events.NewsletterSignupConfirmedEvent,
-      NewsletterSignup.getStream(this.id),
+      NewsletterSignUp.getStream(this.id),
       { id: this.id },
       this.deps,
     );
@@ -108,7 +108,7 @@ export class NewsletterSignup {
 
     const NewsletterSignupUnsubscribedEvent = bg.event(
       Events.NewsletterSignupUnsubscribedEvent,
-      NewsletterSignup.getStream(this.id),
+      NewsletterSignUp.getStream(this.id),
       { id: this.id },
       this.deps,
     );
@@ -126,7 +126,7 @@ export class NewsletterSignup {
 
     const NewsletterSignupConfirmationResentEvent = bg.event(
       Events.NewsletterSignupConfirmationResentEvent,
-      NewsletterSignup.getStream(this.id),
+      NewsletterSignUp.getStream(this.id),
       {
         id: this.id,
         email: this.email!,
@@ -148,7 +148,7 @@ export class NewsletterSignup {
 
     const NewsletterSignupExpiredEvent = bg.event(
       Events.NewsletterSignupExpiredEvent,
-      NewsletterSignup.getStream(this.id),
+      NewsletterSignUp.getStream(this.id),
       { id: this.id },
       this.deps,
     );
@@ -156,7 +156,7 @@ export class NewsletterSignup {
     this.record(NewsletterSignupExpiredEvent);
   }
 
-  pullEvents(): ReadonlyArray<NewsletterSignupEventType> {
+  pullEvents(): ReadonlyArray<NewsletterSignUpEventType> {
     const events = [...this.pending];
 
     this.pending.length = 0;
@@ -164,12 +164,12 @@ export class NewsletterSignup {
     return events;
   }
 
-  private record(event: NewsletterSignupEventType): void {
+  private record(event: NewsletterSignUpEventType): void {
     this.apply(event);
     this.pending.push(event);
   }
 
-  private apply(event: NewsletterSignupEventType): void {
+  private apply(event: NewsletterSignUpEventType): void {
     switch (event.name) {
       case Events.NEWSLETTER_SIGNUP_REQUESTED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);

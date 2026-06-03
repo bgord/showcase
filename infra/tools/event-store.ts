@@ -6,13 +6,13 @@ import type { CampaignRequestedEventType } from "+campaigns/events";
 import { db } from "+infra/db";
 import type { EnvironmentResultType } from "+infra/env";
 import * as schema from "+infra/schema";
-import type { NewsletterSignupEventType } from "+newsletter/aggregates";
+import type { NewsletterSignUpEventType } from "+newsletter/aggregates";
 import type { AudioEventType, PhotoEventType, ResourceEventType, VideoEventType } from "+showcase/aggregates";
 
 type Dependencies = { EventBus: bg.EventBusPort<AcceptedEventType>; Logger: bg.LoggerPort };
 
 export type AcceptedEventType =
-  | NewsletterSignupEventType
+  | NewsletterSignUpEventType
   | ResourceEventType
   | PhotoEventType
   | AudioEventType

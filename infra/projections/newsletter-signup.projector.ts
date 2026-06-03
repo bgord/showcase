@@ -5,7 +5,7 @@ import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
 type Dependencies = {
-  EventBus: bg.EventBusPort<Newsletter.Aggregates.NewsletterSignupEventType>;
+  EventBus: bg.EventBusPort<Newsletter.Aggregates.NewsletterSignUpEventType>;
   EventHandler: bg.EventHandlerStrategy;
 };
 

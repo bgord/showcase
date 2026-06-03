@@ -39,7 +39,7 @@ const tables = [
     const emails = ["example@email.com"];
 
     for (const email of emails) {
-      const facility = Newsletter.Aggregates.NewsletterSignup.request(
+      const facility = Newsletter.Aggregates.NewsletterSignUp.request(
         v.parse(Newsletter.VO.NewsletterSignupId, di.Adapters.System.IdProvider.generate()),
         v.parse(Newsletter.VO.NewsletterSignupEmail, email),
         now.ms,

@@ -96,7 +96,7 @@ modules/
 ├── languages.ts
 ├── newsletter
 │   ├── aggregates
-│   │   └── newsletter-signup.ts
+│   │   └── newsletter-sign-up.ts
 │   ├── command-handlers
 │   │   ├── handleNewsletterSignupConfirmationResendCommand.ts
 │   │   ├── handleNewsletterSignupConfirmCommand.ts

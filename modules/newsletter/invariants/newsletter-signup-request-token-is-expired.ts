@@ -17,7 +17,7 @@ type NewsletterSignupRequestTokenIsExpiredConfigType = {
 class NewsletterSignupRequestTokenIsExpiredFactory extends bg.Invariant<NewsletterSignupRequestTokenIsExpiredConfigType> {
   passes(config: NewsletterSignupRequestTokenIsExpiredConfigType) {
     return config.now
-      .subtract(Newsletter.Aggregates.NewsletterSignup.CUTOFF)
+      .subtract(Newsletter.Aggregates.NewsletterSignUp.CUTOFF)
       .isAfter(tools.Timestamp.fromValue(config.createdAt));
   }
 
