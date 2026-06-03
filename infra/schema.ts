@@ -1,3 +1,4 @@
+// cSpell:ignore uidx
 import { desc, relations, sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import { CampaignTriggerName } from "../modules/campaigns/value-objects/campaign-trigger-name";
