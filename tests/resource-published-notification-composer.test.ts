@@ -15,8 +15,8 @@ describe("ResourcePublishedNotificationComposer", async () => {
   });
 
   test("getUnsubscribeLink", () => {
-    expect(composer["getUnsubscribeLink"](di.Env.BASE_URL, mocks.newsletterSignup)).toEqual(
-      `${di.Env.BASE_URL}/api/newsletter/${mocks.newsletterSignup.id}/unsubscribe/${mocks.newsletterSignup.requestToken}/${mocks.newsletterSignup.revision}`,
+    expect(composer["getUnsubscribeLink"](di.Env.BASE_URL, mocks.newsletterSignUp)).toEqual(
+      `${di.Env.BASE_URL}/api/newsletter/${mocks.newsletterSignUp.id}/unsubscribe/${mocks.newsletterSignUp.requestToken}/${mocks.newsletterSignUp.revision}`,
     );
   });
 });

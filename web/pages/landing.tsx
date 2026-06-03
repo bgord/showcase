@@ -24,7 +24,7 @@ export function Landing() {
         </div>
       </header>
       <Sections.Publications publications={publications} />
-      {config.NEWSLETTER_SIGN_UP_ENABLED && <Sections.NewsletterSignup />}
+      {config.NEWSLETTER_SIGN_UP_ENABLED && <Sections.NewsletterSignUp />}
     </main>
   );
 }

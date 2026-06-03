@@ -9,31 +9,31 @@ type Dependencies = {
   EventHandler: bg.EventHandlerStrategy;
 };
 
-export class NewsletterSignupProjector {
+export class NewsletterSignUpProjector {
   constructor(deps: Dependencies) {
     deps.EventBus.on(
       Newsletter.Events.NEWSLETTER_SIGN_UP_REQUESTED_EVENT,
-      deps.EventHandler.handle(this.onNewsletterSignupRequestedEvent.bind(this)),
+      deps.EventHandler.handle(this.onNewsletterSignUpRequestedEvent.bind(this)),
     );
     deps.EventBus.on(
       Newsletter.Events.NEWSLETTER_SIGN_UP_CONFIRMED_EVENT,
-      deps.EventHandler.handle(this.onNewsletterSignupConfirmedEvent.bind(this)),
+      deps.EventHandler.handle(this.onNewsletterSignUpConfirmedEvent.bind(this)),
     );
     deps.EventBus.on(
       Newsletter.Events.NEWSLETTER_SIGN_UP_EXPIRED_EVENT,
-      deps.EventHandler.handle(this.onNewsletterSignupExpiredEvent.bind(this)),
+      deps.EventHandler.handle(this.onNewsletterSignUpExpiredEvent.bind(this)),
     );
     deps.EventBus.on(
       Newsletter.Events.NEWSLETTER_SIGN_UP_UNSUBSCRIBED_EVENT,
-      deps.EventHandler.handle(this.onNewsletterSignupUnsubscribedEvent.bind(this)),
+      deps.EventHandler.handle(this.onNewsletterSignUpUnsubscribedEvent.bind(this)),
     );
     deps.EventBus.on(
       Newsletter.Events.NEWSLETTER_SIGN_UP_CONFIRMATION_RESENT_EVENT,
-      deps.EventHandler.handle(this.onNewsletterSignupConfirmationResentEvent.bind(this)),
+      deps.EventHandler.handle(this.onNewsletterSignUpConfirmationResentEvent.bind(this)),
     );
   }
 
-  async onNewsletterSignupRequestedEvent(event: Newsletter.Events.NewsletterSignUpRequestedEventType) {
+  async onNewsletterSignUpRequestedEvent(event: Newsletter.Events.NewsletterSignUpRequestedEventType) {
     await db.insert(Schema.newsletterSignUps).values({
       id: event.payload.id,
       revision: event.revision,
@@ -45,7 +45,7 @@ export class NewsletterSignupProjector {
     });
   }
 
-  async onNewsletterSignupConfirmedEvent(event: Newsletter.Events.NewsletterSignUpConfirmedEventType) {
+  async onNewsletterSignUpConfirmedEvent(event: Newsletter.Events.NewsletterSignUpConfirmedEventType) {
     await db
       .update(Schema.newsletterSignUps)
       .set({
@@ -56,15 +56,15 @@ export class NewsletterSignupProjector {
       .where(eq(Schema.newsletterSignUps.id, event.payload.id));
   }
 
-  async onNewsletterSignupExpiredEvent(event: Newsletter.Events.NewsletterSignUpExpiredEventType) {
+  async onNewsletterSignUpExpiredEvent(event: Newsletter.Events.NewsletterSignUpExpiredEventType) {
     await db.delete(Schema.newsletterSignUps).where(eq(Schema.newsletterSignUps.id, event.payload.id));
   }
 
-  async onNewsletterSignupUnsubscribedEvent(event: Newsletter.Events.NewsletterSignUpUnsubscribedEventType) {
+  async onNewsletterSignUpUnsubscribedEvent(event: Newsletter.Events.NewsletterSignUpUnsubscribedEventType) {
     await db.delete(Schema.newsletterSignUps).where(eq(Schema.newsletterSignUps.id, event.payload.id));
   }
 
-  async onNewsletterSignupConfirmationResentEvent(
+  async onNewsletterSignUpConfirmationResentEvent(
     event: Newsletter.Events.NewsletterSignUpConfirmationResentEventType,
   ) {
     await db

@@ -6,7 +6,7 @@ import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
 import * as mocks from "./mocks";
 
-describe("NewsletterSignupConfirmationNotifier", async () => {
+describe("NewsletterSignUpConfirmationNotifier", async () => {
   const di = await bootstrap();
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
@@ -22,7 +22,7 @@ describe("NewsletterSignupConfirmationNotifier", async () => {
     using jobEnqueue = spyOn(di.Tools.JobQueue, "enqueue");
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      policy.onEvent(mocks.GenericNewsletterSignupRequestedEvent),
+      policy.onEvent(mocks.GenericNewsletterSignUpRequestedEvent),
     );
 
     expect(jobEnqueue).toHaveBeenCalledWith(mocks.GenericSendEmailJob);

@@ -98,17 +98,17 @@ modules/
 │   ├── aggregates
 │   │   └── newsletter-sign-up.ts
 │   ├── command-handlers
-│   │   ├── handleNewsletterSignupConfirmationResendCommand.ts
-│   │   ├── handleNewsletterSignupConfirmCommand.ts
-│   │   ├── handleNewsletterSignupExpireCommand.ts
-│   │   ├── handleNewsletterSignupRequestCommand.ts
-│   │   ├── handleNewsletterSignupUnsubscribeCommand.ts
+│   │   ├── handleNewsletterSignUpConfirmationResendCommand.ts
+│   │   ├── handleNewsletterSignUpConfirmCommand.ts
+│   │   ├── handleNewsletterSignUpExpireCommand.ts
+│   │   ├── handleNewsletterSignUpRequestCommand.ts
+│   │   ├── handleNewsletterSignUpUnsubscribeCommand.ts
 │   ├── commands
-│   │   ├── NEWSLETTER_SIGNUP_CONFIRM_COMMAND.ts
-│   │   ├── NEWSLETTER_SIGNUP_CONFIRMATION_RESEND_COMMAND.ts
-│   │   ├── NEWSLETTER_SIGNUP_EXPIRE_COMMAND.ts
-│   │   ├── NEWSLETTER_SIGNUP_REQUEST_COMMAND.ts
-│   │   └── NEWSLETTER_SIGNUP_UNSUBSCRIBE_COMMAND.ts
+│   │   ├── NEWSLETTER_SIGN_UP_CONFIRM_COMMAND.ts
+│   │   ├── NEWSLETTER_SIGN_UP_CONFIRMATION_RESEND_COMMAND.ts
+│   │   ├── NEWSLETTER_SIGN_UP_EXPIRE_COMMAND.ts
+│   │   ├── NEWSLETTER_SIGN_UP_REQUEST_COMMAND.ts
+│   │   └── NEWSLETTER_SIGN_UP_UNSUBSCRIBE_COMMAND.ts
 │   ├── events
 │   │   ├── NEWSLETTER_SIGN_UP_CONFIRMATION_RESENT_EVENT.ts
 │   │   ├── NEWSLETTER_SIGN_UP_CONFIRMED_EVENT.ts
@@ -117,12 +117,12 @@ modules/
 │   │   └── NEWSLETTER_SIGN_UP_UNSUBSCRIBED_EVENT.ts
 │   ├── invariants
 │   │   ├── newsletter-email-is-unused.ts
-│   │   ├── newsletter-signup-confirmation-resend-cap.ts
-│   │   ├── newsletter-signup-is-active.ts
-│   │   ├── newsletter-signup-is-unconfirmed.ts
-│   │   ├── newsletter-signup-request-token-is-active.ts
-│   │   ├── newsletter-signup-request-token-is-expired.ts
-│   │   └── newsletter-signup-request-token-matches.ts
+│   │   ├── newsletter-sign-up-confirmation-resend-cap.ts
+│   │   ├── newsletter-sign-up-is-active.ts
+│   │   ├── newsletter-sign-up-is-unconfirmed.ts
+│   │   ├── newsletter-sign-up-request-token-is-active.ts
+│   │   ├── newsletter-sign-up-request-token-is-expired.ts
+│   │   └── newsletter-sign-up-request-token-matches.ts
 │   ├── open-host-queries
 │   │   ├── mailing-list-recipients-count.ts
 │   │   └── mailing-list.ts
@@ -266,12 +266,12 @@ app/
 │   ├── history
 │   │   ├── history-list.ts
 │   ├── newsletter
-│   │   ├── newsletter-signup-confirm.ts
-│   │   ├── newsletter-signup-confirmation-resend.ts
-│   │   ├── newsletter-signup-list.ts
-│   │   ├── newsletter-signup-request.ts
-│   │   ├── newsletter-signup-unsubscribe-get.ts
-│   │   └── newsletter-signup-unsubscribe-post.ts
+│   │   ├── newsletter-sign-up-confirm.ts
+│   │   ├── newsletter-sign-up-confirmation-resend.ts
+│   │   ├── newsletter-sign-up-list.ts
+│   │   ├── newsletter-sign-up-request.ts
+│   │   ├── newsletter-sign-up-unsubscribe-get.ts
+│   │   └── newsletter-sign-up-unsubscribe-post.ts
 │   ├── preferences
 │   │   └── update-user-language.ts
 │   ├── publishing
@@ -315,11 +315,11 @@ infra/
 │   │   ├── history-writer.adapter.ts
 │   ├── newsletter
 │   │   ├── get-email-count.adapter.ts
-│   │   ├── list-newsletter-signups-expired.adapter.ts
-│   │   ├── list-newsletter-signups.adapter.ts
+│   │   ├── list-newsletter-sign-ups-expired.adapter.ts
+│   │   ├── list-newsletter-sign-ups.adapter.ts
 │   │   ├── mailing-list-recipients-count.adapter.ts
 │   │   ├── mailing-list.adapter.ts
-│   │   └── newsletter-signup-repository.adapter.ts
+│   │   └── newsletter-sign-up-repository.adapter.ts
 │   ├── preferences
 │   │   ├── user-language-ohq.adapter.ts
 │   │   └── user-language-query.adapter.ts
@@ -392,7 +392,7 @@ infra/
 │   ├── audio.projector.ts
 │   ├── campaigns.projector.ts
 │   ├── history.projector.ts
-│   ├── newsletter-signup.projector.ts
+│   ├── newsletter-sign-up.projector.ts
 │   ├── photo.projector.ts
 │   ├── preferences.projector.ts
 │   ├── resource.projector.ts

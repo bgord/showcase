@@ -6,7 +6,7 @@ import { createServer } from "../server";
 import * as mocks from "./mocks";
 import * as testcases from "./testcases";
 
-const url = `/api/newsletter/${mocks.newsletterSignupId}/unsubscribe/${mocks.newsletterSignupRequestToken}`;
+const url = `/api/newsletter/${mocks.newsletterSignUpId}/unsubscribe/${mocks.newsletterSignUpRequestToken}`;
 
 describe(`POST ${url}`, async () => {
   const di = await bootstrap();
@@ -14,9 +14,9 @@ describe(`POST ${url}`, async () => {
   registerCommandHandlers(di);
   const server = createServer(di);
 
-  test("newsletter signup id - validation - invalid", async () => {
+  test("newsletter sign up id - validation - invalid", async () => {
     const response = await server.request(
-      `/api/newsletter/id/unsubscribe/${mocks.newsletterSignupRequestToken}`,
+      `/api/newsletter/id/unsubscribe/${mocks.newsletterSignUpRequestToken}`,
       { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
@@ -26,9 +26,9 @@ describe(`POST ${url}`, async () => {
     expect(json).toEqual({ message: "uuid.type", _known: true });
   });
 
-  test("newsletter signup request token - validation - invalid", async () => {
+  test("newsletter sign up request token - validation - invalid", async () => {
     const response = await server.request(
-      `/api/newsletter/${mocks.newsletterSignupId}/unsubscribe/request`,
+      `/api/newsletter/${mocks.newsletterSignUpId}/unsubscribe/request`,
       { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
@@ -38,7 +38,7 @@ describe(`POST ${url}`, async () => {
     expect(json).toEqual({ message: "uuid.type", _known: true });
   });
 
-  test("NewsletterSignupIsActive - draft", async () => {
+  test("NewsletterSignUpIsActive - draft", async () => {
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([]);
 
     const response = await server.request(
@@ -47,12 +47,12 @@ describe(`POST ${url}`, async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "newsletter.signup.is.active");
+    await testcases.assertInvariantError(response, 403, "newsletter.sign.up.is.active");
   });
 
-  test("NewsletterSignupIsActive - unconfirmed", async () => {
+  test("NewsletterSignUpIsActive - unconfirmed", async () => {
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-      mocks.GenericNewsletterSignupRequestedEvent,
+      mocks.GenericNewsletterSignUpRequestedEvent,
     ]);
 
     const response = await server.request(
@@ -61,29 +61,29 @@ describe(`POST ${url}`, async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "newsletter.signup.is.active");
+    await testcases.assertInvariantError(response, 403, "newsletter.sign.up.is.active");
   });
 
-  test("NewsletterSignupRequestTokenMatches", async () => {
+  test("NewsletterSignUpRequestTokenMatches", async () => {
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-      mocks.GenericNewsletterSignupRequestedEvent,
-      mocks.GenericNewsletterSignupConfirmedEvent,
+      mocks.GenericNewsletterSignUpRequestedEvent,
+      mocks.GenericNewsletterSignUpConfirmedEvent,
     ]);
 
     const response = await server.request(
-      `/api/newsletter/${mocks.newsletterSignupId}/unsubscribe/${mocks.anotherNewsletterSignupRequestToken}`,
+      `/api/newsletter/${mocks.newsletterSignUpId}/unsubscribe/${mocks.anotherNewsletterSignUpRequestToken}`,
       { method: "POST", headers: mocks.correlationIdAndRevisionHeaders(2) },
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "newsletter.signup.request.token.matches");
+    await testcases.assertInvariantError(response, 403, "newsletter.sign.up.request.token.matches");
   });
 
   test("happy path", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-      mocks.GenericNewsletterSignupRequestedEvent,
-      mocks.GenericNewsletterSignupConfirmedEvent,
+      mocks.GenericNewsletterSignUpRequestedEvent,
+      mocks.GenericNewsletterSignUpConfirmedEvent,
     ]);
 
     const response = await server.request(
@@ -93,6 +93,6 @@ describe(`POST ${url}`, async () => {
     );
 
     expect(response.status).toEqual(200);
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewsletterSignupUnsubscribedEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewsletterSignUpUnsubscribedEvent]);
   });
 });

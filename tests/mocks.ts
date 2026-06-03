@@ -16,7 +16,7 @@ export const correlationId = "00000000-0000-0000-0000-000000000000";
 export const userId = v.parse(bg.UUID, "60aac9b2-2c16-4e94-b024-0951723e0bed");
 export const anotherUserId = v.parse(bg.UUID, "cd74d060-d5de-4a81-8ffb-b2dc46cd4451");
 export const historyId = v.parse(bg.UUID, "8d79bd87-1709-4c15-b40c-cd0fafaa0113");
-export const newsletterSignupId = v.parse(
+export const newsletterSignUpId = v.parse(
   Newsletter.VO.NewsletterSignUpId,
   "11111111-1709-4c15-b40c-cd0fafaa0113",
 );
@@ -24,12 +24,12 @@ export const resourceId = v.parse(Showcase.VO.ResourceId, "22222222-1709-4c15-b4
 export const campaignId = v.parse(Campaigns.VO.CampaignId, "66666666-1709-4c15-b40c-cd0fafaa0113");
 export const temporaryFileId = "55555555-1709-4c15-b40c-cd0fafaa0113";
 
-export const newsletterSignupEmail = v.parse(Newsletter.VO.NewsletterSignUpEmail, "user@example.com");
-export const newsletterSignupRequestToken = v.parse(
+export const newsletterSignUpEmail = v.parse(Newsletter.VO.NewsletterSignUpEmail, "user@example.com");
+export const newsletterSignUpRequestToken = v.parse(
   Newsletter.VO.NewsletterSignUpRequestToken,
   "88888888-1709-4c15-b40c-cd0fafaa0113",
 );
-export const anotherNewsletterSignupRequestToken = v.parse(
+export const anotherNewsletterSignUpRequestToken = v.parse(
   Newsletter.VO.NewsletterSignUpRequestToken,
   "99999999-1709-4c15-b40c-cd0fafaa0113",
 );
@@ -107,89 +107,89 @@ export const head = {
 };
 export const stream = () => new ReadableStream({ start: (controller) => controller.close() });
 
-export const GenericNewsletterSignupRequestedEvent = {
+export const GenericNewsletterSignUpRequestedEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignupId),
+  stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignUpId),
   version: 1,
   name: "NEWSLETTER_SIGN_UP_REQUESTED_EVENT",
-  payload: { id: newsletterSignupId, email, requestToken: newsletterSignupRequestToken, createdAt: T0.ms },
+  payload: { id: newsletterSignUpId, email, requestToken: newsletterSignUpRequestToken, createdAt: T0.ms },
 } satisfies Newsletter.Events.NewsletterSignUpRequestedEventType;
 
-export const GenericNewsletterSignupRequestedInactiveEvent = {
+export const GenericNewsletterSignUpRequestedInactiveEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignupId),
+  stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignUpId),
   version: 1,
   name: "NEWSLETTER_SIGN_UP_REQUESTED_EVENT",
   payload: {
-    id: newsletterSignupId,
+    id: newsletterSignUpId,
     email,
-    requestToken: newsletterSignupRequestToken,
+    requestToken: newsletterSignUpRequestToken,
     createdAt: T0.subtract(Newsletter.Aggregates.NewsletterSignUp.CUTOFF).subtract(tools.Duration.Ms(1)).ms,
   },
 } satisfies Newsletter.Events.NewsletterSignUpRequestedEventType;
 
-export const GenericNewsletterSignupConfirmedEvent = {
+export const GenericNewsletterSignUpConfirmedEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignupId),
+  stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignUpId),
   version: 1,
   name: "NEWSLETTER_SIGN_UP_CONFIRMED_EVENT",
-  payload: { id: newsletterSignupId },
+  payload: { id: newsletterSignUpId },
 } satisfies Newsletter.Events.NewsletterSignUpConfirmedEventType;
 
-export const GenericNewsletterSignupUnsubscribedEvent = {
+export const GenericNewsletterSignUpUnsubscribedEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignupId),
+  stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignUpId),
   version: 1,
   name: "NEWSLETTER_SIGN_UP_UNSUBSCRIBED_EVENT",
-  payload: { id: newsletterSignupId },
+  payload: { id: newsletterSignUpId },
 } satisfies Newsletter.Events.NewsletterSignUpUnsubscribedEventType;
 
-export const GenericNewsletterSignupConfirmationResentEvent = {
+export const GenericNewsletterSignUpConfirmationResentEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignupId),
+  stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignUpId),
   version: 1,
   name: "NEWSLETTER_SIGN_UP_CONFIRMATION_RESENT_EVENT",
   payload: {
-    id: newsletterSignupId,
+    id: newsletterSignUpId,
     email,
-    requestToken: newsletterSignupRequestToken,
+    requestToken: newsletterSignUpRequestToken,
     resend: tools.Int.nonNegative(1),
   },
 } satisfies Newsletter.Events.NewsletterSignUpConfirmationResentEventType;
 
-export const GenericNewsletterSignupConfirmationResentAtTheLimitEvent = {
+export const GenericNewsletterSignUpConfirmationResentAtTheLimitEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignupId),
+  stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignUpId),
   version: 1,
   name: "NEWSLETTER_SIGN_UP_CONFIRMATION_RESENT_EVENT",
   payload: {
-    id: newsletterSignupId,
+    id: newsletterSignUpId,
     email,
-    requestToken: newsletterSignupRequestToken,
+    requestToken: newsletterSignUpRequestToken,
     resend: tools.Int.nonNegative(3),
   },
 } satisfies Newsletter.Events.NewsletterSignUpConfirmationResentEventType;
 
-export const GenericNewsletterSignupExpiredEvent = {
+export const GenericNewsletterSignUpExpiredEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignupId),
+  stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignUpId),
   version: 1,
   name: "NEWSLETTER_SIGN_UP_EXPIRED_EVENT",
-  payload: { id: newsletterSignupId },
+  payload: { id: newsletterSignUpId },
 } satisfies Newsletter.Events.NewsletterSignUpExpiredEventType;
 
 export const GenericResourceCreatedEvent = {
@@ -546,11 +546,11 @@ export const historyItem = {
   createdAt: T0.ms,
 };
 
-export const newsletterSignup: Newsletter.VO.NewsletterSignUpSnapshot = {
-  id: newsletterSignupId,
+export const newsletterSignUp: Newsletter.VO.NewsletterSignUpSnapshot = {
+  id: newsletterSignUpId,
   revision: 1,
   email,
-  requestToken: newsletterSignupRequestToken,
+  requestToken: newsletterSignUpRequestToken,
   status: Newsletter.VO.NewsletterSignUpStatusEnum.active,
   createdAt: T0.ms,
   updatedAt: T0.ms,

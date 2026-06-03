@@ -47,7 +47,7 @@ import { createHandler } from "./web/entry-server";
       "/*": bg.SSRBun.essentials(
         createHandler({
           hcaptchaSitekey: di.Env.HCAPTCHA_SITE_KEY,
-          NEWSLETTER_SIGN_UP_ENABLED: tools.FeatureFlag.from(di.Env.NEWSLETTER_SIGNUP_ENABLED).isEnabled(),
+          NEWSLETTER_SIGN_UP_ENABLED: tools.FeatureFlag.from(di.Env.NEWSLETTER_SIGN_UP_ENABLED).isEnabled(),
         }),
         di.Adapters.System,
         { csp: bg.SsrCsp.hcaptcha },

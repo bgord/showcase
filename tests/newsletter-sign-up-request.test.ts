@@ -55,8 +55,8 @@ describe(`POST ${url}`, async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies
-      .use(spyOn(di.Adapters.System.IdProvider, "generate").mockReturnValueOnce(mocks.newsletterSignupId))
-      .mockReturnValueOnce(mocks.newsletterSignupRequestToken);
+      .use(spyOn(di.Adapters.System.IdProvider, "generate").mockReturnValueOnce(mocks.newsletterSignUpId))
+      .mockReturnValueOnce(mocks.newsletterSignUpRequestToken);
     spies.use(
       spyOn(di.Adapters.Newsletter.GetEmailCountQuery, "execute").mockResolvedValue(tools.Int.nonNegative(0)),
     );
@@ -68,6 +68,6 @@ describe(`POST ${url}`, async () => {
     );
 
     expect(response.status).toEqual(200);
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewsletterSignupRequestedEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewsletterSignUpRequestedEvent]);
   });
 });

@@ -7,7 +7,7 @@ import { createServer } from "../server";
 import * as mocks from "./mocks";
 
 const url = (revision: tools.RevisionValueType = 0) =>
-  `/api/newsletter/${mocks.newsletterSignupId}/confirm/${mocks.newsletterSignupRequestToken}/${revision}`;
+  `/api/newsletter/${mocks.newsletterSignUpId}/confirm/${mocks.newsletterSignUpRequestToken}/${revision}`;
 
 describe(`GET ${url()}`, async () => {
   const di = await bootstrap();
@@ -15,9 +15,9 @@ describe(`GET ${url()}`, async () => {
   registerCommandHandlers(di);
   const server = createServer(di);
 
-  test("newsletter signup id - validation - invalid", async () => {
+  test("newsletter sign up id - validation - invalid", async () => {
     const response = await server.request(
-      `/api/newsletter/id/confirm/${mocks.newsletterSignupRequestToken}/1`,
+      `/api/newsletter/id/confirm/${mocks.newsletterSignUpRequestToken}/1`,
       { method: "GET", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
@@ -27,9 +27,9 @@ describe(`GET ${url()}`, async () => {
     expect(text).toEqual("Something went wrong.");
   });
 
-  test("newsletter signup request token - validation - invalid", async () => {
+  test("newsletter sign up request token - validation - invalid", async () => {
     const response = await server.request(
-      `/api/newsletter/${mocks.newsletterSignupId}/confirm/request/1`,
+      `/api/newsletter/${mocks.newsletterSignUpId}/confirm/request/1`,
       { method: "GET", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
@@ -41,7 +41,7 @@ describe(`GET ${url()}`, async () => {
 
   test("revision - validation - invalid", async () => {
     const response = await server.request(
-      `/api/newsletter/${mocks.newsletterSignupId}/confirm/${mocks.newsletterSignupRequestToken}/invalid`,
+      `/api/newsletter/${mocks.newsletterSignUpId}/confirm/${mocks.newsletterSignUpRequestToken}/invalid`,
       { method: "GET", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
@@ -51,7 +51,7 @@ describe(`GET ${url()}`, async () => {
     expect(text).toEqual("Something went wrong.");
   });
 
-  test("NewsletterSignupIsUnconfirmed - draft", async () => {
+  test("NewsletterSignUpIsUnconfirmed - draft", async () => {
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([]);
 
     const response = await server.request(url(), { method: "GET" }, mocks.ip);
@@ -61,10 +61,10 @@ describe(`GET ${url()}`, async () => {
     expect(text).toEqual("Something went wrong.");
   });
 
-  test("NewsletterSignupIsUnconfirmed - active", async () => {
+  test("NewsletterSignUpIsUnconfirmed - active", async () => {
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-      mocks.GenericNewsletterSignupRequestedEvent,
-      mocks.GenericNewsletterSignupConfirmedEvent,
+      mocks.GenericNewsletterSignUpRequestedEvent,
+      mocks.GenericNewsletterSignUpConfirmedEvent,
     ]);
 
     const response = await server.request(url(2), { method: "GET" }, mocks.ip);
@@ -74,13 +74,13 @@ describe(`GET ${url()}`, async () => {
     expect(text).toEqual("Something went wrong.");
   });
 
-  test("NewsletterSignupRequestTokenMatches", async () => {
+  test("NewsletterSignUpRequestTokenMatches", async () => {
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-      mocks.GenericNewsletterSignupRequestedEvent,
+      mocks.GenericNewsletterSignUpRequestedEvent,
     ]);
 
     const response = await server.request(
-      `/api/newsletter/${mocks.newsletterSignupId}/confirm/${mocks.anotherNewsletterSignupRequestToken}/1`,
+      `/api/newsletter/${mocks.newsletterSignUpId}/confirm/${mocks.anotherNewsletterSignUpRequestToken}/1`,
       { method: "GET" },
       mocks.ip,
     );
@@ -90,9 +90,9 @@ describe(`GET ${url()}`, async () => {
     expect(text).toEqual("Something went wrong.");
   });
 
-  test("NewsletterSignupRequestTokenIsActive", async () => {
+  test("NewsletterSignUpRequestTokenIsActive", async () => {
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-      mocks.GenericNewsletterSignupRequestedInactiveEvent,
+      mocks.GenericNewsletterSignUpRequestedInactiveEvent,
     ]);
 
     const response = await server.request(url(1), { method: "GET" }, mocks.ip);
@@ -105,7 +105,7 @@ describe(`GET ${url()}`, async () => {
   test("happy path", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-      mocks.GenericNewsletterSignupRequestedEvent,
+      mocks.GenericNewsletterSignUpRequestedEvent,
     ]);
 
     const response = await server.request(
@@ -116,7 +116,7 @@ describe(`GET ${url()}`, async () => {
     const text = await response.text();
 
     expect(response.status).toEqual(200);
-    expect(text).toEqual("Newsletter signup successful.");
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewsletterSignupConfirmedEvent]);
+    expect(text).toEqual("Newsletter sign up successful.");
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewsletterSignUpConfirmedEvent]);
   });
 });

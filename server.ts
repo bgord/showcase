@@ -86,14 +86,14 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   newsletter.post(
     "/request",
     new bg.ShieldFeatureFlagHonoStrategy({
-      flag: tools.FeatureFlag.from(Env.NEWSLETTER_SIGNUP_ENABLED),
+      flag: tools.FeatureFlag.from(Env.NEWSLETTER_SIGN_UP_ENABLED),
     }).handle(),
     Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
     HTTP.Newsletter.NewsletterSignUpRequest(deps),
   );
   newsletter.get(
-    "/:newsletterSignupId/confirm/:requestToken/:revision",
+    "/:newsletterSignUpId/confirm/:requestToken/:revision",
     new bg.WeakETagExtractorHonoMiddleware({
       strategy: new bg.WeakETagExtractorParamStrategy("revision"),
     }).handle(),
@@ -101,7 +101,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     HTTP.Newsletter.NewsletterSignUpConfirm(deps),
   );
   newsletter.get(
-    "/:newsletterSignupId/unsubscribe/:requestToken/:revision",
+    "/:newsletterSignUpId/unsubscribe/:requestToken/:revision",
     new bg.WeakETagExtractorHonoMiddleware({
       strategy: new bg.WeakETagExtractorParamStrategy("revision"),
     }).handle(),
@@ -109,12 +109,12 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     HTTP.Newsletter.NewsletterSignUpUnsubscribeGet(deps),
   );
   newsletter.post(
-    "/:newsletterSignupId/unsubscribe/:requestToken",
+    "/:newsletterSignUpId/unsubscribe/:requestToken",
     Tools.ShieldRateLimit.handle(),
     HTTP.Newsletter.NewsletterSignUpUnsubscribePost(deps),
   );
   newsletter.post(
-    "/:newsletterSignupId/confirmation-resend/:requestToken",
+    "/:newsletterSignUpId/confirmation-resend/:requestToken",
     Tools.ShieldRateLimit.handle(),
     HTTP.Newsletter.NewsletterSignUpConfirmationResend(deps),
   );

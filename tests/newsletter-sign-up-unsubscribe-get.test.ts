@@ -7,7 +7,7 @@ import { createServer } from "../server";
 import * as mocks from "./mocks";
 
 const url = (revision: tools.RevisionValueType = 0) =>
-  `/api/newsletter/${mocks.newsletterSignupId}/unsubscribe/${mocks.newsletterSignupRequestToken}/${revision}`;
+  `/api/newsletter/${mocks.newsletterSignUpId}/unsubscribe/${mocks.newsletterSignUpRequestToken}/${revision}`;
 
 describe(`GET ${url}`, async () => {
   const di = await bootstrap();
@@ -15,9 +15,9 @@ describe(`GET ${url}`, async () => {
   registerCommandHandlers(di);
   const server = createServer(di);
 
-  test("newsletter signup id - validation - invalid", async () => {
+  test("newsletter sign up id - validation - invalid", async () => {
     const response = await server.request(
-      `/api/newsletter/id/unsubscribe/${mocks.newsletterSignupRequestToken}/1`,
+      `/api/newsletter/id/unsubscribe/${mocks.newsletterSignUpRequestToken}/1`,
       { method: "GET", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
@@ -27,9 +27,9 @@ describe(`GET ${url}`, async () => {
     expect(text).toEqual("Something went wrong.");
   });
 
-  test("newsletter signup request token - validation - invalid", async () => {
+  test("newsletter sign up request token - validation - invalid", async () => {
     const response = await server.request(
-      `/api/newsletter/${mocks.newsletterSignupId}/unsubscribe/request/1`,
+      `/api/newsletter/${mocks.newsletterSignUpId}/unsubscribe/request/1`,
       { method: "GET", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
@@ -39,7 +39,7 @@ describe(`GET ${url}`, async () => {
     expect(text).toEqual("Something went wrong.");
   });
 
-  test("NewsletterSignupIsActive - draft", async () => {
+  test("NewsletterSignUpIsActive - draft", async () => {
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([]);
 
     const response = await server.request(url(), { method: "GET" }, mocks.ip);
@@ -49,9 +49,9 @@ describe(`GET ${url}`, async () => {
     expect(text).toEqual("Something went wrong.");
   });
 
-  test("NewsletterSignupIsActive - unconfirmed", async () => {
+  test("NewsletterSignUpIsActive - unconfirmed", async () => {
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-      mocks.GenericNewsletterSignupRequestedEvent,
+      mocks.GenericNewsletterSignUpRequestedEvent,
     ]);
 
     const response = await server.request(url(1), { method: "GET" }, mocks.ip);
@@ -61,14 +61,14 @@ describe(`GET ${url}`, async () => {
     expect(text).toEqual("Something went wrong.");
   });
 
-  test("NewsletterSignupRequestTokenMatches", async () => {
+  test("NewsletterSignUpRequestTokenMatches", async () => {
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-      mocks.GenericNewsletterSignupRequestedEvent,
-      mocks.GenericNewsletterSignupConfirmedEvent,
+      mocks.GenericNewsletterSignUpRequestedEvent,
+      mocks.GenericNewsletterSignUpConfirmedEvent,
     ]);
 
     const response = await server.request(
-      `/api/newsletter/${mocks.newsletterSignupId}/unsubscribe/${mocks.anotherNewsletterSignupRequestToken}/2`,
+      `/api/newsletter/${mocks.newsletterSignUpId}/unsubscribe/${mocks.anotherNewsletterSignUpRequestToken}/2`,
       { method: "GET" },
       mocks.ip,
     );
@@ -81,8 +81,8 @@ describe(`GET ${url}`, async () => {
   test("happy path", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-      mocks.GenericNewsletterSignupRequestedEvent,
-      mocks.GenericNewsletterSignupConfirmedEvent,
+      mocks.GenericNewsletterSignUpRequestedEvent,
+      mocks.GenericNewsletterSignUpConfirmedEvent,
     ]);
 
     const response = await server.request(
@@ -94,6 +94,6 @@ describe(`GET ${url}`, async () => {
 
     expect(response.status).toEqual(200);
     expect(text).toEqual("Unsubscribed from the newsletter.");
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewsletterSignupUnsubscribedEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewsletterSignUpUnsubscribedEvent]);
   });
 });

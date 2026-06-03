@@ -10,7 +10,7 @@ describe("ResourcePublishedVideoNotificationComposer", async () => {
 
   test("compose", () => {
     const composer = new Campaigns.Services.ResourcePublishedVideoNotificationComposer(
-      { BASE_URL: di.Env.BASE_URL, video: mocks.videoResource, recipient: mocks.newsletterSignup },
+      { BASE_URL: di.Env.BASE_URL, video: mocks.videoResource, recipient: mocks.newsletterSignUp },
       di.Adapters.System,
     );
     const notification = composer.compose();
@@ -29,9 +29,9 @@ describe("ResourcePublishedVideoNotificationComposer", async () => {
           <p>
             If you no longer want to receive this emails, you can
             <a
-              href="${di.Env.BASE_URL}/api/newsletter/${mocks.newsletterSignup.id}/unsubscribe/${
-                mocks.newsletterSignup.requestToken
-              }/${mocks.newsletterSignup.revision}"
+              href="${di.Env.BASE_URL}/api/newsletter/${mocks.newsletterSignUp.id}/unsubscribe/${
+                mocks.newsletterSignUp.requestToken
+              }/${mocks.newsletterSignUp.revision}"
               >unsubscribe</a
             >.
           </p>

@@ -6,7 +6,7 @@ import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
 import * as mocks from "./mocks";
 
-describe("NewsletterSignupExpirer", async () => {
+describe("NewsletterSignUpExpirer", async () => {
   const di = await bootstrap();
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
@@ -32,10 +32,10 @@ describe("NewsletterSignupExpirer", async () => {
 
   test("onHourHasPassedEvent - not expired", async () => {
     using _ = spyOn(di.Adapters.Newsletter.ListNewsletterSignUpsExpiredQuery, "execute").mockResolvedValue([
-      mocks.newsletterSignup,
+      mocks.newsletterSignUp,
     ]);
     using __ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-      mocks.GenericNewsletterSignupRequestedEvent,
+      mocks.GenericNewsletterSignUpRequestedEvent,
     ]);
 
     expect(async () =>
@@ -48,16 +48,16 @@ describe("NewsletterSignupExpirer", async () => {
   test("onHourHasPassedEvent", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using _ = spyOn(di.Adapters.Newsletter.ListNewsletterSignUpsExpiredQuery, "execute").mockResolvedValue([
-      mocks.newsletterSignup,
+      mocks.newsletterSignUp,
     ]);
     using __ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-      mocks.GenericNewsletterSignupRequestedInactiveEvent,
+      mocks.GenericNewsletterSignUpRequestedInactiveEvent,
     ]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent),
     );
 
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewsletterSignupExpiredEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewsletterSignUpExpiredEvent]);
   });
 });

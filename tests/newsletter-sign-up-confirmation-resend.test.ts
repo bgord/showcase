@@ -7,7 +7,7 @@ import { createServer } from "../server";
 import * as mocks from "./mocks";
 import * as testcases from "./testcases";
 
-const url = `/api/newsletter/${mocks.newsletterSignupId}/confirmation-resend/${mocks.newsletterSignupRequestToken}`;
+const url = `/api/newsletter/${mocks.newsletterSignUpId}/confirmation-resend/${mocks.newsletterSignUpRequestToken}`;
 
 describe(`POST ${url}`, async () => {
   const di = await bootstrap();
@@ -15,9 +15,9 @@ describe(`POST ${url}`, async () => {
   registerCommandHandlers(di);
   const server = createServer(di);
 
-  test("newsletter signup id - validation - invalid", async () => {
+  test("newsletter sign up id - validation - invalid", async () => {
     const response = await server.request(
-      `/api/newsletter/id/confirmation-resend/${mocks.anotherNewsletterSignupRequestToken}`,
+      `/api/newsletter/id/confirmation-resend/${mocks.anotherNewsletterSignUpRequestToken}`,
       { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
@@ -27,9 +27,9 @@ describe(`POST ${url}`, async () => {
     expect(json).toEqual({ message: "uuid.type", _known: true });
   });
 
-  test("newsletter signup request token - validation - invalid", async () => {
+  test("newsletter sign up request token - validation - invalid", async () => {
     const response = await server.request(
-      `/api/newsletter/${mocks.newsletterSignupId}/confirmation-resend/token`,
+      `/api/newsletter/${mocks.newsletterSignUpId}/confirmation-resend/token`,
       { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
@@ -39,7 +39,7 @@ describe(`POST ${url}`, async () => {
     expect(json).toEqual({ message: "uuid.type", _known: true });
   });
 
-  test("NewsletterSignupIsUnconfirmed - draft", async () => {
+  test("NewsletterSignUpIsUnconfirmed - draft", async () => {
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([]);
 
     const response = await server.request(
@@ -48,13 +48,13 @@ describe(`POST ${url}`, async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "newsletter.signup.is.unconfirmed");
+    await testcases.assertInvariantError(response, 403, "newsletter.sign.up.is.unconfirmed");
   });
 
-  test("NewsletterSignupIsUnconfirmed - active", async () => {
+  test("NewsletterSignUpIsUnconfirmed - active", async () => {
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-      mocks.GenericNewsletterSignupRequestedEvent,
-      mocks.GenericNewsletterSignupConfirmedEvent,
+      mocks.GenericNewsletterSignUpRequestedEvent,
+      mocks.GenericNewsletterSignUpConfirmedEvent,
     ]);
 
     const response = await server.request(
@@ -63,27 +63,27 @@ describe(`POST ${url}`, async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "newsletter.signup.is.unconfirmed");
+    await testcases.assertInvariantError(response, 403, "newsletter.sign.up.is.unconfirmed");
   });
 
-  test("NewsletterSignupRequestTokenMatches", async () => {
+  test("NewsletterSignUpRequestTokenMatches", async () => {
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-      mocks.GenericNewsletterSignupRequestedEvent,
+      mocks.GenericNewsletterSignUpRequestedEvent,
     ]);
 
     const response = await server.request(
-      `/api/newsletter/${mocks.newsletterSignupId}/confirmation-resend/${mocks.anotherNewsletterSignupRequestToken}`,
+      `/api/newsletter/${mocks.newsletterSignUpId}/confirmation-resend/${mocks.anotherNewsletterSignUpRequestToken}`,
       { method: "POST", headers: mocks.correlationIdAndRevisionHeaders(1) },
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "newsletter.signup.request.token.matches");
+    await testcases.assertInvariantError(response, 403, "newsletter.sign.up.request.token.matches");
   });
 
-  test("NewsletterSignupConfirmationResendCap", async () => {
+  test("NewsletterSignUpConfirmationResendCap", async () => {
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-      mocks.GenericNewsletterSignupRequestedEvent,
-      ...tools.repeat(mocks.GenericNewsletterSignupConfirmationResentEvent, 3),
+      mocks.GenericNewsletterSignUpRequestedEvent,
+      ...tools.repeat(mocks.GenericNewsletterSignUpConfirmationResentEvent, 3),
     ]);
 
     const response = await server.request(
@@ -92,13 +92,13 @@ describe(`POST ${url}`, async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "newsletter.signup.confirmation.resend.cap");
+    await testcases.assertInvariantError(response, 403, "newsletter.sign.up.confirmation.resend.cap");
   });
 
   test("happy path", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-      mocks.GenericNewsletterSignupRequestedEvent,
+      mocks.GenericNewsletterSignUpRequestedEvent,
     ]);
 
     const response = await server.request(
@@ -108,14 +108,14 @@ describe(`POST ${url}`, async () => {
     );
 
     expect(response.status).toEqual(200);
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewsletterSignupConfirmationResentEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewsletterSignUpConfirmationResentEvent]);
   });
 
   test("happy path - at the limit", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-      mocks.GenericNewsletterSignupRequestedEvent,
-      ...tools.repeat(mocks.GenericNewsletterSignupConfirmationResentEvent, 2),
+      mocks.GenericNewsletterSignUpRequestedEvent,
+      ...tools.repeat(mocks.GenericNewsletterSignUpConfirmationResentEvent, 2),
     ]);
 
     const response = await server.request(
@@ -126,7 +126,7 @@ describe(`POST ${url}`, async () => {
 
     expect(response.status).toEqual(200);
     expect(eventStoreSave).toHaveBeenCalledWith([
-      mocks.GenericNewsletterSignupConfirmationResentAtTheLimitEvent,
+      mocks.GenericNewsletterSignUpConfirmationResentAtTheLimitEvent,
     ]);
   });
 });

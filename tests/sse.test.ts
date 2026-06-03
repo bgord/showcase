@@ -24,11 +24,11 @@ describe(`GET ${url}`, async () => {
     using sseRegistryEmit = spyOn(di.Tools.SseRegistry, "emit");
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      di.Tools.EventBus.emit(mocks.GenericNewsletterSignupRequestedEvent),
+      di.Tools.EventBus.emit(mocks.GenericNewsletterSignUpRequestedEvent),
     );
 
     const identity = await di.Tools.HashContent.hash("newsletter_sign_ups");
 
-    expect(sseRegistryEmit).toHaveBeenCalledWith(identity.get(), mocks.GenericNewsletterSignupRequestedEvent);
+    expect(sseRegistryEmit).toHaveBeenCalledWith(identity.get(), mocks.GenericNewsletterSignUpRequestedEvent);
   });
 });

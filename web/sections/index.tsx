@@ -3,7 +3,7 @@ export * from "./audio-upload";
 export * from "./campaign-list";
 export * from "./navigation";
 export * from "./newsletter-resend";
-export * from "./newsletter-signup";
+export * from "./newsletter-sign-up";
 export * from "./newsletter-unsubscribe";
 export * from "./photo-list";
 export * from "./photo-upload";

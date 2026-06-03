@@ -5,18 +5,18 @@ import * as Newsletter from "+newsletter";
 import { bootstrap } from "+infra/bootstrap";
 import * as mocks from "./mocks";
 
-describe("NewsletterSignupRequestConfirmationNotificationComposer", async () => {
+describe("NewsletterSignUpRequestConfirmationNotificationComposer", async () => {
   const di = await bootstrap();
 
   test("compose", () => {
     const composer = new Newsletter.Services.NewsletterSignUpRequestConfirmationNotificationComposer(
-      { BASE_URL: di.Env.BASE_URL, newsletterSignUp: mocks.newsletterSignup },
+      { BASE_URL: di.Env.BASE_URL, newsletterSignUp: mocks.newsletterSignUp },
       di.Adapters.System,
     );
     const notification = composer.compose();
 
     expect(notification.subject).toEqual(
-      v.parse(bg.MailerSubject, "SHOWCASE newsletter signup confirmation"),
+      v.parse(bg.MailerSubject, "SHOWCASE newsletter sign up confirmation"),
     );
 
     expect(notification.html).toEqualIgnoringWhitespace(
@@ -35,7 +35,7 @@ describe("NewsletterSignupRequestConfirmationNotificationComposer", async () => 
             <a
               href="${
                 di.Env.BASE_URL
-              }/api/newsletter/${mocks.newsletterSignupId}/confirm/${mocks.newsletterSignupRequestToken}/${1}"
+              }/api/newsletter/${mocks.newsletterSignUpId}/confirm/${mocks.newsletterSignUpRequestToken}/${1}"
               >this link</a
             >
             to confirm the newsletter access.

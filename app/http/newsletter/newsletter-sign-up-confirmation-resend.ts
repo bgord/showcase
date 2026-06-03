@@ -15,7 +15,7 @@ export const NewsletterSignUpConfirmationResend =
   (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
     const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
 
-    const newsletterSignUpId = v.parse(Newsletter.VO.NewsletterSignUpId, c.req.param("newsletterSignupId"));
+    const newsletterSignUpId = v.parse(Newsletter.VO.NewsletterSignUpId, c.req.param("newsletterSignUpId"));
     const requestToken = v.parse(Newsletter.VO.NewsletterSignUpRequestToken, c.req.param("requestToken"));
 
     const command = bg.command(

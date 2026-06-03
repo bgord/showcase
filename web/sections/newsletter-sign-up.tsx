@@ -5,7 +5,7 @@ import * as Components from "../components";
 import * as hooks from "../hooks";
 import { rootRoute } from "../router";
 
-export function NewsletterSignup() {
+export function NewsletterSignUp() {
   const t = bg.useTranslations();
   const { config } = rootRoute.useLoaderData();
 

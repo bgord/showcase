@@ -44,7 +44,7 @@ describe("CampaignBroadcaster", async () => {
     const spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Newsletter.MailingListOHQ, "execute"))
-      .mockResolvedValue([mocks.newsletterSignup]);
+      .mockResolvedValue([mocks.newsletterSignUp]);
     spies.use(spyOn(di.Adapters.Showcase.PublishedAudioGetOHQ, "execute")).mockResolvedValue(null);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
@@ -60,7 +60,7 @@ describe("CampaignBroadcaster", async () => {
     const spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Newsletter.MailingListOHQ, "execute"))
-      .mockResolvedValue([mocks.newsletterSignup]);
+      .mockResolvedValue([mocks.newsletterSignUp]);
     spies
       .use(spyOn(di.Adapters.Showcase.PublishedAudioGetOHQ, "execute"))
       .mockResolvedValue(mocks.audioResource);
@@ -77,7 +77,7 @@ describe("CampaignBroadcaster", async () => {
     const spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Newsletter.MailingListOHQ, "execute"))
-      .mockResolvedValue([mocks.newsletterSignup]);
+      .mockResolvedValue([mocks.newsletterSignUp]);
     spies.use(spyOn(di.Adapters.Showcase.PublishedVideoGetOHQ, "execute")).mockResolvedValue(null);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
@@ -93,7 +93,7 @@ describe("CampaignBroadcaster", async () => {
     const spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Newsletter.MailingListOHQ, "execute"))
-      .mockResolvedValue([mocks.newsletterSignup]);
+      .mockResolvedValue([mocks.newsletterSignUp]);
     spies
       .use(spyOn(di.Adapters.Showcase.PublishedVideoGetOHQ, "execute"))
       .mockResolvedValue(mocks.videoResource);
@@ -110,7 +110,7 @@ describe("CampaignBroadcaster", async () => {
     const spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Newsletter.MailingListOHQ, "execute"))
-      .mockResolvedValue([mocks.newsletterSignup]);
+      .mockResolvedValue([mocks.newsletterSignUp]);
     spies.use(spyOn(di.Adapters.Showcase.PublishedPhotoGetOHQ, "execute")).mockResolvedValue(null);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
@@ -126,7 +126,7 @@ describe("CampaignBroadcaster", async () => {
     const spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Newsletter.MailingListOHQ, "execute"))
-      .mockResolvedValue([mocks.newsletterSignup]);
+      .mockResolvedValue([mocks.newsletterSignUp]);
     spies
       .use(spyOn(di.Adapters.Showcase.PublishedPhotoGetOHQ, "execute"))
       .mockResolvedValue(mocks.photoResource);

@@ -20,7 +20,7 @@ export const EnvironmentSchema = v.object({
   HCAPTCHA_SITE_KEY: bg.HCaptchaSiteKey,
   ADMIN_USERNAME: tools.Email,
   ADMIN_PASSWORD: bg.BasicAuthPassword,
-  NEWSLETTER_SIGNUP_ENABLED: tools.FeatureFlagValue,
+  NEWSLETTER_SIGN_UP_ENABLED: tools.FeatureFlagValue,
 });
 
 type EnvironmentType = v.InferOutput<typeof EnvironmentSchema>;
