@@ -10,17 +10,17 @@ type Dependencies = {
   CommandBus: bg.CommandBusPort<Newsletter.Commands.NewsletterSignUpRequestCommandType>;
 };
 
-export const NewsletterSignupRequest = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
+export const NewsletterSignUpRequest = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
   const body = await c.req.json();
 
   const email = v.parse(Newsletter.VO.NewsletterSignUpEmail, body.email);
-  const newsletterSignupId = v.parse(Newsletter.VO.NewsletterSignUpId, deps.IdProvider.generate());
+  const newsletterSignUpId = v.parse(Newsletter.VO.NewsletterSignUpId, deps.IdProvider.generate());
   const requestToken = v.parse(Newsletter.VO.NewsletterSignUpRequestToken, deps.IdProvider.generate());
   const createdAt = deps.Clock.now().ms;
 
   const command = bg.command(
     Newsletter.Commands.NewsletterSignUpRequestCommand,
-    { payload: { id: newsletterSignupId, email, requestToken, createdAt } },
+    { payload: { id: newsletterSignUpId, email, requestToken, createdAt } },
     deps,
   );
 

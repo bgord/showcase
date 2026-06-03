@@ -90,7 +90,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     }).handle(),
     Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
-    HTTP.Newsletter.NewsletterSignupRequest(deps),
+    HTTP.Newsletter.NewsletterSignUpRequest(deps),
   );
   newsletter.get(
     "/:newsletterSignupId/confirm/:requestToken/:revision",
@@ -98,7 +98,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       strategy: new bg.WeakETagExtractorParamStrategy("revision"),
     }).handle(),
     Tools.ShieldRateLimit.handle(),
-    HTTP.Newsletter.NewsletterSignupConfirm(deps),
+    HTTP.Newsletter.NewsletterSignUpConfirm(deps),
   );
   newsletter.get(
     "/:newsletterSignupId/unsubscribe/:requestToken/:revision",
@@ -106,25 +106,25 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       strategy: new bg.WeakETagExtractorParamStrategy("revision"),
     }).handle(),
     Tools.ShieldRateLimit.handle(),
-    HTTP.Newsletter.NewsletterSignupUnsubscribeGet(deps),
+    HTTP.Newsletter.NewsletterSignUpUnsubscribeGet(deps),
   );
   newsletter.post(
     "/:newsletterSignupId/unsubscribe/:requestToken",
     Tools.ShieldRateLimit.handle(),
-    HTTP.Newsletter.NewsletterSignupUnsubscribePost(deps),
+    HTTP.Newsletter.NewsletterSignUpUnsubscribePost(deps),
   );
   newsletter.post(
     "/:newsletterSignupId/confirmation-resend/:requestToken",
     Tools.ShieldRateLimit.handle(),
-    HTTP.Newsletter.NewsletterSignupConfirmationResend(deps),
+    HTTP.Newsletter.NewsletterSignUpConfirmationResend(deps),
   );
   newsletter.get(
     "/list",
     Tools.Auth.ShieldAuth.attach,
     Tools.Auth.ShieldAuth.verify,
-    HTTP.Newsletter.NewsletterSignupList({
+    HTTP.Newsletter.NewsletterSignUpList({
       ...deps,
-      ListNewsletterSignupsQuery: Adapters.Newsletter.ListNewsletterSignupsQuery,
+      ListNewsletterSignUpsQuery: Adapters.Newsletter.ListNewsletterSignupsQuery,
     }),
   );
 

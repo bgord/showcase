@@ -8,19 +8,19 @@ import * as Newsletter from "+newsletter";
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
-  CommandBus: bg.CommandBusPort<Newsletter.Commands.NewsletterSignUpUnsubscribeCommandType>;
+  CommandBus: bg.CommandBusPort<Newsletter.Commands.NewsletterSignUpConfirmationResendCommandType>;
 };
 
-export const NewsletterSignupUnsubscribePost =
+export const NewsletterSignUpConfirmationResend =
   (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
     const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
 
-    const newsletterSignupId = v.parse(Newsletter.VO.NewsletterSignUpId, c.req.param("newsletterSignupId"));
+    const newsletterSignUpId = v.parse(Newsletter.VO.NewsletterSignUpId, c.req.param("newsletterSignupId"));
     const requestToken = v.parse(Newsletter.VO.NewsletterSignUpRequestToken, c.req.param("requestToken"));
 
     const command = bg.command(
-      Newsletter.Commands.NewsletterSignUpUnsubscribeCommand,
-      { revision, payload: { id: newsletterSignupId, requestToken } },
+      Newsletter.Commands.NewsletterSignUpConfirmationResendCommand,
+      { revision, payload: { id: newsletterSignUpId, requestToken } },
       deps,
     );
 

@@ -11,17 +11,17 @@ type Dependencies = {
   CommandBus: bg.CommandBusPort<Newsletter.Commands.NewsletterSignUpUnsubscribeCommandType>;
 };
 
-export const NewsletterSignupUnsubscribeGet =
+export const NewsletterSignUpUnsubscribeGet =
   (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
     try {
       const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
 
-      const newsletterSignupId = v.parse(Newsletter.VO.NewsletterSignUpId, c.req.param("newsletterSignupId"));
+      const newsletterSignUpId = v.parse(Newsletter.VO.NewsletterSignUpId, c.req.param("newsletterSignUpId"));
       const requestToken = v.parse(Newsletter.VO.NewsletterSignUpRequestToken, c.req.param("requestToken"));
 
       const command = bg.command(
         Newsletter.Commands.NewsletterSignUpUnsubscribeCommand,
-        { revision, payload: { id: newsletterSignupId, requestToken } },
+        { revision, payload: { id: newsletterSignUpId, requestToken } },
         deps,
       );
 
