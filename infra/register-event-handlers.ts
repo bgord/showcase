@@ -22,14 +22,14 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
 
   // Policies
   new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
-  new Newsletter.Policies.NewsletterSignupConfirmationNotifier({
+  new Newsletter.Policies.NewsletterSignUpConfirmationNotifier({
     ...deps,
     BASE_URL: Env.BASE_URL,
     EMAIL_FROM: Env.EMAIL_FROM,
   });
-  new Newsletter.Policies.NewsletterSignupExpirer({
+  new Newsletter.Policies.NewsletterSignUpExpirer({
     ...deps,
-    ListNewsletterSignupsExpiredQuery: Adapters.Newsletter.ListNewsletterSignupsExpiredQuery,
+    ListNewsletterSignUpsExpiredQuery: Adapters.Newsletter.ListNewsletterSignupsExpiredQuery,
   });
   new Showcase.Policies.ResourceScheduledPublisher({
     ...deps,

@@ -1,2 +1,2 @@
-export * from "./newsletter-signup-confirmation-notifier";
-export * from "./newsletter-signup-expirer";
+export * from "./newsletter-sign-up-confirmation-notifier";
+export * from "./newsletter-sign-up-expirer";

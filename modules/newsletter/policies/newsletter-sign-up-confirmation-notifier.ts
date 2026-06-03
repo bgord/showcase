@@ -17,7 +17,7 @@ type Dependencies = {
   JobQueue: bg.JobQueuePort<AcceptedJob>;
 };
 
-export class NewsletterSignupConfirmationNotifier {
+export class NewsletterSignUpConfirmationNotifier {
   // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(

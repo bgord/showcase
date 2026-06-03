@@ -11,10 +11,10 @@ describe("NewsletterSignupExpirer", async () => {
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
 
-  const policy = new Newsletter.Policies.NewsletterSignupExpirer({
+  const policy = new Newsletter.Policies.NewsletterSignUpExpirer({
     ...di.Tools,
     ...di.Adapters.System,
-    ListNewsletterSignupsExpiredQuery: di.Adapters.Newsletter.ListNewsletterSignupsExpiredQuery,
+    ListNewsletterSignUpsExpiredQuery: di.Adapters.Newsletter.ListNewsletterSignupsExpiredQuery,
   });
 
   test("onHourHasPassedEvent - empty", async () => {

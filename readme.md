@@ -127,22 +127,22 @@ modules/
 │   │   ├── mailing-list-recipients-count.ts
 │   │   └── mailing-list.ts
 │   ├── policies
-│   │   ├── newsletter-signup-confirmation-notifier.ts
-│   │   └── newsletter-signup-expirer.ts
+│   │   ├── newsletter-sign-up-confirmation-notifier.ts
+│   │   └── newsletter-sign-up-expirer.ts
 │   ├── ports
-│   │   └── newsletter-signup-repository.ts
+│   │   └── newsletter-sign-up-repository.ts
 │   ├── queries
 │   │   ├── get-email-count.ts
-│   │   ├── list-newsletter-signups-expired.ts
-│   │   └── list-newsletter-signups.ts
+│   │   ├── list-newsletter-sign-ups-expired.ts
+│   │   └── list-newsletter-sign-ups.ts
 │   ├── services
-│   │   └── newsletter-signup-request-confirmation-notification-composer.ts
+│   │   └── newsletter-sign-up-request-confirmation-notification-composer.ts
 │   └── value-objects
-│       ├── newsletter-signup-email.ts
-│       ├── newsletter-signup-id.ts
-│       ├── newsletter-signup-request-token.ts
-│       ├── newsletter-signup-status-enum.ts
-│       └── newsletter-signup.snapshot.ts
+│       ├── newsletter-sign-up-email.ts
+│       ├── newsletter-sign-up-id.ts
+│       ├── newsletter-sign-up-request-token.ts
+│       ├── newsletter-sign-up-status-enum.ts
+│       └── newsletter-sign-up.snapshot.ts
 ├── preferences
 │   └── policies
 │       └── set-default-user-language.ts

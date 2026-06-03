@@ -11,7 +11,7 @@ describe("NewsletterSignupConfirmationNotifier", async () => {
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
 
-  const policy = new Newsletter.Policies.NewsletterSignupConfirmationNotifier({
+  const policy = new Newsletter.Policies.NewsletterSignUpConfirmationNotifier({
     ...di.Tools,
     ...di.Adapters.System,
     BASE_URL: di.Env.BASE_URL,

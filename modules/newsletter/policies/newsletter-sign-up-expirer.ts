@@ -11,10 +11,10 @@ type Dependencies = {
   Clock: bg.ClockPort;
   IdProvider: bg.IdProviderPort;
   EventHandler: bg.EventHandlerStrategy;
-  ListNewsletterSignupsExpiredQuery: Newsletter.Queries.ListNewsletterSignUpsExpired;
+  ListNewsletterSignUpsExpiredQuery: Newsletter.Queries.ListNewsletterSignUpsExpired;
 };
 
-export class NewsletterSignupExpirer {
+export class NewsletterSignUpExpirer {
   // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
@@ -25,7 +25,7 @@ export class NewsletterSignupExpirer {
   // Stryker restore all
 
   async onHourHasPassedEvent(event: bg.System.Events.HourHasPassedEventType) {
-    const newsletterSignups = await this.deps.ListNewsletterSignupsExpiredQuery.execute(
+    const newsletterSignups = await this.deps.ListNewsletterSignUpsExpiredQuery.execute(
       tools.Timestamp.fromValue(event.payload.timestamp).subtract(
         Newsletter.Aggregates.NewsletterSignUp.CUTOFF,
       ),
