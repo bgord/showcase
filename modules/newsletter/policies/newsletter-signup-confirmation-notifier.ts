@@ -4,8 +4,8 @@ import * as Newsletter from "+newsletter";
 
 type AcceptedJob = bg.System.Jobs.SendEmailJobType;
 type AcceptedEvent =
-  | Newsletter.Events.NewsletterSignupRequestedEventType
-  | Newsletter.Events.NewsletterSignupConfirmationResentEventType;
+  | Newsletter.Events.NewsletterSignUpRequestedEventType
+  | Newsletter.Events.NewsletterSignUpConfirmationResentEventType;
 
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEvent>;
@@ -21,11 +21,11 @@ export class NewsletterSignupConfirmationNotifier {
   // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
-      Newsletter.Events.NEWSLETTER_SIGNUP_REQUESTED_EVENT,
+      Newsletter.Events.NEWSLETTER_SIGN_UP_REQUESTED_EVENT,
       deps.EventHandler.handle(this.onEvent.bind(this)),
     );
     deps.EventBus.on(
-      Newsletter.Events.NEWSLETTER_SIGNUP_CONFIRMATION_RESENT_EVENT,
+      Newsletter.Events.NEWSLETTER_SIGN_UP_CONFIRMATION_RESENT_EVENT,
       deps.EventHandler.handle(this.onEvent.bind(this)),
     );
   }

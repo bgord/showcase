@@ -5,22 +5,22 @@ import * as Invariants from "+newsletter/invariants";
 import * as VO from "+newsletter/value-objects";
 
 export type NewsletterSignUpEventType =
-  | Events.NewsletterSignupRequestedEventType
-  | Events.NewsletterSignupConfirmedEventType
-  | Events.NewsletterSignupExpiredEventType
-  | Events.NewsletterSignupUnsubscribedEventType
-  | Events.NewsletterSignupConfirmationResentEventType;
+  | Events.NewsletterSignUpRequestedEventType
+  | Events.NewsletterSignUpConfirmedEventType
+  | Events.NewsletterSignUpExpiredEventType
+  | Events.NewsletterSignUpUnsubscribedEventType
+  | Events.NewsletterSignUpConfirmationResentEventType;
 
 type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 
 export class NewsletterSignUp {
   // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<NewsletterSignUpEventType>({
-    [Events.NEWSLETTER_SIGNUP_REQUESTED_EVENT]: Events.NewsletterSignupRequestedEvent,
-    [Events.NEWSLETTER_SIGNUP_CONFIRMED_EVENT]: Events.NewsletterSignupConfirmedEvent,
-    [Events.NEWSLETTER_SIGNUP_EXPIRED_EVENT]: Events.NewsletterSignupExpiredEvent,
-    [Events.NEWSLETTER_SIGNUP_UNSUBSCRIBED_EVENT]: Events.NewsletterSignupUnsubscribedEvent,
-    [Events.NEWSLETTER_SIGNUP_CONFIRMATION_RESENT_EVENT]: Events.NewsletterSignupConfirmationResentEvent,
+    [Events.NEWSLETTER_SIGN_UP_REQUESTED_EVENT]: Events.NewsletterSignUpRequestedEvent,
+    [Events.NEWSLETTER_SIGN_UP_CONFIRMED_EVENT]: Events.NewsletterSignUpConfirmedEvent,
+    [Events.NEWSLETTER_SIGN_UP_EXPIRED_EVENT]: Events.NewsletterSignUpExpiredEvent,
+    [Events.NEWSLETTER_SIGN_UP_UNSUBSCRIBED_EVENT]: Events.NewsletterSignUpUnsubscribedEvent,
+    [Events.NEWSLETTER_SIGN_UP_CONFIRMATION_RESENT_EVENT]: Events.NewsletterSignUpConfirmationResentEvent,
   });
   // Stryker restore all
 
@@ -67,7 +67,7 @@ export class NewsletterSignUp {
     const newsletterSignup = new NewsletterSignUp(newsletterSignupId, deps);
 
     const NewsletterSignupRequestedEvent = bg.event(
-      Events.NewsletterSignupRequestedEvent,
+      Events.NewsletterSignUpRequestedEvent,
       NewsletterSignUp.getStream(newsletterSignupId),
       { id: newsletterSignupId, email, createdAt, requestToken },
       deps,
@@ -90,7 +90,7 @@ export class NewsletterSignUp {
     });
 
     const NewsletterSignupConfirmedEvent = bg.event(
-      Events.NewsletterSignupConfirmedEvent,
+      Events.NewsletterSignUpConfirmedEvent,
       NewsletterSignUp.getStream(this.id),
       { id: this.id },
       this.deps,
@@ -107,7 +107,7 @@ export class NewsletterSignUp {
     });
 
     const NewsletterSignupUnsubscribedEvent = bg.event(
-      Events.NewsletterSignupUnsubscribedEvent,
+      Events.NewsletterSignUpUnsubscribedEvent,
       NewsletterSignUp.getStream(this.id),
       { id: this.id },
       this.deps,
@@ -125,7 +125,7 @@ export class NewsletterSignUp {
     Invariants.NewsletterSignupConfirmationResendCap.enforce({ current: this.resends });
 
     const NewsletterSignupConfirmationResentEvent = bg.event(
-      Events.NewsletterSignupConfirmationResentEvent,
+      Events.NewsletterSignUpConfirmationResentEvent,
       NewsletterSignUp.getStream(this.id),
       {
         id: this.id,
@@ -147,7 +147,7 @@ export class NewsletterSignUp {
     });
 
     const NewsletterSignupExpiredEvent = bg.event(
-      Events.NewsletterSignupExpiredEvent,
+      Events.NewsletterSignUpExpiredEvent,
       NewsletterSignUp.getStream(this.id),
       { id: this.id },
       this.deps,
@@ -171,7 +171,7 @@ export class NewsletterSignUp {
 
   private apply(event: NewsletterSignUpEventType): void {
     switch (event.name) {
-      case Events.NEWSLETTER_SIGNUP_REQUESTED_EVENT: {
+      case Events.NEWSLETTER_SIGN_UP_REQUESTED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.NewsletterSignupStatusEnum.unconfirmed;
         this.email = event.payload.email;
@@ -180,14 +180,14 @@ export class NewsletterSignUp {
         break;
       }
 
-      case Events.NEWSLETTER_SIGNUP_CONFIRMED_EVENT: {
+      case Events.NEWSLETTER_SIGN_UP_CONFIRMED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.NewsletterSignupStatusEnum.active;
         break;
       }
 
-      case Events.NEWSLETTER_SIGNUP_UNSUBSCRIBED_EVENT:
-      case Events.NEWSLETTER_SIGNUP_EXPIRED_EVENT: {
+      case Events.NEWSLETTER_SIGN_UP_UNSUBSCRIBED_EVENT:
+      case Events.NEWSLETTER_SIGN_UP_EXPIRED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.NewsletterSignupStatusEnum.draft;
         this.requestToken = undefined;
@@ -195,7 +195,7 @@ export class NewsletterSignUp {
         break;
       }
 
-      case Events.NEWSLETTER_SIGNUP_CONFIRMATION_RESENT_EVENT: {
+      case Events.NEWSLETTER_SIGN_UP_CONFIRMATION_RESENT_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.resends++;
         break;

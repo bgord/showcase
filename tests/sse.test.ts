@@ -20,7 +20,7 @@ describe(`GET ${url}`, async () => {
     expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected, _known: true });
   });
 
-  test("happy path - SseRegistry receives NEWSLETTER_SIGNUP_REQUESTED_EVENT from EventBus", async () => {
+  test("happy path - SseRegistry receives NEWSLETTER_SIGN_UP_REQUESTED_EVENT from EventBus", async () => {
     using sseRegistryEmit = spyOn(di.Tools.SseRegistry, "emit");
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
