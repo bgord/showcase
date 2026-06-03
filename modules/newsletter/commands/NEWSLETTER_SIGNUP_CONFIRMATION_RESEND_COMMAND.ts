@@ -10,7 +10,7 @@ export const NewsletterSignupConfirmationResendCommand = v.object({
   ...bg.CommandEnvelopeSchema,
   name: v.literal(NEWSLETTER_SIGNUP_CONFIRMATION_RESEND_COMMAND),
   revision: v.instance(tools.Revision),
-  payload: v.object({ id: VO.NewsletterSignupId, requestToken: VO.NewsletterSignupRequestToken }),
+  payload: v.object({ id: VO.NewsletterSignUpId, requestToken: VO.NewsletterSignUpRequestToken }),
 });
 
 export type NewsletterSignupConfirmationResendCommandType = v.InferOutput<

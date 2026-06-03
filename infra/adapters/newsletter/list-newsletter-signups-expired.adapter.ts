@@ -8,19 +8,19 @@ import * as Schema from "+infra/schema";
 class ListNewsletterSignupsExpiredQueryDrizzle implements Newsletter.Queries.ListNewsletterSignupsExpired {
   async execute(
     cutoff: tools.Timestamp,
-  ): Promise<ReadonlyArray<Pick<Newsletter.VO.NewsletterSignupSnapshot, "id" | "revision">>> {
+  ): Promise<ReadonlyArray<Pick<Newsletter.VO.NewsletterSignUpSnapshot, "id" | "revision">>> {
     const result = await db
       .select()
       .from(Schema.newsletterSignUps)
       .where(
         and(
-          eq(Schema.newsletterSignUps.status, Newsletter.VO.NewsletterSignupStatusEnum.unconfirmed),
+          eq(Schema.newsletterSignUps.status, Newsletter.VO.NewsletterSignUpStatusEnum.unconfirmed),
           lte(Schema.newsletterSignUps.createdAt, cutoff.ms),
         ),
       );
 
     return result.map((row) => ({
-      id: v.parse(Newsletter.VO.NewsletterSignupId, row.id),
+      id: v.parse(Newsletter.VO.NewsletterSignUpId, row.id),
       revision: row.revision,
     }));
   }

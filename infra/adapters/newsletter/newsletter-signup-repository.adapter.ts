@@ -10,7 +10,7 @@ type Dependencies = {
 class NewsletterSignupRepositoryInternal implements Newsletter.Ports.NewsletterSignupRepositoryPort {
   constructor(private readonly deps: Dependencies) {}
 
-  async load(id: Newsletter.VO.NewsletterSignupIdType): Promise<Newsletter.Aggregates.NewsletterSignUp> {
+  async load(id: Newsletter.VO.NewsletterSignUpIdType): Promise<Newsletter.Aggregates.NewsletterSignUp> {
     const history = await this.deps.EventStore.find(
       Newsletter.Aggregates.NewsletterSignUp.registry,
       Newsletter.Aggregates.NewsletterSignUp.getStream(id),

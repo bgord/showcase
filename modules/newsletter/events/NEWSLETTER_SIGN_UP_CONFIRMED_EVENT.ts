@@ -7,7 +7,7 @@ export const NEWSLETTER_SIGN_UP_CONFIRMED_EVENT = "NEWSLETTER_SIGN_UP_CONFIRMED_
 export const NewsletterSignUpConfirmedEvent = v.object({
   ...bg.EventEnvelopeSchema,
   name: v.literal(NEWSLETTER_SIGN_UP_CONFIRMED_EVENT),
-  payload: v.object({ id: VO.NewsletterSignupId }),
+  payload: v.object({ id: VO.NewsletterSignUpId }),
 });
 
 export type NewsletterSignUpConfirmedEventType = v.InferOutput<typeof NewsletterSignUpConfirmedEvent>;

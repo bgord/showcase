@@ -1,4 +1,4 @@
-export enum NewsletterSignupStatusEnum {
+export enum NewsletterSignUpStatusEnum {
   draft = "draft",
   unconfirmed = "unconfirmed",
   active = "active",

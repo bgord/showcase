@@ -17,20 +17,20 @@ export const userId = v.parse(bg.UUID, "60aac9b2-2c16-4e94-b024-0951723e0bed");
 export const anotherUserId = v.parse(bg.UUID, "cd74d060-d5de-4a81-8ffb-b2dc46cd4451");
 export const historyId = v.parse(bg.UUID, "8d79bd87-1709-4c15-b40c-cd0fafaa0113");
 export const newsletterSignupId = v.parse(
-  Newsletter.VO.NewsletterSignupId,
+  Newsletter.VO.NewsletterSignUpId,
   "11111111-1709-4c15-b40c-cd0fafaa0113",
 );
 export const resourceId = v.parse(Showcase.VO.ResourceId, "22222222-1709-4c15-b40c-cd0fafaa0113");
 export const campaignId = v.parse(Campaigns.VO.CampaignId, "66666666-1709-4c15-b40c-cd0fafaa0113");
 export const temporaryFileId = "55555555-1709-4c15-b40c-cd0fafaa0113";
 
-export const newsletterSignupEmail = v.parse(Newsletter.VO.NewsletterSignupEmail, "user@example.com");
+export const newsletterSignupEmail = v.parse(Newsletter.VO.NewsletterSignUpEmail, "user@example.com");
 export const newsletterSignupRequestToken = v.parse(
-  Newsletter.VO.NewsletterSignupRequestToken,
+  Newsletter.VO.NewsletterSignUpRequestToken,
   "88888888-1709-4c15-b40c-cd0fafaa0113",
 );
 export const anotherNewsletterSignupRequestToken = v.parse(
-  Newsletter.VO.NewsletterSignupRequestToken,
+  Newsletter.VO.NewsletterSignUpRequestToken,
   "99999999-1709-4c15-b40c-cd0fafaa0113",
 );
 
@@ -546,12 +546,12 @@ export const historyItem = {
   createdAt: T0.ms,
 };
 
-export const newsletterSignup: Newsletter.VO.NewsletterSignupSnapshot = {
+export const newsletterSignup: Newsletter.VO.NewsletterSignUpSnapshot = {
   id: newsletterSignupId,
   revision: 1,
   email,
   requestToken: newsletterSignupRequestToken,
-  status: Newsletter.VO.NewsletterSignupStatusEnum.active,
+  status: Newsletter.VO.NewsletterSignUpStatusEnum.active,
   createdAt: T0.ms,
   updatedAt: T0.ms,
 };

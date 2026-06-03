@@ -1,8 +1,8 @@
 import { absoluteUrl, Cookies } from "@bgord/ui";
-import type { NewsletterSignupSnapshot } from "../../modules/newsletter/value-objects/newsletter-signup.snapshot";
+import type { NewsletterSignUpSnapshot } from "../../modules/newsletter/value-objects/newsletter-sign-up.snapshot";
 
 export class Newsletter {
-  static async getSignups(request: Request | null): Promise<ReadonlyArray<NewsletterSignupSnapshot>> {
+  static async getSignups(request: Request | null): Promise<ReadonlyArray<NewsletterSignUpSnapshot>> {
     const BASE = "/api/newsletter/list";
 
     const url = absoluteUrl(BASE, request);

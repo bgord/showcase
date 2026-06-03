@@ -5,7 +5,7 @@ import type * as Newsletter from "+newsletter";
 
 type Config = {
   BASE_URL: tools.UrlWithoutSlashType;
-  newsletterSignup: Pick<Newsletter.VO.NewsletterSignupSnapshot, "id" | "requestToken" | "revision">;
+  newsletterSignup: Pick<Newsletter.VO.NewsletterSignUpSnapshot, "id" | "requestToken" | "revision">;
 };
 
 type Dependencies = { Clock: bg.ClockPort };

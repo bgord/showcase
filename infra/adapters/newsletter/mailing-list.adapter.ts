@@ -15,12 +15,12 @@ class MailingListOHQDrizzle implements Newsletter.OHQ.MailingList {
         requestToken: Schema.newsletterSignUps.requestToken,
       })
       .from(Schema.newsletterSignUps)
-      .where(eq(Schema.newsletterSignUps.status, Newsletter.VO.NewsletterSignupStatusEnum.active));
+      .where(eq(Schema.newsletterSignUps.status, Newsletter.VO.NewsletterSignUpStatusEnum.active));
 
     return result.map((row) => ({
-      id: v.parse(Newsletter.VO.NewsletterSignupId, row.id),
-      email: v.parse(Newsletter.VO.NewsletterSignupEmail, row.email),
-      requestToken: v.parse(Newsletter.VO.NewsletterSignupRequestToken, row.requestToken),
+      id: v.parse(Newsletter.VO.NewsletterSignUpId, row.id),
+      email: v.parse(Newsletter.VO.NewsletterSignUpEmail, row.email),
+      requestToken: v.parse(Newsletter.VO.NewsletterSignUpRequestToken, row.requestToken),
       revision: v.parse(tools.RevisionValue, row.revision),
     }));
   }

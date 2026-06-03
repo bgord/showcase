@@ -8,11 +8,11 @@ class NewsletterSignupIsActiveError extends Error {
   }
 }
 
-type NewsletterSignupIsActiveConfigType = { current: Newsletter.VO.NewsletterSignupStatusEnum };
+type NewsletterSignupIsActiveConfigType = { current: Newsletter.VO.NewsletterSignUpStatusEnum };
 
 class NewsletterSignupIsActiveFactory extends bg.Invariant<NewsletterSignupIsActiveConfigType> {
   passes(config: NewsletterSignupIsActiveConfigType) {
-    return config.current === Newsletter.VO.NewsletterSignupStatusEnum.active;
+    return config.current === Newsletter.VO.NewsletterSignUpStatusEnum.active;
   }
 
   message = "newsletter.signup.is.active";

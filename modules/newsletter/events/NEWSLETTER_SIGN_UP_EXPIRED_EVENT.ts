@@ -7,7 +7,7 @@ export const NEWSLETTER_SIGN_UP_EXPIRED_EVENT = "NEWSLETTER_SIGN_UP_EXPIRED_EVEN
 export const NewsletterSignUpExpiredEvent = v.object({
   ...bg.EventEnvelopeSchema,
   name: v.literal(NEWSLETTER_SIGN_UP_EXPIRED_EVENT),
-  payload: v.object({ id: VO.NewsletterSignupId }),
+  payload: v.object({ id: VO.NewsletterSignUpId }),
 });
 
 export type NewsletterSignUpExpiredEventType = v.InferOutput<typeof NewsletterSignUpExpiredEvent>;

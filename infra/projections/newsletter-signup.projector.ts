@@ -38,7 +38,7 @@ export class NewsletterSignupProjector {
       id: event.payload.id,
       revision: event.revision,
       email: event.payload.email,
-      status: Newsletter.VO.NewsletterSignupStatusEnum.unconfirmed,
+      status: Newsletter.VO.NewsletterSignUpStatusEnum.unconfirmed,
       requestToken: event.payload.requestToken,
       createdAt: event.createdAt,
       updatedAt: event.createdAt,
@@ -50,7 +50,7 @@ export class NewsletterSignupProjector {
       .update(Schema.newsletterSignUps)
       .set({
         revision: event.revision,
-        status: Newsletter.VO.NewsletterSignupStatusEnum.active,
+        status: Newsletter.VO.NewsletterSignUpStatusEnum.active,
         updatedAt: event.createdAt,
       })
       .where(eq(Schema.newsletterSignUps.id, event.payload.id));

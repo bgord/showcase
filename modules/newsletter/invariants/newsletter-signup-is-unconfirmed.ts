@@ -8,11 +8,11 @@ class NewsletterSignupIsUnconfirmedError extends Error {
   }
 }
 
-type NewsletterSignupIsUnconfirmedConfigType = { current: Newsletter.VO.NewsletterSignupStatusEnum };
+type NewsletterSignupIsUnconfirmedConfigType = { current: Newsletter.VO.NewsletterSignUpStatusEnum };
 
 class NewsletterSignupIsUnconfirmedFactory extends bg.Invariant<NewsletterSignupIsUnconfirmedConfigType> {
   passes(config: NewsletterSignupIsUnconfirmedConfigType) {
-    return config.current === Newsletter.VO.NewsletterSignupStatusEnum.unconfirmed;
+    return config.current === Newsletter.VO.NewsletterSignUpStatusEnum.unconfirmed;
   }
 
   message = "newsletter.signup.is.unconfirmed";

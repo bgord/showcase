@@ -8,7 +8,7 @@ class MailingListRecipientsCountOHQDrizzle implements Newsletter.OHQ.MailingList
   async execute(): Promise<tools.IntegerNonNegativeType> {
     const count = await db.$count(
       Schema.newsletterSignUps,
-      eq(Schema.newsletterSignUps.status, Newsletter.VO.NewsletterSignupStatusEnum.active),
+      eq(Schema.newsletterSignUps.status, Newsletter.VO.NewsletterSignUpStatusEnum.active),
     );
 
     return tools.Int.nonNegative(count);

@@ -1,7 +1,7 @@
 import type * as Newsletter from "+newsletter";
 
 export type Recipient = Pick<
-  Newsletter.VO.NewsletterSignupSnapshot,
+  Newsletter.VO.NewsletterSignUpSnapshot,
   "id" | "email" | "requestToken" | "revision"
 >;
 

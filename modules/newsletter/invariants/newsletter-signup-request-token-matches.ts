@@ -9,8 +9,8 @@ class NewsletterSignupRequestTokenMatchesError extends Error {
 }
 
 type NewsletterSignupRequestTokenMatchesConfigType = {
-  current?: Newsletter.VO.NewsletterSignupRequestTokenType;
-  incoming: Newsletter.VO.NewsletterSignupRequestTokenType;
+  current?: Newsletter.VO.NewsletterSignUpRequestTokenType;
+  incoming: Newsletter.VO.NewsletterSignUpRequestTokenType;
 };
 
 class NewsletterSignupRequestTokenMatchesFactory extends bg.Invariant<NewsletterSignupRequestTokenMatchesConfigType> {

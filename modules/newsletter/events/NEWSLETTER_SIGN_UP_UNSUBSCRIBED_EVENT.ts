@@ -7,7 +7,7 @@ export const NEWSLETTER_SIGN_UP_UNSUBSCRIBED_EVENT = "NEWSLETTER_SIGN_UP_UNSUBSC
 export const NewsletterSignUpUnsubscribedEvent = v.object({
   ...bg.EventEnvelopeSchema,
   name: v.literal(NEWSLETTER_SIGN_UP_UNSUBSCRIBED_EVENT),
-  payload: v.object({ id: VO.NewsletterSignupId }),
+  payload: v.object({ id: VO.NewsletterSignUpId }),
 });
 
 export type NewsletterSignUpUnsubscribedEventType = v.InferOutput<typeof NewsletterSignUpUnsubscribedEvent>;

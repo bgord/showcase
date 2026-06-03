@@ -9,10 +9,10 @@ export const NewsletterSignUpRequestedEvent = v.object({
   ...bg.EventEnvelopeSchema,
   name: v.literal(NEWSLETTER_SIGN_UP_REQUESTED_EVENT),
   payload: v.object({
-    id: VO.NewsletterSignupId,
-    email: VO.NewsletterSignupEmail,
+    id: VO.NewsletterSignUpId,
+    email: VO.NewsletterSignUpEmail,
     createdAt: tools.TimestampValue,
-    requestToken: VO.NewsletterSignupRequestToken,
+    requestToken: VO.NewsletterSignUpRequestToken,
   }),
 });
 

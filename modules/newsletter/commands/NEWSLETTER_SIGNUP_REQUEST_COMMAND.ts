@@ -10,10 +10,10 @@ export const NewsletterSignupRequestCommand = v.object({
   ...bg.CommandEnvelopeSchema,
   name: v.literal(NEWSLETTER_SIGNUP_REQUEST_COMMAND),
   payload: v.object({
-    id: VO.NewsletterSignupId,
-    email: VO.NewsletterSignupEmail,
+    id: VO.NewsletterSignUpId,
+    email: VO.NewsletterSignUpEmail,
     createdAt: tools.TimestampValue,
-    requestToken: VO.NewsletterSignupRequestToken,
+    requestToken: VO.NewsletterSignUpRequestToken,
   }),
 });
 

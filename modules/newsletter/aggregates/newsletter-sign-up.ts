@@ -27,11 +27,11 @@ export class NewsletterSignUp {
   static readonly CUTOFF = tools.Duration.Days(3);
   static readonly RESEND_CAP = tools.Int.nonNegative(3);
 
-  readonly id: VO.NewsletterSignupIdType;
-  private status: VO.NewsletterSignupStatusEnum = VO.NewsletterSignupStatusEnum.draft;
-  private email?: VO.NewsletterSignupEmailType;
+  readonly id: VO.NewsletterSignUpIdType;
+  private status: VO.NewsletterSignUpStatusEnum = VO.NewsletterSignUpStatusEnum.draft;
+  private email?: VO.NewsletterSignUpEmailType;
   private createdAt?: tools.TimestampValueType;
-  private requestToken?: VO.NewsletterSignupRequestTokenType;
+  private requestToken?: VO.NewsletterSignUpRequestTokenType;
   private resendCount: tools.IntegerNonNegativeType = tools.Int.nonNegative(0);
 
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
@@ -39,14 +39,14 @@ export class NewsletterSignUp {
   private readonly pending: Array<NewsletterSignUpEventType> = [];
 
   private constructor(
-    id: VO.NewsletterSignupIdType,
+    id: VO.NewsletterSignUpIdType,
     readonly deps: Dependencies,
   ) {
     this.id = id;
   }
 
   static build(
-    id: VO.NewsletterSignupIdType,
+    id: VO.NewsletterSignUpIdType,
     events: ReadonlyArray<NewsletterSignUpEventType>,
     deps: Dependencies,
   ): NewsletterSignUp {
@@ -58,10 +58,10 @@ export class NewsletterSignUp {
   }
 
   static request(
-    newsletterSignupId: VO.NewsletterSignupIdType,
-    email: VO.NewsletterSignupEmailType,
+    newsletterSignupId: VO.NewsletterSignUpIdType,
+    email: VO.NewsletterSignUpEmailType,
     createdAt: tools.TimestampValueType,
-    requestToken: VO.NewsletterSignupRequestTokenType,
+    requestToken: VO.NewsletterSignUpRequestTokenType,
     deps: Dependencies,
   ) {
     const newsletterSignup = new NewsletterSignUp(newsletterSignupId, deps);
@@ -78,7 +78,7 @@ export class NewsletterSignUp {
     return newsletterSignup;
   }
 
-  confirm(requestToken: VO.NewsletterSignupRequestTokenType) {
+  confirm(requestToken: VO.NewsletterSignUpRequestTokenType) {
     Invariants.NewsletterSignupIsUnconfirmed.enforce({ current: this.status });
     Invariants.NewsletterSignupRequestTokenMatches.enforce({
       current: this.requestToken!,
@@ -99,7 +99,7 @@ export class NewsletterSignUp {
     this.record(NewsletterSignupConfirmedEvent);
   }
 
-  unsubscribe(requestToken: VO.NewsletterSignupRequestTokenType) {
+  unsubscribe(requestToken: VO.NewsletterSignUpRequestTokenType) {
     Invariants.NewsletterSignupIsActive.enforce({ current: this.status });
     Invariants.NewsletterSignupRequestTokenMatches.enforce({
       current: this.requestToken!,
@@ -116,7 +116,7 @@ export class NewsletterSignUp {
     this.record(NewsletterSignupUnsubscribedEvent);
   }
 
-  resend(requestToken: VO.NewsletterSignupRequestTokenType) {
+  resend(requestToken: VO.NewsletterSignUpRequestTokenType) {
     Invariants.NewsletterSignupIsUnconfirmed.enforce({ current: this.status });
     Invariants.NewsletterSignupRequestTokenMatches.enforce({
       current: this.requestToken!,
@@ -173,7 +173,7 @@ export class NewsletterSignUp {
     switch (event.name) {
       case Events.NEWSLETTER_SIGN_UP_REQUESTED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
-        this.status = VO.NewsletterSignupStatusEnum.unconfirmed;
+        this.status = VO.NewsletterSignUpStatusEnum.unconfirmed;
         this.email = event.payload.email;
         this.requestToken = event.payload.requestToken;
         this.createdAt = event.payload.createdAt;
@@ -182,14 +182,14 @@ export class NewsletterSignUp {
 
       case Events.NEWSLETTER_SIGN_UP_CONFIRMED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
-        this.status = VO.NewsletterSignupStatusEnum.active;
+        this.status = VO.NewsletterSignUpStatusEnum.active;
         break;
       }
 
       case Events.NEWSLETTER_SIGN_UP_UNSUBSCRIBED_EVENT:
       case Events.NEWSLETTER_SIGN_UP_EXPIRED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
-        this.status = VO.NewsletterSignupStatusEnum.draft;
+        this.status = VO.NewsletterSignUpStatusEnum.draft;
         this.requestToken = undefined;
         this.createdAt = undefined;
         break;
@@ -203,7 +203,7 @@ export class NewsletterSignUp {
     }
   }
 
-  static getStream(id: VO.NewsletterSignupIdType) {
+  static getStream(id: VO.NewsletterSignUpIdType) {
     return `newsletter_signup_${id}`;
   }
 }

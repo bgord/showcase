@@ -40,10 +40,10 @@ const tables = [
 
     for (const email of emails) {
       const facility = Newsletter.Aggregates.NewsletterSignUp.request(
-        v.parse(Newsletter.VO.NewsletterSignupId, di.Adapters.System.IdProvider.generate()),
-        v.parse(Newsletter.VO.NewsletterSignupEmail, email),
+        v.parse(Newsletter.VO.NewsletterSignUpId, di.Adapters.System.IdProvider.generate()),
+        v.parse(Newsletter.VO.NewsletterSignUpEmail, email),
         now.ms,
-        v.parse(Newsletter.VO.NewsletterSignupRequestToken, di.Adapters.System.IdProvider.generate()),
+        v.parse(Newsletter.VO.NewsletterSignUpRequestToken, di.Adapters.System.IdProvider.generate()),
         di.Adapters.System,
       );
 

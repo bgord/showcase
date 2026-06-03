@@ -10,7 +10,7 @@ export const NewsletterSignupExpireCommand = v.object({
   ...bg.CommandEnvelopeSchema,
   name: v.literal(NEWSLETTER_SIGNUP_EXPIRE_COMMAND),
   revision: v.instance(tools.Revision),
-  payload: v.object({ id: VO.NewsletterSignupId }),
+  payload: v.object({ id: VO.NewsletterSignUpId }),
 });
 
 export type NewsletterSignupExpireCommandType = v.InferOutput<typeof NewsletterSignupExpireCommand>;
