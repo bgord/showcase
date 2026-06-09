@@ -25,7 +25,7 @@ export function createPrerequisites(
   Env: EnvironmentResultType,
   deps: Dependencies,
 ): { healthcheck: Array<bg.Prerequisite>; readiness: Array<bg.Prerequisite> } {
-  const hostname = "showcase.bgord.dev";
+  const hostname = "showcase.bgord.space";
   const production = Env.type === bg.NodeEnvironmentEnum.production;
   const local = Env.type === bg.NodeEnvironmentEnum.local;
 
@@ -105,7 +105,7 @@ export function createPrerequisites(
       new bg.Prerequisite(
         "ssl",
         new bg.PrerequisiteVerifierSSLCertificateExpiryAdapter(
-          { hostname: "showcase.bgord.dev", minimum: tools.Duration.Days(7) },
+          { hostname, minimum: tools.Duration.Days(7) },
           deps,
         ),
         { enabled: production, decorators: [withFailSafe, withRetry, withTimeout] },

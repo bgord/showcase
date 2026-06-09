@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /
 
-Sitemap: https://showcase.bgord.dev/api/sitemap.xml
+Sitemap: https://showcase.bgord.space/api/sitemap.xml

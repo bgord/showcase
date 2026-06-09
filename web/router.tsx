@@ -50,10 +50,10 @@ export const landingRoute = createRoute({
       { title: "SHOWCASE | by bgord" },
       { name: "description", content: "Curated media." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://showcase.bgord.dev/" },
+      { property: "og:url", content: "https://showcase.bgord.space/" },
       { property: "og:title", content: "SHOWCASE | by bgord" },
       { property: "og:description", content: "Curated media." },
-      { property: "og:image", content: "https://showcase.bgord.dev/public/og-image.webp" },
+      { property: "og:image", content: "https://showcase.bgord.space/public/og-image.webp" },
     ],
   }),
 });
