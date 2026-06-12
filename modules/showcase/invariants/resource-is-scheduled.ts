@@ -1,5 +1,5 @@
 import * as bg from "@bgord/bun";
-import * as Showcase from "+showcase";
+import { ResourceStatusEnum } from "../value-objects/resource-status-enum";
 
 class ResourceIsScheduledError extends Error {
   constructor() {
@@ -8,11 +8,11 @@ class ResourceIsScheduledError extends Error {
   }
 }
 
-type ResourceIsScheduledConfigType = { current: Showcase.VO.ResourceStatusEnum };
+type ResourceIsScheduledConfigType = { current: ResourceStatusEnum };
 
 class ResourceIsScheduledFactory extends bg.Invariant<ResourceIsScheduledConfigType> {
   passes(config: ResourceIsScheduledConfigType) {
-    return config.current === Showcase.VO.ResourceStatusEnum.scheduled;
+    return config.current === ResourceStatusEnum.scheduled;
   }
 
   message = "resource.is.scheduled";

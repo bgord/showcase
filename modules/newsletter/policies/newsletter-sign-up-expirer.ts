@@ -1,6 +1,8 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import * as Newsletter from "+newsletter";
+import type * as Newsletter from "+newsletter";
+import { NewsletterSignUp } from "../aggregates/newsletter-sign-up";
+import { NewsletterSignUpExpireCommand } from "../commands/NEWSLETTER_SIGN_UP_EXPIRE_COMMAND";
 
 type AcceptedEvent = bg.System.Events.HourHasPassedEventType;
 type AcceptedCommand = Newsletter.Commands.NewsletterSignUpExpireCommandType;
@@ -26,14 +28,12 @@ export class NewsletterSignUpExpirer {
 
   async onHourHasPassedEvent(event: bg.System.Events.HourHasPassedEventType) {
     const newsletterSignUps = await this.deps.ListNewsletterSignUpsExpiredQuery.execute(
-      tools.Timestamp.fromValue(event.payload.timestamp).subtract(
-        Newsletter.Aggregates.NewsletterSignUp.CUTOFF,
-      ),
+      tools.Timestamp.fromValue(event.payload.timestamp).subtract(NewsletterSignUp.CUTOFF),
     );
 
     for (const newsletterSignUp of newsletterSignUps) {
       const command = bg.command(
-        Newsletter.Commands.NewsletterSignUpExpireCommand,
+        NewsletterSignUpExpireCommand,
         { revision: new tools.Revision(newsletterSignUp.revision), payload: { id: newsletterSignUp.id } },
         this.deps,
       );

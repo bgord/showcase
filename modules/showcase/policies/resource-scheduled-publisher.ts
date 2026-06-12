@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import * as Showcase from "+showcase";
+import type * as Showcase from "+showcase";
+import { ResourcePublishCommand } from "../commands/RESOURCE_PUBLISH_COMMAND";
 
 type AcceptedEvent = bg.System.Events.HourHasPassedEventType;
 type AcceptedCommand = Showcase.Commands.ResourcePublishCommandType;
@@ -31,7 +32,7 @@ export class ResourceScheduledPublisher {
 
     for (const resource of resources) {
       const command = bg.command(
-        Showcase.Commands.ResourcePublishCommand,
+        ResourcePublishCommand,
         { revision: new tools.Revision(resource.revision), payload: { id: resource.id } },
         this.deps,
       );

@@ -1,5 +1,5 @@
 import * as bg from "@bgord/bun";
-import * as Showcase from "+showcase";
+import { VideoStatusEnum } from "../value-objects/video-status-enum";
 
 class VideoIsCreatedError extends Error {
   constructor() {
@@ -8,11 +8,11 @@ class VideoIsCreatedError extends Error {
   }
 }
 
-type VideoIsCreatedConfigType = { current: Showcase.VO.VideoStatusEnum };
+type VideoIsCreatedConfigType = { current: VideoStatusEnum };
 
 class VideoIsCreatedFactory extends bg.Invariant<VideoIsCreatedConfigType> {
   passes(config: VideoIsCreatedConfigType) {
-    return config.current === Showcase.VO.VideoStatusEnum.created;
+    return config.current === VideoStatusEnum.created;
   }
 
   // Stryker disable next-line StringLiteral

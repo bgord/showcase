@@ -1,5 +1,5 @@
 import * as bg from "@bgord/bun";
-import * as Showcase from "+showcase";
+import { PhotoStatusEnum } from "../value-objects/photo-status-enum";
 
 class PhotoIsCreatedError extends Error {
   constructor() {
@@ -8,11 +8,11 @@ class PhotoIsCreatedError extends Error {
   }
 }
 
-type PhotoIsCreatedConfigType = { current: Showcase.VO.PhotoStatusEnum };
+type PhotoIsCreatedConfigType = { current: PhotoStatusEnum };
 
 class PhotoIsCreatedFactory extends bg.Invariant<PhotoIsCreatedConfigType> {
   passes(config: PhotoIsCreatedConfigType) {
-    return config.current === Showcase.VO.PhotoStatusEnum.created;
+    return config.current === PhotoStatusEnum.created;
   }
 
   // Stryker disable next-line StringLiteral

@@ -1,5 +1,5 @@
 import * as bg from "@bgord/bun";
-import * as Showcase from "+showcase";
+import { AudioStatusEnum } from "../value-objects/audio-status-enum";
 
 class AudioIsCreatedError extends Error {
   constructor() {
@@ -8,11 +8,11 @@ class AudioIsCreatedError extends Error {
   }
 }
 
-type AudioIsCreatedConfigType = { current: Showcase.VO.AudioStatusEnum };
+type AudioIsCreatedConfigType = { current: AudioStatusEnum };
 
 class AudioIsCreatedFactory extends bg.Invariant<AudioIsCreatedConfigType> {
   passes(config: AudioIsCreatedConfigType) {
-    return config.current === Showcase.VO.AudioStatusEnum.created;
+    return config.current === AudioStatusEnum.created;
   }
 
   // Stryker disable next-line StringLiteral

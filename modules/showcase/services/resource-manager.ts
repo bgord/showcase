@@ -1,5 +1,7 @@
 import type * as bg from "@bgord/bun";
-import * as Showcase from "+showcase";
+import type * as Showcase from "+showcase";
+import { Resource } from "../aggregates/resource";
+import { ResourceIsNotDuplicated } from "../invariants/resource-is-not-duplicated";
 
 type Dependencies = {
   Clock: bg.ClockPort;
@@ -16,9 +18,9 @@ export class ResourceManager {
     kind: Showcase.VO.ResourceKindEnum,
   ): Promise<Showcase.Aggregates.Resource> {
     const exists = await this.deps.ResourceExistsQuery.execute(id);
-    Showcase.Invariants.ResourceIsNotDuplicated.enforce({ exists });
+    ResourceIsNotDuplicated.enforce({ exists });
 
-    const resource = Showcase.Aggregates.Resource.create(id, kind, this.deps);
+    const resource = Resource.create(id, kind, this.deps);
     await this.deps.repo.save(resource);
 
     return resource;

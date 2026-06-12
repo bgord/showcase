@@ -1,6 +1,6 @@
 import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
-import * as Newsletter from "+newsletter";
+import { NewsletterSignUp } from "../aggregates/newsletter-sign-up";
 
 class NewsletterSignUpConfirmationResendCapError extends Error {
   constructor() {
@@ -13,7 +13,7 @@ type NewsletterSignUpConfirmationResendCapConfigType = { current: tools.IntegerN
 
 class NewsletterSignUpConfirmationResendCapFactory extends bg.Invariant<NewsletterSignUpConfirmationResendCapConfigType> {
   passes(config: NewsletterSignUpConfirmationResendCapConfigType) {
-    return config.current < Newsletter.Aggregates.NewsletterSignUp.RESEND_CAP;
+    return config.current < NewsletterSignUp.RESEND_CAP;
   }
 
   message = "newsletter.sign.up.confirmation.resend.cap";

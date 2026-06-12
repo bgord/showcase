@@ -1,7 +1,8 @@
 import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
-import * as Campaigns from "+campaigns";
+import type * as Campaigns from "+campaigns";
 import type * as Newsletter from "+newsletter";
+import { CAMPAIGN_REQUESTED_EVENT } from "../events/CAMPAIGN_REQUESTED_EVENT";
 
 type AcceptedJob = bg.System.Jobs.SendEmailJobType;
 type AcceptedEvent = Campaigns.Events.CampaignRequestedEventType;
@@ -21,7 +22,7 @@ export class CampaignBroadcaster {
   // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
-      Campaigns.Events.CAMPAIGN_REQUESTED_EVENT,
+      CAMPAIGN_REQUESTED_EVENT,
       deps.EventHandler.handle(this.onCampaignRequestedEvent.bind(this)),
     );
   }

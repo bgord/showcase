@@ -1,5 +1,5 @@
 import * as bg from "@bgord/bun";
-import * as Showcase from "+showcase";
+import { ResourceStatusEnum } from "../value-objects/resource-status-enum";
 
 class ResourceIsNotPublishedError extends Error {
   constructor() {
@@ -8,13 +8,11 @@ class ResourceIsNotPublishedError extends Error {
   }
 }
 
-type ResourceIsNotPublishedConfigType = { current: Showcase.VO.ResourceStatusEnum };
+type ResourceIsNotPublishedConfigType = { current: ResourceStatusEnum };
 
 class ResourceIsNotPublishedFactory extends bg.Invariant<ResourceIsNotPublishedConfigType> {
   passes(config: ResourceIsNotPublishedConfigType): boolean {
-    return ![Showcase.VO.ResourceStatusEnum.published, Showcase.VO.ResourceStatusEnum.created].includes(
-      config.current,
-    );
+    return ![ResourceStatusEnum.published, ResourceStatusEnum.created].includes(config.current);
   }
 
   message = "resource.is.not.published";

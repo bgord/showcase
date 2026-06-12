@@ -1,6 +1,9 @@
 import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
-import * as Newsletter from "+newsletter";
+import type * as Newsletter from "+newsletter";
+import { NEWSLETTER_SIGN_UP_CONFIRMATION_RESENT_EVENT } from "../events/NEWSLETTER_SIGN_UP_CONFIRMATION_RESENT_EVENT";
+import { NEWSLETTER_SIGN_UP_REQUESTED_EVENT } from "../events/NEWSLETTER_SIGN_UP_REQUESTED_EVENT";
+import { NewsletterSignUpRequestConfirmationNotificationComposer } from "../services/newsletter-sign-up-request-confirmation-notification-composer";
 
 type AcceptedJob = bg.System.Jobs.SendEmailJobType;
 type AcceptedEvent =
@@ -20,19 +23,16 @@ type Dependencies = {
 export class NewsletterSignUpConfirmationNotifier {
   // Stryker disable all
   constructor(private readonly deps: Dependencies) {
+    deps.EventBus.on(NEWSLETTER_SIGN_UP_REQUESTED_EVENT, deps.EventHandler.handle(this.onEvent.bind(this)));
     deps.EventBus.on(
-      Newsletter.Events.NEWSLETTER_SIGN_UP_REQUESTED_EVENT,
-      deps.EventHandler.handle(this.onEvent.bind(this)),
-    );
-    deps.EventBus.on(
-      Newsletter.Events.NEWSLETTER_SIGN_UP_CONFIRMATION_RESENT_EVENT,
+      NEWSLETTER_SIGN_UP_CONFIRMATION_RESENT_EVENT,
       deps.EventHandler.handle(this.onEvent.bind(this)),
     );
   }
   // Stryker restore all
 
   async onEvent(event: AcceptedEvent) {
-    const composer = new Newsletter.Services.NewsletterSignUpRequestConfirmationNotificationComposer(
+    const composer = new NewsletterSignUpRequestConfirmationNotificationComposer(
       { BASE_URL: this.deps.BASE_URL, newsletterSignUp: { ...event.payload, revision: event.revision! } },
       this.deps,
     );

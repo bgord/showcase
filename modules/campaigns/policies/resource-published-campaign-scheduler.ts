@@ -1,6 +1,8 @@
 import * as bg from "@bgord/bun";
-import * as Campaigns from "+campaigns";
+import type * as Campaigns from "+campaigns";
 import * as Showcase from "+showcase";
+import { CampaignRequestCommand } from "../commands/CAMPAIGN_REQUEST_COMMAND";
+import { CampaignTriggerName } from "../value-objects/campaign-trigger-name";
 
 type AcceptedEvent = Showcase.Events.ResourcePublishedEventType;
 type AcceptedCommand = Campaigns.Commands.CampaignRequestCommandType;
@@ -25,12 +27,12 @@ export class ResourcePublishedCampaignScheduler {
 
   async onResourcePublishedEvent(event: Showcase.Events.ResourcePublishedEventType) {
     const command = bg.command(
-      Campaigns.Commands.CampaignRequestCommand,
+      CampaignRequestCommand,
       {
         payload: {
           trigger: {
             id: event.payload.id,
-            name: Campaigns.VO.CampaignTriggerName.resource_published,
+            name: CampaignTriggerName.resource_published,
             kind: event.payload.kind,
           },
         },

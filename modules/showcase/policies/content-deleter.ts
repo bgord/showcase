@@ -1,5 +1,10 @@
 import * as bg from "@bgord/bun";
-import * as Showcase from "+showcase";
+import type * as Showcase from "+showcase";
+import { AudioDeleteCommand } from "../commands/AUDIO_DELETE_COMMAND";
+import { PhotoDeleteCommand } from "../commands/PHOTO_DELETE_COMMAND";
+import { VideoDeleteCommand } from "../commands/VIDEO_DELETE_COMMAND";
+import { RESOURCE_DELETED_EVENT } from "../events/RESOURCE_DELETED_EVENT";
+import { ResourceKindEnum } from "../value-objects/resource-kind-enum";
 
 type AcceptedEvent = Showcase.Events.ResourceDeletedEventType;
 type AcceptedCommand =
@@ -22,18 +27,18 @@ export class ContentDeleter {
   // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
-      Showcase.Events.RESOURCE_DELETED_EVENT,
+      RESOURCE_DELETED_EVENT,
       deps.EventHandler.handle(this.onResourceDeletedEvent.bind(this)),
     );
   }
   // Stryker restore all
 
   async onResourceDeletedEvent(event: Showcase.Events.ResourceDeletedEventType) {
-    if (event.payload.kind === Showcase.VO.ResourceKindEnum.photo) {
+    if (event.payload.kind === ResourceKindEnum.photo) {
       const photo = await this.deps.PhotoRepository.load(event.payload.id);
 
       const command = bg.command(
-        Showcase.Commands.PhotoDeleteCommand,
+        PhotoDeleteCommand,
         { revision: photo.revision, payload: { id: photo.id } },
         this.deps,
       );
@@ -41,11 +46,11 @@ export class ContentDeleter {
       await this.deps.CommandBus.emit(command);
     }
 
-    if (event.payload.kind === Showcase.VO.ResourceKindEnum.audio) {
+    if (event.payload.kind === ResourceKindEnum.audio) {
       const audio = await this.deps.AudioRepository.load(event.payload.id);
 
       const command = bg.command(
-        Showcase.Commands.AudioDeleteCommand,
+        AudioDeleteCommand,
         { revision: audio.revision, payload: { id: audio.id } },
         this.deps,
       );
@@ -53,11 +58,11 @@ export class ContentDeleter {
       await this.deps.CommandBus.emit(command);
     }
 
-    if (event.payload.kind === Showcase.VO.ResourceKindEnum.video) {
+    if (event.payload.kind === ResourceKindEnum.video) {
       const video = await this.deps.VideoRepository.load(event.payload.id);
 
       const command = bg.command(
-        Showcase.Commands.VideoDeleteCommand,
+        VideoDeleteCommand,
         { revision: video.revision, payload: { id: video.id } },
         this.deps,
       );

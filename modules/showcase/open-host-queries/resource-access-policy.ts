@@ -1,4 +1,5 @@
-import * as Showcase from "+showcase";
+import type * as Showcase from "+showcase";
+import { ResourceStatusEnum } from "../value-objects/resource-status-enum";
 
 type Dependencies = { GetResourceQuery: Showcase.Queries.GetResource };
 
@@ -11,6 +12,6 @@ export class ResourceAccessPolicy {
     if (!resource) return false;
 
     if (context.isAdmin) return true;
-    return [Showcase.VO.ResourceStatusEnum.published].includes(resource.status);
+    return [ResourceStatusEnum.published].includes(resource.status);
   }
 }

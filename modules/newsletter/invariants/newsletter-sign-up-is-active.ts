@@ -1,5 +1,6 @@
 import * as bg from "@bgord/bun";
-import * as Newsletter from "+newsletter";
+import type * as Newsletter from "+newsletter";
+import { NewsletterSignUpStatusEnum } from "../value-objects/newsletter-sign-up-status-enum";
 
 class NewsletterSignUpIsActiveError extends Error {
   constructor() {
@@ -12,7 +13,7 @@ type NewsletterSignUpIsActiveConfigType = { current: Newsletter.VO.NewsletterSig
 
 class NewsletterSignUpIsActiveFactory extends bg.Invariant<NewsletterSignUpIsActiveConfigType> {
   passes(config: NewsletterSignUpIsActiveConfigType) {
-    return config.current === Newsletter.VO.NewsletterSignUpStatusEnum.active;
+    return config.current === NewsletterSignUpStatusEnum.active;
   }
 
   message = "newsletter.sign.up.is.active";

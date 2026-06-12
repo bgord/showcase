@@ -3,7 +3,9 @@ import type * as tools from "@bgord/tools";
 import type * as Campaigns from "+campaigns";
 import type * as Newsletter from "+newsletter";
 import * as Showcase from "+showcase";
-import * as Services from "+campaigns/services";
+import { ResourcePublishedAudioNotificationComposer } from "../services/resource-published-audio-notification-composer";
+import { ResourcePublishedPhotoNotificationComposer } from "../services/resource-published-photo-notification-composer";
+import { ResourcePublishedVideoNotificationComposer } from "../services/resource-published-video-notification-composer";
 
 type Config = { BASE_URL: tools.UrlWithoutSlashType };
 
@@ -37,7 +39,7 @@ export class CampaignContentResolverResourcePublishedAdapter
         const audio = await this.deps.PublishedAudioGetOHQ.execute(trigger.id);
         if (!audio) throw new Error(CampaignContentResolverResourcePublishedAdapterError.MissingAudio);
 
-        const composer = new Services.ResourcePublishedAudioNotificationComposer(
+        const composer = new ResourcePublishedAudioNotificationComposer(
           { ...this.config, recipient, audio },
           this.deps,
         );
@@ -48,7 +50,7 @@ export class CampaignContentResolverResourcePublishedAdapter
         const video = await this.deps.PublishedVideoGetOHQ.execute(trigger.id);
         if (!video) throw new Error(CampaignContentResolverResourcePublishedAdapterError.MissingVideo);
 
-        const composer = new Services.ResourcePublishedVideoNotificationComposer(
+        const composer = new ResourcePublishedVideoNotificationComposer(
           { ...this.config, recipient, video },
           this.deps,
         );
@@ -59,7 +61,7 @@ export class CampaignContentResolverResourcePublishedAdapter
         const photo = await this.deps.PublishedPhotoGetOHQ.execute(trigger.id);
         if (!photo) throw new Error(CampaignContentResolverResourcePublishedAdapterError.MissingPhoto);
 
-        const composer = new Services.ResourcePublishedPhotoNotificationComposer(
+        const composer = new ResourcePublishedPhotoNotificationComposer(
           { ...this.config, recipient, photo },
           this.deps,
         );

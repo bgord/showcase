@@ -1,5 +1,5 @@
 import * as bg from "@bgord/bun";
-import * as Showcase from "+showcase";
+import { ResourceStatusEnum } from "../value-objects/resource-status-enum";
 
 class ResourceIsDraftError extends Error {
   constructor() {
@@ -8,11 +8,11 @@ class ResourceIsDraftError extends Error {
   }
 }
 
-type ResourceIsDraftConfigType = { current: Showcase.VO.ResourceStatusEnum };
+type ResourceIsDraftConfigType = { current: ResourceStatusEnum };
 
 class ResourceIsDraftFactory extends bg.Invariant<ResourceIsDraftConfigType> {
   passes(config: ResourceIsDraftConfigType) {
-    return config.current === Showcase.VO.ResourceStatusEnum.draft;
+    return config.current === ResourceStatusEnum.draft;
   }
 
   message = "resource.is.draft";

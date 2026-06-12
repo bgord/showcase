@@ -1,5 +1,6 @@
 import * as bg from "@bgord/bun";
-import * as Newsletter from "+newsletter";
+import type * as Newsletter from "+newsletter";
+import { NewsletterSignUpStatusEnum } from "../value-objects/newsletter-sign-up-status-enum";
 
 class NewsletterSignUpIsUnconfirmedError extends Error {
   constructor() {
@@ -12,7 +13,7 @@ type NewsletterSignUpIsUnconfirmedConfigType = { current: Newsletter.VO.Newslett
 
 class NewsletterSignUpIsUnconfirmedFactory extends bg.Invariant<NewsletterSignUpIsUnconfirmedConfigType> {
   passes(config: NewsletterSignUpIsUnconfirmedConfigType) {
-    return config.current === Newsletter.VO.NewsletterSignUpStatusEnum.unconfirmed;
+    return config.current === NewsletterSignUpStatusEnum.unconfirmed;
   }
 
   message = "newsletter.sign.up.is.unconfirmed";
