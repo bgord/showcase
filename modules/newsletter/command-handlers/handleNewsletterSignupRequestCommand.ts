@@ -1,5 +1,7 @@
 import type * as bg from "@bgord/bun";
-import * as Newsletter from "+newsletter";
+import type * as Newsletter from "+newsletter";
+import { NewsletterSignUp } from "../aggregates/newsletter-sign-up";
+import { NewsletterEmailIsUnused } from "../invariants/newsletter-email-is-unused";
 
 type Dependencies = {
   repo: Newsletter.Ports.NewsletterSignUpRepositoryPort;
@@ -12,9 +14,9 @@ export const handleNewsletterSignUpRequestCommand =
   (deps: Dependencies) => async (command: Newsletter.Commands.NewsletterSignUpRequestCommandType) => {
     const count = await deps.GetEmailCountQuery.execute(command.payload.email);
 
-    Newsletter.Invariants.NewsletterEmailIsUnused.enforce({ count });
+    NewsletterEmailIsUnused.enforce({ count });
 
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.request(
+    const newsletterSignup = NewsletterSignUp.request(
       command.payload.id,
       command.payload.email,
       command.payload.createdAt,

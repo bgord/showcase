@@ -1,7 +1,11 @@
 import * as bg from "@bgord/bun";
 import * as v from "valibot";
-import * as Campaigns from "+campaigns";
+import type * as Campaigns from "+campaigns";
 import type * as Newsletter from "+newsletter";
+import { CampaignRequestedEvent } from "../events/CAMPAIGN_REQUESTED_EVENT";
+import { MailingListHasRecipients } from "../invariants/mailing-list-has-recipients";
+import { NoCampaignRequestedToday } from "../invariants/no-campaign-requested-today";
+import { CampaignId } from "../value-objects/campaign-id";
 
 type AcceptedEvent = Campaigns.Events.CampaignRequestedEventType;
 
@@ -17,16 +21,16 @@ export const handleCampaignRequestCommand =
   (deps: Dependencies) => async (command: Campaigns.Commands.CampaignRequestCommandType) => {
     const recipients = await deps.MailingListRecipientsCountOHQ.execute();
 
-    Campaigns.Invariants.MailingListHasRecipients.enforce({ recipients });
+    MailingListHasRecipients.enforce({ recipients });
 
     const campaigns = await deps.CampaignRequestedTodayCountQuery.execute(deps.Clock.now());
 
-    Campaigns.Invariants.NoCampaignRequestedToday.enforce({ campaigns });
+    NoCampaignRequestedToday.enforce({ campaigns });
 
-    const id = v.parse(Campaigns.VO.CampaignId, deps.IdProvider.generate());
+    const id = v.parse(CampaignId, deps.IdProvider.generate());
 
     const event = bg.event(
-      Campaigns.Events.CampaignRequestedEvent,
+      CampaignRequestedEvent,
       `campaign_${id}`,
       { id, recipients, trigger: command.payload.trigger },
       deps,
