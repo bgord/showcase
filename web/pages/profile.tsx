@@ -1,7 +1,8 @@
 import { useTranslations } from "@bgord/ui";
-import { Separator } from "../components";
+import { Separator } from "../components/separator";
 import { authenticatedRoute } from "../router";
-import { ProfileLanguageSelector, ProfilePasswordChange } from "../sections";
+import { ProfileLanguageSelector } from "../sections/profile-language-selector";
+import { ProfilePasswordChange } from "../sections/profile-password-change";
 
 /** @public */
 export function Profile() {

@@ -1,10 +1,13 @@
+// fallow-ignore-file unused-export
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Empty } from "../components/empty";
 import { Timestamp } from "../components/timestamp";
 import { newsletterRoute } from "../router";
-import * as Sections from "../sections";
+import { CampaignList } from "../sections/campaign-list";
+import { NewsletterResend } from "../sections/newsletter-resend";
+import { NewsletterUnsubscribe } from "../sections/newsletter-unsubscribe";
 
 export function Newsletter() {
   const t = bg.useTranslations();
@@ -33,7 +36,7 @@ export function Newsletter() {
       data-stack="y"
       {...bg.Rhythm().times(60).style.maxWidth}
     >
-      <Sections.CampaignList />
+      <CampaignList />
 
       {signUps.length === 0 && <Empty data-mt="5">{t("newsletter.empty")}</Empty>}
 
@@ -47,8 +50,8 @@ export function Newsletter() {
 
               <div data-mr="auto">{signUp.email}</div>
 
-              {signUp.status === "unconfirmed" && <Sections.NewsletterResend {...signUp} />}
-              {signUp.status === "active" && <Sections.NewsletterUnsubscribe {...signUp} />}
+              {signUp.status === "unconfirmed" && <NewsletterResend {...signUp} />}
+              {signUp.status === "active" && <NewsletterUnsubscribe {...signUp} />}
             </div>
 
             <Timestamp>

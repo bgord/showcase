@@ -1,5 +1,7 @@
+// fallow-ignore-file unused-export
 import * as bg from "@bgord/ui";
-import * as Sections from "../sections";
+import { VideoList } from "../sections/video-list";
+import { VideoUpload } from "../sections/video-upload";
 
 export function Videos() {
   return (
@@ -10,8 +12,8 @@ export function Videos() {
       data-stack="y"
       {...bg.Rhythm().times(60).style.maxWidth}
     >
-      <Sections.VideoUpload />
-      <Sections.VideoList />
+      <VideoUpload />
+      <VideoList />
     </main>
   );
 }

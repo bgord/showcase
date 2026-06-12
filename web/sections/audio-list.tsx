@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
-import * as Components from "../components";
+import { Empty } from "../components";
 import { audiosRoute } from "../router";
-import * as Sections from "../sections";
+import { Resource } from "../sections/resource";
 
 export function AudioList() {
   const t = bg.useTranslations();
@@ -9,7 +9,7 @@ export function AudioList() {
 
   return (
     <>
-      {audios.length === 0 && <Components.Empty data-mx="auto">{t("audios.empty")}</Components.Empty>}
+      {audios.length === 0 && <Empty data-mx="auto">{t("audios.empty")}</Empty>}
 
       <ul data-gap="5" data-stack="y">
         {audios.map((audio) => (
@@ -38,7 +38,7 @@ export function AudioList() {
               <audio controls src={`/api/ingest?key=${encodeURIComponent(audio.key)}`} />
             </div>
 
-            <Sections.Resource {...audio.resource} />
+            <Resource {...audio.resource} />
           </li>
         ))}
       </ul>

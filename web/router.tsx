@@ -1,3 +1,4 @@
+// fallow-ignore-file circular-dependencies
 import { CSS, JS, META } from "@bgord/ui";
 import {
   createRootRouteWithContext,

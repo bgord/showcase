@@ -2,7 +2,9 @@ import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { Form } from "../../app/services/resource-schedule-form";
 import type { ResourceSnapshot } from "../../modules/showcase/value-objects/resource-snapshot";
-import * as Components from "../components";
+import { ButtonCancel } from "../components/button-cancel";
+import { ButtonClose } from "../components/button-close";
+import { ErrorText } from "../components/error-text";
 
 export function ResourceSchedule(props: ResourceSnapshot) {
   const t = bg.useTranslations();
@@ -52,7 +54,7 @@ export function ResourceSchedule(props: ResourceSnapshot) {
           <strong data-color="neutral-300" data-cross="center" data-gap="2" data-stack="x">
             {t("resource.schedule.description")}
           </strong>
-          <Components.ButtonClose disabled={mutation.isLoading} onClick={dialog.disable} />
+          <ButtonClose disabled={mutation.isLoading} onClick={dialog.disable} />
         </div>
 
         <form data-gap="3" data-mt="5" data-stack="y" data-width="100%" onSubmit={mutation.handleSubmit}>
@@ -69,12 +71,12 @@ export function ResourceSchedule(props: ResourceSnapshot) {
 
           <div data-gap="5" data-main="end" data-stack="x">
             {mutation.isError && (
-              <Components.ErrorText data-mr="auto" data-my="auto">
+              <ErrorText data-mr="auto" data-my="auto">
                 {t("resource.schedule.error")}
-              </Components.ErrorText>
+              </ErrorText>
             )}
 
-            <Components.ButtonCancel disabled={mutation.isLoading} onClick={dialog.disable} />
+            <ButtonCancel disabled={mutation.isLoading} onClick={dialog.disable} />
 
             <button className="c-button" data-variant="primary" disabled={mutation.isLoading} type="submit">
               {t("resource.schedule")}

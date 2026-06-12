@@ -1,5 +1,7 @@
+// fallow-ignore-file unused-export
 import * as bg from "@bgord/ui";
-import * as Sections from "../sections";
+import { PhotoList } from "../sections/photo-list";
+import { PhotoUpload } from "../sections/photo-upload";
 
 export function Photos() {
   return (
@@ -10,8 +12,8 @@ export function Photos() {
       data-stack="y"
       {...bg.Rhythm().times(60).style.maxWidth}
     >
-      <Sections.PhotoUpload />
-      <Sections.PhotoList />
+      <PhotoUpload />
+      <PhotoList />
     </main>
   );
 }

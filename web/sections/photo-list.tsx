@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
 import * as Components from "../components";
 import { photosRoute } from "../router";
-import * as Sections from "../sections";
+import { Resource } from "../sections/resource";
 
 export function PhotoList() {
   const t = bg.useTranslations();
@@ -47,7 +47,7 @@ export function PhotoList() {
               </div>
             </div>
 
-            <Sections.Resource {...photo.resource} />
+            <Resource {...photo.resource} />
           </li>
         ))}
       </ul>

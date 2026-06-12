@@ -1,6 +1,8 @@
+// fallow-ignore-file unused-export
 import * as bg from "@bgord/ui";
 import { landingRoute, rootRoute } from "../router";
-import * as Sections from "../sections";
+import { NewsletterSignUp } from "../sections/newsletter-sign-up";
+import { Publications } from "../sections/publications";
 
 export function Landing() {
   const t = bg.useTranslations();
@@ -23,8 +25,8 @@ export function Landing() {
           by bgord
         </div>
       </header>
-      <Sections.Publications publications={publications} />
-      {config.NEWSLETTER_SIGN_UP_ENABLED && <Sections.NewsletterSignUp />}
+      <Publications publications={publications} />
+      {config.NEWSLETTER_SIGN_UP_ENABLED && <NewsletterSignUp />}
     </main>
   );
 }

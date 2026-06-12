@@ -1,6 +1,7 @@
 import { useMutation, useTranslations } from "@bgord/ui";
 import { Key } from "iconoir-react";
-import * as Components from "../components";
+import { ErrorText } from "../components/error-text";
+import { Success } from "../components/success";
 import { authenticatedRoute } from "../router";
 
 export function ProfilePasswordChange() {
@@ -40,10 +41,8 @@ export function ProfilePasswordChange() {
           {mutation.isLoading ? t("profile.change_password.sending") : t("profile.change_password.send_cta")}
         </button>
 
-        {mutation.isDone && <Components.Success>{t("profile.change_password.sent")}</Components.Success>}
-        {mutation.isError && (
-          <Components.ErrorText>{t("profile.change_password.error")}</Components.ErrorText>
-        )}
+        {mutation.isDone && <Success>{t("profile.change_password.sent")}</Success>}
+        {mutation.isError && <ErrorText>{t("profile.change_password.error")}</ErrorText>}
       </form>
     </section>
   );

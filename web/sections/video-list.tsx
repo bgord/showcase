@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
 import * as Components from "../components";
 import { videosRoute } from "../router";
-import * as Sections from "../sections";
+import { Resource } from "../sections/resource";
 
 export function VideoList() {
   const t = bg.useTranslations();
@@ -38,7 +38,7 @@ export function VideoList() {
               </div>
             </div>
 
-            <Sections.Resource {...video.resource} />
+            <Resource {...video.resource} />
           </li>
         ))}
       </ul>

@@ -1,5 +1,7 @@
+// fallow-ignore-file unused-export
 import * as bg from "@bgord/ui";
-import * as Sections from "../sections";
+import { AudioList } from "../sections/audio-list";
+import { AudioUpload } from "../sections/audio-upload";
 
 export function Audios() {
   return (
@@ -10,8 +12,8 @@ export function Audios() {
       data-stack="y"
       {...bg.Rhythm().times(60).style.maxWidth}
     >
-      <Sections.AudioUpload />
-      <Sections.AudioList />
+      <AudioUpload />
+      <AudioList />
     </main>
   );
 }

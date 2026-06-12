@@ -1,6 +1,7 @@
+// fallow-ignore-file unused-export
 import * as bg from "@bgord/ui";
 import { homeRoute } from "../router";
-import * as Sections from "../sections";
+import { Publications } from "../sections/publications";
 
 export function Home() {
   const t = bg.useTranslations();
@@ -23,7 +24,7 @@ export function Home() {
           by bgord
         </div>
       </header>
-      <Sections.Publications publications={publications} />
+      <Publications publications={publications} />
     </main>
   );
 }
