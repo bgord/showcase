@@ -1,6 +1,5 @@
 import { useTranslations } from "@bgord/ui";
 
-/** @public */
 export function ButtonClear(props: React.JSX.IntrinsicElements["button"]) {
   const t = useTranslations();
 

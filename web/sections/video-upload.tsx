@@ -2,7 +2,8 @@ import * as bg from "@bgord/ui";
 import { exec, useFile, useMutation } from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { Form } from "../../app/services/video-upload-form";
-import * as Components from "../components";
+import { ButtonClear } from "../components/button-clear";
+import { ErrorText } from "../components/error-text";
 import { videosRoute } from "../router";
 
 const mimeTypes = ["video/mp4"];
@@ -94,7 +95,7 @@ export function VideoUpload() {
           </button>
 
           {video.isSelected && (
-            <Components.ButtonClear
+            <ButtonClear
               disabled={mutation.isLoading}
               onClick={exec([video.actions.clearFile, mutation.reset])}
             />
@@ -111,7 +112,7 @@ export function VideoUpload() {
           </output>
         )}
 
-        {mutation.isError && <Components.ErrorText>{t("video.error")}</Components.ErrorText>}
+        {mutation.isError && <ErrorText>{t("video.error")}</ErrorText>}
       </form>
     </section>
   );

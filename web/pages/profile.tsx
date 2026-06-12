@@ -1,10 +1,10 @@
+// fallow-ignore-file unused-export
 import { useTranslations } from "@bgord/ui";
 import { Separator } from "../components/separator";
 import { authenticatedRoute } from "../router";
 import { ProfileLanguageSelector } from "../sections/profile-language-selector";
 import { ProfilePasswordChange } from "../sections/profile-password-change";
 
-/** @public */
 export function Profile() {
   const t = useTranslations();
   const { session } = authenticatedRoute.useRouteContext();
