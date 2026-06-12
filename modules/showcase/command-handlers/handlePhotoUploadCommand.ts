@@ -1,7 +1,14 @@
 import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import * as Showcase from "+showcase";
+import type * as Showcase from "+showcase";
+import { Photo } from "../aggregates/photo";
+import { PhotoConstraints } from "../invariants/photo-constraints";
+import { PhotoKeyFactory } from "../value-objects/photo-key";
+import { PhotoSide } from "../value-objects/photo-side";
+import { PhotoThumbnailKeyFactory } from "../value-objects/photo-thumbnail-key";
+import { PhotoThumbnailSide } from "../value-objects/photo-thumbnail-side";
+import { ResourceKindEnum } from "../value-objects/resource-kind-enum";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -23,16 +30,16 @@ export const handlePhotoUploadCommand =
 
     const info = await deps.ImageInfo.inspect(temporary);
 
-    if (!Showcase.Invariants.PhotoConstraints.passes(info)) {
+    if (!PhotoConstraints.passes(info)) {
       await deps.TemporaryFile.cleanup(temporary.getFilename());
-      throw new Showcase.Invariants.PhotoConstraints.error();
+      throw new PhotoConstraints.error();
     }
 
     const original = await deps.ImageProcessor.process({
       strategy: "in_place",
       input: temporary,
       to: v.parse(tools.Extension, "webp"),
-      maxSide: Showcase.VO.PhotoSide,
+      maxSide: PhotoSide,
     });
 
     await deps.ImageProcessor.process({
@@ -40,20 +47,20 @@ export const handlePhotoUploadCommand =
       input: original,
       output: thumbnail,
       to: v.parse(tools.Extension, "webp"),
-      maxSide: Showcase.VO.PhotoThumbnailSide,
+      maxSide: PhotoThumbnailSide,
     });
 
-    await deps.ResourceManager.create(command.payload.id, Showcase.VO.ResourceKindEnum.photo);
+    await deps.ResourceManager.create(command.payload.id, ResourceKindEnum.photo);
 
-    const originalKey = Showcase.VO.PhotoKeyFactory.stable(command.payload.id);
+    const originalKey = PhotoKeyFactory.stable(command.payload.id);
     await deps.RemoteFileStorage.putFromPath({ key: originalKey, path: original });
     await deps.TemporaryFile.cleanup(original.getFilename());
 
-    const thumbnailKey = Showcase.VO.PhotoThumbnailKeyFactory.stable(command.payload.id);
+    const thumbnailKey = PhotoThumbnailKeyFactory.stable(command.payload.id);
     await deps.RemoteFileStorage.putFromPath({ key: thumbnailKey, path: thumbnail });
     await deps.TemporaryFile.cleanup(thumbnail.getFilename());
 
-    const photo = Showcase.Aggregates.Photo.upload(
+    const photo = Photo.upload(
       command.payload.id,
       originalKey,
       thumbnailKey,

@@ -1,6 +1,9 @@
 import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import * as Showcase from "+showcase";
+import type * as Showcase from "+showcase";
+import { Video } from "../aggregates/video";
+import { ResourceKindEnum } from "../value-objects/resource-kind-enum";
+import { VideoKeyFactory } from "../value-objects/video-key";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -15,13 +18,13 @@ export const handleVideoUploadCommand =
   (deps: Dependencies) => async (command: Showcase.Commands.VideoUploadCommandType) => {
     const temporary = tools.FilePathAbsolute.fromString(command.payload.absoluteFilePath);
 
-    await deps.ResourceManager.create(command.payload.id, Showcase.VO.ResourceKindEnum.video);
+    await deps.ResourceManager.create(command.payload.id, ResourceKindEnum.video);
 
-    const key = Showcase.VO.VideoKeyFactory.stable(command.payload.id);
+    const key = VideoKeyFactory.stable(command.payload.id);
     await deps.RemoteFileStorage.putFromPath({ key, path: temporary });
     await deps.TemporaryFile.cleanup(temporary.getFilename());
 
-    const video = Showcase.Aggregates.Video.upload(
+    const video = Video.upload(
       command.payload.id,
       key,
       { title: command.payload.title, date: command.payload.date },
