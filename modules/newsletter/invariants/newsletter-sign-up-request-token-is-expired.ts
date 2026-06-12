@@ -1,6 +1,5 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import { NewsletterSignUp } from "../aggregates/newsletter-sign-up";
 
 class NewsletterSignUpRequestTokenIsExpiredError extends Error {
   constructor() {
@@ -12,11 +11,12 @@ class NewsletterSignUpRequestTokenIsExpiredError extends Error {
 type NewsletterSignUpRequestTokenIsExpiredConfigType = {
   now: tools.Timestamp;
   createdAt: tools.TimestampValueType;
+  cutoff: tools.Duration;
 };
 
 class NewsletterSignUpRequestTokenIsExpiredFactory extends bg.Invariant<NewsletterSignUpRequestTokenIsExpiredConfigType> {
   passes(config: NewsletterSignUpRequestTokenIsExpiredConfigType) {
-    return config.now.subtract(NewsletterSignUp.CUTOFF).isAfter(tools.Timestamp.fromValue(config.createdAt));
+    return config.now.subtract(config.cutoff).isAfter(tools.Timestamp.fromValue(config.createdAt));
   }
 
   // Stryker disable next-line StringLiteral

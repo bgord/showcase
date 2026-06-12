@@ -87,6 +87,7 @@ export class NewsletterSignUp {
     Invariants.NewsletterSignUpRequestTokenIsActive.enforce({
       now: this.deps.Clock.now(),
       createdAt: this.createdAt!,
+      cutoff: NewsletterSignUp.CUTOFF,
     });
 
     const NewsletterSignUpConfirmedEvent = bg.event(
@@ -122,7 +123,10 @@ export class NewsletterSignUp {
       current: this.requestToken!,
       incoming: requestToken,
     });
-    Invariants.NewsletterSignUpConfirmationResendCap.enforce({ current: this.resendCount });
+    Invariants.NewsletterSignUpConfirmationResendCap.enforce({
+      current: this.resendCount,
+      resendCap: NewsletterSignUp.RESEND_CAP,
+    });
 
     const NewsletterSignUpConfirmationResentEvent = bg.event(
       Events.NewsletterSignUpConfirmationResentEvent,
@@ -144,6 +148,7 @@ export class NewsletterSignUp {
     Invariants.NewsletterSignUpRequestTokenIsExpired.enforce({
       now: this.deps.Clock.now(),
       createdAt: this.createdAt!,
+      cutoff: NewsletterSignUp.CUTOFF,
     });
 
     const NewsletterSignUpExpiredEvent = bg.event(
