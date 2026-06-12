@@ -6,7 +6,7 @@ import {
   Router,
   redirect,
 } from "@tanstack/react-router";
-import * as API from "./api";
+import { Campaigns, I18N, Newsletter, Session, Showcase } from "./api";
 import { NotFound } from "./not-found";
 import { Shell } from "./shell";
 
@@ -25,10 +25,7 @@ export const rootRoute = createRootRouteWithContext<RouterContext>()({
   component: Shell,
   staleTime: Number.POSITIVE_INFINITY,
   loader: async ({ context }) => {
-    const [session, i18n] = await Promise.all([
-      API.Session.get(context.request),
-      API.I18N.get(context.request),
-    ]);
+    const [session, i18n] = await Promise.all([Session.get(context.request), I18N.get(context.request)]);
 
     return { session, i18n, config: context.config };
   },
@@ -40,11 +37,11 @@ export const landingRoute = createRoute({
   getParentRoute: () => rootRoute,
   component: lazyRouteComponent(() => import("./pages/landing"), "Landing"),
   beforeLoad: async ({ context }) => {
-    const session = await API.Session.get(context.request);
+    const session = await Session.get(context.request);
 
     if (session) throw redirect({ to: "/dashboard" });
   },
-  loader: async ({ context }) => ({ publications: await API.Showcase.getPublications(context.request) }),
+  loader: async ({ context }) => ({ publications: await Showcase.getPublications(context.request) }),
   head: () => ({
     meta: [
       { title: "SHOWCASE | by bgord" },
@@ -62,10 +59,7 @@ export const authenticatedRoute = createRoute({
   id: "_authenticated",
   getParentRoute: () => rootRoute,
   beforeLoad: async ({ context }) => {
-    const [session, i18n] = await Promise.all([
-      API.Session.get(context.request),
-      API.I18N.get(context.request),
-    ]);
+    const [session, i18n] = await Promise.all([Session.get(context.request), I18N.get(context.request)]);
 
     if (!(session && i18n)) throw redirect({ href: "/public/login.html" });
 
@@ -77,34 +71,28 @@ export const homeRoute = createRoute({
   path: "/dashboard",
   getParentRoute: () => authenticatedRoute,
   component: lazyRouteComponent(() => import("./pages/home"), "Home"),
-  loader: async ({ context }) => ({ publications: await API.Showcase.getPublications(context.request) }),
+  loader: async ({ context }) => ({ publications: await Showcase.getPublications(context.request) }),
 });
 
 export const photosRoute = createRoute({
   path: "/photos",
   getParentRoute: () => authenticatedRoute,
   component: lazyRouteComponent(() => import("./pages/photos"), "Photos"),
-  loader: async ({ context }) => ({
-    photos: await API.Showcase.getPhotos(context.request),
-  }),
+  loader: async ({ context }) => ({ photos: await Showcase.getPhotos(context.request) }),
 });
 
 export const audiosRoute = createRoute({
   path: "/audios",
   getParentRoute: () => authenticatedRoute,
   component: lazyRouteComponent(() => import("./pages/audios"), "Audios"),
-  loader: async ({ context }) => ({
-    audios: await API.Showcase.getAudios(context.request),
-  }),
+  loader: async ({ context }) => ({ audios: await Showcase.getAudios(context.request) }),
 });
 
 export const videosRoute = createRoute({
   path: "/videos",
   getParentRoute: () => authenticatedRoute,
   component: lazyRouteComponent(() => import("./pages/videos"), "Videos"),
-  loader: async ({ context }) => ({
-    videos: await API.Showcase.getVideos(context.request),
-  }),
+  loader: async ({ context }) => ({ videos: await Showcase.getVideos(context.request) }),
 });
 
 export const newsletterRoute = createRoute({
@@ -112,8 +100,8 @@ export const newsletterRoute = createRoute({
   getParentRoute: () => authenticatedRoute,
   component: lazyRouteComponent(() => import("./pages/newsletter"), "Newsletter"),
   loader: async ({ context }) => ({
-    signUps: await API.Newsletter.getSignUps(context.request),
-    campaigns: await API.Campaigns.list(context.request),
+    signUps: await Newsletter.getSignUps(context.request),
+    campaigns: await Campaigns.list(context.request),
   }),
 });
 

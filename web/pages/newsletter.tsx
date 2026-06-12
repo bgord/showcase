@@ -1,7 +1,8 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { useEffect } from "react";
-import * as Components from "../components";
+import { Empty } from "../components/empty";
+import { Timestamp } from "../components/timestamp";
 import { newsletterRoute } from "../router";
 import * as Sections from "../sections";
 
@@ -34,7 +35,7 @@ export function Newsletter() {
     >
       <Sections.CampaignList />
 
-      {signUps.length === 0 && <Components.Empty data-mt="5">{t("newsletter.empty")}</Components.Empty>}
+      {signUps.length === 0 && <Empty data-mt="5">{t("newsletter.empty")}</Empty>}
 
       <ul data-gap="5" data-stack="y">
         {signUps.map((signUp) => (
@@ -50,10 +51,10 @@ export function Newsletter() {
               {signUp.status === "active" && <Sections.NewsletterUnsubscribe {...signUp} />}
             </div>
 
-            <Components.Timestamp>
+            <Timestamp>
               {/* biome-ignore lint: lint/style/noRestrictedGlobals */}
               {t("newsletter.updated_at", { date: new Date(signUp.updatedAt).toDateString() })}
-            </Components.Timestamp>
+            </Timestamp>
           </li>
         ))}
       </ul>

@@ -101,7 +101,7 @@ modules/
 │   │   ├── handleNewsletterSignUpConfirmationResendCommand.ts
 │   │   ├── handleNewsletterSignUpConfirmCommand.ts
 │   │   ├── handleNewsletterSignUpExpireCommand.ts
-│   │   ├── handleNewsletterSignUpRequestCommand.ts
+│   │   ├── handleNewsletterSignupRequestCommand.ts
 │   │   ├── handleNewsletterSignUpUnsubscribeCommand.ts
 │   ├── commands
 │   │   ├── NEWSLETTER_SIGN_UP_CONFIRM_COMMAND.ts
