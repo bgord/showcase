@@ -98,11 +98,11 @@ modules/
 │   ├── aggregates
 │   │   └── newsletter-sign-up.ts
 │   ├── command-handlers
-│   │   ├── handleNewsletterSignUpConfirmationResendCommand.ts
-│   │   ├── handleNewsletterSignUpConfirmCommand.ts
-│   │   ├── handleNewsletterSignUpExpireCommand.ts
-│   │   ├── handleNewsletterSignUpRequestCommand.ts
-│   │   ├── handleNewsletterSignUpUnsubscribeCommand.ts
+│   │   ├── handleNewsletterSignupConfirmationResendCommandx.ts
+│   │   ├── handleNewsletterSignupConfirmCommandx.ts
+│   │   ├── handleNewsletterSignupExpireCommandx.ts
+│   │   ├── handleNewsletterSignUpRequestCommandx.ts
+│   │   ├── handleNewsletterSignupUnsubscribeCommandx.ts
 │   ├── commands
 │   │   ├── NEWSLETTER_SIGN_UP_CONFIRM_COMMAND.ts
 │   │   ├── NEWSLETTER_SIGN_UP_CONFIRMATION_RESEND_COMMAND.ts
@@ -274,7 +274,6 @@ app/
 │   │   └── newsletter-sign-up-unsubscribe-post.ts
 │   ├── preferences
 │   │   └── update-user-language.ts
-│   ├── publishing
 │   └── showcase
 │       ├── audio-upload.ts
 │       ├── list-audios.ts
@@ -289,7 +288,6 @@ app/
 │       ├── resource-publish.ts
 │       ├── resource-unpublish.ts
 │       └── video-upload.ts
-├── routes
 └── services
     ├── audio-upload-form.ts
     ├── newsletter-signup-form.ts
@@ -361,28 +359,7 @@ infra/
 │       ├── timekeeper.adapter.ts
 │       ├── timeout-runner.adapter.ts
 │       └── tmp
-│           ├── 09e031d4-0b0d-4c49-9967-e9c690ec0fec.webp
-│           ├── 1777589522524.html
-│           ├── 20a4312e-3f48-4d6d-a6e2-2c7ad4f80604.webp
-│           ├── 27d67abd-cb04-4b51-aa7f-c43a6153965f.webp
-│           ├── 51ef67e8-5678-4cac-a4b2-d1b7844a438c.webp
-│           ├── 5545a1fe-9a8d-4d29-9265-0f13390f1f19.wav
-│           ├── 5c4796b5-4c5b-484a-9d71-831c0e879eff.webp
-│           ├── 7ee59af2-8c80-474d-b548-915418693972.webp
-│           ├── 8fac8ddb-c5cf-4dc9-a1fe-188a8cd0bfb0.webp
-│           ├── 9725db34-dde5-4562-92fb-889d14ecd071.webp
-│           ├── c201fab9-3c7d-4ec6-8419-a6c43d514eb3.webp
-│           ├── f868e424-c0bf-4003-934e-abc79545202c.webp
-│           ├── thumbnail-09e031d4-0b0d-4c49-9967-e9c690ec0fec.webp
-│           ├── thumbnail-20a4312e-3f48-4d6d-a6e2-2c7ad4f80604.webp
-│           ├── thumbnail-27d67abd-cb04-4b51-aa7f-c43a6153965f.webp
-│           ├── thumbnail-51ef67e8-5678-4cac-a4b2-d1b7844a438c.webp
-│           ├── thumbnail-5c4796b5-4c5b-484a-9d71-831c0e879eff.webp
-│           ├── thumbnail-7ee59af2-8c80-474d-b548-915418693972.webp
-│           ├── thumbnail-8fac8ddb-c5cf-4dc9-a1fe-188a8cd0bfb0.webp
-│           ├── thumbnail-9725db34-dde5-4562-92fb-889d14ecd071.webp
-│           ├── thumbnail-c201fab9-3c7d-4ec6-8419-a6c43d514eb3.webp
-│           └── thumbnail-f868e424-c0bf-4003-934e-abc79545202c.webp
+│           └── 1781603087670.html
 ├── bootstrap.ts
 ├── db.ts
 ├── e2e
