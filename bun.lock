@@ -7,7 +7,7 @@
       "dependencies": {
         "@better-auth/drizzle-adapter": "1.6.18",
         "@bgord/bun": "1.19.6",
-        "@bgord/design": "1.6.16",
+        "@bgord/design": "1.6.17",
         "@bgord/ui": "0.9.1",
         "@hcaptcha/react-hcaptcha": "2.0.2",
         "@tanstack/react-router": "1.170.15",
@@ -131,7 +131,7 @@
 
     "@bgord/bun": ["@bgord/bun@1.19.6", "", { "dependencies": { "@bgord/tools": "1.5.14", "emittery": "2.0.0", "hono": "4.12.25", "node-cache": "5.1.2" }, "peerDependencies": { "better-auth": "1.6.18", "croner": "10.0.1", "csv": "6.5.1", "nodemailer": "8.0.11", "resend": "6.12.4", "yazl": "3.3.1" }, "optionalPeers": ["better-auth", "croner", "csv", "nodemailer", "resend", "yazl"] }, "sha512-mmSZqW2FYq/8WMhT1AoLpGvagYIC1mtxktUU9OzMTy0oBt+zY0cfuJiWpQwZq5pW0R47HvnLFxclQDUR0EbUjQ=="],
 
-    "@bgord/design": ["@bgord/design@1.6.16", "", {}, "sha512-7lnDcxzWETtDJQiD/OPKNRZIJjiqissu8LKfIXcNYStSxZHDiuRWJDcQW9WtBEAiyLzupC2j4zTEw0qTJos8Mg=="],
+    "@bgord/design": ["@bgord/design@1.6.17", "", {}, "sha512-LoF9WXkNBgL3T/rdnhzCKYc+OXRQGrHiizwSLerELyGnaR1kHXuuybIufFHkxEz4qzkxoh9ls5iCslGeECz3bQ=="],
 
     "@bgord/tools": ["@bgord/tools@1.5.14", "", { "dependencies": { "temporal-polyfill": "0.3.2", "valibot": "1.4.1" } }, "sha512-uZL99J619htE0QYw9ST6AWuPm4TSbAK7YacSFxorDhVZ8nYE1Bj3TSkjHcoY0/4XN2rhQl5gEPgtDiQah49PNg=="],
 
