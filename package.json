@@ -32,7 +32,7 @@
     "@bgord/design": "1.6.20",
     "@bgord/ui": "0.9.4",
     "@hcaptcha/react-hcaptcha": "2.0.2",
-    "@tanstack/react-router": "1.170.16",
+    "@tanstack/react-router": "1.170.17",
     "better-auth": "1.6.23",
     "better-sqlite3": "12.11.1",
     "drizzle-orm": "0.45.2",
