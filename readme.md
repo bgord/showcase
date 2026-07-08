@@ -361,6 +361,7 @@ infra/
 │       └── tmp
 │           └── 1781603087670.html
 ├── bootstrap.ts
+├── config.ts
 ├── db.ts
 ├── e2e
 │   └── home.spec.ts
