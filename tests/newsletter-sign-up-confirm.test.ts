@@ -9,7 +9,7 @@ import * as mocks from "./mocks";
 const url = (revision: tools.RevisionValueType = 0) =>
   `/api/newsletter/${mocks.newsletterSignUpId}/confirm/${mocks.newsletterSignUpRequestToken}/${revision}`;
 
-describe(`GET ${url()}`, async () => {
+describe("GET /api/newsletter/:newsletterSignUpId/confirm/:newsletterSignUpRequestToken/:revision", async () => {
   const di = await bootstrap();
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);

@@ -9,7 +9,7 @@ import * as testcases from "./testcases";
 
 const url = `/api/newsletter/${mocks.newsletterSignUpId}/confirmation-resend/${mocks.newsletterSignUpRequestToken}`;
 
-describe(`POST ${url}`, async () => {
+describe("POST /api/newsletter/:newsletterSignUpId/confirmation-resend/:newsletterSignUpRequestToken", async () => {
   const di = await bootstrap();
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);

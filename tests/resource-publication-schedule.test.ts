@@ -12,7 +12,7 @@ const url = `/api/publishing/${mocks.resourceId}/publication/schedule`;
 
 const body = JSON.stringify({ scheduledFor: mocks.resourceScheduledFor.ms });
 
-describe(`POST ${url}`, async () => {
+describe("POST /api/publishing/:resourceId/publication/schedule", async () => {
   const di = await bootstrap();
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);

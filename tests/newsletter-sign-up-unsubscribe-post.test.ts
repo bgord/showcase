@@ -8,7 +8,7 @@ import * as testcases from "./testcases";
 
 const url = `/api/newsletter/${mocks.newsletterSignUpId}/unsubscribe/${mocks.newsletterSignUpRequestToken}`;
 
-describe(`POST ${url}`, async () => {
+describe("POST /api/newsletter/:newsletterSignUpId/unsubscribe/:newsletterSignUpRequestToken", async () => {
   const di = await bootstrap();
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);

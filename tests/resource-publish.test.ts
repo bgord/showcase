@@ -10,7 +10,7 @@ import * as testcases from "./testcases";
 
 const url = `/api/publishing/${mocks.resourceId}/publish`;
 
-describe(`POST ${url}`, async () => {
+describe("POST /api/publishing/:resourceId/publish", async () => {
   const di = await bootstrap();
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
