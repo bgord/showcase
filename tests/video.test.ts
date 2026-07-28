@@ -7,9 +7,10 @@ import * as mocks from "./mocks";
 
 describe("Video", async () => {
   const di = await bootstrap();
+  const deps = { ...di.Adapters.System, ...di.Tools };
 
   test("build new aggregate", () => {
-    const video = Showcase.Aggregates.Video.build(mocks.resourceId, [], di.Adapters.System);
+    const video = Showcase.Aggregates.Video.build(mocks.resourceId, [], deps);
 
     expect(video.pullEvents()).toEqual([]);
   });
@@ -22,7 +23,7 @@ describe("Video", async () => {
         mocks.resourceId,
         mocks.videoObjectKey,
         { title: mocks.videoTitle, date: mocks.videoDate },
-        di.Adapters.System,
+        deps,
       );
 
       expect(video.pullEvents()).toEqual([mocks.GenericVideoUploadedEvent]);
@@ -30,11 +31,7 @@ describe("Video", async () => {
   });
 
   test("delete", async () => {
-    const video = Showcase.Aggregates.Video.build(
-      mocks.resourceId,
-      [mocks.GenericVideoUploadedEvent],
-      di.Adapters.System,
-    );
+    const video = Showcase.Aggregates.Video.build(mocks.resourceId, [mocks.GenericVideoUploadedEvent], deps);
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => video.delete());
 
@@ -42,7 +39,7 @@ describe("Video", async () => {
   });
 
   test("delete - VideoIsCreated - draft", async () => {
-    const video = Showcase.Aggregates.Video.build(mocks.resourceId, [], di.Adapters.System);
+    const video = Showcase.Aggregates.Video.build(mocks.resourceId, [], deps);
 
     expect(() => video.delete()).toThrow(Showcase.Invariants.VideoIsCreated.error);
   });
@@ -51,7 +48,7 @@ describe("Video", async () => {
     const video = Showcase.Aggregates.Video.build(
       mocks.resourceId,
       [mocks.GenericVideoUploadedEvent, mocks.GenericVideoDeletedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => video.delete()).toThrow(Showcase.Invariants.VideoIsCreated.error);

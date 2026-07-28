@@ -24,11 +24,10 @@ import { createHandler } from "./web/entry-server";
   registerCronTasks(di);
   registerSseHandlers(di);
 
-  await new AdminAccountCreator({
-    ...di.Adapters.System,
-    EventStore: di.Tools.EventStore,
-    Auth: di.Tools.Auth.config,
-  }).create(di.Env.ADMIN_USERNAME, di.Env.ADMIN_PASSWORD);
+  await new AdminAccountCreator({ ...di.Adapters.System, ...di.Tools, Auth: di.Tools.Auth.config }).create(
+    di.Env.ADMIN_USERNAME,
+    di.Env.ADMIN_PASSWORD,
+  );
 
   const app = Bun.serve({
     port: di.Env.PORT,

@@ -4,6 +4,7 @@ import * as Newsletter from "+newsletter";
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   EventStore: bg.EventStorePort<Newsletter.Aggregates.NewsletterSignUpEventType>;
 };
 

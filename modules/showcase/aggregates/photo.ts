@@ -6,7 +6,11 @@ import * as VO from "+showcase/value-objects";
 
 export type PhotoEventType = Events.PhotoUploadedEventType | Events.PhotoDeletedEventType;
 
-type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
+type Dependencies = {
+  IdProvider: bg.IdProviderPort;
+  Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
+};
 
 export class Photo {
   // Stryker disable all

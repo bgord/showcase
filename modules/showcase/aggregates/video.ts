@@ -6,7 +6,11 @@ import * as VO from "+showcase/value-objects";
 
 export type VideoEventType = Events.VideoUploadedEventType | Events.VideoDeletedEventType;
 
-type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
+type Dependencies = {
+  IdProvider: bg.IdProviderPort;
+  Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
+};
 
 export class Video {
   // Stryker disable all

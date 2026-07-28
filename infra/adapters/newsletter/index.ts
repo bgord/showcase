@@ -10,6 +10,7 @@ import { createNewsletterSignUpRepository } from "./newsletter-sign-up-repositor
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   EventStore: bg.EventStorePort<Newsletter.Aggregates.NewsletterSignUpEventType>;
 };
 

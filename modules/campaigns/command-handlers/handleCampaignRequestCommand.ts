@@ -12,6 +12,7 @@ type AcceptedEvent = Campaigns.Events.CampaignRequestedEventType;
 type Dependencies = {
   Clock: bg.ClockPort;
   IdProvider: bg.IdProviderPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   EventStore: bg.EventStorePort<AcceptedEvent>;
   CampaignRequestedTodayCountQuery: Campaigns.Queries.CampaignRequestedTodayCount;
   MailingListRecipientsCountOHQ: Newsletter.OHQ.MailingListRecipientsCount;

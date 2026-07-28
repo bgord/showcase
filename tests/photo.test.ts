@@ -7,9 +7,10 @@ import * as mocks from "./mocks";
 
 describe("Photo", async () => {
   const di = await bootstrap();
+  const deps = { ...di.Adapters.System, ...di.Tools };
 
   test("build new aggregate", () => {
-    const photo = Showcase.Aggregates.Photo.build(mocks.resourceId, [], di.Adapters.System);
+    const photo = Showcase.Aggregates.Photo.build(mocks.resourceId, [], deps);
 
     expect(photo.pullEvents()).toEqual([]);
   });
@@ -23,7 +24,7 @@ describe("Photo", async () => {
         mocks.photoObjectKey,
         mocks.photoThumbnailObjectKey,
         { title: mocks.photoTitle, location: mocks.photoLocation, date: mocks.photoDate },
-        di.Adapters.System,
+        deps,
       );
 
       expect(photo.pullEvents()).toEqual([mocks.GenericPhotoUploadedEvent]);
@@ -31,11 +32,7 @@ describe("Photo", async () => {
   });
 
   test("delete", async () => {
-    const photo = Showcase.Aggregates.Photo.build(
-      mocks.resourceId,
-      [mocks.GenericPhotoUploadedEvent],
-      di.Adapters.System,
-    );
+    const photo = Showcase.Aggregates.Photo.build(mocks.resourceId, [mocks.GenericPhotoUploadedEvent], deps);
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => photo.delete());
 
@@ -43,7 +40,7 @@ describe("Photo", async () => {
   });
 
   test("delete - PhotoIsCreated - draft", async () => {
-    const photo = Showcase.Aggregates.Photo.build(mocks.resourceId, [], di.Adapters.System);
+    const photo = Showcase.Aggregates.Photo.build(mocks.resourceId, [], deps);
 
     expect(() => photo.delete()).toThrow(Showcase.Invariants.PhotoIsCreated.error);
   });
@@ -52,7 +49,7 @@ describe("Photo", async () => {
     const photo = Showcase.Aggregates.Photo.build(
       mocks.resourceId,
       [mocks.GenericPhotoUploadedEvent, mocks.GenericPhotoDeletedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => photo.delete()).toThrow(Showcase.Invariants.PhotoIsCreated.error);

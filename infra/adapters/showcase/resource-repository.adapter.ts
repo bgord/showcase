@@ -4,6 +4,7 @@ import * as Showcase from "+showcase";
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   EventStore: bg.EventStorePort<Showcase.Aggregates.ResourceEventType>;
 };
 

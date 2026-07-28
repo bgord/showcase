@@ -9,6 +9,7 @@ describe("ResourceManager", async () => {
 
   const ohs = new Showcase.Services.ResourceManager({
     ...di.Adapters.System,
+    ...di.Tools,
     ResourceExistsQuery: di.Adapters.Showcase.ResourceExistsQuery,
     repo: di.Adapters.Showcase.ResourceRepository,
   });

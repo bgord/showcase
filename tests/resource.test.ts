@@ -7,9 +7,10 @@ import * as mocks from "./mocks";
 
 describe("Resource", async () => {
   const di = await bootstrap();
+  const deps = { ...di.Adapters.System, ...di.Tools };
 
   test("build new aggregate", () => {
-    const resource = Showcase.Aggregates.Resource.build(mocks.resourceId, [], di.Adapters.System);
+    const resource = Showcase.Aggregates.Resource.build(mocks.resourceId, [], deps);
 
     expect(resource.pullEvents()).toEqual([]);
   });
@@ -21,7 +22,7 @@ describe("Resource", async () => {
       const resource = Showcase.Aggregates.Resource.create(
         mocks.resourceId,
         Showcase.VO.ResourceKindEnum.audio,
-        di.Adapters.System,
+        deps,
       );
 
       expect(resource.pullEvents()).toEqual([mocks.GenericResourceCreatedEvent]);
@@ -32,7 +33,7 @@ describe("Resource", async () => {
     const resource = Showcase.Aggregates.Resource.build(
       mocks.resourceId,
       [mocks.GenericResourceCreatedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => resource.publish());
@@ -44,7 +45,7 @@ describe("Resource", async () => {
     const resource = Showcase.Aggregates.Resource.build(
       mocks.resourceId,
       [mocks.GenericResourceCreatedEvent, mocks.GenericResourcePublicationScheduledNowEvent],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => resource.publish());
@@ -60,7 +61,7 @@ describe("Resource", async () => {
         mocks.GenericResourcePublishedAudioEvent,
         mocks.GenericResourceUnpublishedEvent,
       ],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => resource.publish());
@@ -70,7 +71,7 @@ describe("Resource", async () => {
   });
 
   test("publish - ResourceIsNotPublished - created", async () => {
-    const resource = Showcase.Aggregates.Resource.build(mocks.resourceId, [], di.Adapters.System);
+    const resource = Showcase.Aggregates.Resource.build(mocks.resourceId, [], deps);
 
     expect(() => resource.publish()).toThrow(Showcase.Invariants.ResourceIsNotPublished.error);
   });
@@ -79,7 +80,7 @@ describe("Resource", async () => {
     const resource = Showcase.Aggregates.Resource.build(
       mocks.resourceId,
       [mocks.GenericResourceCreatedEvent, mocks.GenericResourcePublishedAudioEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => resource.publish()).toThrow(Showcase.Invariants.ResourceIsNotPublished.error);
@@ -93,7 +94,7 @@ describe("Resource", async () => {
         mocks.GenericResourcePublishedAudioEvent,
         mocks.GenericResourceDeletedAudioEvent,
       ],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => resource.publish()).toThrow(Showcase.Invariants.ResourceIsNotPublished.error);
@@ -103,7 +104,7 @@ describe("Resource", async () => {
     const resource = Showcase.Aggregates.Resource.build(
       mocks.resourceId,
       [mocks.GenericResourcePublishedAudioEvent, mocks.GenericResourcePublicationScheduledEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => resource.publish()).toThrow(Showcase.Invariants.ResourcePublicationTimeArrived.error);
@@ -113,7 +114,7 @@ describe("Resource", async () => {
     const resource = Showcase.Aggregates.Resource.build(
       mocks.resourceId,
       [mocks.GenericResourceCreatedEvent, mocks.GenericResourcePublishedAudioEvent],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => resource.unpublish());
@@ -122,7 +123,7 @@ describe("Resource", async () => {
   });
 
   test("unpublish - ResourceIsPublished - created", async () => {
-    const resource = Showcase.Aggregates.Resource.build(mocks.resourceId, [], di.Adapters.System);
+    const resource = Showcase.Aggregates.Resource.build(mocks.resourceId, [], deps);
 
     expect(() => resource.unpublish()).toThrow(Showcase.Invariants.ResourceIsPublished.error);
   });
@@ -131,7 +132,7 @@ describe("Resource", async () => {
     const resource = Showcase.Aggregates.Resource.build(
       mocks.resourceId,
       [mocks.GenericResourceCreatedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => resource.unpublish()).toThrow(Showcase.Invariants.ResourceIsPublished.error);
@@ -141,7 +142,7 @@ describe("Resource", async () => {
     const resource = Showcase.Aggregates.Resource.build(
       mocks.resourceId,
       [mocks.GenericResourceCreatedEvent, mocks.GenericResourcePublicationScheduledEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => resource.unpublish()).toThrow(Showcase.Invariants.ResourceIsPublished.error);
@@ -155,7 +156,7 @@ describe("Resource", async () => {
         mocks.GenericResourcePublicationScheduledEvent,
         mocks.GenericResourceDeletedAudioEvent,
       ],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => resource.unpublish()).toThrow(Showcase.Invariants.ResourceIsPublished.error);
@@ -165,7 +166,7 @@ describe("Resource", async () => {
     const resource = Showcase.Aggregates.Resource.build(
       mocks.resourceId,
       [mocks.GenericResourceCreatedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => resource.delete());
@@ -174,7 +175,7 @@ describe("Resource", async () => {
   });
 
   test("delete - ResourceIsDraft - created", async () => {
-    const resource = Showcase.Aggregates.Resource.build(mocks.resourceId, [], di.Adapters.System);
+    const resource = Showcase.Aggregates.Resource.build(mocks.resourceId, [], deps);
 
     expect(() => resource.delete()).toThrow(Showcase.Invariants.ResourceIsDraft.error);
   });
@@ -183,7 +184,7 @@ describe("Resource", async () => {
     const resource = Showcase.Aggregates.Resource.build(
       mocks.resourceId,
       [mocks.GenericResourcePublishedAudioEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => resource.delete()).toThrow(Showcase.Invariants.ResourceIsDraft.error);
@@ -193,7 +194,7 @@ describe("Resource", async () => {
     const resource = Showcase.Aggregates.Resource.build(
       mocks.resourceId,
       [mocks.GenericResourceCreatedEvent, mocks.GenericResourcePublicationScheduledEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => resource.delete()).toThrow(Showcase.Invariants.ResourceIsDraft.error);
@@ -203,7 +204,7 @@ describe("Resource", async () => {
     const resource = Showcase.Aggregates.Resource.build(
       mocks.resourceId,
       [mocks.GenericResourceCreatedEvent, mocks.GenericResourceDeletedAudioEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => resource.delete()).toThrow(Showcase.Invariants.ResourceIsDraft.error);
@@ -213,7 +214,7 @@ describe("Resource", async () => {
     const resource = Showcase.Aggregates.Resource.build(
       mocks.resourceId,
       [mocks.GenericResourceCreatedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () =>
@@ -224,7 +225,7 @@ describe("Resource", async () => {
   });
 
   test("schedulePublication - ResourceIsDraft - created", async () => {
-    const resource = Showcase.Aggregates.Resource.build(mocks.resourceId, [], di.Adapters.System);
+    const resource = Showcase.Aggregates.Resource.build(mocks.resourceId, [], deps);
 
     expect(() => resource.schedulePublication(mocks.resourceScheduledFor.ms)).toThrow(
       Showcase.Invariants.ResourceIsDraft.error,
@@ -235,7 +236,7 @@ describe("Resource", async () => {
     const resource = Showcase.Aggregates.Resource.build(
       mocks.resourceId,
       [mocks.GenericResourceCreatedEvent, mocks.GenericResourcePublishedAudioEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => resource.schedulePublication(mocks.resourceScheduledFor.ms)).toThrow(
@@ -247,7 +248,7 @@ describe("Resource", async () => {
     const resource = Showcase.Aggregates.Resource.build(
       mocks.resourceId,
       [mocks.GenericResourceCreatedEvent, mocks.GenericResourcePublicationScheduledEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => resource.schedulePublication(mocks.resourceScheduledFor.ms)).toThrow(
@@ -263,7 +264,7 @@ describe("Resource", async () => {
         mocks.GenericResourcePublicationScheduledEvent,
         mocks.GenericResourceDeletedAudioEvent,
       ],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => resource.schedulePublication(mocks.resourceScheduledFor.ms)).toThrow(
@@ -275,7 +276,7 @@ describe("Resource", async () => {
     const resource = Showcase.Aggregates.Resource.build(
       mocks.resourceId,
       [mocks.GenericResourceCreatedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => resource.schedulePublication(mocks.resourceScheduledForNow.ms)).toThrow(
@@ -287,7 +288,7 @@ describe("Resource", async () => {
     const resource = Showcase.Aggregates.Resource.build(
       mocks.resourceId,
       [mocks.GenericResourceCreatedEvent, mocks.GenericResourcePublicationScheduledEvent],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => resource.cancelPublication());
@@ -297,7 +298,7 @@ describe("Resource", async () => {
   });
 
   test("cancelPublication - ResourceIsScheduled - created", async () => {
-    const resource = Showcase.Aggregates.Resource.build(mocks.resourceId, [], di.Adapters.System);
+    const resource = Showcase.Aggregates.Resource.build(mocks.resourceId, [], deps);
 
     expect(() => resource.cancelPublication()).toThrow(Showcase.Invariants.ResourceIsScheduled.error);
   });
@@ -306,7 +307,7 @@ describe("Resource", async () => {
     const resource = Showcase.Aggregates.Resource.build(
       mocks.resourceId,
       [mocks.GenericResourceCreatedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => resource.cancelPublication()).toThrow(Showcase.Invariants.ResourceIsScheduled.error);
@@ -316,7 +317,7 @@ describe("Resource", async () => {
     const resource = Showcase.Aggregates.Resource.build(
       mocks.resourceId,
       [mocks.GenericResourceCreatedEvent, mocks.GenericResourcePublishedAudioEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => resource.cancelPublication()).toThrow(Showcase.Invariants.ResourceIsScheduled.error);
@@ -330,7 +331,7 @@ describe("Resource", async () => {
         mocks.GenericResourcePublishedAudioEvent,
         mocks.GenericResourceDeletedAudioEvent,
       ],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => resource.cancelPublication()).toThrow(Showcase.Invariants.ResourceIsScheduled.error);

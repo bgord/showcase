@@ -6,6 +6,7 @@ import { ResourceIsNotDuplicated } from "../invariants/resource-is-not-duplicate
 type Dependencies = {
   Clock: bg.ClockPort;
   IdProvider: bg.IdProviderPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   ResourceExistsQuery: Showcase.Queries.ResourceExists;
   repo: Showcase.Ports.ResourceRepositoryPort;
 };

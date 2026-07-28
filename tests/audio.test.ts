@@ -7,9 +7,10 @@ import * as mocks from "./mocks";
 
 describe("Audio", async () => {
   const di = await bootstrap();
+  const deps = { ...di.Adapters.System, ...di.Tools };
 
   test("build new aggregate", () => {
-    const audio = Showcase.Aggregates.Audio.build(mocks.resourceId, [], di.Adapters.System);
+    const audio = Showcase.Aggregates.Audio.build(mocks.resourceId, [], deps);
 
     expect(audio.pullEvents()).toEqual([]);
   });
@@ -22,7 +23,7 @@ describe("Audio", async () => {
         mocks.resourceId,
         mocks.audioObjectKey,
         { title: mocks.audioTitle, date: mocks.audioDate },
-        di.Adapters.System,
+        deps,
       );
 
       expect(audio.pullEvents()).toEqual([mocks.GenericAudioUploadedEvent]);
@@ -30,11 +31,7 @@ describe("Audio", async () => {
   });
 
   test("delete", async () => {
-    const audio = Showcase.Aggregates.Audio.build(
-      mocks.resourceId,
-      [mocks.GenericAudioUploadedEvent],
-      di.Adapters.System,
-    );
+    const audio = Showcase.Aggregates.Audio.build(mocks.resourceId, [mocks.GenericAudioUploadedEvent], deps);
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => audio.delete());
 
@@ -42,7 +39,7 @@ describe("Audio", async () => {
   });
 
   test("delete - AudioIsCreated - draft", async () => {
-    const audio = Showcase.Aggregates.Audio.build(mocks.resourceId, [], di.Adapters.System);
+    const audio = Showcase.Aggregates.Audio.build(mocks.resourceId, [], deps);
 
     expect(() => audio.delete()).toThrow(Showcase.Invariants.AudioIsCreated.error);
   });
@@ -51,7 +48,7 @@ describe("Audio", async () => {
     const audio = Showcase.Aggregates.Audio.build(
       mocks.resourceId,
       [mocks.GenericAudioUploadedEvent, mocks.GenericAudioDeletedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => audio.delete()).toThrow(Showcase.Invariants.AudioIsCreated.error);

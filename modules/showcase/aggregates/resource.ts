@@ -13,7 +13,11 @@ export type ResourceEventType =
   | Events.ResourcePublicationScheduledEventType
   | Events.ResourcePublicationCanceledEventType;
 
-type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
+type Dependencies = {
+  IdProvider: bg.IdProviderPort;
+  Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
+};
 
 export class Resource {
   // Stryker disable all

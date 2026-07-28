@@ -8,6 +8,7 @@ import { VideoKeyFactory } from "../value-objects/video-key";
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   TemporaryFile: bg.TemporaryFilePort;
   RemoteFileStorage: bg.RemoteFileStoragePort;
   ResourceManager: Showcase.Services.ResourceManager;

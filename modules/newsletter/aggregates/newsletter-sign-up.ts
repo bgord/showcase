@@ -11,7 +11,11 @@ export type NewsletterSignUpEventType =
   | Events.NewsletterSignUpUnsubscribedEventType
   | Events.NewsletterSignUpConfirmationResentEventType;
 
-type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
+type Dependencies = {
+  IdProvider: bg.IdProviderPort;
+  Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
+};
 
 export class NewsletterSignUp {
   // Stryker disable all

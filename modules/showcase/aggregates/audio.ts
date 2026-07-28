@@ -6,7 +6,11 @@ import * as VO from "+showcase/value-objects";
 
 export type AudioEventType = Events.AudioUploadedEventType | Events.AudioDeletedEventType;
 
-type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
+type Dependencies = {
+  IdProvider: bg.IdProviderPort;
+  Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
+};
 
 export class Audio {
   // Stryker disable all

@@ -10,6 +10,7 @@ type Dependencies = {
   Logger: bg.LoggerPort;
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   Auth: AuthInstance;
   EventStore: bg.EventStorePort<Auth.Events.AccountCreatedEventType>;
 };

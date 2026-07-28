@@ -28,6 +28,7 @@ const tables = [
   for (const table of tables) await db.delete(table);
 
   const di = await bootstrap();
+  const deps = { ...di.Adapters.System, ...di.Tools };
 
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
@@ -44,7 +45,7 @@ const tables = [
         v.parse(Newsletter.VO.NewsletterSignUpEmail, email),
         now.ms,
         v.parse(Newsletter.VO.NewsletterSignUpRequestToken, di.Adapters.System.IdProvider.generate()),
-        di.Adapters.System,
+        deps,
       );
 
       await di.Tools.EventStore.save(facility.pullEvents());

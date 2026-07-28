@@ -7,6 +7,7 @@ type Dependencies = {
   repo: Newsletter.Ports.NewsletterSignUpRepositoryPort;
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   GetEmailCountQuery: Newsletter.Queries.GetEmailCount;
 };
 

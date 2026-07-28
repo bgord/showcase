@@ -7,13 +7,10 @@ import * as mocks from "./mocks";
 
 describe("NewsletterSignUp", async () => {
   const di = await bootstrap();
+  const deps = { ...di.Adapters.System, ...di.Tools };
 
   test("build new aggregate", () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
-      mocks.newsletterSignUpId,
-      [],
-      di.Adapters.System,
-    );
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(mocks.newsletterSignUpId, [], deps);
 
     expect(newsletterSignup.pullEvents()).toEqual([]);
   });
@@ -27,7 +24,7 @@ describe("NewsletterSignUp", async () => {
         mocks.newsletterSignUpEmail,
         mocks.T0.ms,
         mocks.newsletterSignUpRequestToken,
-        di.Adapters.System,
+        deps,
       );
 
       expect(newsletterSignup.pullEvents()).toEqual([mocks.GenericNewsletterSignUpRequestedEvent]);
@@ -38,7 +35,7 @@ describe("NewsletterSignUp", async () => {
     const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignUpId,
       [mocks.GenericNewsletterSignUpRequestedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () =>
@@ -49,11 +46,7 @@ describe("NewsletterSignUp", async () => {
   });
 
   test("confirm - NewsletterSignupIsUnconfirmed - draft", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
-      mocks.newsletterSignUpId,
-      [],
-      di.Adapters.System,
-    );
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(mocks.newsletterSignUpId, [], deps);
 
     expect(() => newsletterSignup.confirm(mocks.anotherNewsletterSignUpRequestToken)).toThrow(
       Newsletter.Invariants.NewsletterSignUpIsUnconfirmed.error,
@@ -64,7 +57,7 @@ describe("NewsletterSignUp", async () => {
     const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignUpId,
       [mocks.GenericNewsletterSignUpRequestedEvent, mocks.GenericNewsletterSignUpConfirmedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => newsletterSignup.confirm(mocks.newsletterSignUpRequestToken)).toThrow(
@@ -76,7 +69,7 @@ describe("NewsletterSignUp", async () => {
     const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignUpId,
       [mocks.GenericNewsletterSignUpRequestedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => newsletterSignup.confirm(mocks.anotherNewsletterSignUpRequestToken)).toThrow(
@@ -88,7 +81,7 @@ describe("NewsletterSignUp", async () => {
     const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignUpId,
       [mocks.GenericNewsletterSignUpRequestedInactiveEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => newsletterSignup.confirm(mocks.newsletterSignUpRequestToken)).toThrow(
@@ -100,7 +93,7 @@ describe("NewsletterSignUp", async () => {
     const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignUpId,
       [mocks.GenericNewsletterSignUpRequestedEvent, mocks.GenericNewsletterSignUpConfirmedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () =>
@@ -111,11 +104,7 @@ describe("NewsletterSignUp", async () => {
   });
 
   test("unsubscribe - NewsletterSignupIsActive - draft", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
-      mocks.newsletterSignUpId,
-      [],
-      di.Adapters.System,
-    );
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(mocks.newsletterSignUpId, [], deps);
 
     expect(() => newsletterSignup.unsubscribe(mocks.newsletterSignUpRequestToken)).toThrow(
       Newsletter.Invariants.NewsletterSignUpIsActive.error,
@@ -126,7 +115,7 @@ describe("NewsletterSignUp", async () => {
     const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignUpId,
       [mocks.GenericNewsletterSignUpRequestedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => newsletterSignup.unsubscribe(mocks.newsletterSignUpRequestToken)).toThrow(
@@ -138,7 +127,7 @@ describe("NewsletterSignUp", async () => {
     const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignUpId,
       [mocks.GenericNewsletterSignUpRequestedInactiveEvent, mocks.GenericNewsletterSignUpConfirmedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => newsletterSignup.unsubscribe(mocks.anotherNewsletterSignUpRequestToken)).toThrow(
@@ -150,7 +139,7 @@ describe("NewsletterSignUp", async () => {
     const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignUpId,
       [mocks.GenericNewsletterSignUpRequestedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () =>
@@ -167,7 +156,7 @@ describe("NewsletterSignUp", async () => {
         mocks.GenericNewsletterSignUpRequestedEvent,
         ...tools.repeat(mocks.GenericNewsletterSignUpConfirmationResentEvent, 2),
       ],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () =>
@@ -180,11 +169,7 @@ describe("NewsletterSignUp", async () => {
   });
 
   test("NewsletterSignupIsUnconfirmed - draft", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
-      mocks.newsletterSignUpId,
-      [],
-      di.Adapters.System,
-    );
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(mocks.newsletterSignUpId, [], deps);
 
     expect(() => newsletterSignup.resend(mocks.newsletterSignUpRequestToken)).toThrow(
       Newsletter.Invariants.NewsletterSignUpIsUnconfirmed.error,
@@ -195,7 +180,7 @@ describe("NewsletterSignUp", async () => {
     const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignUpId,
       [mocks.GenericNewsletterSignUpRequestedEvent, mocks.GenericNewsletterSignUpConfirmedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => newsletterSignup.resend(mocks.newsletterSignUpRequestToken)).toThrow(
@@ -207,7 +192,7 @@ describe("NewsletterSignUp", async () => {
     const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignUpId,
       [mocks.GenericNewsletterSignUpRequestedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => newsletterSignup.resend(mocks.anotherNewsletterSignUpRequestToken)).toThrow(
@@ -222,7 +207,7 @@ describe("NewsletterSignUp", async () => {
         mocks.GenericNewsletterSignUpRequestedEvent,
         ...tools.repeat(mocks.GenericNewsletterSignUpConfirmationResentEvent, 3),
       ],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => newsletterSignup.resend(mocks.newsletterSignUpRequestToken)).toThrow(
@@ -234,7 +219,7 @@ describe("NewsletterSignUp", async () => {
     const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignUpId,
       [mocks.GenericNewsletterSignUpRequestedInactiveEvent],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => newsletterSignup.expire());
@@ -244,11 +229,7 @@ describe("NewsletterSignUp", async () => {
   });
 
   test("expire - NewsletterSignupIsUnconfirmed - draft", async () => {
-    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
-      mocks.newsletterSignUpId,
-      [],
-      di.Adapters.System,
-    );
+    const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(mocks.newsletterSignUpId, [], deps);
 
     expect(() => newsletterSignup.expire()).toThrow(
       Newsletter.Invariants.NewsletterSignUpIsUnconfirmed.error,
@@ -259,7 +240,7 @@ describe("NewsletterSignUp", async () => {
     const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignUpId,
       [mocks.GenericNewsletterSignUpRequestedEvent, mocks.GenericNewsletterSignUpConfirmedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => newsletterSignup.expire()).toThrow(
@@ -271,7 +252,7 @@ describe("NewsletterSignUp", async () => {
     const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
       mocks.newsletterSignUpId,
       [mocks.GenericNewsletterSignUpRequestedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => newsletterSignup.expire()).toThrow(

@@ -13,6 +13,8 @@ import * as Showcase from "+showcase";
 // IDs
 export const correlationId = "00000000-0000-0000-0000-000000000000";
 
+export const commit = bg.CommitSha.fromString("a".repeat(40)).value;
+
 export const userId = v.parse(bg.UUID, "60aac9b2-2c16-4e94-b024-0951723e0bed");
 export const anotherUserId = v.parse(bg.UUID, "cd74d060-d5de-4a81-8ffb-b2dc46cd4451");
 export const historyId = v.parse(bg.UUID, "8d79bd87-1709-4c15-b40c-cd0fafaa0113");
@@ -113,6 +115,7 @@ export const GenericNewsletterSignUpRequestedEvent = {
   createdAt: T0.ms,
   stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignUpId),
   version: 1,
+  commit,
   name: "NEWSLETTER_SIGN_UP_REQUESTED_EVENT",
   payload: { id: newsletterSignUpId, email, requestToken: newsletterSignUpRequestToken, createdAt: T0.ms },
 } satisfies Newsletter.Events.NewsletterSignUpRequestedEventType;
@@ -123,6 +126,7 @@ export const GenericNewsletterSignUpRequestedInactiveEvent = {
   createdAt: T0.ms,
   stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignUpId),
   version: 1,
+  commit,
   name: "NEWSLETTER_SIGN_UP_REQUESTED_EVENT",
   payload: {
     id: newsletterSignUpId,
@@ -138,6 +142,7 @@ export const GenericNewsletterSignUpConfirmedEvent = {
   createdAt: T0.ms,
   stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignUpId),
   version: 1,
+  commit,
   name: "NEWSLETTER_SIGN_UP_CONFIRMED_EVENT",
   payload: { id: newsletterSignUpId },
 } satisfies Newsletter.Events.NewsletterSignUpConfirmedEventType;
@@ -148,6 +153,7 @@ export const GenericNewsletterSignUpUnsubscribedEvent = {
   createdAt: T0.ms,
   stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignUpId),
   version: 1,
+  commit,
   name: "NEWSLETTER_SIGN_UP_UNSUBSCRIBED_EVENT",
   payload: { id: newsletterSignUpId },
 } satisfies Newsletter.Events.NewsletterSignUpUnsubscribedEventType;
@@ -158,6 +164,7 @@ export const GenericNewsletterSignUpConfirmationResentEvent = {
   createdAt: T0.ms,
   stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignUpId),
   version: 1,
+  commit,
   name: "NEWSLETTER_SIGN_UP_CONFIRMATION_RESENT_EVENT",
   payload: {
     id: newsletterSignUpId,
@@ -173,6 +180,7 @@ export const GenericNewsletterSignUpConfirmationResentAtTheLimitEvent = {
   createdAt: T0.ms,
   stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignUpId),
   version: 1,
+  commit,
   name: "NEWSLETTER_SIGN_UP_CONFIRMATION_RESENT_EVENT",
   payload: {
     id: newsletterSignUpId,
@@ -188,6 +196,7 @@ export const GenericNewsletterSignUpExpiredEvent = {
   createdAt: T0.ms,
   stream: Newsletter.Aggregates.NewsletterSignUp.getStream(newsletterSignUpId),
   version: 1,
+  commit,
   name: "NEWSLETTER_SIGN_UP_EXPIRED_EVENT",
   payload: { id: newsletterSignUpId },
 } satisfies Newsletter.Events.NewsletterSignUpExpiredEventType;
@@ -198,6 +207,7 @@ export const GenericResourceCreatedEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
+  commit,
   name: "RESOURCE_CREATED_EVENT",
   payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.audio },
 } satisfies Showcase.Events.ResourceCreatedEventType;
@@ -208,6 +218,7 @@ export const GenericResourceCreatedPhotoEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
+  commit,
   name: "RESOURCE_CREATED_EVENT",
   payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.photo },
 } satisfies Showcase.Events.ResourceCreatedEventType;
@@ -218,6 +229,7 @@ export const GenericResourceCreatedVideoEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
+  commit,
   name: "RESOURCE_CREATED_EVENT",
   payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.video },
 } satisfies Showcase.Events.ResourceCreatedEventType;
@@ -228,6 +240,7 @@ export const GenericResourcePublishedAudioEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
+  commit,
   name: "RESOURCE_PUBLISHED_EVENT",
   payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.audio },
 } satisfies Showcase.Events.ResourcePublishedEventType;
@@ -238,6 +251,7 @@ export const GenericResourcePublishedVideoEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
+  commit,
   name: "RESOURCE_PUBLISHED_EVENT",
   payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.video },
 } satisfies Showcase.Events.ResourcePublishedEventType;
@@ -248,6 +262,7 @@ export const GenericResourcePublishedPhotoEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
+  commit,
   name: "RESOURCE_PUBLISHED_EVENT",
   payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.photo },
 } satisfies Showcase.Events.ResourcePublishedEventType;
@@ -258,6 +273,7 @@ export const GenericResourceRepublishedEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
+  commit,
   name: "RESOURCE_REPUBLISHED_EVENT",
   payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.audio },
 } satisfies Showcase.Events.ResourceRepublishedEventType;
@@ -268,6 +284,7 @@ export const GenericResourceUnpublishedEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
+  commit,
   name: "RESOURCE_UNPUBLISHED_EVENT",
   payload: { id: resourceId },
 } satisfies Showcase.Events.ResourceUnpublishedEventType;
@@ -278,6 +295,7 @@ export const GenericResourceDeletedAudioEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
+  commit,
   name: "RESOURCE_DELETED_EVENT",
   payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.audio },
 } satisfies Showcase.Events.ResourceDeletedEventType;
@@ -288,6 +306,7 @@ export const GenericResourceDeletedVideoEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
+  commit,
   name: "RESOURCE_DELETED_EVENT",
   payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.video },
 } satisfies Showcase.Events.ResourceDeletedEventType;
@@ -298,6 +317,7 @@ export const GenericResourceDeletedPhotoEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
+  commit,
   name: "RESOURCE_DELETED_EVENT",
   payload: { id: resourceId, kind: Showcase.VO.ResourceKindEnum.photo },
 } satisfies Showcase.Events.ResourceDeletedEventType;
@@ -308,6 +328,7 @@ export const GenericResourcePublicationScheduledEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
+  commit,
   name: "RESOURCE_PUBLICATION_SCHEDULED_EVENT",
   payload: { id: resourceId, scheduledFor: resourceScheduledFor.ms },
 } satisfies Showcase.Events.ResourcePublicationScheduledEventType;
@@ -318,6 +339,7 @@ export const GenericResourcePublicationCanceledEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
+  commit,
   name: "RESOURCE_PUBLICATION_CANCELED_EVENT",
   payload: { id: resourceId },
 } satisfies Showcase.Events.ResourcePublicationCanceledEventType;
@@ -328,6 +350,7 @@ export const GenericResourcePublicationScheduledNowEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Resource.getStream(resourceId),
   version: 1,
+  commit,
   name: "RESOURCE_PUBLICATION_SCHEDULED_EVENT",
   payload: { id: resourceId, scheduledFor: resourceScheduledForNow.ms },
 } satisfies Showcase.Events.ResourcePublicationScheduledEventType;
@@ -338,6 +361,7 @@ export const GenericPhotoUploadedEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Photo.getStream(resourceId),
   version: 1,
+  commit,
   name: "PHOTO_UPLOADED_EVENT",
   payload: {
     id: resourceId,
@@ -355,6 +379,7 @@ export const GenericPhotoDeletedEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Photo.getStream(resourceId),
   version: 1,
+  commit,
   name: "PHOTO_DELETED_EVENT",
   payload: { id: resourceId },
 } satisfies Showcase.Events.PhotoDeletedEventType;
@@ -365,6 +390,7 @@ export const GenericAudioUploadedEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Audio.getStream(resourceId),
   version: 1,
+  commit,
   name: "AUDIO_UPLOADED_EVENT",
   payload: { id: resourceId, key: audioObjectKey, title: audioTitle, date: audioDate },
 } satisfies Showcase.Events.AudioUploadedEventType;
@@ -375,6 +401,7 @@ export const GenericAudioDeletedEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Audio.getStream(resourceId),
   version: 1,
+  commit,
   name: "AUDIO_DELETED_EVENT",
   payload: { id: resourceId },
 } satisfies Showcase.Events.AudioDeletedEventType;
@@ -385,6 +412,7 @@ export const GenericVideoUploadedEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Video.getStream(resourceId),
   version: 1,
+  commit,
   name: "VIDEO_UPLOADED_EVENT",
   payload: { id: resourceId, key: videoObjectKey, title: videoTitle, date: videoDate },
 } satisfies Showcase.Events.VideoUploadedEventType;
@@ -395,6 +423,7 @@ export const GenericVideoDeletedEvent = {
   createdAt: T0.ms,
   stream: Showcase.Aggregates.Video.getStream(resourceId),
   version: 1,
+  commit,
   name: "VIDEO_DELETED_EVENT",
   payload: { id: resourceId },
 } satisfies Showcase.Events.VideoDeletedEventType;
@@ -405,6 +434,7 @@ export const GenericCampaignRequestedAudioEvent = {
   createdAt: T0.ms,
   stream: `campaign_${campaignId}`,
   version: 1,
+  commit,
   name: "CAMPAIGN_REQUESTED_EVENT",
   payload: { id: campaignId, recipients: tools.Int.nonNegative(1), trigger: triggerResourcePublishedAudio },
 } satisfies Campaigns.Events.CampaignRequestedEventType;
@@ -415,6 +445,7 @@ export const GenericCampaignRequestedVideoEvent = {
   createdAt: T0.ms,
   stream: `campaign_${campaignId}`,
   version: 1,
+  commit,
   name: "CAMPAIGN_REQUESTED_EVENT",
   payload: { id: campaignId, recipients: tools.Int.nonNegative(1), trigger: triggerResourcePublishedVideo },
 } satisfies Campaigns.Events.CampaignRequestedEventType;
@@ -425,6 +456,7 @@ export const GenericCampaignRequestedPhotoEvent = {
   createdAt: T0.ms,
   stream: `campaign_${campaignId}`,
   version: 1,
+  commit,
   name: "CAMPAIGN_REQUESTED_EVENT",
   payload: { id: campaignId, recipients: tools.Int.nonNegative(1), trigger: triggerResourcePublishedPhoto },
 } satisfies Campaigns.Events.CampaignRequestedEventType;
@@ -435,6 +467,7 @@ export const GenericHourHasPassedEvent = {
   createdAt: T0.ms,
   stream: "passage_of_time",
   version: 1,
+  commit,
   name: "HOUR_HAS_PASSED_EVENT",
   payload: { timestamp: hourHasPassedTimestamp.ms },
 } satisfies bg.System.Events.HourHasPassedEventType;
@@ -445,6 +478,7 @@ export const GenericAccountCreatedEvent = {
   createdAt: T0.ms,
   stream: `account_${userId}`,
   version: 1,
+  commit,
   name: "ACCOUNT_CREATED_EVENT",
   payload: { userId, timestamp: T0.ms },
 } satisfies Auth.Events.AccountCreatedEventType;
@@ -455,6 +489,7 @@ export const GenericUserLanguageSetEvent = {
   createdAt: T0.ms,
   stream: `preferences_${userId}`,
   version: 1,
+  commit,
   name: "USER_LANGUAGE_SET_EVENT",
   payload: { userId, language: languages.supported.en },
 } satisfies bg.Preferences.Events.UserLanguageSetEventType;
@@ -465,6 +500,7 @@ export const GenericUserLanguageSetPLEvent = {
   createdAt: T0.ms,
   stream: `preferences_${userId}`,
   version: 1,
+  commit,
   name: "USER_LANGUAGE_SET_EVENT",
   payload: { userId, language: languages.supported.pl },
 } satisfies bg.Preferences.Events.UserLanguageSetEventType;
