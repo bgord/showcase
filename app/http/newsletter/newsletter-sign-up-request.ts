@@ -14,14 +14,14 @@ export const NewsletterSignUpRequest = (deps: Dependencies) => async (c: hono.Co
   const context = new bg.RequestContextHonoAdapter(c);
   const body = await context.request.json();
 
-  const newsletterSignUpId = v.parse(Newsletter.VO.NewsletterSignUpId, deps.IdProvider.generate());
+  const id = v.parse(Newsletter.VO.NewsletterSignUpId, deps.IdProvider.generate());
   const requestToken = v.parse(Newsletter.VO.NewsletterSignUpRequestToken, deps.IdProvider.generate());
   const email = v.parse(Newsletter.VO.NewsletterSignUpEmail, body["email"]);
   const createdAt = deps.Clock.now().ms;
 
   const command = bg.command(
     Newsletter.Commands.NewsletterSignUpRequestCommand,
-    { payload: { id: newsletterSignUpId, email, requestToken, createdAt } },
+    { payload: { id, email, requestToken, createdAt } },
     deps,
   );
 

@@ -1,5 +1,4 @@
 import * as bg from "@bgord/bun";
-import * as tools from "@bgord/tools";
 import type hono from "hono";
 import * as v from "valibot";
 import type * as infra from "+infra";
@@ -15,12 +14,11 @@ export const ResourceUnpublish = (deps: Dependencies) => async (c: hono.Context<
   const context = new bg.RequestContextHonoAdapter(c);
   const params = context.request.params();
 
-  const resourceId = v.parse(Showcase.VO.ResourceId, params["resourceId"]);
-  const revision = tools.Revision.fromWeakETag(context.middleware.weakETag());
+  const id = v.parse(Showcase.VO.ResourceId, params["resourceId"]);
 
   const command = bg.command(
     Showcase.Commands.ResourceUnpublishCommand,
-    { revision, payload: { id: resourceId } },
+    { revision: context.middleware.revision.fromWeakETag(), payload: { id } },
     deps,
   );
 

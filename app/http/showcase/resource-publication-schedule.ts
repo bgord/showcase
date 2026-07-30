@@ -16,13 +16,12 @@ export const ResourcePublicationSchedule = (deps: Dependencies) => async (c: hon
   const params = context.request.params();
   const body = await context.request.json();
 
-  const resourceId = v.parse(Showcase.VO.ResourceId, params["resourceId"]);
+  const id = v.parse(Showcase.VO.ResourceId, params["resourceId"]);
   const scheduledFor = v.parse(tools.TimestampValue, body["scheduledFor"]);
-  const revision = tools.Revision.fromWeakETag(context.middleware.weakETag());
 
   const command = bg.command(
     Showcase.Commands.ResourcePublicationScheduleCommand,
-    { revision, payload: { id: resourceId, scheduledFor } },
+    { revision: context.middleware.revision.fromWeakETag(), payload: { id, scheduledFor } },
     deps,
   );
 

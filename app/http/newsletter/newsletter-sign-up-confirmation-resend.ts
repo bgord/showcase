@@ -1,5 +1,4 @@
 import * as bg from "@bgord/bun";
-import * as tools from "@bgord/tools";
 import type hono from "hono";
 import * as v from "valibot";
 import type * as infra from "+infra";
@@ -16,13 +15,12 @@ export const NewsletterSignUpConfirmationResend =
     const context = new bg.RequestContextHonoAdapter(c);
     const params = context.request.params();
 
-    const newsletterSignUpId = v.parse(Newsletter.VO.NewsletterSignUpId, params["newsletterSignUpId"]);
+    const id = v.parse(Newsletter.VO.NewsletterSignUpId, params["newsletterSignUpId"]);
     const requestToken = v.parse(Newsletter.VO.NewsletterSignUpRequestToken, params["requestToken"]);
-    const revision = tools.Revision.fromWeakETag(context.middleware.weakETag());
 
     const command = bg.command(
       Newsletter.Commands.NewsletterSignUpConfirmationResendCommand,
-      { revision, payload: { id: newsletterSignUpId, requestToken } },
+      { revision: context.middleware.revision.fromWeakETag(), payload: { id, requestToken } },
       deps,
     );
 
