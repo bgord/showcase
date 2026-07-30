@@ -12,9 +12,11 @@ type Dependencies = {
 };
 
 export const ResourcePublicationCancel = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-  const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
+  const context = new bg.RequestContextHonoAdapter(c);
+  const params = context.request.params();
 
-  const resourceId = v.parse(Showcase.VO.ResourceId, c.req.param("resourceId"));
+  const resourceId = v.parse(Showcase.VO.ResourceId, params["resourceId"]);
+  const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
 
   const command = bg.command(
     Showcase.Commands.ResourcePublicationCancelCommand,

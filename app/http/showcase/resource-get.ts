@@ -11,8 +11,12 @@ type Dependencies = {
 };
 
 export const ResourceGet = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-  const userId = c.get("user")?.id;
-  const key = v.parse(tools.ObjectKey, c.req.query("key"));
+  const context = new bg.RequestContextHonoAdapter(c);
+  const query = context.request.query();
+  const headers = context.request.headers();
+
+  const userId = context.identity.userId();
+  const key = v.parse(tools.ObjectKey, query["key"]);
   const resourceId = Showcase.VO.BaseKeyFactory.extract(key);
 
   const allowed = await deps.ResourceAccessPolicy.check(resourceId, { isAdmin: !!userId });
@@ -21,7 +25,7 @@ export const ResourceGet = (deps: Dependencies) => async (c: hono.Context<infra.
   const head = await deps.RemoteFileStorage.head(key);
   if (!head.exists) return c.notFound();
 
-  const ifNoneMatchHeader = c.req.header("if-none-match");
+  const ifNoneMatchHeader = headers.get("if-none-match");
   if (ifNoneMatchHeader && bg.Hash.fromString(ifNoneMatchHeader).matches(head.etag)) {
     return bg.CacheFileMustRevalidate.notModified(head);
   }

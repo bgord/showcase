@@ -12,11 +12,13 @@ type Dependencies = {
 };
 
 export const ResourcePublicationSchedule = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-  const body = await c.req.json();
-  const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
+  const context = new bg.RequestContextHonoAdapter(c);
+  const params = context.request.params();
+  const body = await context.request.json();
 
-  const resourceId = v.parse(Showcase.VO.ResourceId, c.req.param("resourceId"));
-  const scheduledFor = v.parse(tools.TimestampValue, body.scheduledFor);
+  const resourceId = v.parse(Showcase.VO.ResourceId, params["resourceId"]);
+  const scheduledFor = v.parse(tools.TimestampValue, body["scheduledFor"]);
+  const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
 
   const command = bg.command(
     Showcase.Commands.ResourcePublicationScheduleCommand,

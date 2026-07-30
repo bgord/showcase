@@ -11,11 +11,12 @@ type Dependencies = {
 };
 
 export const NewsletterSignUpRequest = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-  const body = await c.req.json();
+  const context = new bg.RequestContextHonoAdapter(c);
+  const body = await context.request.json();
 
-  const email = v.parse(Newsletter.VO.NewsletterSignUpEmail, body.email);
   const newsletterSignUpId = v.parse(Newsletter.VO.NewsletterSignUpId, deps.IdProvider.generate());
   const requestToken = v.parse(Newsletter.VO.NewsletterSignUpRequestToken, deps.IdProvider.generate());
+  const email = v.parse(Newsletter.VO.NewsletterSignUpEmail, body["email"]);
   const createdAt = deps.Clock.now().ms;
 
   const command = bg.command(
