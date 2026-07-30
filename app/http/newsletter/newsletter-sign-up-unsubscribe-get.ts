@@ -29,8 +29,8 @@ export const NewsletterSignUpUnsubscribeGet =
 
       await deps.CommandBus.emit(command);
 
-      return c.text("Unsubscribed from the newsletter.");
+      return new Response("Unsubscribed from the newsletter.");
     } catch (error) {
-      return c.text("Something went wrong.");
+      return new Response("Something went wrong.");
     }
   };

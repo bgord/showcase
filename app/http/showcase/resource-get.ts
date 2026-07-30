@@ -20,10 +20,10 @@ export const ResourceGet = (deps: Dependencies) => async (c: hono.Context<infra.
   const resourceId = Showcase.VO.BaseKeyFactory.extract(key);
 
   const allowed = await deps.ResourceAccessPolicy.check(resourceId, { isAdmin: !!userId });
-  if (!allowed) return c.notFound();
+  if (!allowed) return new Response(null, { status: 404 });
 
   const head = await deps.RemoteFileStorage.head(key);
-  if (!head.exists) return c.notFound();
+  if (!head.exists) return new Response(null, { status: 404 });
 
   const ifNoneMatchHeader = headers.get("if-none-match");
   if (ifNoneMatchHeader && bg.Hash.fromString(ifNoneMatchHeader).matches(head.etag)) {
@@ -31,7 +31,7 @@ export const ResourceGet = (deps: Dependencies) => async (c: hono.Context<infra.
   }
 
   const stream = await deps.RemoteFileStorage.getStream(key);
-  if (!stream) return c.notFound();
+  if (!stream) return new Response(null, { status: 404 });
 
   return new Response(stream, { headers: bg.CacheFileMustRevalidate.fresh(head) });
 };

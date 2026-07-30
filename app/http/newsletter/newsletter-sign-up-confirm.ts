@@ -28,8 +28,8 @@ export const NewsletterSignUpConfirm = (deps: Dependencies) => async (c: hono.Co
 
     await deps.CommandBus.emit(command);
 
-    return c.text("Newsletter sign up successful.");
+    return new Response("Newsletter sign up successful.");
   } catch (error) {
-    return c.text("Something went wrong.");
+    return new Response("Something went wrong.");
   }
 };
