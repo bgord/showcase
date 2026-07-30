@@ -18,7 +18,7 @@ export const ResourcePublicationSchedule = (deps: Dependencies) => async (c: hon
 
   const resourceId = v.parse(Showcase.VO.ResourceId, params["resourceId"]);
   const scheduledFor = v.parse(tools.TimestampValue, body["scheduledFor"]);
-  const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
+  const revision = tools.Revision.fromWeakETag(context.middleware.weakETag());
 
   const command = bg.command(
     Showcase.Commands.ResourcePublicationScheduleCommand,

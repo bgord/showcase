@@ -16,7 +16,7 @@ export const ResourceUnpublish = (deps: Dependencies) => async (c: hono.Context<
   const params = context.request.params();
 
   const resourceId = v.parse(Showcase.VO.ResourceId, params["resourceId"]);
-  const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
+  const revision = tools.Revision.fromWeakETag(context.middleware.weakETag());
 
   const command = bg.command(
     Showcase.Commands.ResourceUnpublishCommand,

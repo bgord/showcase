@@ -19,7 +19,7 @@ export const NewsletterSignUpUnsubscribeGet =
     try {
       const newsletterSignUpId = v.parse(Newsletter.VO.NewsletterSignUpId, params["newsletterSignUpId"]);
       const requestToken = v.parse(Newsletter.VO.NewsletterSignUpRequestToken, params["requestToken"]);
-      const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
+      const revision = tools.Revision.fromWeakETag(context.middleware.weakETag());
 
       const command = bg.command(
         Newsletter.Commands.NewsletterSignUpUnsubscribeCommand,
