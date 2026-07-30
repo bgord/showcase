@@ -13,16 +13,18 @@ type Dependencies = {
 };
 
 export const AudioUpload = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-  const body = await c.req.raw.clone().formData();
-  const file = body.get("file") as File;
+  const context = new bg.RequestContextHonoAdapter(c);
+  const form = await context.request.form();
+
+  const file = form.get("file") as File;
 
   const filename = tools.Filename.fromString(file.name).withBasename(
     v.parse(tools.Basename, deps.IdProvider.generate()),
   );
 
   const id = v.parse(Showcase.VO.ResourceId, deps.IdProvider.generate());
-  const title = v.parse(Showcase.VO.Title, body.get("title"));
-  const date = v.parse(tools.DayIsoId, body.get("date"));
+  const title = v.parse(Showcase.VO.Title, form.get("title"));
+  const date = v.parse(tools.DayIsoId, form.get("date"));
 
   const temporary = await deps.TemporaryFile.write(filename, file);
 
