@@ -15,7 +15,6 @@ import { createHandler } from "./web/entry-server";
   const di = await bootstrap();
   const server = createServer(di);
 
-  await new bg.PrerequisiteRunnerStartup(di.Adapters.System).check(di.Tools.Prerequisites.healthcheck);
   bg.EventLoopLag.start();
   migrate(db, { migrationsFolder: "infra/drizzle" });
 
@@ -23,6 +22,8 @@ import { createHandler } from "./web/entry-server";
   registerCommandHandlers(di);
   registerCronTasks(di);
   registerSseHandlers(di);
+
+  await new bg.PrerequisiteRunnerStartup(di.Adapters.System).check(di.Tools.Prerequisites.healthcheck);
 
   await new AdminAccountCreator({ ...di.Adapters.System, ...di.Tools, Auth: di.Tools.Auth.config }).create(
     di.Env.ADMIN_USERNAME,
