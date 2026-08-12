@@ -34,7 +34,7 @@ const tables = [
   registerCommandHandlers(di);
 
   const now = di.Adapters.System.Clock.now();
-  const correlationId = di.Adapters.System.IdProvider.generate();
+  const correlationId = v.parse(bg.CorrelationId, di.Adapters.System.IdProvider.generate());
 
   await bg.CorrelationStorage.run(correlationId, async () => {
     const emails = ["example@email.com"];

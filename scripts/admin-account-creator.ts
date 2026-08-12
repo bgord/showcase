@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import { eq } from "drizzle-orm";
+import * as v from "valibot";
 import * as Auth from "+auth";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
@@ -19,9 +20,9 @@ export class AdminAccountCreator {
   constructor(private readonly deps: Dependencies) {}
 
   async create(email: tools.EmailType, password: bg.BasicAuthPasswordType) {
-    const id = this.deps.IdProvider.generate();
+    const correlationId = v.parse(bg.CorrelationId, this.deps.IdProvider.generate());
 
-    await bg.CorrelationStorage.run(id, async () => {
+    await bg.CorrelationStorage.run(correlationId, async () => {
       const existing = await db.$count(Schema.users, eq(Schema.users.email, email));
 
       if (existing > 0) {
