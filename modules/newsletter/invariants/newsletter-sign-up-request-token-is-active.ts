@@ -16,7 +16,9 @@ type NewsletterSignUpRequestTokenIsActiveConfigType = {
 
 class NewsletterSignUpRequestTokenIsActiveFactory extends bg.Invariant<NewsletterSignUpRequestTokenIsActiveConfigType> {
   passes(config: NewsletterSignUpRequestTokenIsActiveConfigType) {
-    return config.now.subtract(config.cutoff).isBeforeOrEqual(tools.Timestamp.fromValue(config.createdAt));
+    return config.now
+      .subtract(config.cutoff)
+      .isBeforeOrEqual(tools.Timestamp.fromValueSafe(config.createdAt));
   }
 
   // Stryker disable next-line StringLiteral

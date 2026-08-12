@@ -28,7 +28,7 @@ export class NewsletterSignUpExpirer {
 
   async onHourHasPassedEvent(event: bg.System.Events.HourHasPassedEventType) {
     const newsletterSignUps = await this.deps.ListNewsletterSignUpsExpiredQuery.execute(
-      tools.Timestamp.fromValue(event.payload.timestamp).subtract(NewsletterSignUp.CUTOFF),
+      tools.Timestamp.fromValueSafe(event.payload.timestamp).subtract(NewsletterSignUp.CUTOFF),
     );
 
     for (const newsletterSignUp of newsletterSignUps) {

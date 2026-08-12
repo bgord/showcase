@@ -6,7 +6,7 @@ import * as Schema from "+infra/schema";
 
 class CampaignRequestedTodayCountQueryDrizzle implements Campaigns.Queries.CampaignRequestedTodayCount {
   async execute(now: tools.Timestamp): Promise<tools.IntegerNonNegativeType> {
-    const today = tools.Day.fromNow(now);
+    const today = tools.Day.fromTimestamp(now);
 
     const count = await db.$count(
       Schema.campaigns,

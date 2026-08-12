@@ -15,7 +15,7 @@ type ResourcePublicationInTheFutureConfigType = {
 
 class ResourcePublicationInTheFutureFactory extends bg.Invariant<ResourcePublicationInTheFutureConfigType> {
   passes(config: ResourcePublicationInTheFutureConfigType) {
-    return config.now.isBefore(tools.Timestamp.fromValue(config.scheduledFor));
+    return config.now.isBefore(tools.Timestamp.fromValueSafe(config.scheduledFor));
   }
 
   message = "resource.publication.in.the.future";

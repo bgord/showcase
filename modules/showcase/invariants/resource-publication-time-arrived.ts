@@ -18,7 +18,7 @@ class ResourcePublicationTimeArrivedFactory extends bg.Invariant<ResourceSchedul
     // Stryker disable all
     if (!config.scheduledFor) return false;
     // Stryker restore all
-    return config.now.isAfterOrEqual(tools.Timestamp.fromValue(config.scheduledFor));
+    return config.now.isAfterOrEqual(tools.Timestamp.fromValueSafe(config.scheduledFor));
   }
 
   message = "resource.publication.time.arrived";
