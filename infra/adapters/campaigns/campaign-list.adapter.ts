@@ -1,4 +1,3 @@
-import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Campaigns from "+campaigns";
 import { db } from "+infra/db";
@@ -9,10 +8,10 @@ class CampaignListQueryDrizzle implements Campaigns.Queries.CampaignList {
     const result = await db.select().from(Schema.campaigns).orderBy(Schema.campaigns.createdAt);
 
     return result.map((row) => ({
-      id: v.parse(Campaigns.VO.CampaignId, row.id),
+      id: row.id,
       trigger: v.parse(Campaigns.VO.CampaignTrigger, JSON.parse(row.trigger)),
-      recipients: tools.Int.nonNegative(row.recipients),
-      createdAt: v.parse(tools.TimestampValue, row.createdAt),
+      recipients: row.recipients,
+      createdAt: row.createdAt,
     }));
   }
 }

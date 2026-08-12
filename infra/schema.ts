@@ -1,12 +1,19 @@
 // cSpell:ignore uidx
 
 import type * as bg from "@bgord/bun";
+import type * as tools from "@bgord/tools";
 import { desc, relations, sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import type { CampaignIdType } from "../modules/campaigns/value-objects/campaign-id";
 import { CampaignTriggerName } from "../modules/campaigns/value-objects/campaign-trigger-name";
+import type { NewsletterSignUpIdType } from "../modules/newsletter/value-objects/newsletter-sign-up-id";
+import type { NewsletterSignUpRequestTokenType } from "../modules/newsletter/value-objects/newsletter-sign-up-request-token";
+import type { NewsletterSignUpStatusEnum } from "../modules/newsletter/value-objects/newsletter-sign-up-status-enum";
+import type { LocationType } from "../modules/showcase/value-objects/location";
+import type { ResourceIdType } from "../modules/showcase/value-objects/resource-id";
 import { ResourceKindEnum } from "../modules/showcase/value-objects/resource-kind-enum";
 import { ResourceStatusEnum } from "../modules/showcase/value-objects/resource-status-enum";
-import { SupportedLanguages } from "../modules/supported-languages";
+import type { TitleType } from "../modules/showcase/value-objects/title";
 
 const toEnumList = (value: Record<string, string>) => ({
   enum: Object.keys(value) as [string, ...ReadonlyArray<string>],
@@ -15,6 +22,14 @@ const toEnumList = (value: Record<string, string>) => ({
 const id = text("id", { length: 36 })
   .primaryKey()
   .$defaultFn(() => crypto.randomUUID());
+
+const identifier = <T extends string>() =>
+  text("id", { length: 36 })
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID())
+    .$type<T>();
+
+const timestamp = (name: string) => integer(name, { mode: "number" }).$type<tools.TimestampValueType>();
 
 export const events = sqliteTable(
   "events",
@@ -36,63 +51,63 @@ export const events = sqliteTable(
 );
 
 export const newsletterSignUps = sqliteTable("newsletter_sign_ups", {
-  id: text("id").primaryKey(),
+  id: identifier<NewsletterSignUpIdType>(),
   revision: integer("revision").notNull().default(0),
-  email: text("email").notNull(),
-  status: text("status").notNull(),
-  requestToken: text("request_token").notNull(),
-  createdAt: integer("created_at", { mode: "number" }).notNull(),
-  updatedAt: integer("updated_at", { mode: "number" }).notNull(),
+  email: text("email").notNull().$type<tools.EmailType>(),
+  status: text("status").notNull().$type<NewsletterSignUpStatusEnum>(),
+  requestToken: text("request_token").notNull().$type<NewsletterSignUpRequestTokenType>(),
+  createdAt: timestamp("created_at").notNull(),
+  updatedAt: timestamp("updated_at").notNull(),
 });
 
 export const resources = sqliteTable(
   "resources",
   {
-    id: text("id").primaryKey(),
+    id: identifier<ResourceIdType>(),
     revision: integer("revision").notNull().default(0),
-    kind: text("kind", toEnumList(ResourceKindEnum)).notNull(),
-    status: text("status", toEnumList(ResourceStatusEnum)).notNull(),
-    createdAt: integer("created_at", { mode: "number" }).notNull(),
-    updatedAt: integer("updated_at", { mode: "number" }).notNull(),
-    scheduledFor: integer("scheduled_for", { mode: "number" }),
+    kind: text("kind", toEnumList(ResourceKindEnum)).notNull().$type<ResourceKindEnum>(),
+    status: text("status", toEnumList(ResourceStatusEnum)).notNull().$type<ResourceStatusEnum>(),
+    createdAt: timestamp("created_at").notNull(),
+    updatedAt: timestamp("updated_at").notNull(),
+    scheduledFor: timestamp("scheduled_for"),
   },
   (table) => [index("resources_status_idx").on(table.status)],
 );
 
 export const photos = sqliteTable("photos", {
-  id: text("id").primaryKey(),
+  id: identifier<ResourceIdType>(),
   revision: integer("revision").notNull().default(0),
-  original: text("original").notNull(),
-  thumbnail: text("thumbnail").notNull(),
-  title: text("title").notNull(),
-  location: text("location").notNull(),
-  date: text("date").notNull(),
+  original: text("original").notNull().$type<tools.ObjectKeyType>(),
+  thumbnail: text("thumbnail").notNull().$type<tools.ObjectKeyType>(),
+  title: text("title").notNull().$type<TitleType>(),
+  location: text("location").notNull().$type<LocationType>(),
+  date: text("date").notNull().$type<tools.DayIsoIdType>(),
 });
 
 export const audios = sqliteTable("audios", {
-  id: text("id").primaryKey(),
+  id: identifier<ResourceIdType>(),
   revision: integer("revision").notNull().default(0),
-  key: text("key").notNull(),
-  title: text("title").notNull(),
-  date: text("date").notNull(),
+  key: text("key").notNull().$type<tools.ObjectKeyType>(),
+  title: text("title").notNull().$type<TitleType>(),
+  date: text("date").notNull().$type<tools.DayIsoIdType>(),
 });
 
 export const videos = sqliteTable("videos", {
-  id: text("id").primaryKey(),
+  id: identifier<ResourceIdType>(),
   revision: integer("revision").notNull().default(0),
-  key: text("key").notNull(),
-  title: text("title").notNull(),
-  date: text("date").notNull(),
+  key: text("key").notNull().$type<tools.ObjectKeyType>(),
+  title: text("title").notNull().$type<TitleType>(),
+  date: text("date").notNull().$type<tools.DayIsoIdType>(),
 });
 
 export const campaigns = sqliteTable(
   "campaigns",
   {
-    id: text("id").primaryKey(),
-    triggerName: text("trigger_name", toEnumList(CampaignTriggerName)).notNull(),
+    id: identifier<CampaignIdType>(),
+    triggerName: text("trigger_name", toEnumList(CampaignTriggerName)).notNull().$type<CampaignTriggerName>(),
     trigger: text("trigger").notNull(),
-    recipients: integer("recipients", { mode: "number" }).notNull(),
-    createdAt: integer("created_at", { mode: "number" }).notNull(),
+    recipients: integer("recipients", { mode: "number" }).notNull().$type<tools.IntegerNonNegativeType>(),
+    createdAt: timestamp("created_at").notNull(),
   },
   (table) => [
     index("campaigns_created_at_idx").on(table.createdAt),
@@ -104,7 +119,7 @@ export const history = sqliteTable(
   "history",
   {
     id,
-    createdAt: integer("createdAt", { mode: "number" }).notNull(),
+    createdAt: integer("createdAt", { mode: "number" }).notNull().$type<bg.History.VO.HistoryCreatedAtType>(),
     subject: text("subject").notNull(),
     operation: text("operation").notNull(),
     payload: text("payload"),
@@ -123,9 +138,9 @@ export const userPreferences = sqliteTable(
     userId: text("userId", { length: 36 })
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
-    preference: text("preference", SupportedLanguages).notNull(),
+    preference: text("preference").notNull().$type<"language">(),
     value: text("value").notNull(),
-    updatedAt: integer("updatedAt", { mode: "number" }).notNull(),
+    updatedAt: timestamp("updatedAt").notNull(),
   },
   (table) => [
     uniqueIndex("user_preferences_userId_preference_uidx").on(table.userId, table.preference),

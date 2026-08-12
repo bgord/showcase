@@ -613,7 +613,7 @@ export const resourcePublished: Showcase.VO.ResourceSnapshot = {
   scheduledFor: null,
 };
 
-export const resourceScheduled: Showcase.VO.ResourceSnapshot = {
+export const resourceScheduled: Showcase.Queries.ResourceScheduledForPublication = {
   id: resourceId,
   revision: 1,
   kind: Showcase.VO.ResourceKindEnum.audio,
