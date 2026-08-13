@@ -12,6 +12,7 @@ import * as Showcase from "+showcase";
 
 // IDs
 export const correlationId = v.parse(bg.CorrelationId, "00000000-0000-0000-0000-000000000000");
+export const revision = new tools.Revision(0);
 
 export const commit = bg.CommitSha.fromString("a".repeat(40)).value;
 
@@ -92,12 +93,12 @@ export const email = v.parse(tools.Email, "user@example.com");
 export const contact = { type: "email", address: email } as const;
 export const anotherEmail = "another@example.com";
 
-export const revision = new tools.Revision(0);
-
-export const revisionHeaders = (revision: tools.RevisionValueType = 0) => ({ "if-match": `W/${revision}` });
+export const revisionHeaders = (revision = 0) => ({
+  "if-match": `W/${v.parse(tools.RevisionValue, revision)}`,
+});
 export const correlationIdHeaders = { "correlation-id": correlationId };
-export const correlationIdAndRevisionHeaders = (revision: tools.RevisionValueType = 0) => ({
-  "if-match": `W/${revision}`,
+export const correlationIdAndRevisionHeaders = (revision = 0) => ({
+  "if-match": `W/${v.parse(tools.RevisionValue, revision)}`,
   "correlation-id": correlationId,
 });
 
@@ -585,7 +586,7 @@ export const historyItem = {
 
 export const newsletterSignUp: Newsletter.VO.NewsletterSignUpSnapshot = {
   id: newsletterSignUpId,
-  revision: 1,
+  revision: v.parse(tools.RevisionValue, 1),
   email,
   requestToken: newsletterSignUpRequestToken,
   status: Newsletter.VO.NewsletterSignUpStatusEnum.active,
@@ -595,7 +596,7 @@ export const newsletterSignUp: Newsletter.VO.NewsletterSignUpSnapshot = {
 
 export const resourceDraft: Showcase.VO.ResourceSnapshot = {
   id: resourceId,
-  revision: 1,
+  revision: v.parse(tools.RevisionValue, 1),
   kind: Showcase.VO.ResourceKindEnum.audio,
   status: Showcase.VO.ResourceStatusEnum.draft,
   createdAt: T0.ms,
@@ -605,7 +606,7 @@ export const resourceDraft: Showcase.VO.ResourceSnapshot = {
 
 export const resourcePublished: Showcase.VO.ResourceSnapshot = {
   id: resourceId,
-  revision: 1,
+  revision: v.parse(tools.RevisionValue, 1),
   kind: Showcase.VO.ResourceKindEnum.audio,
   status: Showcase.VO.ResourceStatusEnum.published,
   createdAt: T0.ms,
@@ -615,7 +616,7 @@ export const resourcePublished: Showcase.VO.ResourceSnapshot = {
 
 export const resourceScheduled: Showcase.Queries.ResourceScheduledForPublication = {
   id: resourceId,
-  revision: 1,
+  revision: v.parse(tools.RevisionValue, 1),
   kind: Showcase.VO.ResourceKindEnum.audio,
   status: Showcase.VO.ResourceStatusEnum.scheduled,
   createdAt: T0.ms,
@@ -625,13 +626,13 @@ export const resourceScheduled: Showcase.Queries.ResourceScheduledForPublication
 
 export const videoResource: Showcase.VO.VideoSnapshot = {
   id: resourceId,
-  revision: 1,
+  revision: v.parse(tools.RevisionValue, 1),
   key: videoObjectKey,
   title: videoTitle,
   date: videoDate,
   resource: {
     id: resourceId,
-    revision: 1,
+    revision: v.parse(tools.RevisionValue, 1),
     kind: Showcase.VO.ResourceKindEnum.video,
     status: Showcase.VO.ResourceStatusEnum.published,
     createdAt: T0.ms,
@@ -642,13 +643,13 @@ export const videoResource: Showcase.VO.VideoSnapshot = {
 
 export const audioResource: Showcase.VO.AudioSnapshot = {
   id: resourceId,
-  revision: 1,
+  revision: v.parse(tools.RevisionValue, 1),
   key: audioObjectKey,
   title: audioTitle,
   date: audioDate,
   resource: {
     id: resourceId,
-    revision: 1,
+    revision: v.parse(tools.RevisionValue, 1),
     kind: Showcase.VO.ResourceKindEnum.audio,
     status: Showcase.VO.ResourceStatusEnum.published,
     createdAt: T0.ms,
@@ -659,7 +660,7 @@ export const audioResource: Showcase.VO.AudioSnapshot = {
 
 export const photoResource: Showcase.VO.PhotoSnapshot = {
   id: resourceId,
-  revision: 1,
+  revision: v.parse(tools.RevisionValue, 1),
   original: photoObjectKey,
   thumbnail: photoThumbnailObjectKey,
   title: photoTitle,
@@ -667,7 +668,7 @@ export const photoResource: Showcase.VO.PhotoSnapshot = {
   location: photoLocation,
   resource: {
     id: resourceId,
-    revision: 1,
+    revision: v.parse(tools.RevisionValue, 1),
     kind: Showcase.VO.ResourceKindEnum.photo,
     status: Showcase.VO.ResourceStatusEnum.published,
     createdAt: T0.ms,
@@ -688,7 +689,7 @@ export const GenericSendEmailJob = {
   correlationId: correlationId,
   createdAt: T0.ms,
   name: bg.System.Jobs.SEND_EMAIL_JOB,
-  revision: 0,
+  revision: v.parse(tools.RevisionValue, 0),
   payload: {
     subject: expect.any(String),
     html: expect.any(String),

@@ -1,5 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
+import * as v from "valibot";
 import * as Showcase from "+showcase";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
@@ -37,7 +39,7 @@ describe("ResourceScheduledPublisher", async () => {
     using _ = spyOn(
       di.Adapters.Showcase.ListResourcesScheduledForPublicationQuery,
       "execute",
-    ).mockResolvedValue([{ ...mocks.resourceScheduled, revision: 0 }]);
+    ).mockResolvedValue([{ ...mocks.resourceScheduled, revision: v.parse(tools.RevisionValue, 0) }]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       expect(async () => policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent)).toThrow(
@@ -57,7 +59,7 @@ describe("ResourceScheduledPublisher", async () => {
     using _ = spyOn(
       di.Adapters.Showcase.ListResourcesScheduledForPublicationQuery,
       "execute",
-    ).mockResolvedValue([{ ...mocks.resourceScheduled, revision: 2 }]);
+    ).mockResolvedValue([{ ...mocks.resourceScheduled, revision: v.parse(tools.RevisionValue, 2) }]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       expect(async () => policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent)).toThrow(
@@ -78,7 +80,7 @@ describe("ResourceScheduledPublisher", async () => {
     using _ = spyOn(
       di.Adapters.Showcase.ListResourcesScheduledForPublicationQuery,
       "execute",
-    ).mockResolvedValue([{ ...mocks.resourceScheduled, revision: 3 }]);
+    ).mockResolvedValue([{ ...mocks.resourceScheduled, revision: v.parse(tools.RevisionValue, 3) }]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       expect(async () => policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent)).toThrow(
@@ -98,7 +100,7 @@ describe("ResourceScheduledPublisher", async () => {
     using _ = spyOn(
       di.Adapters.Showcase.ListResourcesScheduledForPublicationQuery,
       "execute",
-    ).mockResolvedValue([{ ...mocks.resourceScheduled, revision: 2 }]);
+    ).mockResolvedValue([{ ...mocks.resourceScheduled, revision: v.parse(tools.RevisionValue, 2) }]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       expect(async () => policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent)).toThrow(
@@ -118,7 +120,7 @@ describe("ResourceScheduledPublisher", async () => {
     using _ = spyOn(
       di.Adapters.Showcase.ListResourcesScheduledForPublicationQuery,
       "execute",
-    ).mockResolvedValue([{ ...mocks.resourceScheduled, revision: 2 }]);
+    ).mockResolvedValue([{ ...mocks.resourceScheduled, revision: v.parse(tools.RevisionValue, 2) }]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent),

@@ -40,7 +40,7 @@ export const events = sqliteTable(
     name: text("name").notNull(),
     stream: text("stream").notNull(),
     version: integer("version").notNull(),
-    revision: integer("revision").notNull().default(0),
+    revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
     payload: text("payload").notNull(),
   },
   (table) => [
@@ -52,7 +52,7 @@ export const events = sqliteTable(
 
 export const newsletterSignUps = sqliteTable("newsletter_sign_ups", {
   id: identifier<NewsletterSignUpIdType>(),
-  revision: integer("revision").notNull().default(0),
+  revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
   email: text("email").notNull().$type<tools.EmailType>(),
   status: text("status").notNull().$type<NewsletterSignUpStatusEnum>(),
   requestToken: text("request_token").notNull().$type<NewsletterSignUpRequestTokenType>(),
@@ -64,7 +64,7 @@ export const resources = sqliteTable(
   "resources",
   {
     id: identifier<ResourceIdType>(),
-    revision: integer("revision").notNull().default(0),
+    revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
     kind: text("kind", toEnumList(ResourceKindEnum)).notNull().$type<ResourceKindEnum>(),
     status: text("status", toEnumList(ResourceStatusEnum)).notNull().$type<ResourceStatusEnum>(),
     createdAt: timestamp("created_at").notNull(),
@@ -76,7 +76,7 @@ export const resources = sqliteTable(
 
 export const photos = sqliteTable("photos", {
   id: identifier<ResourceIdType>(),
-  revision: integer("revision").notNull().default(0),
+  revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
   original: text("original").notNull().$type<tools.ObjectKeyType>(),
   thumbnail: text("thumbnail").notNull().$type<tools.ObjectKeyType>(),
   title: text("title").notNull().$type<TitleType>(),
@@ -86,7 +86,7 @@ export const photos = sqliteTable("photos", {
 
 export const audios = sqliteTable("audios", {
   id: identifier<ResourceIdType>(),
-  revision: integer("revision").notNull().default(0),
+  revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
   key: text("key").notNull().$type<tools.ObjectKeyType>(),
   title: text("title").notNull().$type<TitleType>(),
   date: text("date").notNull().$type<tools.DayIsoIdType>(),
@@ -94,7 +94,7 @@ export const audios = sqliteTable("audios", {
 
 export const videos = sqliteTable("videos", {
   id: identifier<ResourceIdType>(),
-  revision: integer("revision").notNull().default(0),
+  revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
   key: text("key").notNull().$type<tools.ObjectKeyType>(),
   title: text("title").notNull().$type<TitleType>(),
   date: text("date").notNull().$type<tools.DayIsoIdType>(),

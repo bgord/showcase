@@ -1,13 +1,14 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import type * as tools from "@bgord/tools";
+import * as tools from "@bgord/tools";
+import * as v from "valibot";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
 import { createServer } from "../server";
 import * as mocks from "./mocks";
 
-const url = (revision: tools.RevisionValueType = 0) =>
-  `/api/newsletter/${mocks.newsletterSignUpId}/confirm/${mocks.newsletterSignUpRequestToken}/${revision}`;
+const url = (revision: number = 0) =>
+  `/api/newsletter/${mocks.newsletterSignUpId}/confirm/${mocks.newsletterSignUpRequestToken}/${v.parse(tools.RevisionValue, revision)}`;
 
 describe("GET /api/newsletter/:newsletterSignUpId/confirm/:newsletterSignUpRequestToken/:revision", async () => {
   const di = await bootstrap();
