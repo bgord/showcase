@@ -7,7 +7,7 @@ import { registerEventHandlers } from "+infra/register-event-handlers";
 import { createServer } from "../server";
 import * as mocks from "./mocks";
 
-const url = (revision: number = 0) =>
+const url = (revision = 0) =>
   `/api/newsletter/${mocks.newsletterSignUpId}/confirm/${mocks.newsletterSignUpRequestToken}/${v.parse(tools.RevisionValue, revision)}`;
 
 describe("GET /api/newsletter/:newsletterSignUpId/confirm/:newsletterSignUpRequestToken/:revision", async () => {
