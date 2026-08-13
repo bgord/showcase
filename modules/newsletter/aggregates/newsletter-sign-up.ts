@@ -1,5 +1,6 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
+import * as v from "valibot";
 import * as Events from "+newsletter/events";
 import * as Invariants from "+newsletter/invariants";
 import * as VO from "+newsletter/value-objects";
@@ -212,7 +213,7 @@ export class NewsletterSignUp {
     }
   }
 
-  static getStream(id: VO.NewsletterSignUpIdType) {
-    return `newsletter_sign_up_${id}`;
+  static getStream(id: VO.NewsletterSignUpIdType): bg.EventStreamType {
+    return v.parse(bg.EventStream, `newsletter_sign_up_${id}`);
   }
 }

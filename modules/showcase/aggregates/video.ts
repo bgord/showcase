@@ -1,5 +1,6 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
+import * as v from "valibot";
 import * as Events from "+showcase/events";
 import * as Invariants from "+showcase/invariants";
 import * as VO from "+showcase/value-objects";
@@ -107,6 +108,6 @@ export class Video {
   }
 
   static getStream(id: VO.ResourceIdType) {
-    return `video_${id}`;
+    return v.parse(bg.EventStream, `video_${id}`);
   }
 }
