@@ -40,7 +40,7 @@ export class AdminAccountCreator {
       const event = bg.event(
         Auth.Events.AccountCreatedEvent,
         `account_${account.user.id}`,
-        { userId: account.user.id, timestamp: this.deps.Clock.now().ms },
+        { userId: v.parse(Auth.VO.UserId, account.user.id), timestamp: this.deps.Clock.now().ms },
         this.deps,
       );
 

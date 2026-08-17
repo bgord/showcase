@@ -4,6 +4,7 @@ import type * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import { desc, relations, sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import type { UserIdType } from "+auth/value-objects";
 import type { CampaignIdType } from "../modules/campaigns/value-objects/campaign-id";
 import { CampaignTriggerName } from "../modules/campaigns/value-objects/campaign-trigger-name";
 import type { NewsletterSignUpIdType } from "../modules/newsletter/value-objects/newsletter-sign-up-id";
@@ -34,7 +35,7 @@ const timestamp = (name: string) => integer(name, { mode: "number" }).$type<tool
 export const events = sqliteTable(
   "events",
   {
-    id,
+    id: identifier<bg.UUIDType>(),
     correlationId: text("correlationId").notNull().$type<bg.CorrelationIdType>(),
     createdAt: integer("createdAt").default(sql`now`).notNull(),
     name: text("name").notNull(),
@@ -118,11 +119,11 @@ export const campaigns = sqliteTable(
 export const history = sqliteTable(
   "history",
   {
-    id,
-    createdAt: integer("createdAt", { mode: "number" }).notNull().$type<bg.History.VO.HistoryCreatedAtType>(),
-    subject: text("subject").notNull(),
-    operation: text("operation").notNull(),
-    payload: text("payload"),
+    id: identifier<bg.History.VO.HistoryIdType>(),
+    createdAt: timestamp("createdAt").notNull(),
+    subject: text("subject").notNull().$type<bg.History.VO.HistorySubjectType>(),
+    operation: text("operation").notNull().$type<bg.History.VO.HistoryOperationType>(),
+    payload: text("payload").$type<bg.History.VO.HistoryPayloadParsedType>(),
   },
   (table) => [
     index("history_subject_createdAt").on(table.subject, desc(table.createdAt)),
@@ -154,7 +155,7 @@ export const userPreferencesRelations = relations(userPreferences, ({ one }) => 
 }));
 
 export const users = sqliteTable("users", {
-  id: text("id").primaryKey(),
+  id: text("id").primaryKey().$type<UserIdType>(),
   name: text("name").notNull(),
   email: text("email").notNull().unique(),
   emailVerified: integer("email_verified", { mode: "boolean" })

@@ -25,7 +25,7 @@ export const newsletterSignUpId = v.parse(
 );
 export const resourceId = v.parse(Showcase.VO.ResourceId, "22222222-1709-4c15-b40c-cd0fafaa0113");
 export const campaignId = v.parse(Campaigns.VO.CampaignId, "66666666-1709-4c15-b40c-cd0fafaa0113");
-export const temporaryFileId = "55555555-1709-4c15-b40c-cd0fafaa0113";
+export const temporaryFileId = v.parse(bg.UUID, "55555555-1709-4c15-b40c-cd0fafaa0113");
 
 export const newsletterSignUpEmail = v.parse(Newsletter.VO.NewsletterSignUpEmail, "user@example.com");
 export const newsletterSignUpRequestToken = v.parse(
@@ -577,10 +577,10 @@ export const throwIntentionalErrorAsync = async () => {
 };
 
 export const historyItem = {
-  id: correlationId,
-  operation: "user.created",
-  subject: userId,
-  payload: {},
+  id: v.parse(bg.History.VO.HistoryId, correlationId),
+  operation: v.parse(bg.History.VO.HistoryOperation, "user.created"),
+  subject: v.parse(bg.History.VO.HistorySubject, userId),
+  payload: v.parse(bg.History.VO.HistoryPayload, {}),
   createdAt: T0.ms,
 };
 
