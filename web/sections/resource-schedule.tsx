@@ -21,7 +21,7 @@ export function ResourceSchedule(props: ResourceSnapshot) {
         headers: bg.WeakETag.fromRevision(props.revision),
         // TODO
         // biome-ignore lint: lint/style/noRestrictedGlobals
-        body: JSON.stringify({ scheduledFor: new Date(scheduledFor.value as string).getTime() }),
+        body: JSON.stringify({ scheduledFor: new Date(scheduledFor.value ?? "").getTime() }),
       }),
     onSuccess: () => router.invalidate({ filter: () => true, sync: true }),
   });

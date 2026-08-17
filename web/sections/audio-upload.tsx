@@ -18,9 +18,9 @@ export function AudioUpload() {
   const mutation = useMutation({
     perform: () => {
       const form = new FormData();
-      form.append("file", audio.data as File);
-      form.append("title", title.value as string);
-      form.append("date", date.value as string);
+      if (audio.data) form.append("file", audio.data);
+      form.append("title", title.value ?? "");
+      form.append("date", date.value ?? "");
 
       return fetch("/api/showcase/audio/upload", { method: "POST", body: form, credentials: "include" });
     },

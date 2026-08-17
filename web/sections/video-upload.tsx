@@ -17,11 +17,11 @@ export function VideoUpload() {
   const date = bg.useDateField(Form.date.field);
 
   const mutation = useMutation({
-    perform: () => {
+    perform: async () => {
       const form = new FormData();
-      form.append("file", video.data as File);
-      form.append("title", title.value as string);
-      form.append("date", date.value as string);
+      if (video.data) form.append("file", video.data);
+      form.append("title", title.value ?? "");
+      form.append("date", date.value ?? "");
 
       return fetch("/api/showcase/video/upload", { method: "POST", body: form, credentials: "include" });
     },

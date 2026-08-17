@@ -16,9 +16,13 @@ import { ResourceKindEnum } from "../modules/showcase/value-objects/resource-kin
 import { ResourceStatusEnum } from "../modules/showcase/value-objects/resource-status-enum";
 import type { TitleType } from "../modules/showcase/value-objects/title";
 
-const toEnumList = (value: Record<string, string>) => ({
-  enum: Object.keys(value) as [string, ...ReadonlyArray<string>],
-});
+const toEnumList = (value: Record<string, string>) => {
+  const [first, ...rest] = Object.keys(value);
+
+  if (first === undefined) throw new Error("Enum list cannot be empty");
+
+  return { enum: [first, ...rest] satisfies [string, ...ReadonlyArray<string>] };
+};
 
 const id = text("id", { length: 36 })
   .primaryKey()

@@ -17,12 +17,12 @@ export function PhotoUpload() {
   const date = bg.useDateField(Form.date.field);
 
   const mutation = useMutation({
-    perform: () => {
+    perform: async () => {
       const form = new FormData();
-      form.append("file", photo.data as File);
-      form.append("title", title.value as string);
-      form.append("location", location.value as string);
-      form.append("date", date.value as string);
+      if (photo.data) form.append("file", photo.data);
+      form.append("title", title.value ?? "");
+      form.append("location", location.value ?? "");
+      form.append("date", date.value ?? "");
 
       return fetch("/api/showcase/photo/upload", { method: "POST", body: form, credentials: "include" });
     },
