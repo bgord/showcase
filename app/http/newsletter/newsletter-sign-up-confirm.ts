@@ -1,7 +1,5 @@
 import * as bg from "@bgord/bun";
-import type hono from "hono";
 import * as v from "valibot";
-import type * as infra from "+infra";
 import * as Newsletter from "+newsletter";
 
 type Dependencies = {
@@ -10,27 +8,28 @@ type Dependencies = {
   CommandBus: bg.CommandBusPort<Newsletter.Commands.NewsletterSignUpConfirmCommandType>;
 };
 
-export const NewsletterSignUpConfirm = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-  const context = new bg.RequestContextHonoAdapter(c);
-  const params = context.request.params();
+export const NewsletterSignUpConfirm =
+  (deps: Dependencies): bg.EndpointPort =>
+  async (context) => {
+    const params = context.request.params();
 
-  try {
-    const newsletterSignUpId = v.parse(Newsletter.VO.NewsletterSignUpId, params["newsletterSignUpId"]);
-    const requestToken = v.parse(Newsletter.VO.NewsletterSignUpRequestToken, params["requestToken"]);
+    try {
+      const newsletterSignUpId = v.parse(Newsletter.VO.NewsletterSignUpId, params["newsletterSignUpId"]);
+      const requestToken = v.parse(Newsletter.VO.NewsletterSignUpRequestToken, params["requestToken"]);
 
-    const command = bg.command(
-      Newsletter.Commands.NewsletterSignUpConfirmCommand,
-      {
-        revision: context.middleware.revision.fromWeakETag(),
-        payload: { id: newsletterSignUpId, requestToken },
-      },
-      deps,
-    );
+      const command = bg.command(
+        Newsletter.Commands.NewsletterSignUpConfirmCommand,
+        {
+          revision: context.middleware.revision.fromWeakETag(),
+          payload: { id: newsletterSignUpId, requestToken },
+        },
+        deps,
+      );
 
-    await deps.CommandBus.emit(command);
+      await deps.CommandBus.emit(command);
 
-    return new Response("Newsletter sign up successful.");
-  } catch (error) {
-    return new Response("Something went wrong.");
-  }
-};
+      return new Response("Newsletter sign up successful.");
+    } catch (error) {
+      return new Response("Something went wrong.");
+    }
+  };

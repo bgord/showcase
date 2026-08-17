@@ -1,7 +1,5 @@
 import * as bg from "@bgord/bun";
-import type hono from "hono";
 import * as v from "valibot";
-import type * as infra from "+infra";
 import * as Newsletter from "+newsletter";
 
 type Dependencies = {
@@ -11,8 +9,8 @@ type Dependencies = {
 };
 
 export const NewsletterSignUpUnsubscribePost =
-  (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-    const context = new bg.RequestContextHonoAdapter(c);
+  (deps: Dependencies): bg.EndpointPort =>
+  async (context) => {
     const params = context.request.params();
 
     const id = v.parse(Newsletter.VO.NewsletterSignUpId, params["newsletterSignUpId"]);

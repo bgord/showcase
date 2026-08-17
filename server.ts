@@ -91,7 +91,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     }).handle(),
     Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
-    HTTP.Newsletter.NewsletterSignUpRequest(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Newsletter.NewsletterSignUpRequest(deps)),
   );
   newsletter.get(
     "/:newsletterSignUpId/confirm/:requestToken/:revision",
@@ -112,21 +112,23 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   newsletter.post(
     "/:newsletterSignUpId/unsubscribe/:requestToken",
     Tools.ShieldRateLimit.handle(),
-    HTTP.Newsletter.NewsletterSignUpUnsubscribePost(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Newsletter.NewsletterSignUpUnsubscribePost(deps)),
   );
   newsletter.post(
     "/:newsletterSignUpId/confirmation-resend/:requestToken",
     Tools.ShieldRateLimit.handle(),
-    HTTP.Newsletter.NewsletterSignUpConfirmationResend(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Newsletter.NewsletterSignUpConfirmationResend(deps)),
   );
   newsletter.get(
     "/list",
     Tools.Auth.ShieldAuth.attach,
     Tools.Auth.ShieldAuth.verify,
-    HTTP.Newsletter.NewsletterSignUpList({
-      ...deps,
-      ListNewsletterSignUpsQuery: Adapters.Newsletter.ListNewsletterSignUpsQuery,
-    }),
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.Newsletter.NewsletterSignUpList({
+        ...deps,
+        ListNewsletterSignUpsQuery: Adapters.Newsletter.ListNewsletterSignUpsQuery,
+      }),
+    ),
   );
 
   server.route("/newsletter", newsletter);
@@ -137,7 +139,9 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
 
   campaigns.get(
     "/list",
-    HTTP.Campaigns.CampaignList({ CampaignListQuery: Adapters.Campaigns.CampaignListQuery }),
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.Campaigns.CampaignList({ CampaignListQuery: Adapters.Campaigns.CampaignListQuery }),
+    ),
   );
 
   server.route("/campaigns", campaigns);
@@ -150,23 +154,27 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     "/:resourceId/publish",
     Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
-    HTTP.Showcase.ResourcePublish(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Showcase.ResourcePublish(deps)),
   );
   publishing.post(
     "/:resourceId/unpublish",
     Tools.ShieldRateLimit.handle(),
-    HTTP.Showcase.ResourceUnpublish(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Showcase.ResourceUnpublish(deps)),
   );
-  publishing.delete("/:resourceId", Tools.ShieldRateLimit.handle(), HTTP.Showcase.ResourceDelete(deps));
+  publishing.delete(
+    "/:resourceId",
+    Tools.ShieldRateLimit.handle(),
+    bg.EndpointHonoAdapter.adapt(HTTP.Showcase.ResourceDelete(deps)),
+  );
   publishing.post(
     "/:resourceId/publication/schedule",
     Tools.ShieldRateLimit.handle(),
-    HTTP.Showcase.ResourcePublicationSchedule(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Showcase.ResourcePublicationSchedule(deps)),
   );
   publishing.post(
     "/:resourceId/publication/cancel",
     Tools.ShieldRateLimit.handle(),
-    HTTP.Showcase.ResourcePublicationCancel(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Showcase.ResourcePublicationCancel(deps)),
   );
 
   server.route("/publishing", publishing);
@@ -184,7 +192,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       MimeRegistry: Showcase.VO.PhotoMimeRegistry,
       maxSize: Showcase.VO.PhotoMaxSize,
     }).handle(),
-    HTTP.Showcase.PhotoUpload(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Showcase.PhotoUpload(deps)),
   );
   showcase.post(
     "/audio/upload",
@@ -195,7 +203,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       MimeRegistry: Showcase.VO.AudioMimeRegistry,
       maxSize: Showcase.VO.AudioMaxSize,
     }).handle(),
-    HTTP.Showcase.AudioUpload(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Showcase.AudioUpload(deps)),
   );
   showcase.post(
     "/video/upload",
@@ -206,43 +214,53 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       MimeRegistry: Showcase.VO.VideoMimeRegistry,
       maxSize: Showcase.VO.VideoMaxSize,
     }).handle(),
-    HTTP.Showcase.VideoUpload(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Showcase.VideoUpload(deps)),
   );
   showcase.get(
     "/photo/list",
     Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
-    HTTP.Showcase.ListPhotos({ ListPhotosQuery: Adapters.Showcase.ListPhotosQuery }),
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.Showcase.ListPhotos({ ListPhotosQuery: Adapters.Showcase.ListPhotosQuery }),
+    ),
   );
   showcase.get(
     "/audio/list",
     Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
-    HTTP.Showcase.ListAudios({ ListAudiosQuery: Adapters.Showcase.ListAudiosQuery }),
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.Showcase.ListAudios({ ListAudiosQuery: Adapters.Showcase.ListAudiosQuery }),
+    ),
   );
   showcase.get(
     "/video/list",
     Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
-    HTTP.Showcase.ListVideos({ ListVideosQuery: Adapters.Showcase.ListVideosQuery }),
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.Showcase.ListVideos({ ListVideosQuery: Adapters.Showcase.ListVideosQuery }),
+    ),
   );
 
   server.route("/showcase", showcase);
 
   server.get(
     "/publications",
-    HTTP.Showcase.Publications({ ListShowcaseQuery: Adapters.Showcase.ListShowcaseQuery }),
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.Showcase.Publications({ ListShowcaseQuery: Adapters.Showcase.ListShowcaseQuery }),
+    ),
   );
   server.get(
     "/ingest",
     Tools.Auth.ShieldAuth.attach,
     Tools.ShieldRateLimit.handle(),
-    HTTP.Showcase.ResourceGet({
-      ...deps,
-      ResourceAccessPolicy: new Showcase.OHQ.ResourceAccessPolicy({
-        GetResourceQuery: Adapters.Showcase.GetResourceQuery,
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.Showcase.ResourceGet({
+        ...deps,
+        ResourceAccessPolicy: new Showcase.OHQ.ResourceAccessPolicy({
+          GetResourceQuery: Adapters.Showcase.GetResourceQuery,
+        }),
       }),
-    }),
+    ),
   );
   // =============================
 
@@ -260,7 +278,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.ShieldCaptcha.handle(),
     Tools.Auth.ShieldAuth.attach,
     Tools.Auth.ShieldAuth.verify,
-    HTTP.Preferences.UpdateUserLanguage(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Preferences.UpdateUserLanguage(deps)),
   );
   // =============================
 
@@ -269,7 +287,9 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     "/history/:subject/list",
     Tools.Auth.ShieldAuth.attach,
     Tools.Auth.ShieldAuth.verify,
-    HTTP.History.HistoryList({ ...Adapters.System, HistoryReader: Adapters.History.HistoryReader }),
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.History.HistoryList({ ...Adapters.System, HistoryReader: Adapters.History.HistoryReader }),
+    ),
   );
   // =============================
 
