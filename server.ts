@@ -99,7 +99,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       strategy: new bg.WeakETagExtractorParamStrategy("revision"),
     }).handle(),
     Tools.ShieldRateLimit.handle(),
-    HTTP.Newsletter.NewsletterSignUpConfirm(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Newsletter.NewsletterSignUpConfirm(deps)),
   );
   newsletter.get(
     "/:newsletterSignUpId/unsubscribe/:requestToken/:revision",
@@ -107,7 +107,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       strategy: new bg.WeakETagExtractorParamStrategy("revision"),
     }).handle(),
     Tools.ShieldRateLimit.handle(),
-    HTTP.Newsletter.NewsletterSignUpUnsubscribeGet(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Newsletter.NewsletterSignUpUnsubscribeGet(deps)),
   );
   newsletter.post(
     "/:newsletterSignUpId/unsubscribe/:requestToken",
