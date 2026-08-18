@@ -2,12 +2,7 @@ import * as bg from "@bgord/bun";
 import type * as Newsletter from "+newsletter";
 import { NewsletterSignUpStatusEnum } from "../value-objects/newsletter-sign-up-status-enum";
 
-class NewsletterSignUpIsActiveError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, NewsletterSignUpIsActiveError.prototype);
-  }
-}
+class NewsletterSignUpIsActiveError extends Error {}
 
 type NewsletterSignUpIsActiveConfigType = { current: Newsletter.VO.NewsletterSignUpStatusEnum };
 

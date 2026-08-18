@@ -1,12 +1,7 @@
 import * as bg from "@bgord/bun";
 import { VideoStatusEnum } from "../value-objects/video-status-enum";
 
-class VideoIsCreatedError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, VideoIsCreatedError.prototype);
-  }
-}
+class VideoIsCreatedError extends Error {}
 
 type VideoIsCreatedConfigType = { current: VideoStatusEnum };
 

@@ -1,12 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 
-class NewsletterSignUpRequestTokenIsActiveError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, NewsletterSignUpRequestTokenIsActiveError.prototype);
-  }
-}
+class NewsletterSignUpRequestTokenIsActiveError extends Error {}
 
 type NewsletterSignUpRequestTokenIsActiveConfigType = {
   now: tools.Timestamp;

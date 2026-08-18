@@ -2,12 +2,7 @@ import * as bg from "@bgord/bun";
 import type * as Newsletter from "+newsletter";
 import { NewsletterSignUpStatusEnum } from "../value-objects/newsletter-sign-up-status-enum";
 
-class NewsletterSignUpIsUnconfirmedError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, NewsletterSignUpIsUnconfirmedError.prototype);
-  }
-}
+class NewsletterSignUpIsUnconfirmedError extends Error {}
 
 type NewsletterSignUpIsUnconfirmedConfigType = { current: Newsletter.VO.NewsletterSignUpStatusEnum };
 

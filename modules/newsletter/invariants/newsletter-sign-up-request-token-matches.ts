@@ -1,12 +1,7 @@
 import * as bg from "@bgord/bun";
 import type * as Newsletter from "+newsletter";
 
-class NewsletterSignUpRequestTokenMatchesError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, NewsletterSignUpRequestTokenMatchesError.prototype);
-  }
-}
+class NewsletterSignUpRequestTokenMatchesError extends Error {}
 
 type NewsletterSignUpRequestTokenMatchesConfigType = {
   current?: Newsletter.VO.NewsletterSignUpRequestTokenType;

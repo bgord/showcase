@@ -27,6 +27,7 @@ describe("Audio", async () => {
       );
 
       expect(audio.pullEvents()).toEqual([mocks.GenericAudioUploadedEvent]);
+      expect(audio.status).toEqual(Showcase.VO.AudioStatusEnum.created);
     });
   });
 
@@ -52,5 +53,26 @@ describe("Audio", async () => {
     );
 
     expect(() => audio.delete()).toThrow(Showcase.Invariants.AudioIsCreated.error);
+  });
+
+  test("delete - revision mismatch", async () => {
+    using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericAudioUploadedEvent]);
+
+    const handler = Showcase.CommandHandlers.handleAudioDeleteCommand({
+      ...deps,
+      repo: di.Adapters.Showcase.AudioRepository,
+    });
+
+    expect(
+      bg.CorrelationStorage.run(mocks.correlationId, () =>
+        handler(
+          bg.command(
+            Showcase.Commands.AudioDeleteCommand,
+            { revision: mocks.revision, payload: { id: mocks.resourceId } },
+            deps,
+          ),
+        ),
+      ),
+    ).rejects.toThrow(tools.RevisionError.Mismatch);
   });
 });

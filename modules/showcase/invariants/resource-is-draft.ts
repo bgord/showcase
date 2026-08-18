@@ -1,12 +1,7 @@
 import * as bg from "@bgord/bun";
 import { ResourceStatusEnum } from "../value-objects/resource-status-enum";
 
-class ResourceIsDraftError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, ResourceIsDraftError.prototype);
-  }
-}
+class ResourceIsDraftError extends Error {}
 
 type ResourceIsDraftConfigType = { current: ResourceStatusEnum };
 

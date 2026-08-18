@@ -1,12 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as VO from "+showcase/value-objects";
 
-class PhotoConstraintsError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, PhotoConstraintsError.prototype);
-  }
-}
+class PhotoConstraintsError extends Error {}
 
 type PhotoConstraintsConfigType = bg.ImageInfoType;
 

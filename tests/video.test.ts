@@ -27,6 +27,7 @@ describe("Video", async () => {
       );
 
       expect(video.pullEvents()).toEqual([mocks.GenericVideoUploadedEvent]);
+      expect(video.status).toEqual(Showcase.VO.VideoStatusEnum.created);
     });
   });
 
@@ -52,5 +53,26 @@ describe("Video", async () => {
     );
 
     expect(() => video.delete()).toThrow(Showcase.Invariants.VideoIsCreated.error);
+  });
+
+  test("delete - revision mismatch", async () => {
+    using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericVideoUploadedEvent]);
+
+    const handler = Showcase.CommandHandlers.handleVideoDeleteCommand({
+      ...deps,
+      repo: di.Adapters.Showcase.VideoRepository,
+    });
+
+    expect(
+      bg.CorrelationStorage.run(mocks.correlationId, () =>
+        handler(
+          bg.command(
+            Showcase.Commands.VideoDeleteCommand,
+            { revision: mocks.revision, payload: { id: mocks.resourceId } },
+            deps,
+          ),
+        ),
+      ),
+    ).rejects.toThrow(tools.RevisionError.Mismatch);
   });
 });

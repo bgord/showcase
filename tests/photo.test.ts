@@ -28,6 +28,7 @@ describe("Photo", async () => {
       );
 
       expect(photo.pullEvents()).toEqual([mocks.GenericPhotoUploadedEvent]);
+      expect(photo.status).toEqual(Showcase.VO.PhotoStatusEnum.created);
     });
   });
 
@@ -53,5 +54,26 @@ describe("Photo", async () => {
     );
 
     expect(() => photo.delete()).toThrow(Showcase.Invariants.PhotoIsCreated.error);
+  });
+
+  test("delete - revision mismatch", async () => {
+    using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericPhotoUploadedEvent]);
+
+    const handler = Showcase.CommandHandlers.handlePhotoDeleteCommand({
+      ...deps,
+      repo: di.Adapters.Showcase.PhotoRepository,
+    });
+
+    expect(
+      bg.CorrelationStorage.run(mocks.correlationId, () =>
+        handler(
+          bg.command(
+            Showcase.Commands.PhotoDeleteCommand,
+            { revision: mocks.revision, payload: { id: mocks.resourceId } },
+            deps,
+          ),
+        ),
+      ),
+    ).rejects.toThrow(tools.RevisionError.Mismatch);
   });
 });

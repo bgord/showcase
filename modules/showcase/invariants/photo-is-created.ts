@@ -1,12 +1,7 @@
 import * as bg from "@bgord/bun";
 import { PhotoStatusEnum } from "../value-objects/photo-status-enum";
 
-class PhotoIsCreatedError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, PhotoIsCreatedError.prototype);
-  }
-}
+class PhotoIsCreatedError extends Error {}
 
 type PhotoIsCreatedConfigType = { current: PhotoStatusEnum };
 

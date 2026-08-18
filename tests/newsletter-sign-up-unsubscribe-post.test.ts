@@ -79,6 +79,21 @@ describe("POST /api/newsletter/:newsletterSignUpId/unsubscribe/:newsletterSignUp
     await testcases.assertInvariantError(response, 403, "newsletter.sign.up.request.token.matches");
   });
 
+  test("revision mismatch", async () => {
+    using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+      mocks.GenericNewsletterSignUpRequestedEvent,
+      mocks.GenericNewsletterSignUpConfirmedEvent,
+    ]);
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders(99) },
+      mocks.ip,
+    );
+
+    await testcases.assertInvariantError(response, 412, "revision.mismatch");
+  });
+
   test("happy path", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([

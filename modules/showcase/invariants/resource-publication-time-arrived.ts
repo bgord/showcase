@@ -1,12 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 
-class ResourceScheduledTimeArrivedError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, ResourceScheduledTimeArrivedError.prototype);
-  }
-}
+class ResourceScheduledTimeArrivedError extends Error {}
 
 type ResourceScheduledTimeArrivedConfigType = {
   now: tools.Timestamp;

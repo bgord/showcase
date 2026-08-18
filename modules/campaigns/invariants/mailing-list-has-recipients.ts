@@ -1,12 +1,7 @@
 import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 
-class MailingListHasRecipientsError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, MailingListHasRecipientsError.prototype);
-  }
-}
+class MailingListHasRecipientsError extends Error {}
 
 type MailingListHasRecipientsConfigType = { recipients: tools.IntegerNonNegativeType };
 

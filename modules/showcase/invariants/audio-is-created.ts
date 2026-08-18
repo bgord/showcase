@@ -1,12 +1,7 @@
 import * as bg from "@bgord/bun";
 import { AudioStatusEnum } from "../value-objects/audio-status-enum";
 
-class AudioIsCreatedError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, AudioIsCreatedError.prototype);
-  }
-}
+class AudioIsCreatedError extends Error {}
 
 type AudioIsCreatedConfigType = { current: AudioStatusEnum };
 

@@ -1,11 +1,6 @@
 import * as bg from "@bgord/bun";
 
-class ResourceIsNotDuplicatedError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, ResourceIsNotDuplicatedError.prototype);
-  }
-}
+class ResourceIsNotDuplicatedError extends Error {}
 
 type ResourceIsNotDuplicatedConfigType = { exists: boolean };
 

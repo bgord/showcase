@@ -1,12 +1,7 @@
 import * as bg from "@bgord/bun";
 import { ResourceStatusEnum } from "../value-objects/resource-status-enum";
 
-class ResourceIsScheduledError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, ResourceIsScheduledError.prototype);
-  }
-}
+class ResourceIsScheduledError extends Error {}
 
 type ResourceIsScheduledConfigType = { current: ResourceStatusEnum };
 

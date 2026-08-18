@@ -1,12 +1,7 @@
 import * as bg from "@bgord/bun";
 import { ResourceStatusEnum } from "../value-objects/resource-status-enum";
 
-class ResourceIsNotPublishedError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, ResourceIsNotPublishedError.prototype);
-  }
-}
+class ResourceIsNotPublishedError extends Error {}
 
 type ResourceIsNotPublishedConfigType = { current: ResourceStatusEnum };
 

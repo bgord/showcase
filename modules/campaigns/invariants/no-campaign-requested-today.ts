@@ -1,12 +1,7 @@
 import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 
-class NoCampaignRequestedTodayError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, NoCampaignRequestedTodayError.prototype);
-  }
-}
+class NoCampaignRequestedTodayError extends Error {}
 
 type NoCampaignRequestedTodayConfigType = { campaigns: tools.IntegerNonNegativeType };
 

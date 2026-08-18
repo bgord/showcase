@@ -1,5 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
+import * as v from "valibot";
 import * as Newsletter from "+newsletter";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
@@ -43,6 +45,21 @@ describe("NewsletterSignUpExpirer", async () => {
         policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent),
       ),
     ).toThrow(Newsletter.Invariants.NewsletterSignUpRequestTokenIsExpired.error);
+  });
+
+  test("onHourHasPassedEvent - revision mismatch", async () => {
+    using _ = spyOn(di.Adapters.Newsletter.ListNewsletterSignUpsExpiredQuery, "execute").mockResolvedValue([
+      { ...mocks.newsletterSignUp, revision: v.parse(tools.RevisionValue, 0) },
+    ]);
+    using __ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+      mocks.GenericNewsletterSignUpRequestedInactiveEvent,
+    ]);
+
+    expect(async () =>
+      bg.CorrelationStorage.run(mocks.correlationId, async () =>
+        policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent),
+      ),
+    ).toThrow(tools.RevisionError.Mismatch);
   });
 
   test("onHourHasPassedEvent", async () => {

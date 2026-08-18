@@ -95,6 +95,20 @@ describe("POST /api/newsletter/:newsletterSignUpId/confirmation-resend/:newslett
     await testcases.assertInvariantError(response, 403, "newsletter.sign.up.confirmation.resend.cap");
   });
 
+  test("revision mismatch", async () => {
+    using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+      mocks.GenericNewsletterSignUpRequestedEvent,
+    ]);
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders(99) },
+      mocks.ip,
+    );
+
+    await testcases.assertInvariantError(response, 412, "revision.mismatch");
+  });
+
   test("happy path", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([

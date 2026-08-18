@@ -103,6 +103,18 @@ describe("GET /api/newsletter/:newsletterSignUpId/confirm/:newsletterSignUpReque
     expect(text).toEqual("Something went wrong.");
   });
 
+  test("revision  mismatch", async () => {
+    using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+      mocks.GenericNewsletterSignUpRequestedEvent,
+    ]);
+
+    const response = await server.request(url(99), { method: "GET" }, mocks.ip);
+    const text = await response.text();
+
+    expect(response.status).toEqual(200);
+    expect(text).toEqual("Something went wrong.");
+  });
+
   test("happy path", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([

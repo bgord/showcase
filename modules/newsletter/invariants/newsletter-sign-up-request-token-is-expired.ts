@@ -1,12 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 
-class NewsletterSignUpRequestTokenIsExpiredError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, NewsletterSignUpRequestTokenIsExpiredError.prototype);
-  }
-}
+class NewsletterSignUpRequestTokenIsExpiredError extends Error {}
 
 type NewsletterSignUpRequestTokenIsExpiredConfigType = {
   now: tools.Timestamp;

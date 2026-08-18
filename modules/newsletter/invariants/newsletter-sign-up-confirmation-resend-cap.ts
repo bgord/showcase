@@ -1,12 +1,7 @@
 import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 
-class NewsletterSignUpConfirmationResendCapError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, NewsletterSignUpConfirmationResendCapError.prototype);
-  }
-}
+class NewsletterSignUpConfirmationResendCapError extends Error {}
 
 type NewsletterSignUpConfirmationResendCapConfigType = {
   current: tools.IntegerNonNegativeType;

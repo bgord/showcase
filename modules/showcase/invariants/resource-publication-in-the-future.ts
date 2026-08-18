@@ -1,12 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 
-class ResourcePublicationInTheFutureError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, ResourcePublicationInTheFutureError.prototype);
-  }
-}
+class ResourcePublicationInTheFutureError extends Error {}
 
 type ResourcePublicationInTheFutureConfigType = {
   now: tools.Timestamp;
