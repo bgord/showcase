@@ -71,6 +71,13 @@
       "when": 1786613333475,
       "tag": "0009_outstanding_hammerhead",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1787991731124,
+      "tag": "0010_chief_fat_cobra",
+      "breakpoints": true
     }
   ]
 }
