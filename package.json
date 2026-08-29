@@ -27,10 +27,10 @@
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "1.7.1",
-    "@bgord/bun": "1.21.12",
+    "@bgord/bun": "1.22.0",
     "@bgord/design": "1.7.2",
     "@bgord/ui": "0.10.2",
-    "@hcaptcha/react-hcaptcha": "2.1.0",
+    "@hcaptcha/react-hcaptcha": "2.2.0",
     "@tanstack/react-router": "1.170.32",
     "better-auth": "1.7.1",
     "better-sqlite3": "13.0.3",
