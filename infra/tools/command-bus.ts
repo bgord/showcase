@@ -3,7 +3,7 @@ import type * as Campaigns from "+campaigns";
 import type * as Newsletter from "+newsletter";
 import type * as Showcase from "+showcase";
 
-type Dependencies = { Logger: bg.LoggerPort };
+type Dependencies = { Logger: bg.LoggerPort; Clock: bg.ClockPort };
 
 type AcceptedCommand =
   | Newsletter.Commands.NewsletterSignUpRequestCommandType
