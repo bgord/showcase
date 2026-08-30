@@ -26,8 +26,8 @@ export function PhotoUpload() {
 
       return fetch("/api/showcase/photo/upload", { method: "POST", body: form, credentials: "include" });
     },
-    onSuccess: () => {
-      router.invalidate({ filter: (r) => r.id === photosRoute.id, sync: true });
+    onSuccess: async () => {
+      await router.invalidate({ filter: (r) => r.id === photosRoute.id, sync: true });
       photo.actions.clearFile();
       title.clear();
       location.clear();

@@ -24,8 +24,8 @@ export function AudioUpload() {
 
       return fetch("/api/showcase/audio/upload", { method: "POST", body: form, credentials: "include" });
     },
-    onSuccess: () => {
-      router.invalidate({ filter: (r) => r.id === audiosRoute.id, sync: true });
+    onSuccess: async () => {
+      await router.invalidate({ filter: (r) => r.id === audiosRoute.id, sync: true });
       audio.actions.clearFile();
       title.clear();
       date.clear();

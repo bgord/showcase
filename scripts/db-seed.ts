@@ -24,7 +24,7 @@ const tables = [
   Schema.verifications,
 ];
 
-(async function main() {
+void (async function main() {
   for (const table of tables) await db.delete(table);
 
   const di = await bootstrap();

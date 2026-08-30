@@ -25,8 +25,8 @@ export function VideoUpload() {
 
       return fetch("/api/showcase/video/upload", { method: "POST", body: form, credentials: "include" });
     },
-    onSuccess: () => {
-      router.invalidate({ filter: (r) => r.id === videosRoute.id, sync: true });
+    onSuccess: async () => {
+      await router.invalidate({ filter: (r) => r.id === videosRoute.id, sync: true });
       video.actions.clearFile();
       title.clear();
       date.clear();

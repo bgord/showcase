@@ -9,7 +9,7 @@ const url = "/api/sse/newsletter";
 
 describe(`GET ${url}`, async () => {
   const di = await bootstrap();
-  registerSseHandlers(di);
+  await registerSseHandlers(di);
   const server = createServer(di);
 
   test("validation - AccessDeniedAuthShieldError", async () => {

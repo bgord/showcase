@@ -11,7 +11,7 @@ import { AdminAccountCreator } from "./scripts/admin-account-creator";
 import { createServer } from "./server";
 import { createHandler } from "./web/entry-server";
 
-(async function main() {
+void (async function main() {
   const di = await bootstrap();
   const server = createServer(di);
 
@@ -21,7 +21,7 @@ import { createHandler } from "./web/entry-server";
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
   registerCronTasks(di);
-  registerSseHandlers(di);
+  await registerSseHandlers(di);
 
   await new bg.PrerequisiteRunnerStartup(di.Adapters.System).check(di.Tools.Prerequisites.healthcheck);
 
