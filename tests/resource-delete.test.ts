@@ -21,11 +21,12 @@ describe("DELETE /api/publishing/:resourceId", async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(401);
-    expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected, _known: true });
+    expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected });
   });
 
   test("validation - incorrect resource id", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using loggerError = spyOn(di.Adapters.System.Logger, "error");
 
     const response = await server.request(
       "/api/publishing/id",
@@ -35,7 +36,8 @@ describe("DELETE /api/publishing/:resourceId", async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type", _known: true });
+    expect(json).toEqual({ message: "uuid.type" });
+    expect(loggerError).toHaveBeenCalledWith(expect.objectContaining({ operation: "validation" }));
   });
 
   test("validation - ResourceIsDraft - created", async () => {
@@ -43,6 +45,7 @@ describe("DELETE /api/publishing/:resourceId", async () => {
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
     spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([]));
+    using loggerError = spyOn(di.Adapters.System.Logger, "error");
 
     const response = await server.request(
       url,
@@ -51,6 +54,7 @@ describe("DELETE /api/publishing/:resourceId", async () => {
     );
 
     await testcases.assertInvariantError(response, 403, "resource.is.draft");
+    expect(loggerError).toHaveBeenCalledWith(expect.objectContaining({ operation: "domain_error" }));
   });
 
   test("validation - ResourceIsDraft - published", async () => {

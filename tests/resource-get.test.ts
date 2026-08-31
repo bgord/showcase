@@ -14,7 +14,7 @@ describe("GET /api/ingest", async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ _known: true, message: "object.key.type" });
+    expect(json).toEqual({ message: "object.key.type" });
   });
 
   test("validation - missing resource id", async () => {
@@ -26,7 +26,7 @@ describe("GET /api/ingest", async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ _known: true, message: "object.key.bad.chars" });
+    expect(json).toEqual({ message: "object.key.bad.chars" });
   });
 
   test("ResourceAccessPolicy - regular - null", async () => {

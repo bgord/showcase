@@ -24,7 +24,7 @@ describe("POST /api/newsletter/:newsletterSignUpId/confirmation-resend/:newslett
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type", _known: true });
+    expect(json).toEqual({ message: "uuid.type" });
   });
 
   test("newsletter sign up request token - validation - invalid", async () => {
@@ -36,7 +36,7 @@ describe("POST /api/newsletter/:newsletterSignUpId/confirmation-resend/:newslett
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type", _known: true });
+    expect(json).toEqual({ message: "uuid.type" });
   });
 
   test("NewsletterSignUpIsUnconfirmed - draft", async () => {

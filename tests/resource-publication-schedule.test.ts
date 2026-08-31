@@ -23,7 +23,7 @@ describe("POST /api/publishing/:resourceId/publication/schedule", async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(401);
-    expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected, _known: true });
+    expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected });
   });
 
   test("validation - incorrect resource id", async () => {
@@ -37,7 +37,7 @@ describe("POST /api/publishing/:resourceId/publication/schedule", async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type", _known: true });
+    expect(json).toEqual({ message: "uuid.type" });
   });
 
   test("validation - empty payload", async () => {
@@ -51,7 +51,7 @@ describe("POST /api/publishing/:resourceId/publication/schedule", async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "timestamp.type", _known: true });
+    expect(json).toEqual({ message: "timestamp.type" });
   });
 
   test("validation - scheduledFor - invalid", async () => {
@@ -65,7 +65,7 @@ describe("POST /api/publishing/:resourceId/publication/schedule", async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "timestamp.type", _known: true });
+    expect(json).toEqual({ message: "timestamp.type" });
   });
 
   test("validation - ResourceIsDraft - created", async () => {

@@ -30,7 +30,7 @@ describe(`POST ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(401);
-    expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected, _known: true });
+    expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected });
   });
 
   test("validation - title - missing", async () => {
@@ -47,7 +47,7 @@ describe(`POST ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "title.type", _known: true });
+    expect(json).toEqual({ message: "title.type" });
   });
 
   test("validation - title - invalid", async () => {
@@ -65,7 +65,7 @@ describe(`POST ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "title.too.long", _known: true });
+    expect(json).toEqual({ message: "title.too.long" });
   });
 
   test("validation - date - missing", async () => {
@@ -84,7 +84,7 @@ describe(`POST ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "day.iso.id.type", _known: true });
+    expect(json).toEqual({ message: "day.iso.id.type" });
   });
 
   test("validation - date - invalid", async () => {
@@ -104,7 +104,7 @@ describe(`POST ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "day.iso.id.bad.chars", _known: true });
+    expect(json).toEqual({ message: "day.iso.id.bad.chars" });
   });
 
   test("ResourceIsNotDuplicated", async () => {

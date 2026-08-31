@@ -20,7 +20,7 @@ describe(`POST ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "email.type", _known: true });
+    expect(json).toEqual({ message: "email.type" });
   });
 
   test("email - validation - invalid", async () => {
@@ -34,7 +34,7 @@ describe(`POST ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "email.invalid", _known: true });
+    expect(json).toEqual({ message: "email.invalid" });
   });
 
   test("NewsletterEmailIsUnused", async () => {
