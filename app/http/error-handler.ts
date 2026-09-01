@@ -14,51 +14,31 @@ const messages = new bg.ErrorClassifierMessageMapStrategy({
   [tools.RevisionError.Mismatch]: { message: "revision.mismatch", status: 412 },
 });
 
-const http = new bg.ErrorClassifierHttpExceptionHonoStrategy({
-  known: [
-    bg.ShieldAuthStrategyError.Rejected,
-    bg.ShieldTimeoutStrategyError.Rejected,
-    bg.ShieldRateLimitStrategyError.Rejected,
-    bg.ShieldCsrfStrategyError.Rejected,
-    bg.ShieldBasicAuthStrategyError.Rejected,
-    bg.ShieldHcaptchaLocalStrategyError.Rejected,
-    bg.FileUploaderError.MissingFile,
-    bg.FileUploaderError.EmptyFile,
-    bg.FileUploaderError.InvalidMime,
-    bg.FileUploaderError.SizeLimit,
-  ],
-});
+const http = new bg.ErrorClassifierHttpExceptionHonoStrategy([bg.HttpExceptionErrors]);
 
-const validation = new bg.ErrorClassifierValidationStrategy({
-  validationErrors: [
-    bg.HashValueError.InvalidHex,
-    bg.HashValueError.Type,
-    bg.History.VO.HistorySubjectError.TooLong,
-    bg.UUIDError.Type,
-    tools.LanguageError.Type,
-    ...Object.values(tools.TimestampValueError),
-    ...Object.values(tools.EmailError),
-    ...Object.values(tools.ObjectKeyError),
-    ...Object.values(tools.DayIsoIdError),
-    ...Object.values(Showcase.VO.TitleError),
-    ...Object.values(Showcase.VO.LocationError),
-  ],
-});
+const validation = new bg.ErrorClassifierValidationStrategy([
+  bg.HashValueError,
+  bg.History.VO.HistorySubjectError,
+  bg.UUIDError,
+  tools.LanguageError,
+  tools.TimestampValueError,
+  tools.EmailError,
+  tools.ObjectKeyError,
+  tools.DayIsoIdError,
+  Showcase.VO.TitleError,
+  Showcase.VO.LocationError,
+]);
 
-const invariants = new bg.ErrorClassifierInvariantStrategy({
-  invariants: Object.values({
-    ...bg.Preferences.Invariants,
-    ...Newsletter.Invariants,
-    ...Showcase.Invariants,
-  }),
-});
-
-const unknown = new bg.ErrorClassifierUnknownStrategy();
+const invariants = new bg.ErrorClassifierInvariantStrategy([
+  bg.Preferences.Invariants,
+  Newsletter.Invariants,
+  Showcase.Invariants,
+]);
 
 export class ErrorHandler {
   static handle: (deps: Dependencies) => hono.ErrorHandler = (deps) =>
-    new bg.ErrorHonoHandler({
-      classifiers: [
+    new bg.ErrorHonoHandler(
+      [
         messages,
         http,
         new bg.ErrorClassifierWithLoggerStrategy({ operation: "validation" }, { inner: validation, ...deps }),
@@ -67,9 +47,6 @@ export class ErrorHandler {
           { inner: invariants, ...deps },
         ),
       ],
-      fallback: new bg.ErrorClassifierWithLoggerStrategy(
-        { operation: "unknown_error" },
-        { inner: unknown, ...deps },
-      ),
-    }).handle();
+      deps,
+    ).handle();
 }
