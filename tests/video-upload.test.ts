@@ -10,10 +10,8 @@ import * as testcases from "./testcases";
 
 const url = "/api/showcase/video/upload";
 
-const mp4 = new File(["video"], "video.mp4");
-
 const form = new FormData();
-form.append("file", mp4);
+form.append("file", mocks.mp4);
 form.append("title", mocks.videoTitle);
 form.append("date", mocks.videoDate);
 
@@ -37,7 +35,7 @@ describe(`POST ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const form = new FormData();
-    form.append("file", mp4);
+    form.append("file", mocks.mp4);
 
     const response = await server.request(
       url,
@@ -54,7 +52,7 @@ describe(`POST ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const form = new FormData();
-    form.append("file", mp4);
+    form.append("file", mocks.mp4);
     form.append("title", "a".repeat(129));
 
     const response = await server.request(
@@ -72,7 +70,7 @@ describe(`POST ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const form = new FormData();
-    form.append("file", mp4);
+    form.append("file", mocks.mp4);
     form.append("title", mocks.photoTitle);
     form.append("location", mocks.photoLocation);
 
@@ -91,7 +89,7 @@ describe(`POST ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const form = new FormData();
-    form.append("file", mp4);
+    form.append("file", mocks.mp4);
     form.append("title", mocks.photoTitle);
     form.append("location", mocks.photoLocation);
     form.append("date", "abc");
@@ -122,7 +120,7 @@ describe(`POST ${url}`, async () => {
     );
 
     await testcases.assertInvariantError(response, 403, "resource.is.not.duplicated");
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mp4);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.mp4);
   });
 
   test("happy path", async () => {
@@ -144,7 +142,7 @@ describe(`POST ${url}`, async () => {
     );
 
     expect(response.status).toEqual(200);
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mp4);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.mp4);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourceCreatedVideoEvent]);
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericVideoUploadedEvent]);

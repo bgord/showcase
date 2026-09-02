@@ -11,10 +11,8 @@ import * as testcases from "./testcases";
 
 const url = "/api/showcase/photo/upload";
 
-const png = new File(["image"], "image.png");
-
 const form = new FormData();
-form.append("file", png);
+form.append("file", mocks.png);
 form.append("title", mocks.photoTitle);
 form.append("location", mocks.photoLocation);
 form.append("date", mocks.photoDate);
@@ -48,7 +46,7 @@ describe(`POST ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const form = new FormData();
-    form.append("file", png);
+    form.append("file", mocks.png);
 
     const response = await server.request(
       url,
@@ -65,7 +63,7 @@ describe(`POST ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const form = new FormData();
-    form.append("file", png);
+    form.append("file", mocks.png);
     form.append("title", "a".repeat(129));
 
     const response = await server.request(
@@ -83,7 +81,7 @@ describe(`POST ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const form = new FormData();
-    form.append("file", png);
+    form.append("file", mocks.png);
     form.append("title", mocks.photoTitle);
 
     const response = await server.request(
@@ -101,7 +99,7 @@ describe(`POST ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const form = new FormData();
-    form.append("file", png);
+    form.append("file", mocks.png);
     form.append("title", mocks.photoTitle);
     form.append("location", "a".repeat(65));
 
@@ -120,7 +118,7 @@ describe(`POST ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const form = new FormData();
-    form.append("file", png);
+    form.append("file", mocks.png);
     form.append("title", mocks.photoTitle);
     form.append("location", mocks.photoLocation);
 
@@ -139,7 +137,7 @@ describe(`POST ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const form = new FormData();
-    form.append("file", png);
+    form.append("file", mocks.png);
     form.append("title", mocks.photoTitle);
     form.append("location", mocks.photoLocation);
     form.append("date", "abc");
@@ -172,7 +170,7 @@ describe(`POST ${url}`, async () => {
     );
 
     await testcases.assertInvariantError(response, 400, "photo.constraints");
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
 
@@ -193,7 +191,7 @@ describe(`POST ${url}`, async () => {
     );
 
     await testcases.assertInvariantError(response, 400, "photo.constraints");
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
 
@@ -214,7 +212,7 @@ describe(`POST ${url}`, async () => {
     );
 
     await testcases.assertInvariantError(response, 400, "photo.constraints");
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
 
@@ -235,7 +233,7 @@ describe(`POST ${url}`, async () => {
     );
 
     await testcases.assertInvariantError(response, 400, "photo.constraints");
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
 
@@ -255,7 +253,7 @@ describe(`POST ${url}`, async () => {
     );
 
     await testcases.assertInvariantError(response, 403, "resource.is.not.duplicated");
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
   });
 
   test("happy path", async () => {
@@ -278,7 +276,7 @@ describe(`POST ${url}`, async () => {
     );
 
     expect(response.status).toEqual(200);
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(original);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(thumbnail);
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourceCreatedPhotoEvent]);

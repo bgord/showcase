@@ -17,6 +17,8 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   const CacheRepository = new bg.CacheRepositoryNodeCacheAdapter({ type: "infinite" });
   const CacheResolver = new bg.CacheResolverReadThroughStrategy({ CacheRepository });
 
+  const redactor = new bg.RedactorMask(bg.RedactorMask.DEFAULT_KEYS);
+
   const origin = [localhost, host];
 
   const server = new Hono<infra.Config>()
@@ -43,7 +45,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   server.get(
     "/readiness",
     Tools.ShieldTimeout.handle(),
-    ...new bg.ReadinessHonoHandler({ prerequisites: Tools.Prerequisites.readiness }).handle(),
+    ...new bg.ReadinessHonoHandler({ prerequisites: Tools.Prerequisites.readiness, redactor }).handle(),
   );
   server.get(
     "/healthcheck",
@@ -51,7 +53,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.ShieldTimeout.handle(),
     Tools.ShieldBasicAuth.handle(),
     ...new bg.HealthcheckHonoHandler(
-      { Env: Env.type, prerequisites: Tools.Prerequisites.healthcheck },
+      { Env: Env.type, prerequisites: Tools.Prerequisites.healthcheck, redactor },
       {
         ...Adapters.System,
         ...Tools,
@@ -187,33 +189,42 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     "/photo/upload",
     Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
-    new bg.FileUploaderHonoMiddleware({
-      field: "file",
-      MimeRegistry: Showcase.VO.PhotoMimeRegistry,
-      maxSize: Showcase.VO.PhotoMaxSize,
-    }).handle(),
+    new bg.FileUploaderHonoMiddleware(
+      {
+        field: "file",
+        MimeRegistry: Showcase.VO.PhotoMimeRegistry,
+        maxSize: Showcase.VO.PhotoMaxSize,
+      },
+      { FileTypeDetector: new bg.FileTypeDetectorMagicBytesStrategy() },
+    ).handle(),
     bg.EndpointHonoAdapter.adapt(HTTP.Showcase.PhotoUpload(deps)),
   );
   showcase.post(
     "/audio/upload",
     Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
-    new bg.FileUploaderHonoMiddleware({
-      field: "file",
-      MimeRegistry: Showcase.VO.AudioMimeRegistry,
-      maxSize: Showcase.VO.AudioMaxSize,
-    }).handle(),
+    new bg.FileUploaderHonoMiddleware(
+      {
+        field: "file",
+        MimeRegistry: Showcase.VO.AudioMimeRegistry,
+        maxSize: Showcase.VO.AudioMaxSize,
+      },
+      { FileTypeDetector: new bg.FileTypeDetectorMagicBytesStrategy() },
+    ).handle(),
     bg.EndpointHonoAdapter.adapt(HTTP.Showcase.AudioUpload(deps)),
   );
   showcase.post(
     "/video/upload",
     Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
-    new bg.FileUploaderHonoMiddleware({
-      field: "file",
-      MimeRegistry: Showcase.VO.VideoMimeRegistry,
-      maxSize: Showcase.VO.VideoMaxSize,
-    }).handle(),
+    new bg.FileUploaderHonoMiddleware(
+      {
+        field: "file",
+        MimeRegistry: Showcase.VO.VideoMimeRegistry,
+        maxSize: Showcase.VO.VideoMaxSize,
+      },
+      { FileTypeDetector: new bg.FileTypeDetectorMagicBytesStrategy() },
+    ).handle(),
     bg.EndpointHonoAdapter.adapt(HTTP.Showcase.VideoUpload(deps)),
   );
   showcase.get(

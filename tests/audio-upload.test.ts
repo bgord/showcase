@@ -10,10 +10,8 @@ import * as testcases from "./testcases";
 
 const url = "/api/showcase/audio/upload";
 
-const wav = new File(["audio"], "audio.wav");
-
 const form = new FormData();
-form.append("file", wav);
+form.append("file", mocks.wav);
 form.append("title", mocks.audioTitle);
 form.append("date", mocks.audioDate);
 
@@ -37,7 +35,7 @@ describe(`POST ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const form = new FormData();
-    form.append("file", wav);
+    form.append("file", mocks.wav);
 
     const response = await server.request(
       url,
@@ -54,7 +52,7 @@ describe(`POST ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const form = new FormData();
-    form.append("file", wav);
+    form.append("file", mocks.wav);
     form.append("title", "a".repeat(129));
 
     const response = await server.request(
@@ -72,7 +70,7 @@ describe(`POST ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const form = new FormData();
-    form.append("file", wav);
+    form.append("file", mocks.wav);
     form.append("title", mocks.photoTitle);
     form.append("location", mocks.photoLocation);
 
@@ -91,7 +89,7 @@ describe(`POST ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const form = new FormData();
-    form.append("file", wav);
+    form.append("file", mocks.wav);
     form.append("title", mocks.photoTitle);
     form.append("location", mocks.photoLocation);
     form.append("date", "abc");
@@ -122,7 +120,7 @@ describe(`POST ${url}`, async () => {
     );
 
     await testcases.assertInvariantError(response, 403, "resource.is.not.duplicated");
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, wav);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.wav);
   });
 
   test("happy path", async () => {
@@ -144,7 +142,7 @@ describe(`POST ${url}`, async () => {
     );
 
     expect(response.status).toEqual(200);
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, wav);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.wav);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourceCreatedEvent]);
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericAudioUploadedEvent]);
