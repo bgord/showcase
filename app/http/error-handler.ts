@@ -17,22 +17,22 @@ const messages = new bg.ErrorClassifierMessageMapStrategy({
 const http = new bg.ErrorClassifierHttpExceptionHonoStrategy([bg.HttpExceptionErrors]);
 
 const validation = new bg.ErrorClassifierValidationStrategy([
+  Showcase.VO.LocationError,
+  Showcase.VO.TitleError,
   bg.HashValueError,
   bg.History.VO.HistorySubjectError,
   bg.UUIDError,
-  tools.LanguageError,
-  tools.TimestampValueError,
-  tools.EmailError,
-  tools.ObjectKeyError,
   tools.DayIsoIdError,
-  Showcase.VO.TitleError,
-  Showcase.VO.LocationError,
+  tools.EmailError,
+  tools.LanguageError,
+  tools.ObjectKeyError,
+  tools.TimestampValueError,
 ]);
 
 const invariants = new bg.ErrorClassifierInvariantStrategy([
-  bg.Preferences.Invariants,
   Newsletter.Invariants,
   Showcase.Invariants,
+  bg.Preferences.Invariants,
 ]);
 
 export class ErrorHandler {
