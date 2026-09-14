@@ -85,6 +85,13 @@
       "when": 1788465768792,
       "tag": "0011_busy_sauron",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1789414834166,
+      "tag": "0012_spotty_sue_storm",
+      "breakpoints": true
     }
   ]
 }
