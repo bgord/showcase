@@ -52,6 +52,7 @@ describe("CampaignBroadcaster", async () => {
         "campaign.content.resolver.resource.published.missing.audio",
       ),
     );
+
     expect(jobEnqueue).not.toHaveBeenCalled();
   });
 
@@ -85,6 +86,7 @@ describe("CampaignBroadcaster", async () => {
         "campaign.content.resolver.resource.published.missing.video",
       ),
     );
+
     expect(jobEnqueue).not.toHaveBeenCalled();
   });
 
@@ -118,6 +120,7 @@ describe("CampaignBroadcaster", async () => {
         "campaign.content.resolver.resource.published.missing.photo",
       ),
     );
+
     expect(jobEnqueue).not.toHaveBeenCalled();
   });
 

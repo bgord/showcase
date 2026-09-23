@@ -8,14 +8,14 @@ import { createServer } from "../server";
 import * as mocks from "./mocks";
 import * as testcases from "./testcases";
 
-const url = "/api/showcase/video/upload";
+const url = "/api/showcase/audio/upload";
 
 const form = new FormData();
-form.append("file", mocks.mp4);
-form.append("title", mocks.videoTitle);
-form.append("date", mocks.videoDate);
+form.append("file", mocks.wav);
+form.append("title", mocks.audioTitle);
+form.append("date", mocks.audioDate);
 
-const temporary = tools.Filename.fromString(`${mocks.temporaryFileId}.mp4`);
+const temporary = tools.Filename.fromString(`${mocks.temporaryFileId}.wav`);
 
 describe(`POST ${url}`, async () => {
   const di = await bootstrap();
@@ -33,24 +33,22 @@ describe(`POST ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const form = new FormData();
-    form.append("file", mocks.mp4);
+    form.append("file", mocks.wav);
 
     const response = await server.request(
       url,
       { method: "POST", headers: mocks.revisionHeaders(), body: form },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "title.type" });
+    await testcases.assertErrorResponse(response, 400, "title.type");
   });
 
   test("validation - title - invalid", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const form = new FormData();
-    form.append("file", mocks.mp4);
+    form.append("file", mocks.wav);
     form.append("title", "a".repeat(129));
 
     const response = await server.request(
@@ -58,17 +56,15 @@ describe(`POST ${url}`, async () => {
       { method: "POST", headers: mocks.revisionHeaders(), body: form },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "title.too.long" });
+    await testcases.assertErrorResponse(response, 400, "title.too.long");
   });
 
   test("validation - date - missing", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const form = new FormData();
-    form.append("file", mocks.mp4);
+    form.append("file", mocks.wav);
     form.append("title", mocks.photoTitle);
     form.append("location", mocks.photoLocation);
 
@@ -77,17 +73,15 @@ describe(`POST ${url}`, async () => {
       { method: "POST", headers: mocks.revisionHeaders(), body: form },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "day.iso.id.type" });
+    await testcases.assertErrorResponse(response, 400, "day.iso.id.type");
   });
 
   test("validation - date - invalid", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const form = new FormData();
-    form.append("file", mocks.mp4);
+    form.append("file", mocks.wav);
     form.append("title", mocks.photoTitle);
     form.append("location", mocks.photoLocation);
     form.append("date", "abc");
@@ -97,10 +91,8 @@ describe(`POST ${url}`, async () => {
       { method: "POST", headers: mocks.revisionHeaders(), body: form },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "day.iso.id.bad.chars" });
+    await testcases.assertErrorResponse(response, 400, "day.iso.id.bad.chars");
   });
 
   test("ResourceIsNotDuplicated", async () => {
@@ -117,8 +109,8 @@ describe(`POST ${url}`, async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "resource.is.not.duplicated");
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.mp4);
+    await testcases.assertErrorResponse(response, 403, "resource.is.not.duplicated");
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.wav);
   });
 
   test("happy path", async () => {
@@ -140,9 +132,9 @@ describe(`POST ${url}`, async () => {
     );
 
     expect(response.status).toEqual(200);
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.mp4);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.wav);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourceCreatedVideoEvent]);
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericVideoUploadedEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourceCreatedEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericAudioUploadedEvent]);
   });
 });

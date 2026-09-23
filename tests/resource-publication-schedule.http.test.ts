@@ -31,10 +31,8 @@ describe("POST /api/publishing/:resourceId/publication/schedule", async () => {
       { method: "POST", headers: mocks.revisionHeaders() },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type" });
+    await testcases.assertErrorResponse(response, 400, "uuid.type");
   });
 
   test("validation - empty payload", async () => {
@@ -45,10 +43,8 @@ describe("POST /api/publishing/:resourceId/publication/schedule", async () => {
       { method: "POST", headers: mocks.revisionHeaders(), body: JSON.stringify({}) },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "timestamp.type" });
+    await testcases.assertErrorResponse(response, 400, "timestamp.type");
   });
 
   test("validation - scheduledFor - invalid", async () => {
@@ -59,10 +55,8 @@ describe("POST /api/publishing/:resourceId/publication/schedule", async () => {
       { method: "POST", headers: mocks.revisionHeaders(), body: JSON.stringify({ scheduledFor: "invalid" }) },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "timestamp.type" });
+    await testcases.assertErrorResponse(response, 400, "timestamp.type");
   });
 
   test("validation - ResourceIsDraft - created", async () => {
@@ -77,7 +71,7 @@ describe("POST /api/publishing/:resourceId/publication/schedule", async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "resource.is.draft");
+    await testcases.assertErrorResponse(response, 403, "resource.is.draft");
   });
 
   test("validation - ResourceIsDraft - published", async () => {
@@ -97,7 +91,7 @@ describe("POST /api/publishing/:resourceId/publication/schedule", async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "resource.is.draft");
+    await testcases.assertErrorResponse(response, 403, "resource.is.draft");
   });
 
   test("validation - ResourceIsDraft - scheduled", async () => {
@@ -117,7 +111,7 @@ describe("POST /api/publishing/:resourceId/publication/schedule", async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "resource.is.draft");
+    await testcases.assertErrorResponse(response, 403, "resource.is.draft");
   });
 
   test("validation - ResourceIsDraft - deleted", async () => {
@@ -138,7 +132,7 @@ describe("POST /api/publishing/:resourceId/publication/schedule", async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "resource.is.draft");
+    await testcases.assertErrorResponse(response, 403, "resource.is.draft");
   });
 
   test("validation - ResourcePublicationInTheFuture", async () => {
@@ -157,7 +151,7 @@ describe("POST /api/publishing/:resourceId/publication/schedule", async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "resource.publication.in.the.future");
+    await testcases.assertErrorResponse(response, 403, "resource.publication.in.the.future");
   });
 
   test("revision mismatch", async () => {
@@ -175,7 +169,7 @@ describe("POST /api/publishing/:resourceId/publication/schedule", async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 412, "revision.mismatch");
+    await testcases.assertErrorResponse(response, 412, "revision.mismatch");
   });
 
   test("happy path", async () => {

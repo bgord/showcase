@@ -7,9 +7,9 @@ import { createServer } from "../server";
 import * as mocks from "./mocks";
 import * as testcases from "./testcases";
 
-const url = `/api/publishing/${mocks.resourceId}/publication/cancel`;
+const url = `/api/publishing/${mocks.resourceId}/publish`;
 
-describe("POST /api/publishing/:resourceId/publication/cancel", async () => {
+describe("POST /api/publishing/:resourceId/publish", async () => {
   const di = await bootstrap();
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
@@ -25,17 +25,15 @@ describe("POST /api/publishing/:resourceId/publication/cancel", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const response = await server.request(
-      "/api/publishing/id/publication/cancel",
+      "/api/publishing/id/publish",
       { method: "POST", headers: mocks.revisionHeaders() },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type" });
+    await testcases.assertErrorResponse(response, 400, "uuid.type");
   });
 
-  test("validation - ResourceIsScheduled - created", async () => {
+  test("validation - ResourceIsNotPublished - created", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
@@ -47,25 +45,10 @@ describe("POST /api/publishing/:resourceId/publication/cancel", async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "resource.is.scheduled");
+    await testcases.assertErrorResponse(response, 403, "resource.is.not.published");
   });
 
-  test("validation - ResourceIsScheduled - draft", async () => {
-    using spies = new DisposableStack();
-    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
-    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
-    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericResourceCreatedEvent]));
-
-    const response = await server.request(
-      url,
-      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
-      mocks.ip,
-    );
-
-    await testcases.assertInvariantError(response, 403, "resource.is.scheduled");
-  });
-
-  test("validation - ResourceIsScheduled - published", async () => {
+  test("validation - ResourceIsNotPublished - published", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
@@ -82,10 +65,10 @@ describe("POST /api/publishing/:resourceId/publication/cancel", async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "resource.is.scheduled");
+    await testcases.assertErrorResponse(response, 403, "resource.is.not.published");
   });
 
-  test("validation - ResourceIsScheduled - deleted", async () => {
+  test("validation - ResourceIsNotPublished - deleted", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
@@ -103,18 +86,33 @@ describe("POST /api/publishing/:resourceId/publication/cancel", async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "resource.is.scheduled");
+    await testcases.assertErrorResponse(response, 403, "resource.is.not.published");
+  });
+
+  test("validation - ResourcePublicationTimeArrived", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericResourcePublishedAudioEvent,
+        mocks.GenericResourcePublicationScheduledEvent,
+      ]),
+    );
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 403, "resource.publication.time.arrived");
   });
 
   test("revision mismatch", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
-    spies.use(
-      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-        mocks.GenericResourceCreatedEvent,
-        mocks.GenericResourcePublicationScheduledEvent,
-      ]),
-    );
+    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericResourceCreatedEvent]));
 
     const response = await server.request(
       url,
@@ -122,17 +120,34 @@ describe("POST /api/publishing/:resourceId/publication/cancel", async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 412, "revision.mismatch");
+    await testcases.assertErrorResponse(response, 412, "revision.mismatch");
   });
 
-  test("happy path", async () => {
+  test("happy path - regular", async () => {
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericResourceCreatedEvent]));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourcePublishedAudioEvent]);
+  });
+
+  test("happy path - scheduled", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericResourceCreatedEvent,
-        mocks.GenericResourcePublicationScheduledEvent,
+        mocks.GenericResourcePublicationScheduledNowEvent,
       ]),
     );
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
@@ -144,6 +159,29 @@ describe("POST /api/publishing/:resourceId/publication/cancel", async () => {
     );
 
     expect(response.status).toEqual(200);
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourcePublicationCanceledEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourcePublishedAudioEvent]);
+  });
+
+  test("happy path - republished", async () => {
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericResourceCreatedEvent,
+        mocks.GenericResourcePublishedAudioEvent,
+        mocks.GenericResourceUnpublishedEvent,
+      ]),
+    );
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourceRepublishedEvent]);
   });
 });

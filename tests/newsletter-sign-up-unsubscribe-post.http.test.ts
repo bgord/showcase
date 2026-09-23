@@ -14,28 +14,24 @@ describe("POST /api/newsletter/:newsletterSignUpId/unsubscribe/:newsletterSignUp
   registerCommandHandlers(di);
   const server = createServer(di);
 
-  test("newsletter sign up id - validation - invalid", async () => {
+  test("validation - newsletter sign up id - invalid", async () => {
     const response = await server.request(
       `/api/newsletter/id/unsubscribe/${mocks.newsletterSignUpRequestToken}`,
       { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type" });
+    await testcases.assertErrorResponse(response, 400, "uuid.type");
   });
 
-  test("newsletter sign up request token - validation - invalid", async () => {
+  test("validation - newsletter sign up request token - invalid", async () => {
     const response = await server.request(
       `/api/newsletter/${mocks.newsletterSignUpId}/unsubscribe/request`,
       { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type" });
+    await testcases.assertErrorResponse(response, 400, "uuid.type");
   });
 
   test("NewsletterSignUpIsActive - draft", async () => {
@@ -47,7 +43,7 @@ describe("POST /api/newsletter/:newsletterSignUpId/unsubscribe/:newsletterSignUp
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "newsletter.sign.up.is.active");
+    await testcases.assertErrorResponse(response, 403, "newsletter.sign.up.is.active");
   });
 
   test("NewsletterSignUpIsActive - unconfirmed", async () => {
@@ -61,7 +57,7 @@ describe("POST /api/newsletter/:newsletterSignUpId/unsubscribe/:newsletterSignUp
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "newsletter.sign.up.is.active");
+    await testcases.assertErrorResponse(response, 403, "newsletter.sign.up.is.active");
   });
 
   test("NewsletterSignUpRequestTokenMatches", async () => {
@@ -76,7 +72,7 @@ describe("POST /api/newsletter/:newsletterSignUpId/unsubscribe/:newsletterSignUp
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "newsletter.sign.up.request.token.matches");
+    await testcases.assertErrorResponse(response, 403, "newsletter.sign.up.request.token.matches");
   });
 
   test("revision mismatch", async () => {
@@ -91,7 +87,7 @@ describe("POST /api/newsletter/:newsletterSignUpId/unsubscribe/:newsletterSignUp
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 412, "revision.mismatch");
+    await testcases.assertErrorResponse(response, 412, "revision.mismatch");
   });
 
   test("happy path", async () => {

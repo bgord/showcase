@@ -7,65 +7,69 @@ import { createServer } from "../server";
 import * as mocks from "./mocks";
 import * as testcases from "./testcases";
 
-const url = `/api/publishing/${mocks.resourceId}/unpublish`;
+const url = `/api/publishing/${mocks.resourceId}`;
 
-describe("POST /api/publishing/:resourceId/unpublish", async () => {
+describe("DELETE /api/publishing/:resourceId", async () => {
   const di = await bootstrap();
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
   const server = createServer(di);
 
   test("validation - AccessDeniedAuthShieldError", async () => {
-    const response = await server.request(url, { method: "POST" }, mocks.ip);
+    const response = await server.request(url, { method: "DELETE" }, mocks.ip);
 
     await testcases.assertAuthResponse(response);
   });
 
   test("validation - incorrect resource id", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using loggerError = spyOn(di.Adapters.System.Logger, "error");
 
     const response = await server.request(
-      "/api/publishing/id/unpublish",
-      { method: "POST", headers: mocks.revisionHeaders() },
+      "/api/publishing/id",
+      { method: "DELETE", headers: mocks.revisionHeaders() },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type" });
+    await testcases.assertErrorResponse(response, 400, "uuid.type");
+    expect(loggerError).toHaveBeenCalledWith(expect.objectContaining({ operation: "validation" }));
   });
 
-  test("validation - ResourceIsPublished - created", async () => {
+  test("validation - ResourceIsDraft - created", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
     spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([]));
+    using loggerError = spyOn(di.Adapters.System.Logger, "error");
 
     const response = await server.request(
       url,
-      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
+      { method: "DELETE", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "resource.is.published");
+    await testcases.assertErrorResponse(response, 403, "resource.is.draft");
+    expect(loggerError).toHaveBeenCalledWith(expect.objectContaining({ operation: "domain_error" }));
   });
 
-  test("validation - ResourceIsPublished - draft", async () => {
+  test("validation - ResourceIsDraft - published", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
-    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericResourceCreatedEvent]));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericResourcePublishedAudioEvent]),
+    );
 
     const response = await server.request(
       url,
-      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
+      { method: "DELETE", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "resource.is.published");
+    await testcases.assertErrorResponse(response, 403, "resource.is.draft");
   });
 
-  test("validation - ResourceIsPublished - scheduled", async () => {
+  test("validation - ResourceIsDraft - scheduled", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
@@ -78,14 +82,14 @@ describe("POST /api/publishing/:resourceId/unpublish", async () => {
 
     const response = await server.request(
       url,
-      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
+      { method: "DELETE", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "resource.is.published");
+    await testcases.assertErrorResponse(response, 403, "resource.is.draft");
   });
 
-  test("validation - ResourceIsPublished - deleted", async () => {
+  test("validation - ResourceIsDraft - deleted", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
@@ -98,51 +102,42 @@ describe("POST /api/publishing/:resourceId/unpublish", async () => {
 
     const response = await server.request(
       url,
-      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
+      { method: "DELETE", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "resource.is.published");
+    await testcases.assertErrorResponse(response, 403, "resource.is.draft");
   });
 
   test("revision mismatch", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
-    spies.use(
-      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-        mocks.GenericResourceCreatedEvent,
-        mocks.GenericResourcePublishedAudioEvent,
-      ]),
-    );
+    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericResourceCreatedEvent]));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
 
     const response = await server.request(
       url,
-      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders(99) },
+      { method: "DELETE", headers: mocks.correlationIdAndRevisionHeaders(99) },
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 412, "revision.mismatch");
+    await testcases.assertErrorResponse(response, 412, "revision.mismatch");
   });
 
   test("happy path", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
-    spies.use(
-      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-        mocks.GenericResourceCreatedEvent,
-        mocks.GenericResourcePublishedAudioEvent,
-      ]),
-    );
+    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericResourceCreatedEvent]));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
 
     const response = await server.request(
       url,
-      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
+      { method: "DELETE", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
 
     expect(response.status).toEqual(200);
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourceUnpublishedEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourceDeletedAudioEvent]);
   });
 });

@@ -2,6 +2,7 @@ import { describe, expect, spyOn, test } from "bun:test";
 import { bootstrap } from "+infra/bootstrap";
 import { createServer } from "../server";
 import * as mocks from "./mocks";
+import * as testcases from "./testcases";
 
 const url = `/api/ingest?key=${encodeURIComponent(mocks.photoObjectKey)}`;
 
@@ -11,10 +12,8 @@ describe("GET /api/ingest", async () => {
 
   test("validation - missing key", async () => {
     const response = await server.request("/api/ingest", { method: "GET" }, mocks.ip);
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "object.key.type" });
+    await testcases.assertErrorResponse(response, 400, "object.key.type");
   });
 
   test("validation - missing resource id", async () => {
@@ -23,10 +22,8 @@ describe("GET /api/ingest", async () => {
       { method: "GET" },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "object.key.bad.chars" });
+    await testcases.assertErrorResponse(response, 400, "object.key.bad.chars");
   });
 
   test("ResourceAccessPolicy - regular - null", async () => {

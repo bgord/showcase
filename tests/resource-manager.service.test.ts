@@ -23,6 +23,7 @@ describe("ResourceManager", async () => {
         Showcase.Invariants.ResourceIsNotDuplicated.error,
       ),
     );
+
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 

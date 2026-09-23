@@ -27,10 +27,8 @@ describe(`GET ${url}`, async () => {
     using loggerError = spyOn(di.Adapters.System.Logger, "error");
 
     const response = await server.request(url, { method: "GET" }, mocks.ip);
-    const json = await response.json();
 
-    expect(response.status).toEqual(500);
-    expect(json).toEqual({ message: "general.unknown" });
+    await testcases.assertErrorResponse(response, 500, "general.unknown");
     expect(loggerError).toHaveBeenCalledWith(expect.objectContaining({ operation: "unknown_error" }));
   });
 

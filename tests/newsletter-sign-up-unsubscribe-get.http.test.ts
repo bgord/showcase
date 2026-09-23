@@ -16,7 +16,7 @@ describe("GET /api/newsletter/:newsletterSignUpId/unsubscribe/:newsletterSignUpR
   registerCommandHandlers(di);
   const server = createServer(di);
 
-  test("newsletter sign up id - validation - invalid", async () => {
+  test("validation - newsletter sign up id - invalid", async () => {
     const response = await server.request(
       `/api/newsletter/id/unsubscribe/${mocks.newsletterSignUpRequestToken}/1`,
       { method: "GET", headers: mocks.correlationIdAndRevisionHeaders() },
@@ -28,7 +28,7 @@ describe("GET /api/newsletter/:newsletterSignUpId/unsubscribe/:newsletterSignUpR
     expect(text).toEqual("Something went wrong.");
   });
 
-  test("newsletter sign up request token - validation - invalid", async () => {
+  test("validation - newsletter sign up request token - invalid", async () => {
     const response = await server.request(
       `/api/newsletter/${mocks.newsletterSignUpId}/unsubscribe/request/1`,
       { method: "GET", headers: mocks.correlationIdAndRevisionHeaders() },

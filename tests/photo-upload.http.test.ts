@@ -51,10 +51,8 @@ describe(`POST ${url}`, async () => {
       { method: "POST", headers: mocks.revisionHeaders(), body: form },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "title.type" });
+    await testcases.assertErrorResponse(response, 400, "title.type");
   });
 
   test("validation - title - invalid", async () => {
@@ -69,10 +67,8 @@ describe(`POST ${url}`, async () => {
       { method: "POST", headers: mocks.revisionHeaders(), body: form },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "title.too.long" });
+    await testcases.assertErrorResponse(response, 400, "title.too.long");
   });
 
   test("validation - location - missing", async () => {
@@ -87,10 +83,8 @@ describe(`POST ${url}`, async () => {
       { method: "POST", headers: mocks.revisionHeaders(), body: form },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "location.type" });
+    await testcases.assertErrorResponse(response, 400, "location.type");
   });
 
   test("validation - location - invalid", async () => {
@@ -106,10 +100,8 @@ describe(`POST ${url}`, async () => {
       { method: "POST", headers: mocks.revisionHeaders(), body: form },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "location.too.long" });
+    await testcases.assertErrorResponse(response, 400, "location.too.long");
   });
 
   test("validation - date - missing", async () => {
@@ -125,10 +117,8 @@ describe(`POST ${url}`, async () => {
       { method: "POST", headers: mocks.revisionHeaders(), body: form },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "day.iso.id.type" });
+    await testcases.assertErrorResponse(response, 400, "day.iso.id.type");
   });
 
   test("validation - date - invalid", async () => {
@@ -145,10 +135,8 @@ describe(`POST ${url}`, async () => {
       { method: "POST", headers: mocks.revisionHeaders(), body: form },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "day.iso.id.bad.chars" });
+    await testcases.assertErrorResponse(response, 400, "day.iso.id.bad.chars");
   });
 
   test("PhotoConstraints - maxSide - width", async () => {
@@ -167,7 +155,7 @@ describe(`POST ${url}`, async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 400, "photo.constraints");
+    await testcases.assertErrorResponse(response, 400, "photo.constraints");
     expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
@@ -188,7 +176,7 @@ describe(`POST ${url}`, async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 400, "photo.constraints");
+    await testcases.assertErrorResponse(response, 400, "photo.constraints");
     expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
@@ -209,7 +197,7 @@ describe(`POST ${url}`, async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 400, "photo.constraints");
+    await testcases.assertErrorResponse(response, 400, "photo.constraints");
     expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
@@ -230,7 +218,7 @@ describe(`POST ${url}`, async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 400, "photo.constraints");
+    await testcases.assertErrorResponse(response, 400, "photo.constraints");
     expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
@@ -250,7 +238,7 @@ describe(`POST ${url}`, async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "resource.is.not.duplicated");
+    await testcases.assertErrorResponse(response, 403, "resource.is.not.duplicated");
     expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
   });
 

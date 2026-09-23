@@ -28,6 +28,7 @@ describe("ResourcePublishedCampaignScheduler", async () => {
         Campaigns.Invariants.MailingListHasRecipients.error,
       ),
     );
+
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
@@ -46,6 +47,7 @@ describe("ResourcePublishedCampaignScheduler", async () => {
         Campaigns.Invariants.NoCampaignRequestedToday.error,
       ),
     );
+
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
@@ -64,6 +66,7 @@ describe("ResourcePublishedCampaignScheduler", async () => {
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       policy.onResourcePublishedEvent(mocks.GenericResourcePublishedAudioEvent),
     );
+
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericCampaignRequestedAudioEvent]);
   });
 
@@ -82,6 +85,7 @@ describe("ResourcePublishedCampaignScheduler", async () => {
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       policy.onResourcePublishedEvent(mocks.GenericResourcePublishedVideoEvent),
     );
+
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericCampaignRequestedVideoEvent]);
   });
 
@@ -100,6 +104,7 @@ describe("ResourcePublishedCampaignScheduler", async () => {
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       policy.onResourcePublishedEvent(mocks.GenericResourcePublishedPhotoEvent),
     );
+
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericCampaignRequestedPhotoEvent]);
   });
 });

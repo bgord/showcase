@@ -16,7 +16,7 @@ describe("GET /api/newsletter/:newsletterSignUpId/confirm/:newsletterSignUpReque
   registerCommandHandlers(di);
   const server = createServer(di);
 
-  test("newsletter sign up id - validation - invalid", async () => {
+  test("validation - newsletter sign up id - invalid", async () => {
     const response = await server.request(
       `/api/newsletter/id/confirm/${mocks.newsletterSignUpRequestToken}/1`,
       { method: "GET", headers: mocks.correlationIdAndRevisionHeaders() },
@@ -28,7 +28,7 @@ describe("GET /api/newsletter/:newsletterSignUpId/confirm/:newsletterSignUpReque
     expect(text).toEqual("Something went wrong.");
   });
 
-  test("newsletter sign up request token - validation - invalid", async () => {
+  test("validation - newsletter sign up request token - invalid", async () => {
     const response = await server.request(
       `/api/newsletter/${mocks.newsletterSignUpId}/confirm/request/1`,
       { method: "GET", headers: mocks.correlationIdAndRevisionHeaders() },
@@ -40,7 +40,7 @@ describe("GET /api/newsletter/:newsletterSignUpId/confirm/:newsletterSignUpReque
     expect(text).toEqual("Something went wrong.");
   });
 
-  test("revision - validation - invalid", async () => {
+  test("validation - revision - invalid", async () => {
     const response = await server.request(
       `/api/newsletter/${mocks.newsletterSignUpId}/confirm/${mocks.newsletterSignUpRequestToken}/invalid`,
       { method: "GET", headers: mocks.correlationIdAndRevisionHeaders() },
@@ -103,7 +103,7 @@ describe("GET /api/newsletter/:newsletterSignUpId/confirm/:newsletterSignUpReque
     expect(text).toEqual("Something went wrong.");
   });
 
-  test("revision  mismatch", async () => {
+  test("revision mismatch", async () => {
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
       mocks.GenericNewsletterSignUpRequestedEvent,
     ]);

@@ -15,15 +15,13 @@ describe(`POST ${url}`, async () => {
   registerCommandHandlers(di);
   const server = createServer(di);
 
-  test("email - validation - empty", async () => {
+  test("validation - email - empty", async () => {
     const response = await server.request(url, { method: "POST", body: JSON.stringify({}) }, mocks.ip);
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "email.type" });
+    await testcases.assertErrorResponse(response, 400, "email.type");
   });
 
-  test("email - validation - invalid", async () => {
+  test("validation - email - invalid", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValueOnce(mocks.auth);
 
     const response = await server.request(
@@ -31,10 +29,8 @@ describe(`POST ${url}`, async () => {
       { method: "POST", body: JSON.stringify({ email: "!!!" }) },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "email.invalid" });
+    await testcases.assertErrorResponse(response, 400, "email.invalid");
   });
 
   test("NewsletterEmailIsUnused", async () => {
@@ -48,7 +44,7 @@ describe(`POST ${url}`, async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "newsletter.email.is.unused");
+    await testcases.assertErrorResponse(response, 403, "newsletter.email.is.unused");
   });
 
   test("happy path", async () => {

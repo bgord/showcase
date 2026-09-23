@@ -24,10 +24,8 @@ describe("GET /api/history/:userId/list", async () => {
       { method: "GET", headers: mocks.revisionHeaders() },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "history.subject.too.long" });
+    await testcases.assertErrorResponse(response, 400, "history.subject.too.long");
   });
 
   test("happy path", async () => {

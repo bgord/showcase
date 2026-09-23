@@ -15,28 +15,24 @@ describe("POST /api/newsletter/:newsletterSignUpId/confirmation-resend/:newslett
   registerCommandHandlers(di);
   const server = createServer(di);
 
-  test("newsletter sign up id - validation - invalid", async () => {
+  test("validation - newsletter sign up id - invalid", async () => {
     const response = await server.request(
       `/api/newsletter/id/confirmation-resend/${mocks.anotherNewsletterSignUpRequestToken}`,
       { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type" });
+    await testcases.assertErrorResponse(response, 400, "uuid.type");
   });
 
-  test("newsletter sign up request token - validation - invalid", async () => {
+  test("validation - newsletter sign up request token - invalid", async () => {
     const response = await server.request(
       `/api/newsletter/${mocks.newsletterSignUpId}/confirmation-resend/token`,
       { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
       mocks.ip,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type" });
+    await testcases.assertErrorResponse(response, 400, "uuid.type");
   });
 
   test("NewsletterSignUpIsUnconfirmed - draft", async () => {
@@ -48,7 +44,7 @@ describe("POST /api/newsletter/:newsletterSignUpId/confirmation-resend/:newslett
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "newsletter.sign.up.is.unconfirmed");
+    await testcases.assertErrorResponse(response, 403, "newsletter.sign.up.is.unconfirmed");
   });
 
   test("NewsletterSignUpIsUnconfirmed - active", async () => {
@@ -63,7 +59,7 @@ describe("POST /api/newsletter/:newsletterSignUpId/confirmation-resend/:newslett
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "newsletter.sign.up.is.unconfirmed");
+    await testcases.assertErrorResponse(response, 403, "newsletter.sign.up.is.unconfirmed");
   });
 
   test("NewsletterSignUpRequestTokenMatches", async () => {
@@ -77,7 +73,7 @@ describe("POST /api/newsletter/:newsletterSignUpId/confirmation-resend/:newslett
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "newsletter.sign.up.request.token.matches");
+    await testcases.assertErrorResponse(response, 403, "newsletter.sign.up.request.token.matches");
   });
 
   test("NewsletterSignUpConfirmationResendCap", async () => {
@@ -92,7 +88,7 @@ describe("POST /api/newsletter/:newsletterSignUpId/confirmation-resend/:newslett
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "newsletter.sign.up.confirmation.resend.cap");
+    await testcases.assertErrorResponse(response, 403, "newsletter.sign.up.confirmation.resend.cap");
   });
 
   test("revision mismatch", async () => {
@@ -106,7 +102,7 @@ describe("POST /api/newsletter/:newsletterSignUpId/confirmation-resend/:newslett
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 412, "revision.mismatch");
+    await testcases.assertErrorResponse(response, 412, "revision.mismatch");
   });
 
   test("happy path", async () => {
