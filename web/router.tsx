@@ -1,27 +1,32 @@
 // fallow-ignore-file circular-dependencies
-import { CSS, JS, META } from "@bgord/ui";
-import {
-  createRootRouteWithContext,
-  createRoute,
-  lazyRouteComponent,
-  Router,
-  redirect,
-} from "@tanstack/react-router";
+import * as bg from "@bgord/ui";
+import { createRootRouteWithContext, createRoute, Router, redirect } from "@tanstack/react-router";
 import { Campaigns, I18N, Newsletter, Session, Showcase } from "./api";
 import { NotFound } from "./not-found";
+import { Audios as AudiosPage } from "./pages/audios";
+import { Home as HomePage } from "./pages/home";
+import { Landing as LandingPage } from "./pages/landing";
+import { Newsletter as NewsletterPage } from "./pages/newsletter";
+import { Photos as PhotosPage } from "./pages/photos";
+import { Profile as ProfilePage } from "./pages/profile";
+import { Videos as VideosPage } from "./pages/videos";
 import { Shell } from "./shell";
 
 type RouterContext = {
   request: Request | null;
   nonce: string;
+  assetVersion: string;
   config: { hcaptchaSitekey: string; NEWSLETTER_SIGN_UP_ENABLED: boolean };
 };
 
 export const rootRoute = createRootRouteWithContext<RouterContext>()({
-  head: () => ({
-    meta: [...META, { title: "SHOWCASE | by bgord" }],
-    links: [...CSS("/public/main.min.css"), ...CSS("/public/custom.css")],
-    scripts: [JS("/public/entry-client.js")],
+  head: ({ match }: { match: { context: RouterContext } }) => ({
+    meta: [...bg.META, { title: "SHOWCASE | by bgord" }],
+    links: [
+      ...bg.CSS(bg.AssetVersion.url("/public/main.min.css", match.context.assetVersion)),
+      ...bg.CSS(bg.AssetVersion.url("/public/custom.css", match.context.assetVersion)),
+    ],
+    scripts: [bg.JS(bg.AssetVersion.url("/public/entry-client.js", match.context.assetVersion))],
   }),
   component: Shell,
   staleTime: Number.POSITIVE_INFINITY,
@@ -36,7 +41,7 @@ export const rootRoute = createRootRouteWithContext<RouterContext>()({
 export const landingRoute = createRoute({
   path: "/",
   getParentRoute: () => rootRoute,
-  component: lazyRouteComponent(() => import("./pages/landing"), "Landing"),
+  component: LandingPage,
   beforeLoad: async ({ context }) => {
     const session = await Session.get(context.request);
 
@@ -71,45 +76,49 @@ export const authenticatedRoute = createRoute({
 export const homeRoute = createRoute({
   path: "/dashboard",
   getParentRoute: () => authenticatedRoute,
-  component: lazyRouteComponent(() => import("./pages/home"), "Home"),
+  component: HomePage,
   loader: async ({ context }) => ({ publications: await Showcase.getPublications(context.request) }),
 });
 
 export const photosRoute = createRoute({
   path: "/photos",
   getParentRoute: () => authenticatedRoute,
-  component: lazyRouteComponent(() => import("./pages/photos"), "Photos"),
+  component: PhotosPage,
   loader: async ({ context }) => ({ photos: await Showcase.getPhotos(context.request) }),
 });
 
 export const audiosRoute = createRoute({
   path: "/audios",
   getParentRoute: () => authenticatedRoute,
-  component: lazyRouteComponent(() => import("./pages/audios"), "Audios"),
+  component: AudiosPage,
   loader: async ({ context }) => ({ audios: await Showcase.getAudios(context.request) }),
 });
 
 export const videosRoute = createRoute({
   path: "/videos",
   getParentRoute: () => authenticatedRoute,
-  component: lazyRouteComponent(() => import("./pages/videos"), "Videos"),
+  component: VideosPage,
   loader: async ({ context }) => ({ videos: await Showcase.getVideos(context.request) }),
 });
 
 export const newsletterRoute = createRoute({
   path: "/newsletter",
   getParentRoute: () => authenticatedRoute,
-  component: lazyRouteComponent(() => import("./pages/newsletter"), "Newsletter"),
-  loader: async ({ context }) => ({
-    signUps: await Newsletter.getSignUps(context.request),
-    campaigns: await Campaigns.list(context.request),
-  }),
+  component: NewsletterPage,
+  loader: async ({ context }) => {
+    const [signUps, campaigns] = await Promise.all([
+      Newsletter.getSignUps(context.request),
+      Campaigns.list(context.request),
+    ]);
+
+    return { signUps, campaigns };
+  },
 });
 
 const profileRoute = createRoute({
   path: "/profile",
   getParentRoute: () => authenticatedRoute,
-  component: lazyRouteComponent(() => import("./pages/profile"), "Profile"),
+  component: ProfilePage,
 });
 
 const routeTree = rootRoute.addChildren([
@@ -131,6 +140,10 @@ export function createRouter(context: RouterContext) {
     defaultPreload: "intent",
     defaultViewTransition: true,
     ssr: { nonce: context.nonce },
+    dehydrate: () => ({ assetVersion: context.assetVersion }),
+    hydrate: (dehydrated) => {
+      context.assetVersion = dehydrated.assetVersion;
+    },
   });
 }
 

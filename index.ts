@@ -1,5 +1,6 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
+import { ApiClient } from "@bgord/ui";
 import { migrate } from "drizzle-orm/bun-sqlite/migrator";
 import { bootstrap } from "+infra/bootstrap";
 import { db } from "+infra/db";
@@ -40,20 +41,25 @@ void (async function main() {
       ...bg.StaticFilesHono.handle(
         "/public/*",
         di.Env.type === bg.NodeEnvironmentEnum.production
-          ? bg.StaticFileStrategyMustRevalidate(tools.Duration.Minutes(5))
-          : bg.StaticFileStrategyNoop,
+          ? new bg.CacheControlImmutableStrategy(
+              new bg.CacheControlMustRevalidateStrategy(tools.Duration.Minutes(5)),
+            )
+          : new bg.CacheControlNoopStrategy(),
       ),
       "/api/*": server.fetch,
       "/*": bg.SSRBun.essentials(
-        createHandler({
-          hcaptchaSitekey: di.Env.HCAPTCHA_SITE_KEY,
-          NEWSLETTER_SIGN_UP_ENABLED: tools.FeatureFlag.from(di.Env.NEWSLETTER_SIGN_UP_ENABLED).isEnabled(),
-        }),
+        (request, nonce) =>
+          createHandler({
+            hcaptchaSitekey: di.Env.HCAPTCHA_SITE_KEY,
+            NEWSLETTER_SIGN_UP_ENABLED: tools.FeatureFlag.from(di.Env.NEWSLETTER_SIGN_UP_ENABLED).isEnabled(),
+          })(request, nonce, String(di.Tools.CommitConfig.get())),
         di.Adapters.System,
         { csp: bg.SsrCsp.hcaptcha },
       ),
     },
   });
+
+  ApiClient.useServer((request) => server.fetch(request, app));
 
   new bg.GracefulShutdown(di.Adapters.System).applyTo(app);
 
