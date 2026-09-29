@@ -17,9 +17,8 @@ export const PhotoUpload =
 
     const file = v.parse(v.instance(File), form.get("file"));
 
-    const filename = tools.Filename.fromString(file.name).withBasename(
-      v.parse(tools.Basename, deps.IdProvider.generate()),
-    );
+    const extension = v.parse(tools.Extension, file.name.match(/\.([^.]+)$/)?.[1]);
+    const filename = tools.Filename.fromParts(deps.IdProvider.generate(), extension);
 
     const id = v.parse(Showcase.VO.ResourceId, deps.IdProvider.generate());
     const title = v.parse(Showcase.VO.Title, form.get("title"));

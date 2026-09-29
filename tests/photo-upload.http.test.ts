@@ -268,4 +268,30 @@ describe(`POST ${url}`, async () => {
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourceCreatedPhotoEvent]);
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericPhotoUploadedEvent]);
   });
+
+  test("happy path - filename with spaces", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.System.IdProvider, "generate"))
+      .mockReturnValueOnce(mocks.temporaryFileId)
+      .mockReturnValueOnce(mocks.resourceId);
+    spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect")).mockResolvedValue(inspection);
+    spies.use(spyOn(di.Adapters.Showcase.ResourceExistsQuery, "execute")).mockResolvedValue(false);
+    const form = new FormData();
+    form.append("file", mocks.pngWithSpaces);
+    form.append("title", mocks.photoTitle);
+    form.append("location", mocks.photoLocation);
+    form.append("date", mocks.photoDate);
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: { ...mocks.correlationIdAndRevisionHeaders() }, body: form },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.pngWithSpaces);
+  });
 });
