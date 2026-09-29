@@ -29,6 +29,21 @@ describe(`POST ${url}`, async () => {
     await testcases.assertAuthResponse(response);
   });
 
+  test("validation - file - extension", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+
+    const form = new FormData();
+    form.append("file", mocks.wavWithoutExtension);
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.revisionHeaders(), body: form },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 400, "extension.type");
+  });
+
   test("validation - title - missing", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 

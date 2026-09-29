@@ -25,6 +25,7 @@ const validation = new bg.ErrorClassifierValidationStrategy([
   bg.UUIDError,
   tools.DayIsoIdError,
   tools.EmailError,
+  tools.ExtensionError,
   tools.LanguageError,
   tools.ObjectKeyError,
   tools.TimestampValueError,
