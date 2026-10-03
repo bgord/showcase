@@ -90,16 +90,16 @@ export class Audio {
   }
 
   private apply(event: AudioEventType): void {
+    this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+
     switch (event.name) {
       case Events.AUDIO_UPLOADED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.AudioStatusEnum.created;
         this.key = event.payload.key;
         break;
       }
 
       case Events.AUDIO_DELETED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.AudioStatusEnum.deleted;
         this.key = undefined;
         break;

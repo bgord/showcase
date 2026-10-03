@@ -90,16 +90,16 @@ export class Video {
   }
 
   private apply(event: VideoEventType): void {
+    this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+
     switch (event.name) {
       case Events.VIDEO_UPLOADED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.VideoStatusEnum.created;
         this.key = event.payload.key;
         break;
       }
 
       case Events.VIDEO_DELETED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.VideoStatusEnum.deleted;
         this.key = undefined;
         break;

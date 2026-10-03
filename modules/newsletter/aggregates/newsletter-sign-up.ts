@@ -180,9 +180,10 @@ export class NewsletterSignUp {
   }
 
   private apply(event: NewsletterSignUpEventType): void {
+    this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+
     switch (event.name) {
       case Events.NEWSLETTER_SIGN_UP_REQUESTED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.NewsletterSignUpStatusEnum.unconfirmed;
         this.email = event.payload.email;
         this.requestToken = event.payload.requestToken;
@@ -191,14 +192,12 @@ export class NewsletterSignUp {
       }
 
       case Events.NEWSLETTER_SIGN_UP_CONFIRMED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.NewsletterSignUpStatusEnum.active;
         break;
       }
 
       case Events.NEWSLETTER_SIGN_UP_UNSUBSCRIBED_EVENT:
       case Events.NEWSLETTER_SIGN_UP_EXPIRED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.NewsletterSignUpStatusEnum.draft;
         this.requestToken = undefined;
         this.createdAt = undefined;
@@ -206,7 +205,6 @@ export class NewsletterSignUp {
       }
 
       case Events.NEWSLETTER_SIGN_UP_CONFIRMATION_RESENT_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.resendCount++;
         break;
       }

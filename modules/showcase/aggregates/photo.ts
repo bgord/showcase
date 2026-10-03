@@ -99,9 +99,10 @@ export class Photo {
   }
 
   private apply(event: PhotoEventType): void {
+    this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+
     switch (event.name) {
       case Events.PHOTO_UPLOADED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.PhotoStatusEnum.created;
         this.original = event.payload.original;
         this.thumbnail = event.payload.thumbnail;
@@ -109,7 +110,6 @@ export class Photo {
       }
 
       case Events.PHOTO_DELETED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.PhotoStatusEnum.deleted;
         this.original = undefined;
         this.thumbnail = undefined;

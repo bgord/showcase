@@ -164,16 +164,16 @@ export class Resource {
   }
 
   private apply(event: ResourceEventType): void {
+    this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+
     switch (event.name) {
       case Events.RESOURCE_CREATED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.ResourceStatusEnum.draft;
         this.kind = event.payload.kind;
         break;
       }
 
       case Events.RESOURCE_PUBLISHED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.ResourceStatusEnum.published;
         this.scheduledFor = undefined;
         this.wasPublished = true;
@@ -181,20 +181,17 @@ export class Resource {
       }
 
       case Events.RESOURCE_UNPUBLISHED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.ResourceStatusEnum.draft;
         break;
       }
 
       case Events.RESOURCE_DELETED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.ResourceStatusEnum.created;
         this.scheduledFor = undefined;
         break;
       }
 
       case Events.RESOURCE_REPUBLISHED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.ResourceStatusEnum.published;
         this.scheduledFor = undefined;
         this.wasPublished = true;
@@ -202,14 +199,12 @@ export class Resource {
       }
 
       case Events.RESOURCE_PUBLICATION_SCHEDULED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.ResourceStatusEnum.scheduled;
         this.scheduledFor = event.payload.scheduledFor;
         break;
       }
 
       case Events.RESOURCE_PUBLICATION_CANCELED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.ResourceStatusEnum.draft;
         this.scheduledFor = undefined;
         break;
