@@ -22,10 +22,10 @@ export class Photo {
   // Stryker restore all
 
   readonly id: VO.ResourceIdType;
-  public status: VO.PhotoStatusEnum = VO.PhotoStatusEnum.draft;
+  private status: VO.PhotoStatusEnum = VO.PhotoStatusEnum.draft;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
-  public original?: tools.ObjectKeyType;
-  public thumbnail?: tools.ObjectKeyType;
+  private original?: tools.ObjectKeyType;
+  private thumbnail?: tools.ObjectKeyType;
 
   private readonly pending: Array<PhotoEventType> = [];
 
@@ -72,8 +72,10 @@ export class Photo {
     return photo;
   }
 
-  delete() {
+  delete(): [tools.ObjectKeyType, tools.ObjectKeyType] {
     Invariants.PhotoIsCreated.enforce({ current: this.status });
+    // biome-ignore lint: lint/style/noNonNullAssertion
+    const keys: [tools.ObjectKeyType, tools.ObjectKeyType] = [this.original!, this.thumbnail!];
 
     const PhotoDeletedEvent = bg.event(
       Events.PhotoDeletedEvent,
@@ -83,6 +85,8 @@ export class Photo {
     );
 
     this.record(PhotoDeletedEvent);
+
+    return keys;
   }
 
   pullEvents(): ReadonlyArray<PhotoEventType> {

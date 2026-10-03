@@ -11,10 +11,9 @@ type Dependencies = {
 export const handleAudioDeleteCommand =
   (deps: Dependencies) => async (command: Showcase.Commands.AudioDeleteCommandType) => {
     const audio = await deps.repo.load(command.payload.id);
-    const key = audio.key!;
 
     command.revision.validate(audio.revision.value);
-    audio.delete();
+    const key = audio.delete();
     await deps.repo.save(audio);
 
     await deps.RemoteFileStorage.delete(key);

@@ -22,9 +22,9 @@ export class Audio {
   // Stryker restore all
 
   readonly id: VO.ResourceIdType;
-  public status: VO.AudioStatusEnum = VO.AudioStatusEnum.draft;
+  private status: VO.AudioStatusEnum = VO.AudioStatusEnum.draft;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
-  public key?: tools.ObjectKeyType;
+  private key?: tools.ObjectKeyType;
 
   private readonly pending: Array<AudioEventType> = [];
 
@@ -63,8 +63,10 @@ export class Audio {
     return audio;
   }
 
-  delete() {
+  delete(): tools.ObjectKeyType {
     Invariants.AudioIsCreated.enforce({ current: this.status });
+    // biome-ignore lint: lint/style/noNonNullAssertion
+    const key = this.key!;
 
     const AudioDeletedEvent = bg.event(
       Events.AudioDeletedEvent,
@@ -74,6 +76,8 @@ export class Audio {
     );
 
     this.record(AudioDeletedEvent);
+
+    return key;
   }
 
   pullEvents(): ReadonlyArray<AudioEventType> {

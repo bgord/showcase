@@ -11,10 +11,9 @@ type Dependencies = {
 export const handleVideoDeleteCommand =
   (deps: Dependencies) => async (command: Showcase.Commands.VideoDeleteCommandType) => {
     const video = await deps.repo.load(command.payload.id);
-    const key = video.key!;
 
     command.revision.validate(video.revision.value);
-    video.delete();
+    const key = video.delete();
     await deps.repo.save(video);
 
     await deps.RemoteFileStorage.delete(key);

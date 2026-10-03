@@ -30,7 +30,7 @@ describe("Audio", async () => {
         );
 
         expect(audio.pullEvents()).toEqual([mocks.GenericAudioUploadedEvent]);
-        expect(audio.status).toEqual(Showcase.VO.AudioStatusEnum.created);
+        expect(audio["status"]).toEqual(Showcase.VO.AudioStatusEnum.created);
       });
     });
   });
