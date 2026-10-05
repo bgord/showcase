@@ -19,7 +19,7 @@ describe("NewsletterSignUpConfirmationNotifier", async () => {
   });
 
   test("onEvent", async () => {
-    using jobEnqueue = spyOn(di.Tools.JobQueue, "enqueue");
+    using jobEnqueue = spyOn(di.Tools.JobDispatcher, "enqueue");
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       policy.onEvent(mocks.GenericNewsletterSignUpRequestedEvent),

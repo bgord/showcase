@@ -15,7 +15,12 @@ type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
   CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
-  EventStore: bg.EventStorePort<Showcase.Aggregates.PhotoEventType>;
+  EventStore: bg.EventStorePort<
+    | Showcase.Aggregates.PhotoEventType
+    | Showcase.Aggregates.AudioEventType
+    | Showcase.Aggregates.VideoEventType
+    | Showcase.Aggregates.ResourceEventType
+  >;
 };
 
 export function createShowcaseAdapters(deps: Dependencies) {

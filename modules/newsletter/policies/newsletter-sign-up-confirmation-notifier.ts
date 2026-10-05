@@ -17,7 +17,7 @@ type Dependencies = {
   Clock: bg.ClockPort;
   BASE_URL: tools.UrlWithoutSlashType;
   EMAIL_FROM: tools.EmailType;
-  JobQueue: bg.JobQueuePort<AcceptedJob>;
+  JobDispatcher: bg.JobDispatcherPort<AcceptedJob>;
 };
 
 export class NewsletterSignUpConfirmationNotifier {
@@ -43,6 +43,6 @@ export class NewsletterSignUpConfirmationNotifier {
       this.deps,
     );
 
-    await this.deps.JobQueue.enqueue(job);
+    await this.deps.JobDispatcher.enqueue(job);
   }
 }

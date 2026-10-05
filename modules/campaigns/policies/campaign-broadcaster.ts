@@ -12,7 +12,7 @@ type Dependencies = {
   EventHandler: bg.EventHandlerStrategy;
   Clock: bg.ClockPort;
   IdProvider: bg.IdProviderPort;
-  JobQueue: bg.JobQueuePort<AcceptedJob>;
+  JobDispatcher: bg.JobDispatcherPort<AcceptedJob>;
   MailingListOHQ: Newsletter.OHQ.MailingList;
   resolver: Campaigns.Ports.CampaignContentResolverPort;
   EMAIL_FROM: tools.EmailType;
@@ -40,7 +40,7 @@ export class CampaignBroadcaster {
         this.deps,
       );
 
-      await this.deps.JobQueue.enqueue(job);
+      await this.deps.JobDispatcher.enqueue(job);
     }
   }
 }

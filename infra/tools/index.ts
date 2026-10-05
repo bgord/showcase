@@ -36,7 +36,7 @@ type Dependencies = {
 };
 
 export async function createTools(Env: EnvironmentResultType, deps: Dependencies) {
-  const { JobQueue, JobQueueStatsProvider, JobPruner } = await createJobQueue(Env, deps);
+  const { JobQueue, JobDispatcher, JobQueueStatsProvider, JobPruner } = await createJobQueue(Env, deps);
   const EventBus = createEventBus(deps);
   const EventStore = createEventStore(Env, { ...deps, EventBus });
   const CronScheduler = await createCronScheduler(Env, deps);
@@ -62,6 +62,7 @@ export async function createTools(Env: EnvironmentResultType, deps: Dependencies
     HashContent,
     SseRegistry: createSseRegistry(),
     JobQueue,
+    JobDispatcher,
     JobQueueStatsProvider,
     JobPruner,
     Sitemap: createSitemap(Env),

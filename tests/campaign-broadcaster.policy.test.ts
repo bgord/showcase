@@ -29,7 +29,7 @@ describe("CampaignBroadcaster", async () => {
   });
 
   test("onCampaignRequestedEvent - mailing empty", async () => {
-    using jobEnqueue = spyOn(di.Tools.JobQueue, "enqueue");
+    using jobEnqueue = spyOn(di.Tools.JobDispatcher, "enqueue");
     using _ = spyOn(di.Adapters.Newsletter.MailingListOHQ, "execute").mockResolvedValue([]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
@@ -40,7 +40,7 @@ describe("CampaignBroadcaster", async () => {
   });
 
   test("onCampaignRequestedEvent - audio missing", async () => {
-    using jobEnqueue = spyOn(di.Tools.JobQueue, "enqueue");
+    using jobEnqueue = spyOn(di.Tools.JobDispatcher, "enqueue");
     const spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Newsletter.MailingListOHQ, "execute"))
@@ -57,7 +57,7 @@ describe("CampaignBroadcaster", async () => {
   });
 
   test("onCampaignRequestedEvent - audio", async () => {
-    using jobEnqueue = spyOn(di.Tools.JobQueue, "enqueue");
+    using jobEnqueue = spyOn(di.Tools.JobDispatcher, "enqueue");
     const spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Newsletter.MailingListOHQ, "execute"))
@@ -74,7 +74,7 @@ describe("CampaignBroadcaster", async () => {
   });
 
   test("onCampaignRequestedEvent - video missing", async () => {
-    using jobEnqueue = spyOn(di.Tools.JobQueue, "enqueue");
+    using jobEnqueue = spyOn(di.Tools.JobDispatcher, "enqueue");
     const spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Newsletter.MailingListOHQ, "execute"))
@@ -91,7 +91,7 @@ describe("CampaignBroadcaster", async () => {
   });
 
   test("onCampaignRequestedEvent - video", async () => {
-    using jobEnqueue = spyOn(di.Tools.JobQueue, "enqueue");
+    using jobEnqueue = spyOn(di.Tools.JobDispatcher, "enqueue");
     const spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Newsletter.MailingListOHQ, "execute"))
@@ -108,7 +108,7 @@ describe("CampaignBroadcaster", async () => {
   });
 
   test("onCampaignRequestedEvent - photo missing", async () => {
-    using jobEnqueue = spyOn(di.Tools.JobQueue, "enqueue");
+    using jobEnqueue = spyOn(di.Tools.JobDispatcher, "enqueue");
     const spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Newsletter.MailingListOHQ, "execute"))
@@ -125,7 +125,7 @@ describe("CampaignBroadcaster", async () => {
   });
 
   test("onCampaignRequestedEvent - photo", async () => {
-    using jobEnqueue = spyOn(di.Tools.JobQueue, "enqueue");
+    using jobEnqueue = spyOn(di.Tools.JobDispatcher, "enqueue");
     const spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Newsletter.MailingListOHQ, "execute"))
