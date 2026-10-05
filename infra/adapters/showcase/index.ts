@@ -1,19 +1,15 @@
-import type * as bg from "@bgord/bun";
-import type * as Showcase from "+showcase";
-import { createAudioRepository } from "./audio-repository.adapter";
+import * as bg from "@bgord/bun";
+import * as Showcase from "+showcase";
 import { GetResourceQuery } from "./get-resource.adapter";
 import { ListAudiosQuery } from "./list-audios.adapter";
 import { ListPhotosQuery } from "./list-photos.adapter";
 import { ListResourcesScheduledForPublicationQuery } from "./list-resources-scheduled-for-publication.adapter";
 import { ListShowcaseQuery } from "./list-showcase.adapter";
 import { ListVideosQuery } from "./list-videos.adapter";
-import { createPhotoRepository } from "./photo-repository.adapter";
 import { PublishedAudioGetOHQ } from "./published-audio-get.adapter";
 import { PublishedPhotoGetOHQ } from "./published-photo-get.adapter";
 import { PublishedVideoGetOHQ } from "./published-video-get.adapter";
 import { ResourceExistsQuery } from "./resource-exists.adapter";
-import { createResourceRepository } from "./resource-repository.adapter";
-import { createVideoRepository } from "./video-repository.adapter";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -24,9 +20,9 @@ type Dependencies = {
 
 export function createShowcaseAdapters(deps: Dependencies) {
   return {
-    PhotoRepository: createPhotoRepository(deps),
-    AudioRepository: createAudioRepository(deps),
-    VideoRepository: createVideoRepository(deps),
+    PhotoRepository: new bg.EventSourcedRepositoryAdapter({ aggregate: Showcase.Aggregates.Photo }, deps),
+    AudioRepository: new bg.EventSourcedRepositoryAdapter({ aggregate: Showcase.Aggregates.Audio }, deps),
+    VideoRepository: new bg.EventSourcedRepositoryAdapter({ aggregate: Showcase.Aggregates.Video }, deps),
     ListAudiosQuery,
     ListVideosQuery,
     ListPhotosQuery,
@@ -34,7 +30,10 @@ export function createShowcaseAdapters(deps: Dependencies) {
     GetResourceQuery,
     ListResourcesScheduledForPublicationQuery,
     ResourceExistsQuery,
-    ResourceRepository: createResourceRepository(deps),
+    ResourceRepository: new bg.EventSourcedRepositoryAdapter(
+      { aggregate: Showcase.Aggregates.Resource },
+      deps,
+    ),
     PublishedVideoGetOHQ,
     PublishedAudioGetOHQ,
     PublishedPhotoGetOHQ,

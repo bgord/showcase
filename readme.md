@@ -316,26 +316,21 @@ infra/
 │   │   ├── list-newsletter-sign-ups-expired.adapter.ts
 │   │   ├── list-newsletter-sign-ups.adapter.ts
 │   │   ├── mailing-list-recipients-count.adapter.ts
-│   │   ├── mailing-list.adapter.ts
-│   │   └── newsletter-sign-up-repository.adapter.ts
+│   │   └── mailing-list.adapter.ts
 │   ├── preferences
 │   │   ├── user-language-ohq.adapter.ts
 │   │   └── user-language-query.adapter.ts
 │   ├── showcase
-│   │   ├── audio-repository.adapter.ts
 │   │   ├── get-resource.adapter.ts
 │   │   ├── list-audios.adapter.ts
 │   │   ├── list-photos.adapter.ts
 │   │   ├── list-resources-scheduled-for-publication.adapter.ts
 │   │   ├── list-showcase.adapter.ts
 │   │   ├── list-videos.adapter.ts
-│   │   ├── photo-repository.adapter.ts
 │   │   ├── published-audio-get.adapter.ts
 │   │   ├── published-photo-get.adapter.ts
 │   │   ├── published-video-get.adapter.ts
-│   │   ├── resource-exists.adapter.ts
-│   │   ├── resource-repository.adapter.ts
-│   │   └── video-repository.adapter.ts
+│   │   └── resource-exists.adapter.ts
 │   └── system
 │       ├── atomic-file-writer.adapter.ts
 │       ├── certificate-inspector.adapter.ts
