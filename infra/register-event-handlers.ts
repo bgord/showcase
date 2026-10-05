@@ -5,20 +5,13 @@ import * as Preferences from "+preferences";
 import * as Showcase from "+showcase";
 import type { BootstrapType } from "+infra/bootstrap";
 import type { EnvironmentResultType } from "+infra/env";
-import * as Projections from "+infra/projections";
+import { registerProjectors } from "+infra/register-projectors";
 
 export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, Tools }: BootstrapType) {
   const deps = { ...Adapters.System, ...Tools };
 
   // Projections
-  new Projections.HistoryProjector({ ...deps, ...Adapters.History });
-  new Projections.PreferencesProjector(deps);
-  new Projections.NewsletterSignUpProjector(deps);
-  new Projections.ResourceProjector(deps);
-  new Projections.PhotoProjector(deps);
-  new Projections.AudioProjector(deps);
-  new Projections.VideoProjector(deps);
-  new Projections.CampaignsProjector(deps);
+  registerProjectors({ Adapters, Tools });
 
   // Policies
   new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
