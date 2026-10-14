@@ -22,10 +22,8 @@ export class Photo {
   // Stryker restore all
 
   readonly id: VO.ResourceIdType;
-  private status: VO.PhotoStatusEnum = VO.PhotoStatusEnum.draft;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
-  private original?: tools.ObjectKeyType;
-  private thumbnail?: tools.ObjectKeyType;
+  private state?: { original: tools.ObjectKeyType; thumbnail: tools.ObjectKeyType };
 
   private readonly pending: Array<PhotoEventType> = [];
 
@@ -73,9 +71,7 @@ export class Photo {
   }
 
   delete(): [tools.ObjectKeyType, tools.ObjectKeyType] {
-    Invariants.PhotoIsCreated.enforce({ current: this.status });
-    // biome-ignore lint: lint/style/noNonNullAssertion
-    const keys: [tools.ObjectKeyType, tools.ObjectKeyType] = [this.original!, this.thumbnail!];
+    const { photo } = Invariants.PhotoIsCreated.enforce({ photo: this.state });
 
     const PhotoDeletedEvent = bg.event(
       Events.PhotoDeletedEvent,
@@ -86,7 +82,7 @@ export class Photo {
 
     this.record(PhotoDeletedEvent);
 
-    return keys;
+    return [photo.original, photo.thumbnail];
   }
 
   pullEvents(): ReadonlyArray<PhotoEventType> {
@@ -107,16 +103,12 @@ export class Photo {
 
     switch (event.name) {
       case Events.PHOTO_UPLOADED_EVENT: {
-        this.status = VO.PhotoStatusEnum.created;
-        this.original = event.payload.original;
-        this.thumbnail = event.payload.thumbnail;
+        this.state = { original: event.payload.original, thumbnail: event.payload.thumbnail };
         break;
       }
 
       case Events.PHOTO_DELETED_EVENT: {
-        this.status = VO.PhotoStatusEnum.deleted;
-        this.original = undefined;
-        this.thumbnail = undefined;
+        this.state = undefined;
         break;
       }
     }

@@ -35,7 +35,7 @@ export class Resource {
 
   readonly id: VO.ResourceIdType;
   private status: VO.ResourceStatusEnum = VO.ResourceStatusEnum.created;
-  private kind?: VO.ResourceKindEnum;
+  private state?: { kind: VO.ResourceKindEnum };
   private scheduledFor?: tools.TimestampValueType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
 
@@ -87,11 +87,13 @@ export class Resource {
       });
     }
 
+    const { resource } = Invariants.ResourceExists.enforce({ resource: this.state });
+
     this.record(
       bg.event(
         this.wasPublished ? Events.ResourceRepublishedEvent : Events.ResourcePublishedEvent,
         Resource.getStream(this.id),
-        { id: this.id, kind: this.kind! },
+        { id: this.id, kind: resource.kind },
         this.deps,
       ),
     );
@@ -112,11 +114,12 @@ export class Resource {
 
   delete() {
     Invariants.ResourceIsDraft.enforce({ current: this.status });
+    const { resource } = Invariants.ResourceExists.enforce({ resource: this.state });
 
     const ResourceDeletedEvent = bg.event(
       Events.ResourceDeletedEvent,
       Resource.getStream(this.id),
-      { id: this.id, kind: this.kind! },
+      { id: this.id, kind: resource.kind },
       this.deps,
     );
 
@@ -169,7 +172,7 @@ export class Resource {
     switch (event.name) {
       case Events.RESOURCE_CREATED_EVENT: {
         this.status = VO.ResourceStatusEnum.draft;
-        this.kind = event.payload.kind;
+        this.state = { kind: event.payload.kind };
         break;
       }
 

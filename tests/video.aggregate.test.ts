@@ -30,7 +30,7 @@ describe("Video", async () => {
         );
 
         expect(video.pullEvents()).toEqual([mocks.GenericVideoUploadedEvent]);
-        expect(video["status"]).toEqual(Showcase.VO.VideoStatusEnum.created);
+        expect(video["state"]).toEqual({ key: mocks.videoObjectKey });
       });
     });
   });

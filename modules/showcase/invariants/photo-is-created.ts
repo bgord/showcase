@@ -1,13 +1,13 @@
 import * as bg from "@bgord/bun";
-import { PhotoStatusEnum } from "../value-objects/photo-status-enum";
 
 class PhotoIsCreatedError extends Error {}
 
-type PhotoIsCreatedConfigType = { current: PhotoStatusEnum };
+type PhotoIsCreatedConfigType = { photo: object | undefined };
+type PhotoIsCreatedPassedConfigType = { photo: object };
 
-class PhotoIsCreatedFactory extends bg.Invariant<PhotoIsCreatedConfigType> {
+class PhotoIsCreatedFactory extends bg.Invariant<PhotoIsCreatedConfigType, PhotoIsCreatedPassedConfigType> {
   passes(config: PhotoIsCreatedConfigType) {
-    return config.current === PhotoStatusEnum.created;
+    return config.photo !== undefined;
   }
 
   // Stryker disable next-line StringLiteral

@@ -31,7 +31,10 @@ describe("Photo", async () => {
         );
 
         expect(photo.pullEvents()).toEqual([mocks.GenericPhotoUploadedEvent]);
-        expect(photo["status"]).toEqual(Showcase.VO.PhotoStatusEnum.created);
+        expect(photo["state"]).toEqual({
+          original: mocks.photoObjectKey,
+          thumbnail: mocks.photoThumbnailObjectKey,
+        });
       });
     });
   });

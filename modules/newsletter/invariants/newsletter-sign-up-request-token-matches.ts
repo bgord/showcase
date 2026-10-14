@@ -4,13 +4,20 @@ import type * as Newsletter from "+newsletter";
 class NewsletterSignUpRequestTokenMatchesError extends Error {}
 
 type NewsletterSignUpRequestTokenMatchesConfigType = {
-  current?: Newsletter.VO.NewsletterSignUpRequestTokenType;
+  newsletterSignUp: { requestToken: Newsletter.VO.NewsletterSignUpRequestTokenType } | undefined;
+  incoming: Newsletter.VO.NewsletterSignUpRequestTokenType;
+};
+type NewsletterSignUpRequestTokenMatchesPassedConfigType = {
+  newsletterSignUp: { requestToken: Newsletter.VO.NewsletterSignUpRequestTokenType };
   incoming: Newsletter.VO.NewsletterSignUpRequestTokenType;
 };
 
-class NewsletterSignUpRequestTokenMatchesFactory extends bg.Invariant<NewsletterSignUpRequestTokenMatchesConfigType> {
+class NewsletterSignUpRequestTokenMatchesFactory extends bg.Invariant<
+  NewsletterSignUpRequestTokenMatchesConfigType,
+  NewsletterSignUpRequestTokenMatchesPassedConfigType
+> {
   passes(config: NewsletterSignUpRequestTokenMatchesConfigType) {
-    return config.current === config.incoming;
+    return config.newsletterSignUp?.requestToken === config.incoming;
   }
 
   message = "newsletter.sign.up.request.token.matches";

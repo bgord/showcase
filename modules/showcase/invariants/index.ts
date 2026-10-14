@@ -1,6 +1,7 @@
 export * from "./audio-is-created";
 export * from "./photo-constraints";
 export * from "./photo-is-created";
+export * from "./resource-exists";
 export * from "./resource-is-draft";
 export * from "./resource-is-not-duplicated";
 export * from "./resource-is-not-published";

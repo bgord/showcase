@@ -22,9 +22,8 @@ export class Video {
   // Stryker restore all
 
   readonly id: VO.ResourceIdType;
-  private status: VO.VideoStatusEnum = VO.VideoStatusEnum.draft;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
-  private key?: tools.ObjectKeyType;
+  private state?: { key: tools.ObjectKeyType };
 
   private readonly pending: Array<VideoEventType> = [];
 
@@ -64,9 +63,7 @@ export class Video {
   }
 
   delete(): tools.ObjectKeyType {
-    Invariants.VideoIsCreated.enforce({ current: this.status });
-    // biome-ignore lint: lint/style/noNonNullAssertion
-    const key = this.key!;
+    const { video } = Invariants.VideoIsCreated.enforce({ video: this.state });
 
     const VideoDeletedEvent = bg.event(
       Events.VideoDeletedEvent,
@@ -77,7 +74,7 @@ export class Video {
 
     this.record(VideoDeletedEvent);
 
-    return key;
+    return video.key;
   }
 
   pullEvents(): ReadonlyArray<VideoEventType> {
@@ -98,14 +95,12 @@ export class Video {
 
     switch (event.name) {
       case Events.VIDEO_UPLOADED_EVENT: {
-        this.status = VO.VideoStatusEnum.created;
-        this.key = event.payload.key;
+        this.state = { key: event.payload.key };
         break;
       }
 
       case Events.VIDEO_DELETED_EVENT: {
-        this.status = VO.VideoStatusEnum.deleted;
-        this.key = undefined;
+        this.state = undefined;
         break;
       }
     }

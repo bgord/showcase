@@ -34,9 +34,11 @@ export class NewsletterSignUp {
 
   readonly id: VO.NewsletterSignUpIdType;
   private status: VO.NewsletterSignUpStatusEnum = VO.NewsletterSignUpStatusEnum.draft;
-  private email?: VO.NewsletterSignUpEmailType;
-  private createdAt?: tools.TimestampValueType;
-  private requestToken?: VO.NewsletterSignUpRequestTokenType;
+  private state?: {
+    email: VO.NewsletterSignUpEmailType;
+    createdAt: tools.TimestampValueType;
+    requestToken: VO.NewsletterSignUpRequestTokenType;
+  };
   private resendCount: tools.IntegerNonNegativeType = tools.Int.nonNegative(0);
 
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
@@ -85,13 +87,13 @@ export class NewsletterSignUp {
 
   confirm(requestToken: VO.NewsletterSignUpRequestTokenType) {
     Invariants.NewsletterSignUpIsUnconfirmed.enforce({ current: this.status });
-    Invariants.NewsletterSignUpRequestTokenMatches.enforce({
-      current: this.requestToken!,
+    const { newsletterSignUp } = Invariants.NewsletterSignUpRequestTokenMatches.enforce({
+      newsletterSignUp: this.state,
       incoming: requestToken,
     });
     Invariants.NewsletterSignUpRequestTokenIsActive.enforce({
       now: this.deps.Clock.now(),
-      createdAt: this.createdAt!,
+      createdAt: newsletterSignUp.createdAt,
       cutoff: NewsletterSignUp.CUTOFF,
     });
 
@@ -108,7 +110,7 @@ export class NewsletterSignUp {
   unsubscribe(requestToken: VO.NewsletterSignUpRequestTokenType) {
     Invariants.NewsletterSignUpIsActive.enforce({ current: this.status });
     Invariants.NewsletterSignUpRequestTokenMatches.enforce({
-      current: this.requestToken!,
+      newsletterSignUp: this.state,
       incoming: requestToken,
     });
 
@@ -124,8 +126,8 @@ export class NewsletterSignUp {
 
   resend(requestToken: VO.NewsletterSignUpRequestTokenType) {
     Invariants.NewsletterSignUpIsUnconfirmed.enforce({ current: this.status });
-    Invariants.NewsletterSignUpRequestTokenMatches.enforce({
-      current: this.requestToken!,
+    const { newsletterSignUp } = Invariants.NewsletterSignUpRequestTokenMatches.enforce({
+      newsletterSignUp: this.state,
       incoming: requestToken,
     });
     Invariants.NewsletterSignUpConfirmationResendCap.enforce({
@@ -138,8 +140,8 @@ export class NewsletterSignUp {
       NewsletterSignUp.getStream(this.id),
       {
         id: this.id,
-        email: this.email!,
-        requestToken: this.requestToken!,
+        email: newsletterSignUp.email,
+        requestToken: newsletterSignUp.requestToken,
         resend: tools.Int.nonNegative(this.resendCount + 1),
       },
       this.deps,
@@ -150,9 +152,10 @@ export class NewsletterSignUp {
 
   expire() {
     Invariants.NewsletterSignUpIsUnconfirmed.enforce({ current: this.status });
+    const { newsletterSignUp } = Invariants.NewsletterSignUpExists.enforce({ newsletterSignUp: this.state });
     Invariants.NewsletterSignUpRequestTokenIsExpired.enforce({
       now: this.deps.Clock.now(),
-      createdAt: this.createdAt!,
+      createdAt: newsletterSignUp.createdAt,
       cutoff: NewsletterSignUp.CUTOFF,
     });
 
@@ -185,9 +188,11 @@ export class NewsletterSignUp {
     switch (event.name) {
       case Events.NEWSLETTER_SIGN_UP_REQUESTED_EVENT: {
         this.status = VO.NewsletterSignUpStatusEnum.unconfirmed;
-        this.email = event.payload.email;
-        this.requestToken = event.payload.requestToken;
-        this.createdAt = event.payload.createdAt;
+        this.state = {
+          email: event.payload.email,
+          requestToken: event.payload.requestToken,
+          createdAt: event.payload.createdAt,
+        };
         break;
       }
 
@@ -199,8 +204,7 @@ export class NewsletterSignUp {
       case Events.NEWSLETTER_SIGN_UP_UNSUBSCRIBED_EVENT:
       case Events.NEWSLETTER_SIGN_UP_EXPIRED_EVENT: {
         this.status = VO.NewsletterSignUpStatusEnum.draft;
-        this.requestToken = undefined;
-        this.createdAt = undefined;
+        this.state = undefined;
         break;
       }
 
