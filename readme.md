@@ -118,6 +118,7 @@ modules/
 │   ├── invariants
 │   │   ├── newsletter-email-is-unused.ts
 │   │   ├── newsletter-sign-up-confirmation-resend-cap.ts
+│   │   ├── newsletter-sign-up-exists.ts
 │   │   ├── newsletter-sign-up-is-active.ts
 │   │   ├── newsletter-sign-up-is-unconfirmed.ts
 │   │   ├── newsletter-sign-up-request-token-is-active.ts
@@ -194,6 +195,7 @@ modules/
 │   │   ├── audio-is-created.ts
 │   │   ├── photo-constraints.ts
 │   │   ├── photo-is-created.ts
+│   │   ├── resource-exists.ts
 │   │   ├── resource-is-draft.ts
 │   │   ├── resource-is-not-duplicated.ts
 │   │   ├── resource-is-not-published.ts
@@ -230,7 +232,6 @@ modules/
 │       ├── audio-max-size.ts
 │       ├── audio-mime-registry.ts
 │       ├── audio-snapshot.ts
-│       ├── audio-status-enum.ts
 │       ├── base-key.ts
 │       ├── location.ts
 │       ├── photo-key.ts
@@ -239,7 +240,6 @@ modules/
 │       ├── photo-mime-registry.ts
 │       ├── photo-side.ts
 │       ├── photo-snapshot.ts
-│       ├── photo-status-enum.ts
 │       ├── photo-thumbnail-key.ts
 │       ├── photo-thumbnail-side.ts
 │       ├── resource-id.ts
@@ -250,8 +250,7 @@ modules/
 │       ├── video-key.ts
 │       ├── video-max-size.ts
 │       ├── video-mime-registry.ts
-│       ├── video-snapshot.ts
-│       └── video-status-enum.ts
+│       └── video-snapshot.ts
 └── supported-languages.ts
 ```
 
