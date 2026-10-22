@@ -3,8 +3,7 @@ import * as tools from "@bgord/tools";
 import type * as Newsletter from "+newsletter";
 
 type AcceptedEvent =
-  | Newsletter.Events.NewsletterSignUpRequestedEventType
-  | Newsletter.Events.NewsletterSignUpConfirmedEventType;
+  Newsletter.Events.NewsletterSignUpRequestedEventType | Newsletter.Events.NewsletterSignUpConfirmedEventType;
 
 export function createSseRegistry(): bg.SseRegistryPort<AcceptedEvent> {
   const SseRegistry = new bg.SseRegistryAdapter<AcceptedEvent>();
