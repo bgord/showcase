@@ -45,7 +45,7 @@ export async function createTools(Env: EnvironmentResultType, deps: Dependencies
   const CommitConfig = new bg.StaticConfigAdapter<bg.CommitShaValueType>((await BuildInfoConfig.get()).sha);
 
   return {
-    Auth: createShieldAuth(Env, { ...deps, EventStore, CommitConfig }),
+    Auth: createShieldAuth(Env, { ...deps, EventStore, CommitConfig, JobDispatcher }),
     CronScheduler,
     Prerequisites: createPrerequisites(Env, { ...deps, TranslationsProvider, CronScheduler }),
     ShieldBasicAuth: createShieldBasicAuth(Env),
