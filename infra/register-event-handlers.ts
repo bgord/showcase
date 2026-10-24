@@ -1,7 +1,7 @@
+import * as bg from "@bgord/bun";
 import * as Campaigns from "+campaigns";
 import { languages } from "+languages";
 import * as Newsletter from "+newsletter";
-import * as Preferences from "+preferences";
 import * as Showcase from "+showcase";
 import type { BootstrapType } from "+infra/bootstrap";
 import type { EnvironmentResultType } from "+infra/env";
@@ -14,7 +14,7 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
   registerProjectors({ Adapters, Tools });
 
   // Policies
-  new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
+  new bg.Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
   new Newsletter.Policies.NewsletterSignUpConfirmationNotifier({
     ...deps,
     BASE_URL: Env.BASE_URL,

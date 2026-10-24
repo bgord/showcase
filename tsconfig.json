@@ -27,9 +27,7 @@
       "+showcase": ["./modules/showcase/index"],
       "+showcase/*": ["./modules/showcase/*"],
       "+system": ["./modules/system/index"],
-      "+system/*": ["./modules/system/*"],
-      "+preferences": ["./modules/preferences/index"],
-      "+preferences/*": ["./modules/preferences/*"]
+      "+system/*": ["./modules/system/*"]
     },
     "types": ["./node_modules/@bgord/design/dist/index.d.ts", "@types/bun"]
   },

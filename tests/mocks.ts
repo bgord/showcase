@@ -4,9 +4,7 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type { Session, User } from "better-auth";
 import * as v from "valibot";
-import type * as Auth from "+auth";
 import * as Campaigns from "+campaigns";
-import { languages } from "+languages";
 import * as Newsletter from "+newsletter";
 import * as Showcase from "+showcase";
 
@@ -473,39 +471,6 @@ export const GenericHourHasPassedEvent = {
   name: "HOUR_HAS_PASSED_EVENT",
   payload: { timestamp: hourHasPassedTimestamp.ms },
 } satisfies bg.System.Events.HourHasPassedEventType;
-
-export const GenericAccountCreatedEvent = {
-  id: expectAnyId,
-  correlationId,
-  createdAt: T0.ms,
-  stream: v.parse(bg.EventStream, `account_${userId}`),
-  version: 1,
-  commit,
-  name: "ACCOUNT_CREATED_EVENT",
-  payload: { userId, timestamp: T0.ms },
-} satisfies Auth.Events.AccountCreatedEventType;
-
-export const GenericUserLanguageSetEvent = {
-  id: expectAnyId,
-  correlationId,
-  createdAt: T0.ms,
-  stream: v.parse(bg.EventStream, `preferences_${userId}`),
-  version: 1,
-  commit,
-  name: "USER_LANGUAGE_SET_EVENT",
-  payload: { userId, language: languages.supported.en },
-} satisfies bg.Preferences.Events.UserLanguageSetEventType;
-
-export const GenericUserLanguageSetPLEvent = {
-  id: expectAnyId,
-  correlationId,
-  createdAt: T0.ms,
-  stream: v.parse(bg.EventStream, `preferences_${userId}`),
-  version: 1,
-  commit,
-  name: "USER_LANGUAGE_SET_EVENT",
-  payload: { userId, language: languages.supported.pl },
-} satisfies bg.Preferences.Events.UserLanguageSetEventType;
 
 export const user = {
   name: email,
