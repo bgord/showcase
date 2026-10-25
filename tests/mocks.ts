@@ -15,8 +15,6 @@ export const revision = new tools.Revision(0);
 export const commit = bg.CommitSha.fromString("a".repeat(40)).value;
 
 export const userId = v.parse(bg.UUID, "60aac9b2-2c16-4e94-b024-0951723e0bed");
-export const anotherUserId = v.parse(bg.UUID, "cd74d060-d5de-4a81-8ffb-b2dc46cd4451");
-export const historyId = v.parse(bg.UUID, "8d79bd87-1709-4c15-b40c-cd0fafaa0113");
 export const newsletterSignUpId = v.parse(
   Newsletter.VO.NewsletterSignUpId,
   "11111111-1709-4c15-b40c-cd0fafaa0113",
@@ -35,7 +33,7 @@ export const anotherNewsletterSignUpRequestToken = v.parse(
   "99999999-1709-4c15-b40c-cd0fafaa0113",
 );
 
-export const etag = bg.Hash.fromString("0000000000000000000000000000000000000000000000000000000000000000");
+const etag = bg.Hash.fromString("0000000000000000000000000000000000000000000000000000000000000000");
 
 export const photoObjectKey = v.parse(tools.ObjectKey, `resource/photos/${resourceId}/original.webp`);
 export const photoThumbnailObjectKey = v.parse(
@@ -76,20 +74,18 @@ export const triggerResourcePublishedPhoto: Campaigns.VO.CampaignTriggerResource
 export const T0 = tools.Timestamp.fromInstant(Temporal.Instant.from("2025-01-01T00:00:00Z"));
 export const T0Date = "Wed, 01 Jan 2025 00:00:00 GMT";
 
-export const hourHasPassedTimestamp = T0;
+const hourHasPassedTimestamp = T0;
 
 export const resourceScheduledFor = T0.add(tools.Duration.Days(3));
 export const resourceScheduledForNow = T0;
 
-export const expectAnyId = expect.stringMatching(
+const expectAnyId = expect.stringMatching(
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
 );
 
 export const ip = { server: { requestIP: () => ({ address: "127.0.0.1" }) } };
 
 export const email = v.parse(tools.Email, "user@example.com");
-export const contact = { type: "email", address: email } as const;
-export const anotherEmail = "another@example.com";
 
 export const revisionHeaders = (revision = 0) => ({
   "if-match": `W/${v.parse(tools.RevisionValue, revision)}`,
@@ -472,7 +468,7 @@ export const GenericHourHasPassedEvent = {
   payload: { timestamp: hourHasPassedTimestamp.ms },
 } satisfies bg.System.Events.HourHasPassedEventType;
 
-export const user = {
+const user = {
   name: email,
   email: email,
   emailVerified: false,
@@ -484,19 +480,7 @@ export const user = {
   id: userId,
 } satisfies User;
 
-export const anotherUser = {
-  name: anotherEmail,
-  email: anotherEmail,
-  emailVerified: false,
-  image: null,
-  // biome-ignore lint: lint/style/noRestrictedGlobals
-  createdAt: new Date(),
-  // biome-ignore lint: lint/style/noRestrictedGlobals
-  updatedAt: new Date(),
-  id: anotherUserId,
-} satisfies User;
-
-export const session: Session = {
+const session: Session = {
   // biome-ignore lint: lint/style/noRestrictedGlobals
   expiresAt: new Date(),
   token: "wyNm82TTSvBtxXSh1mb7lZJ4WF557tv4",
@@ -510,33 +494,9 @@ export const session: Session = {
   id: "JUFCrqCBwFT3MCJV0mAVYSXtLJOkNBVN",
 };
 
-export const anotherSession: Session = {
-  // biome-ignore lint: lint/style/noRestrictedGlobals
-  expiresAt: new Date(),
-  token: "XFgejTtN28QI8cDEmE9Yb09yxRwQuGj0",
-  // biome-ignore lint: lint/style/noRestrictedGlobals
-  createdAt: new Date(),
-  // biome-ignore lint: lint/style/noRestrictedGlobals
-  updatedAt: new Date(),
-  ipAddress: "",
-  userAgent: "Mozilla/5.0",
-  userId,
-  id: "xXHd0LUChE6NiYnQXc8mwij7jjp5kUhs",
-};
-
 export const auth = { user, session, path: "/get-session", options: {} } as const;
 
-export const anotherAuth = {
-  user: anotherUser,
-  session: anotherSession,
-  path: "/get-session",
-  options: {},
-} as const;
-
-export const IntentionalError = "intentional.error" as const;
-export const throwIntentionalError = () => {
-  throw new Error(IntentionalError);
-};
+const IntentionalError = "intentional.error" as const;
 export const throwIntentionalErrorAsync = async () => {
   throw new Error(IntentionalError);
 };
