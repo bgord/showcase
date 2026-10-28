@@ -5,3 +5,4 @@ export * from "./list-resources-scheduled-for-publication";
 export * from "./list-showcase";
 export * from "./list-videos";
 export * from "./resource-exists";
+export * from "./resource-list-item";

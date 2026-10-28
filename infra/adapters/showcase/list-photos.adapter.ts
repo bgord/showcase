@@ -1,11 +1,11 @@
 import { desc, eq } from "drizzle-orm";
-import type * as Showcase from "+showcase";
+import * as Showcase from "+showcase";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
 class ListPhotosQueryDrizzle implements Showcase.Queries.ListPhotos {
-  async execute(): Promise<ReadonlyArray<Showcase.VO.PhotoSnapshot>> {
-    return db
+  async execute(): Promise<ReadonlyArray<Showcase.Queries.PhotoListItem>> {
+    const photos = await db
       .select({
         id: Schema.photos.id,
         revision: Schema.photos.revision,
@@ -27,6 +27,14 @@ class ListPhotosQueryDrizzle implements Showcase.Queries.ListPhotos {
       .from(Schema.photos)
       .innerJoin(Schema.resources, eq(Schema.photos.id, Schema.resources.id))
       .orderBy(desc(Schema.resources.createdAt));
+
+    return photos.map((photo) => ({
+      ...photo,
+      resource: {
+        ...photo.resource,
+        actions: new Showcase.Services.ResourceListActions({ status: photo.resource.status }).calculate(),
+      },
+    }));
   }
 }
 

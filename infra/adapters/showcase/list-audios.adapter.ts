@@ -1,11 +1,11 @@
 import { desc, eq } from "drizzle-orm";
-import type * as Showcase from "+showcase";
+import * as Showcase from "+showcase";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
 class ListAudiosQueryDrizzle implements Showcase.Queries.ListAudios {
-  async execute(): Promise<ReadonlyArray<Showcase.VO.AudioSnapshot>> {
-    return db
+  async execute(): Promise<ReadonlyArray<Showcase.Queries.AudioListItem>> {
+    const audios = await db
       .select({
         id: Schema.audios.id,
         revision: Schema.audios.revision,
@@ -25,6 +25,14 @@ class ListAudiosQueryDrizzle implements Showcase.Queries.ListAudios {
       .from(Schema.audios)
       .innerJoin(Schema.resources, eq(Schema.audios.id, Schema.resources.id))
       .orderBy(desc(Schema.resources.createdAt));
+
+    return audios.map((audio) => ({
+      ...audio,
+      resource: {
+        ...audio.resource,
+        actions: new Showcase.Services.ResourceListActions({ status: audio.resource.status }).calculate(),
+      },
+    }));
   }
 }
 

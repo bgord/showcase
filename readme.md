@@ -218,9 +218,11 @@ modules/
 │   │   ├── list-resources-scheduled-for-publication.ts
 │   │   ├── list-showcase.ts
 │   │   ├── list-videos.ts
-│   │   └── resource-exists.ts
+│   │   ├── resource-exists.ts
+│   │   └── resource-list-item.ts
 │   ├── services
 │   │   ├── resource-access-policy.ts
+│   │   ├── resource-list-actions.ts
 │   │   └── resource-manager.ts
 │   └── value-objects
 │       ├── audio-key.ts

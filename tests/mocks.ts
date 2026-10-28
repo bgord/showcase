@@ -557,7 +557,7 @@ export const resourceScheduled: Showcase.Queries.ResourceScheduledForPublication
   scheduledFor: resourceScheduledFor.ms,
 };
 
-export const videoResource: Showcase.VO.VideoSnapshot = {
+export const videoResource: Showcase.Queries.VideoListItem = {
   id: resourceId,
   revision: v.parse(tools.RevisionValue, 1),
   key: videoObjectKey,
@@ -571,10 +571,17 @@ export const videoResource: Showcase.VO.VideoSnapshot = {
     createdAt: T0.ms,
     updatedAt: T0.ms,
     scheduledFor: null,
+    actions: {
+      publish: actionUnavailable,
+      schedule: actionUnavailable,
+      unpublish: actionAvailable,
+      cancel: actionUnavailable,
+      delete: actionUnavailable,
+    },
   },
 };
 
-export const audioResource: Showcase.VO.AudioSnapshot = {
+export const audioResource: Showcase.Queries.AudioListItem = {
   id: resourceId,
   revision: v.parse(tools.RevisionValue, 1),
   key: audioObjectKey,
@@ -588,10 +595,17 @@ export const audioResource: Showcase.VO.AudioSnapshot = {
     createdAt: T0.ms,
     updatedAt: T0.ms,
     scheduledFor: null,
+    actions: {
+      publish: actionUnavailable,
+      schedule: actionUnavailable,
+      unpublish: actionAvailable,
+      cancel: actionUnavailable,
+      delete: actionUnavailable,
+    },
   },
 };
 
-export const photoResource: Showcase.VO.PhotoSnapshot = {
+export const photoResource: Showcase.Queries.PhotoListItem = {
   id: resourceId,
   revision: v.parse(tools.RevisionValue, 1),
   original: photoObjectKey,
@@ -607,6 +621,13 @@ export const photoResource: Showcase.VO.PhotoSnapshot = {
     createdAt: T0.ms,
     updatedAt: T0.ms,
     scheduledFor: null,
+    actions: {
+      publish: actionUnavailable,
+      schedule: actionUnavailable,
+      unpublish: actionAvailable,
+      cancel: actionUnavailable,
+      delete: actionUnavailable,
+    },
   },
 };
 
