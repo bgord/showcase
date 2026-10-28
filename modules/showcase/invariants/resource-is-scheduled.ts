@@ -3,7 +3,7 @@ import { ResourceStatusEnum } from "../value-objects/resource-status-enum";
 
 class ResourceIsScheduledError extends Error {}
 
-type ResourceIsScheduledConfigType = { current: ResourceStatusEnum };
+type ResourceIsScheduledConfigType = { current: ResourceStatusEnum | undefined };
 
 class ResourceIsScheduledFactory extends bg.Invariant<ResourceIsScheduledConfigType> {
   passes(config: ResourceIsScheduledConfigType) {

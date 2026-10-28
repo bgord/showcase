@@ -46,7 +46,6 @@
   "resource.schedule.description": "Schedule resource",
   "resource.schedule.error": "Error while scheduling an error",
   "resource.scheduled_for": "Scheduled for {{date}}",
-  "resource.status.created": "created",
   "resource.status.draft": "draft",
   "resource.status.published": "published",
   "resource.status.scheduled": "scheduled",

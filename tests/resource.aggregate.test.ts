@@ -307,7 +307,7 @@ describe("Resource", async () => {
       await bg.CorrelationStorage.run(mocks.correlationId, () => resource.cancelPublication());
 
       expect(resource.pullEvents()).toEqual([mocks.GenericResourcePublicationCanceledEvent]);
-      expect(resource["status"]).toEqual(Showcase.VO.ResourceStatusEnum.draft);
+      expect(resource["lifecycle"]).toEqual({ status: Showcase.VO.ResourceStatusEnum.draft });
     });
 
     test("ResourceIsScheduled - created", async () => {

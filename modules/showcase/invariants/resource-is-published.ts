@@ -3,7 +3,7 @@ import { ResourceStatusEnum } from "../value-objects/resource-status-enum";
 
 class ResourceIsPublishedError extends Error {}
 
-type ResourceIsPublishedConfigType = { current: ResourceStatusEnum };
+type ResourceIsPublishedConfigType = { current: ResourceStatusEnum | undefined };
 
 class ResourceIsPublishedFactory extends bg.Invariant<ResourceIsPublishedConfigType> {
   passes(config: ResourceIsPublishedConfigType) {

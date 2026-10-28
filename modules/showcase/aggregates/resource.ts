@@ -14,6 +14,11 @@ export type ResourceEventType =
   | Events.ResourcePublicationScheduledEventType
   | Events.ResourcePublicationCanceledEventType;
 
+type ResourceLifecycleType =
+  | { status: VO.ResourceStatusEnum.draft }
+  | { status: VO.ResourceStatusEnum.published }
+  | { status: VO.ResourceStatusEnum.scheduled; scheduledFor: tools.TimestampValueType };
+
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
@@ -34,9 +39,8 @@ export class Resource {
   // Stryker restore all
 
   readonly id: VO.ResourceIdType;
-  private status: VO.ResourceStatusEnum = VO.ResourceStatusEnum.created;
   private state?: { kind: VO.ResourceKindEnum };
-  private scheduledFor?: tools.TimestampValueType;
+  private lifecycle?: ResourceLifecycleType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
 
   private wasPublished = false;
@@ -78,11 +82,11 @@ export class Resource {
   }
 
   publish() {
-    Invariants.ResourceIsNotPublished.enforce({ current: this.status });
+    Invariants.ResourceIsNotPublished.enforce({ current: this.lifecycle?.status });
 
-    if (this.status === VO.ResourceStatusEnum.scheduled) {
+    if (this.lifecycle?.status === VO.ResourceStatusEnum.scheduled) {
       Invariants.ResourcePublicationTimeArrived.enforce({
-        scheduledFor: this.scheduledFor,
+        scheduledFor: this.lifecycle.scheduledFor,
         now: this.deps.Clock.now(),
       });
     }
@@ -100,7 +104,7 @@ export class Resource {
   }
 
   unpublish() {
-    Invariants.ResourceIsPublished.enforce({ current: this.status });
+    Invariants.ResourceIsPublished.enforce({ current: this.lifecycle?.status });
 
     const ResourceUnpublishedEvent = bg.event(
       Events.ResourceUnpublishedEvent,
@@ -113,7 +117,7 @@ export class Resource {
   }
 
   delete() {
-    Invariants.ResourceIsDraft.enforce({ current: this.status });
+    Invariants.ResourceIsDraft.enforce({ current: this.lifecycle?.status });
     const { resource } = Invariants.ResourceExists.enforce({ resource: this.state });
 
     const ResourceDeletedEvent = bg.event(
@@ -127,7 +131,7 @@ export class Resource {
   }
 
   schedulePublication(scheduledFor: tools.TimestampValueType) {
-    Invariants.ResourceIsDraft.enforce({ current: this.status });
+    Invariants.ResourceIsDraft.enforce({ current: this.lifecycle?.status });
     Invariants.ResourcePublicationInTheFuture.enforce({ now: this.deps.Clock.now(), scheduledFor });
 
     const ResourcePublicationScheduledEvent = bg.event(
@@ -141,7 +145,7 @@ export class Resource {
   }
 
   cancelPublication() {
-    Invariants.ResourceIsScheduled.enforce({ current: this.status });
+    Invariants.ResourceIsScheduled.enforce({ current: this.lifecycle?.status });
 
     const ResourcePublicationCanceledEvent = bg.event(
       Events.ResourcePublicationCanceledEvent,
@@ -171,45 +175,43 @@ export class Resource {
 
     switch (event.name) {
       case Events.RESOURCE_CREATED_EVENT: {
-        this.status = VO.ResourceStatusEnum.draft;
         this.state = { kind: event.payload.kind };
+        this.lifecycle = { status: VO.ResourceStatusEnum.draft };
         break;
       }
 
       case Events.RESOURCE_PUBLISHED_EVENT: {
-        this.status = VO.ResourceStatusEnum.published;
-        this.scheduledFor = undefined;
+        this.lifecycle = { status: VO.ResourceStatusEnum.published };
         this.wasPublished = true;
         break;
       }
 
       case Events.RESOURCE_UNPUBLISHED_EVENT: {
-        this.status = VO.ResourceStatusEnum.draft;
+        this.lifecycle = { status: VO.ResourceStatusEnum.draft };
         break;
       }
 
       case Events.RESOURCE_DELETED_EVENT: {
-        this.status = VO.ResourceStatusEnum.created;
-        this.scheduledFor = undefined;
+        this.lifecycle = undefined;
         break;
       }
 
       case Events.RESOURCE_REPUBLISHED_EVENT: {
-        this.status = VO.ResourceStatusEnum.published;
-        this.scheduledFor = undefined;
+        this.lifecycle = { status: VO.ResourceStatusEnum.published };
         this.wasPublished = true;
         break;
       }
 
       case Events.RESOURCE_PUBLICATION_SCHEDULED_EVENT: {
-        this.status = VO.ResourceStatusEnum.scheduled;
-        this.scheduledFor = event.payload.scheduledFor;
+        this.lifecycle = {
+          status: VO.ResourceStatusEnum.scheduled,
+          scheduledFor: event.payload.scheduledFor,
+        };
         break;
       }
 
       case Events.RESOURCE_PUBLICATION_CANCELED_EVENT: {
-        this.status = VO.ResourceStatusEnum.draft;
-        this.scheduledFor = undefined;
+        this.lifecycle = { status: VO.ResourceStatusEnum.draft };
         break;
       }
     }

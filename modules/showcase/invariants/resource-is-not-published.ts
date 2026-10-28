@@ -3,11 +3,11 @@ import { ResourceStatusEnum } from "../value-objects/resource-status-enum";
 
 class ResourceIsNotPublishedError extends Error {}
 
-type ResourceIsNotPublishedConfigType = { current: ResourceStatusEnum };
+type ResourceIsNotPublishedConfigType = { current: ResourceStatusEnum | undefined };
 
 class ResourceIsNotPublishedFactory extends bg.Invariant<ResourceIsNotPublishedConfigType> {
   passes(config: ResourceIsNotPublishedConfigType): boolean {
-    return ![ResourceStatusEnum.published, ResourceStatusEnum.created].includes(config.current);
+    return config.current !== undefined && config.current !== ResourceStatusEnum.published;
   }
 
   message = "resource.is.not.published";

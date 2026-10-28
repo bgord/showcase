@@ -3,7 +3,7 @@ import { ResourceStatusEnum } from "../value-objects/resource-status-enum";
 
 class ResourceIsDraftError extends Error {}
 
-type ResourceIsDraftConfigType = { current: ResourceStatusEnum };
+type ResourceIsDraftConfigType = { current: ResourceStatusEnum | undefined };
 
 class ResourceIsDraftFactory extends bg.Invariant<ResourceIsDraftConfigType> {
   passes(config: ResourceIsDraftConfigType) {
