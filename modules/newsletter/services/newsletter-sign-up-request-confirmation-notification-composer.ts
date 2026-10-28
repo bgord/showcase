@@ -2,6 +2,7 @@ import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import * as v from "valibot";
 import type * as Newsletter from "+newsletter";
+import { NewsletterSignUpLinks } from "../value-objects/newsletter-sign-up-links";
 
 type Config = {
   BASE_URL: tools.UrlWithoutSlashType;
@@ -46,6 +47,6 @@ export class NewsletterSignUpRequestConfirmationNotificationComposer {
   }
 
   private getConfirmationLink() {
-    return `${this.config.BASE_URL}/api/newsletter/${this.config.newsletterSignUp.id}/confirm/${this.config.newsletterSignUp.requestToken}/${this.config.newsletterSignUp.revision}`;
+    return NewsletterSignUpLinks.confirm(this.config.BASE_URL, this.config.newsletterSignUp);
   }
 }

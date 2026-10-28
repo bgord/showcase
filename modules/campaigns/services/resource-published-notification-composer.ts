@@ -1,5 +1,5 @@
 import type * as tools from "@bgord/tools";
-import type * as Newsletter from "+newsletter";
+import * as Newsletter from "+newsletter";
 import type * as Showcase from "+showcase";
 
 export class ResourcePublishedNotificationComposer {
@@ -8,6 +8,6 @@ export class ResourcePublishedNotificationComposer {
   }
 
   protected getUnsubscribeLink(BASE_URL: tools.UrlWithoutSlashType, recipient: Newsletter.OHQ.Recipient) {
-    return `${BASE_URL}/api/newsletter/${recipient.id}/unsubscribe/${recipient.requestToken}/${recipient.revision}`;
+    return Newsletter.VO.NewsletterSignUpLinks.unsubscribe(BASE_URL, recipient);
   }
 }

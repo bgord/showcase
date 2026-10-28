@@ -137,6 +137,7 @@ modules/
 │   └── value-objects
 │       ├── newsletter-sign-up-email.ts
 │       ├── newsletter-sign-up-id.ts
+│       ├── newsletter-sign-up-links.ts
 │       ├── newsletter-sign-up-request-token.ts
 │       ├── newsletter-sign-up-status-enum.ts
 │       └── newsletter-sign-up.snapshot.ts
