@@ -269,7 +269,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     bg.EndpointHonoAdapter.adapt(
       HTTP.Showcase.ResourceGet({
         ...deps,
-        ResourceAccessPolicy: new Showcase.OHQ.ResourceAccessPolicy({
+        ResourceAccessPolicy: new Showcase.Services.ResourceAccessPolicy({
           GetResourceQuery: Adapters.Showcase.GetResourceQuery,
         }),
       }),

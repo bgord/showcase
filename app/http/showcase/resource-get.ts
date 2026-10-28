@@ -5,7 +5,7 @@ import * as Showcase from "+showcase";
 
 type Dependencies = {
   RemoteFileStorage: bg.RemoteFileStoragePort;
-  ResourceAccessPolicy: Showcase.OHQ.ResourceAccessPolicy;
+  ResourceAccessPolicy: Showcase.Services.ResourceAccessPolicy;
 };
 
 export const ResourceGet =

@@ -200,8 +200,7 @@ modules/
 │   ├── open-host-queries
 │   │   ├── published-audio-get.ts
 │   │   ├── published-photo-get.ts
-│   │   ├── published-video-get.ts
-│   │   └── resource-access-policy.ts
+│   │   └── published-video-get.ts
 │   ├── policies
 │   │   ├── content-deleter.ts
 │   │   └── resource-scheduled-publisher.ts
@@ -219,6 +218,7 @@ modules/
 │   │   ├── list-videos.ts
 │   │   └── resource-exists.ts
 │   ├── services
+│   │   ├── resource-access-policy.ts
 │   │   └── resource-manager.ts
 │   └── value-objects
 │       ├── audio-key.ts

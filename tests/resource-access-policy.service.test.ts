@@ -9,7 +9,7 @@ const regular = { isAdmin: false };
 describe("ResourceAccessPolicy", async () => {
   const di = await bootstrap();
 
-  const policy = new Showcase.OHQ.ResourceAccessPolicy({
+  const policy = new Showcase.Services.ResourceAccessPolicy({
     GetResourceQuery: di.Adapters.Showcase.GetResourceQuery,
   });
 
