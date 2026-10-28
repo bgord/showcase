@@ -1,10 +1,10 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import * as Showcase from "+showcase";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
 class PublishedPhotoGetOHQDrizzle implements Showcase.OHQ.PublishedPhotoGet {
-  async execute(): Promise<Showcase.OHQ.PublishedPhoto | null> {
+  async execute(resourceId: Showcase.VO.ResourceIdType): Promise<Showcase.OHQ.PublishedPhoto | null> {
     const result = await db
       .select({
         id: Schema.photos.id,
@@ -14,7 +14,12 @@ class PublishedPhotoGetOHQDrizzle implements Showcase.OHQ.PublishedPhotoGet {
       })
       .from(Schema.photos)
       .innerJoin(Schema.resources, eq(Schema.photos.id, Schema.resources.id))
-      .where(eq(Schema.resources.status, Showcase.VO.ResourceStatusEnum.published))
+      .where(
+        and(
+          eq(Schema.photos.id, resourceId),
+          eq(Schema.resources.status, Showcase.VO.ResourceStatusEnum.published),
+        ),
+      )
       .limit(1);
 
     return result[0] ?? null;
