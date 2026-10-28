@@ -12,7 +12,7 @@ export function VideoUpload() {
   const t = bg.useTranslations();
   const router = useRouter();
 
-  const video = useFile("video", { mimeTypes, maxSizeBytes: 50_000_000 });
+  const video = useFile("video", { mimeTypes, maxSizeBytes: 50 * 1024 * 1024 });
   const title = bg.useTextField(Form.title.field);
   const date = bg.useDateField(Form.date.field);
 

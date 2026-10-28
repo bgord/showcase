@@ -5,13 +5,13 @@ import { Form } from "../../app/services/photo-upload-form";
 import * as Components from "../components";
 import { photosRoute } from "../router";
 
-const mimeTypes = ["image/png", "image/jpeg"];
+const mimeTypes = ["image/png", "image/jpeg", "image/webp"];
 
 export function PhotoUpload() {
   const t = bg.useTranslations();
   const router = useRouter();
 
-  const photo = useFile("photo", { mimeTypes, maxSizeBytes: 10_000_000 });
+  const photo = useFile("photo", { mimeTypes, maxSizeBytes: 10 * 1024 * 1024 });
   const title = bg.useTextField(Form.title.field);
   const location = bg.useTextField(Form.location.field);
   const date = bg.useDateField(Form.date.field);

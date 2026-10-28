@@ -11,7 +11,7 @@ export function AudioUpload() {
   const t = bg.useTranslations();
   const router = useRouter();
 
-  const audio = useFile("audio", { mimeTypes, maxSizeBytes: 50_000_000 });
+  const audio = useFile("audio", { mimeTypes, maxSizeBytes: 50 * 1024 * 1024 });
   const title = bg.useTextField(Form.title.field);
   const date = bg.useDateField(Form.date.field);
 
