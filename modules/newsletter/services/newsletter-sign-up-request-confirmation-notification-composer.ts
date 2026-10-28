@@ -2,6 +2,7 @@ import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import * as v from "valibot";
 import type * as Newsletter from "+newsletter";
+import { NewsletterSignUp } from "../aggregates/newsletter-sign-up";
 import { NewsletterSignUpLinks } from "../value-objects/newsletter-sign-up-links";
 
 type Config = {
@@ -36,7 +37,7 @@ export class NewsletterSignUpRequestConfirmationNotificationComposer {
             to confirm the newsletter access.
           </p>
 
-          <p>The link will be active for 3 days.</p>
+          <p>The link will be active for ${NewsletterSignUp.CUTOFF.days} days.</p>
 
           <p>If you received this email by accident, you can safely ignore it.</p>
 

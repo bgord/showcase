@@ -3,6 +3,6 @@ import type * as Newsletter from "+newsletter";
 
 export interface ListNewsletterSignUpsExpired {
   execute(
-    now: tools.Timestamp,
+    cutoff: tools.Timestamp,
   ): Promise<ReadonlyArray<Pick<Newsletter.VO.NewsletterSignUpSnapshot, "id" | "revision">>>;
 }

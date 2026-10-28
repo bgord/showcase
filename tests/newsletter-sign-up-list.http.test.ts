@@ -19,13 +19,13 @@ describe(`GET ${url}`, async () => {
   test("happy path", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using __ = spyOn(di.Adapters.Newsletter.ListNewsletterSignUpsQuery, "execute").mockResolvedValue([
-      mocks.newsletterSignUp,
+      mocks.newsletterSignUpListItem,
     ]);
 
     const response = await server.request(url, { method: "GET" }, mocks.ip);
     const json = await response.json();
 
     expect(response.status).toEqual(200);
-    expect(json).toEqual([mocks.newsletterSignUp]);
+    expect(json).toEqual([mocks.newsletterSignUpListItem]);
   });
 });

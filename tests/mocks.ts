@@ -14,6 +14,9 @@ export const revision = new tools.Revision(0);
 
 export const commit = bg.CommitSha.fromString("a".repeat(40)).value;
 
+export const actionAvailable: bg.ActionState = { available: true, enabled: true, hints: [] };
+export const actionUnavailable: bg.ActionState = { available: false, enabled: false, hints: [] };
+
 export const userId = v.parse(bg.UUID, "60aac9b2-2c16-4e94-b024-0951723e0bed");
 export const newsletterSignUpId = v.parse(
   Newsletter.VO.NewsletterSignUpId,
@@ -517,6 +520,11 @@ export const newsletterSignUp: Newsletter.VO.NewsletterSignUpSnapshot = {
   status: Newsletter.VO.NewsletterSignUpStatusEnum.active,
   createdAt: T0.ms,
   updatedAt: T0.ms,
+};
+
+export const newsletterSignUpListItem: Newsletter.Queries.NewsletterSignUpListItem = {
+  ...newsletterSignUp,
+  actions: { resend: actionUnavailable, unsubscribe: actionAvailable },
 };
 
 export const resourceDraft: Showcase.VO.ResourceSnapshot = {

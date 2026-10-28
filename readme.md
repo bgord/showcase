@@ -133,6 +133,7 @@ modules/
 │   │   ├── list-newsletter-sign-ups-expired.ts
 │   │   └── list-newsletter-sign-ups.ts
 │   ├── services
+│   │   ├── newsletter-sign-up-list-actions.ts
 │   │   └── newsletter-sign-up-request-confirmation-notification-composer.ts
 │   └── value-objects
 │       ├── newsletter-sign-up-email.ts

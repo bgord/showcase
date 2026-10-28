@@ -50,8 +50,8 @@ export function Newsletter() {
 
               <div data-mr="auto">{signUp.email}</div>
 
-              {signUp.status === "unconfirmed" && <NewsletterResend {...signUp} />}
-              {signUp.status === "active" && <NewsletterUnsubscribe {...signUp} />}
+              {signUp.actions.resend.available && <NewsletterResend {...signUp} />}
+              {signUp.actions.unsubscribe.available && <NewsletterUnsubscribe {...signUp} />}
             </div>
 
             <Timestamp>

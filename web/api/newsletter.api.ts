@@ -1,8 +1,8 @@
 import * as bg from "@bgord/ui";
-import type { NewsletterSignUpSnapshot } from "../../modules/newsletter/value-objects/newsletter-sign-up.snapshot";
+import type { NewsletterSignUpListItem } from "../../modules/newsletter/queries/list-newsletter-sign-ups";
 
 export class Newsletter {
-  static async getSignUps(request: Request | null): Promise<ReadonlyArray<NewsletterSignUpSnapshot>> {
-    return bg.ApiClient.json<ReadonlyArray<NewsletterSignUpSnapshot>>("/api/newsletter/list", request, []);
+  static async getSignUps(request: Request | null): Promise<ReadonlyArray<NewsletterSignUpListItem>> {
+    return bg.ApiClient.json<ReadonlyArray<NewsletterSignUpListItem>>("/api/newsletter/list", request, []);
   }
 }
