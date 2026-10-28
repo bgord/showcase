@@ -33,7 +33,7 @@ export class NewsletterSignUp {
   static readonly RESEND_CAP = tools.Int.nonNegative(3);
 
   readonly id: VO.NewsletterSignUpIdType;
-  private status: VO.NewsletterSignUpStatusEnum = VO.NewsletterSignUpStatusEnum.draft;
+  private status?: VO.NewsletterSignUpStatusEnum;
   private state?: {
     email: VO.NewsletterSignUpEmailType;
     createdAt: tools.TimestampValueType;
@@ -203,7 +203,7 @@ export class NewsletterSignUp {
 
       case Events.NEWSLETTER_SIGN_UP_UNSUBSCRIBED_EVENT:
       case Events.NEWSLETTER_SIGN_UP_EXPIRED_EVENT: {
-        this.status = VO.NewsletterSignUpStatusEnum.draft;
+        this.status = undefined;
         this.state = undefined;
         break;
       }

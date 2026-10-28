@@ -4,7 +4,7 @@ import { NewsletterSignUpStatusEnum } from "../value-objects/newsletter-sign-up-
 
 class NewsletterSignUpIsActiveError extends Error {}
 
-type NewsletterSignUpIsActiveConfigType = { current: Newsletter.VO.NewsletterSignUpStatusEnum };
+type NewsletterSignUpIsActiveConfigType = { current: Newsletter.VO.NewsletterSignUpStatusEnum | undefined };
 
 class NewsletterSignUpIsActiveFactory extends bg.Invariant<NewsletterSignUpIsActiveConfigType> {
   passes(config: NewsletterSignUpIsActiveConfigType) {

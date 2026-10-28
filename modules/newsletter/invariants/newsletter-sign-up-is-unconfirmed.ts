@@ -4,7 +4,9 @@ import { NewsletterSignUpStatusEnum } from "../value-objects/newsletter-sign-up-
 
 class NewsletterSignUpIsUnconfirmedError extends Error {}
 
-type NewsletterSignUpIsUnconfirmedConfigType = { current: Newsletter.VO.NewsletterSignUpStatusEnum };
+type NewsletterSignUpIsUnconfirmedConfigType = {
+  current: Newsletter.VO.NewsletterSignUpStatusEnum | undefined;
+};
 
 class NewsletterSignUpIsUnconfirmedFactory extends bg.Invariant<NewsletterSignUpIsUnconfirmedConfigType> {
   passes(config: NewsletterSignUpIsUnconfirmedConfigType) {

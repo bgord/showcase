@@ -252,7 +252,7 @@ describe("NewsletterSignUp", async () => {
       await bg.CorrelationStorage.run(mocks.correlationId, () => newsletterSignup.expire());
 
       expect(newsletterSignup.pullEvents()).toEqual([mocks.GenericNewsletterSignUpExpiredEvent]);
-      expect(newsletterSignup["status"]).toEqual(Newsletter.VO.NewsletterSignUpStatusEnum.draft);
+      expect(newsletterSignup["status"]).toEqual(undefined);
     });
 
     test("NewsletterSignUpIsUnconfirmed - draft", async () => {

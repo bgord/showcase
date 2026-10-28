@@ -64,7 +64,6 @@
   "profile.change_password.sent": "Check your inbox",
 
   "newsletter.updated_at": "Updated at {{date}}",
-  "newsletter.status.draft": "draft",
   "newsletter.status.unconfirmed": "unconfirmed",
   "newsletter.status.active": "active",
   "newsletter.resend": "Resend",
