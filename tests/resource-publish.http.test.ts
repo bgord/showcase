@@ -109,6 +109,18 @@ describe("POST /api/publishing/:resourceId/publish", async () => {
     await testcases.assertErrorResponse(response, 403, "resource.publication.time.arrived");
   });
 
+  test("revision missing", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.correlationIdHeaders },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 428, "revision.missing");
+  });
+
   test("revision mismatch", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));

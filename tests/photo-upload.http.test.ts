@@ -22,8 +22,8 @@ const original = temporary.withExtension(v.parse(tools.Extension, "webp"));
 const thumbnail = original.withPrefix("thumbnail-");
 
 const inspection = {
-  width: v.parse(tools.ImageWidth, 100),
-  height: v.parse(tools.ImageHeight, 100),
+  width: v.parse(tools.ImageWidth, 4000),
+  height: v.parse(tools.ImageHeight, 4000),
   mime: tools.Mimes.png.mime,
   size: tools.Size.fromKb(100),
 };

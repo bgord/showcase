@@ -114,6 +114,16 @@ describe("Resource", async () => {
 
       expect(() => resource.publish()).toThrow(Showcase.Invariants.ResourcePublicationTimeArrived.error);
     });
+
+    test("ResourceExists", async () => {
+      const resource = Showcase.Aggregates.Resource.build(
+        mocks.resourceId,
+        [mocks.GenericResourceUnpublishedEvent],
+        deps,
+      );
+
+      expect(() => resource.publish()).toThrow(Showcase.Invariants.ResourceExists.error);
+    });
   });
 
   describe("Resource.unpublish", () => {
