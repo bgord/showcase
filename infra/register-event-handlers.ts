@@ -15,6 +15,7 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
 
   // Policies
   new bg.Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
+  new bg.Auth.Policies.EventStreamEraser(deps);
   new Newsletter.Policies.NewsletterSignUpConfirmationNotifier({
     ...deps,
     BASE_URL: Env.BASE_URL,
