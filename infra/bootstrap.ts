@@ -7,6 +7,7 @@ import { createShowcaseAdapters } from "+infra/adapters/showcase";
 import { createSystemAdapters } from "+infra/adapters/system";
 import { createEnvironmentLoader } from "+infra/env";
 import { createTools } from "+infra/tools";
+import { createPrerequisites } from "+infra/tools/prerequisites";
 
 export async function bootstrap() {
   const EnvironmentLoader = await createEnvironmentLoader();
@@ -22,7 +23,11 @@ export async function bootstrap() {
   const Showcase = createShowcaseAdapters({ ...System, ...Tools });
   const Campaigns = createCampaignsAdapters();
 
-  return { Env, Adapters: { Auth, History, Preferences, System, Newsletter, Showcase, Campaigns }, Tools };
+  return {
+    Env,
+    Adapters: { Auth, History, Preferences, System, Newsletter, Showcase, Campaigns },
+    Tools: { ...Tools, Prerequisites: createPrerequisites(Env, { ...System, ...Tools }) },
+  };
 }
 
 export type BootstrapType = Awaited<ReturnType<typeof bootstrap>>;
