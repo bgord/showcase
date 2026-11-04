@@ -99,6 +99,13 @@
       "when": 1791009389173,
       "tag": "0013_magical_onslaught",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1793784871210,
+      "tag": "0014_thin_wilson_fisk",
+      "breakpoints": true
     }
   ]
 }
