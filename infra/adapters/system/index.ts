@@ -31,7 +31,7 @@ export async function createSystemAdapters(Env: EnvironmentResultType) {
   const Sleeper = createSleeper(Env);
   const TimeoutRunner = createTimeoutRunner(Env);
   const TemporaryFile = createTemporaryFile(Env, { AtomicFileWriter, FileCleaner });
-  const Mailer = await createMailer(Env, { Logger, Clock, Sleeper, TimeoutRunner, TemporaryFile });
+  const Mailer = createMailer(Env, { Logger, Clock, Sleeper, TimeoutRunner, TemporaryFile });
   const Timekeeper = createTimekeeper(Env, { Clock });
   const FileInspection = createFileInspection(Env);
   const HashFile = createHashFile({ FileInspection });
