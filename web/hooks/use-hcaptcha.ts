@@ -6,7 +6,10 @@ export function useHcaptcha() {
 
   async function execute(): Promise<string> {
     const result = await ref.current?.execute({ async: true });
-    return result!.response;
+
+    if (!result) throw new Error("hcaptcha.not.ready");
+
+    return result.response;
   }
 
   function reset() {

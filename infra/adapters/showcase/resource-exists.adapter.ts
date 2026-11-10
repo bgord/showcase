@@ -7,7 +7,7 @@ class ResourceExistsQueryDrizzle implements Showcase.Queries.ResourceExists {
   async execute(id: Showcase.VO.ResourceIdType): Promise<boolean> {
     const resource = await db.select().from(Schema.resources).where(eq(Schema.resources.id, id));
 
-    return resource[0] ? true : false;
+    return Boolean(resource[0]);
   }
 }
 
