@@ -42,7 +42,7 @@
       "note": "modules/newsletter/commands/NEWSLETTER_SIGN_UP_UNSUBSCRIBE_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
     },
     {
-      "review_key": "19ea110f9371d217",
+      "review_key": "5531ad68ad3d8504",
       "verdict": "equivalent",
       "note": "modules/newsletter/invariants/newsletter-sign-up-exists.ts - invariant cannot fail, state is always set together with the unconfirmed status guarded earlier, so the message is never surfaced"
     },
@@ -112,7 +112,7 @@
       "note": "modules/showcase/commands/VIDEO_UPLOAD_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
     },
     {
-      "review_key": "e5d4ab19296caad0",
+      "review_key": "0cf5c2e170bfdaa8",
       "verdict": "equivalent",
       "note": "modules/showcase/value-objects/location.ts - v.brand is type-only, no runtime effect"
     },
@@ -122,7 +122,7 @@
       "note": "modules/showcase/value-objects/resource-id.ts - v.brand is type-only, no runtime effect"
     },
     {
-      "review_key": "7bc3b530b6be99ca",
+      "review_key": "c11ed1b8d2494b52",
       "verdict": "equivalent",
       "note": "modules/showcase/value-objects/title.ts - v.brand is type-only, no runtime effect"
     }
