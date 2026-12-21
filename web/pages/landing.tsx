@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-export
 import * as bg from "@bgord/ui";
 import { landingRoute, rootRoute } from "../router";
 import { NewsletterSignUp } from "../sections/newsletter-sign-up";

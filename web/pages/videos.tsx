@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-export
 import * as bg from "@bgord/ui";
 import { VideoList } from "../sections/video-list";
 import { VideoUpload } from "../sections/video-upload";

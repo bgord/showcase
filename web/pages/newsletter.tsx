@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-export
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { useEffect } from "react";

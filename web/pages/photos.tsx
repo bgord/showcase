@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-export
 import * as bg from "@bgord/ui";
 import { PhotoList } from "../sections/photo-list";
 import { PhotoUpload } from "../sections/photo-upload";
