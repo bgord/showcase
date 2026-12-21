@@ -76,7 +76,7 @@ describe("Photo", async () => {
         repo: di.Adapters.Showcase.PhotoRepository,
       });
 
-      expect(async () =>
+      await expect(async () =>
         bg.CorrelationStorage.run(mocks.correlationId, () =>
           handler(
             bg.command(

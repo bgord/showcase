@@ -72,7 +72,7 @@ describe("Audio", async () => {
         repo: di.Adapters.Showcase.AudioRepository,
       });
 
-      expect(async () =>
+      await expect(async () =>
         bg.CorrelationStorage.run(mocks.correlationId, () =>
           handler(
             bg.command(

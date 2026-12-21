@@ -23,10 +23,12 @@ describe("ResourcePublishedCampaignScheduler", async () => {
       tools.Int.nonNegative(0),
     );
 
-    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      expect(async () => policy.onResourcePublishedEvent(mocks.GenericResourcePublishedAudioEvent)).toThrow(
-        "mailing.list.has.recipients",
-      ),
+    await bg.CorrelationStorage.run(
+      mocks.correlationId,
+      async () =>
+        await expect(async () =>
+          policy.onResourcePublishedEvent(mocks.GenericResourcePublishedAudioEvent),
+        ).toThrow("mailing.list.has.recipients"),
     );
 
     expect(eventStoreSave).not.toHaveBeenCalled();
@@ -42,10 +44,12 @@ describe("ResourcePublishedCampaignScheduler", async () => {
       .use(spyOn(di.Adapters.Campaigns.CampaignRequestedTodayCountQuery, "execute"))
       .mockResolvedValue(tools.Int.nonNegative(1));
 
-    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      expect(async () => policy.onResourcePublishedEvent(mocks.GenericResourcePublishedAudioEvent)).toThrow(
-        "no.campaign.requested.today",
-      ),
+    await bg.CorrelationStorage.run(
+      mocks.correlationId,
+      async () =>
+        await expect(async () =>
+          policy.onResourcePublishedEvent(mocks.GenericResourcePublishedAudioEvent),
+        ).toThrow("no.campaign.requested.today"),
     );
 
     expect(eventStoreSave).not.toHaveBeenCalled();

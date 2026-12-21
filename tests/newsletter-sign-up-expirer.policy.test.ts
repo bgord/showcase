@@ -40,7 +40,7 @@ describe("NewsletterSignUpExpirer", async () => {
       mocks.GenericNewsletterSignUpRequestedEvent,
     ]);
 
-    expect(async () =>
+    await expect(async () =>
       bg.CorrelationStorage.run(mocks.correlationId, async () =>
         policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent),
       ),
@@ -55,7 +55,7 @@ describe("NewsletterSignUpExpirer", async () => {
       mocks.GenericNewsletterSignUpRequestedInactiveEvent,
     ]);
 
-    expect(async () =>
+    await expect(async () =>
       bg.CorrelationStorage.run(mocks.correlationId, async () =>
         policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent),
       ),

@@ -31,9 +31,9 @@ describe("CampaignContentResolverResourcePublishedAdapter", async () => {
   test("resolve - audio - missing", async () => {
     using _ = spyOn(di.Adapters.Showcase.PublishedAudioGetOHQ, "execute").mockResolvedValue(null);
 
-    expect(async () => resolver.resolve(mocks.triggerResourcePublishedAudio, mocks.newsletterSignUp)).toThrow(
-      "campaign.content.resolver.resource.published.missing.audio",
-    );
+    await expect(async () =>
+      resolver.resolve(mocks.triggerResourcePublishedAudio, mocks.newsletterSignUp),
+    ).toThrow("campaign.content.resolver.resource.published.missing.audio");
   });
 
   test("resolve - video - exists", async () => {
@@ -49,9 +49,9 @@ describe("CampaignContentResolverResourcePublishedAdapter", async () => {
   test("resolve - video - missing", async () => {
     using _ = spyOn(di.Adapters.Showcase.PublishedVideoGetOHQ, "execute").mockResolvedValue(null);
 
-    expect(async () => resolver.resolve(mocks.triggerResourcePublishedVideo, mocks.newsletterSignUp)).toThrow(
-      "campaign.content.resolver.resource.published.missing.video",
-    );
+    await expect(async () =>
+      resolver.resolve(mocks.triggerResourcePublishedVideo, mocks.newsletterSignUp),
+    ).toThrow("campaign.content.resolver.resource.published.missing.video");
   });
 
   test("resolve - photo - exists", async () => {
@@ -67,8 +67,8 @@ describe("CampaignContentResolverResourcePublishedAdapter", async () => {
   test("resolve - photo - missing", async () => {
     using _ = spyOn(di.Adapters.Showcase.PublishedPhotoGetOHQ, "execute").mockResolvedValue(null);
 
-    expect(async () => resolver.resolve(mocks.triggerResourcePublishedPhoto, mocks.newsletterSignUp)).toThrow(
-      "campaign.content.resolver.resource.published.missing.photo",
-    );
+    await expect(async () =>
+      resolver.resolve(mocks.triggerResourcePublishedPhoto, mocks.newsletterSignUp),
+    ).toThrow("campaign.content.resolver.resource.published.missing.photo");
   });
 });

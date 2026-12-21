@@ -47,10 +47,12 @@ describe("CampaignBroadcaster", async () => {
       .mockResolvedValue([mocks.newsletterSignUp]);
     spies.use(spyOn(di.Adapters.Showcase.PublishedAudioGetOHQ, "execute")).mockResolvedValue(null);
 
-    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      expect(async () => policy.onCampaignRequestedEvent(mocks.GenericCampaignRequestedAudioEvent)).toThrow(
-        "campaign.content.resolver.resource.published.missing.audio",
-      ),
+    await bg.CorrelationStorage.run(
+      mocks.correlationId,
+      async () =>
+        await expect(async () =>
+          policy.onCampaignRequestedEvent(mocks.GenericCampaignRequestedAudioEvent),
+        ).toThrow("campaign.content.resolver.resource.published.missing.audio"),
     );
 
     expect(jobEnqueue).not.toHaveBeenCalled();
@@ -81,10 +83,12 @@ describe("CampaignBroadcaster", async () => {
       .mockResolvedValue([mocks.newsletterSignUp]);
     spies.use(spyOn(di.Adapters.Showcase.PublishedVideoGetOHQ, "execute")).mockResolvedValue(null);
 
-    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      expect(async () => policy.onCampaignRequestedEvent(mocks.GenericCampaignRequestedVideoEvent)).toThrow(
-        "campaign.content.resolver.resource.published.missing.video",
-      ),
+    await bg.CorrelationStorage.run(
+      mocks.correlationId,
+      async () =>
+        await expect(async () =>
+          policy.onCampaignRequestedEvent(mocks.GenericCampaignRequestedVideoEvent),
+        ).toThrow("campaign.content.resolver.resource.published.missing.video"),
     );
 
     expect(jobEnqueue).not.toHaveBeenCalled();
@@ -115,10 +119,12 @@ describe("CampaignBroadcaster", async () => {
       .mockResolvedValue([mocks.newsletterSignUp]);
     spies.use(spyOn(di.Adapters.Showcase.PublishedPhotoGetOHQ, "execute")).mockResolvedValue(null);
 
-    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      expect(async () => policy.onCampaignRequestedEvent(mocks.GenericCampaignRequestedPhotoEvent)).toThrow(
-        "campaign.content.resolver.resource.published.missing.photo",
-      ),
+    await bg.CorrelationStorage.run(
+      mocks.correlationId,
+      async () =>
+        await expect(async () =>
+          policy.onCampaignRequestedEvent(mocks.GenericCampaignRequestedPhotoEvent),
+        ).toThrow("campaign.content.resolver.resource.published.missing.photo"),
     );
 
     expect(jobEnqueue).not.toHaveBeenCalled();

@@ -41,10 +41,12 @@ describe("ResourceScheduledPublisher", async () => {
       "execute",
     ).mockResolvedValue([{ ...mocks.resourceScheduled, revision: v.parse(tools.RevisionValue, 0) }]);
 
-    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      expect(async () => policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent)).toThrow(
-        Showcase.Invariants.ResourceIsNotPublished.error,
-      ),
+    await bg.CorrelationStorage.run(
+      mocks.correlationId,
+      async () =>
+        await expect(async () => policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent)).toThrow(
+          Showcase.Invariants.ResourceIsNotPublished.error,
+        ),
     );
 
     expect(eventStoreSave).not.toHaveBeenCalled();
@@ -61,10 +63,12 @@ describe("ResourceScheduledPublisher", async () => {
       "execute",
     ).mockResolvedValue([{ ...mocks.resourceScheduled, revision: v.parse(tools.RevisionValue, 2) }]);
 
-    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      expect(async () => policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent)).toThrow(
-        Showcase.Invariants.ResourceIsNotPublished.error,
-      ),
+    await bg.CorrelationStorage.run(
+      mocks.correlationId,
+      async () =>
+        await expect(async () => policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent)).toThrow(
+          Showcase.Invariants.ResourceIsNotPublished.error,
+        ),
     );
 
     expect(eventStoreSave).not.toHaveBeenCalled();
@@ -82,10 +86,12 @@ describe("ResourceScheduledPublisher", async () => {
       "execute",
     ).mockResolvedValue([{ ...mocks.resourceScheduled, revision: v.parse(tools.RevisionValue, 3) }]);
 
-    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      expect(async () => policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent)).toThrow(
-        Showcase.Invariants.ResourceIsNotPublished.error,
-      ),
+    await bg.CorrelationStorage.run(
+      mocks.correlationId,
+      async () =>
+        await expect(async () => policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent)).toThrow(
+          Showcase.Invariants.ResourceIsNotPublished.error,
+        ),
     );
 
     expect(eventStoreSave).not.toHaveBeenCalled();
@@ -102,10 +108,12 @@ describe("ResourceScheduledPublisher", async () => {
       "execute",
     ).mockResolvedValue([{ ...mocks.resourceScheduled, revision: v.parse(tools.RevisionValue, 2) }]);
 
-    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      expect(async () => policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent)).toThrow(
-        Showcase.Invariants.ResourcePublicationTimeArrived.error,
-      ),
+    await bg.CorrelationStorage.run(
+      mocks.correlationId,
+      async () =>
+        await expect(async () => policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent)).toThrow(
+          Showcase.Invariants.ResourcePublicationTimeArrived.error,
+        ),
     );
 
     expect(eventStoreSave).not.toHaveBeenCalled();

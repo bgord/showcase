@@ -18,10 +18,12 @@ describe("ResourceManager", async () => {
     using _ = spyOn(di.Adapters.Showcase.ResourceExistsQuery, "execute").mockResolvedValue(true);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
 
-    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      expect(async () => ohs.create(mocks.resourceId, Showcase.VO.ResourceKindEnum.audio)).toThrow(
-        Showcase.Invariants.ResourceIsNotDuplicated.error,
-      ),
+    await bg.CorrelationStorage.run(
+      mocks.correlationId,
+      async () =>
+        await expect(async () => ohs.create(mocks.resourceId, Showcase.VO.ResourceKindEnum.audio)).toThrow(
+          Showcase.Invariants.ResourceIsNotDuplicated.error,
+        ),
     );
 
     expect(eventStoreSave).not.toHaveBeenCalled();
