@@ -132,6 +132,7 @@ describe(`POST ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
+    using remoteFileStoragePutFromPath = spyOn(di.Adapters.System.RemoteFileStorage, "putFromPath");
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies
@@ -149,6 +150,10 @@ describe(`POST ${url}`, async () => {
     expect(response.status).toEqual(200);
     expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.wav);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
+    expect(remoteFileStoragePutFromPath).toHaveBeenCalledWith({
+      key: mocks.audioObjectKey,
+      path: expect.anything(),
+    });
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourceCreatedEvent]);
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericAudioUploadedEvent]);
   });

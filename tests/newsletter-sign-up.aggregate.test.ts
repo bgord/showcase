@@ -98,7 +98,7 @@ describe("NewsletterSignUp", async () => {
       );
 
       expect(() => newsletterSignup.confirm(mocks.newsletterSignUpRequestToken)).toThrow(
-        Newsletter.Invariants.NewsletterSignUpRequestTokenIsActive.error,
+        "newsletter.sign.up.request.token.is.active",
       );
     });
   });
@@ -239,6 +239,21 @@ describe("NewsletterSignUp", async () => {
         Newsletter.Invariants.NewsletterSignUpConfirmationResendCap.error,
       );
     });
+
+    test("NewsletterSignUpConfirmationResendCap - above cap", async () => {
+      const newsletterSignup = Newsletter.Aggregates.NewsletterSignUp.build(
+        mocks.newsletterSignUpId,
+        [
+          mocks.GenericNewsletterSignUpRequestedEvent,
+          ...tools.repeat(mocks.GenericNewsletterSignUpConfirmationResentEvent, 4),
+        ],
+        deps,
+      );
+
+      expect(() => newsletterSignup.resend(mocks.newsletterSignUpRequestToken)).toThrow(
+        Newsletter.Invariants.NewsletterSignUpConfirmationResendCap.error,
+      );
+    });
   });
 
   describe("NewsletterSignUp.expire", () => {
@@ -286,9 +301,7 @@ describe("NewsletterSignUp", async () => {
         deps,
       );
 
-      expect(() => newsletterSignup.expire()).toThrow(
-        Newsletter.Invariants.NewsletterSignUpRequestTokenIsExpired.error,
-      );
+      expect(() => newsletterSignup.expire()).toThrow("newsletter.sign.up.request.token.is.expired");
     });
   });
 });

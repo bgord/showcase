@@ -258,16 +258,18 @@ describe(`POST ${url}`, async () => {
   });
 
   test("happy path", async () => {
+    const width = v.parse(tools.ImageWidth, 3999);
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
+    using remoteFileStoragePutFromPath = spyOn(di.Adapters.System.RemoteFileStorage, "putFromPath");
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.System.IdProvider, "generate"))
       .mockReturnValueOnce(mocks.temporaryFileId)
       .mockReturnValueOnce(mocks.resourceId);
-    spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect")).mockResolvedValue(inspection);
+    spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect")).mockResolvedValue({ ...inspection, width });
     spies.use(spyOn(di.Adapters.Showcase.ResourceExistsQuery, "execute")).mockResolvedValue(false);
 
     const response = await server.request(
@@ -280,6 +282,14 @@ describe(`POST ${url}`, async () => {
     expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(original);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(thumbnail);
+    expect(remoteFileStoragePutFromPath).toHaveBeenCalledWith({
+      key: mocks.photoObjectKey,
+      path: expect.anything(),
+    });
+    expect(remoteFileStoragePutFromPath).toHaveBeenCalledWith({
+      key: mocks.photoThumbnailObjectKey,
+      path: expect.anything(),
+    });
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourceCreatedPhotoEvent]);
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericPhotoUploadedEvent]);
   });

@@ -91,6 +91,21 @@ describe("POST /api/newsletter/:newsletterSignUpId/confirmation-resend/:newslett
     await testcases.assertErrorResponse(response, 403, "newsletter.sign.up.confirmation.resend.cap");
   });
 
+  test("NewsletterSignUpConfirmationResendCap - above cap", async () => {
+    using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+      mocks.GenericNewsletterSignUpRequestedEvent,
+      ...tools.repeat(mocks.GenericNewsletterSignUpConfirmationResentEvent, 4),
+    ]);
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders(5) },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 403, "newsletter.sign.up.confirmation.resend.cap");
+  });
+
   test("revision mismatch", async () => {
     using _ = spyOn(di.Tools.EventStore, "find").mockResolvedValue([
       mocks.GenericNewsletterSignUpRequestedEvent,
