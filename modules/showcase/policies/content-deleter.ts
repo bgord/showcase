@@ -24,14 +24,12 @@ type Dependencies = {
 };
 
 export class ContentDeleter {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
       RESOURCE_DELETED_EVENT,
       deps.EventHandler.handle(this.onResourceDeletedEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onResourceDeletedEvent(event: Showcase.Events.ResourceDeletedEventType) {
     if (event.payload.kind === ResourceKindEnum.photo) {

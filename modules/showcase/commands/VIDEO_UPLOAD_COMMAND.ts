@@ -4,7 +4,6 @@ import * as v from "valibot";
 import { ResourceId } from "../value-objects/resource-id";
 import { Title } from "../value-objects/title";
 
-// Stryker disable next-line StringLiteral
 export const VIDEO_UPLOAD_COMMAND = "VIDEO_UPLOAD_COMMAND";
 
 export const VideoUploadCommand = v.object({

@@ -14,12 +14,10 @@ type Dependencies = {
 };
 
 export class Photo {
-  // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<PhotoEventType>({
     [Events.PHOTO_UPLOADED_EVENT]: Events.PhotoUploadedEvent,
     [Events.PHOTO_DELETED_EVENT]: Events.PhotoDeletedEvent,
   });
-  // Stryker restore all
 
   readonly id: VO.ResourceIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);

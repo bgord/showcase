@@ -6,7 +6,6 @@ export const Location = v.pipe(
   v.string(LocationError.Type),
   v.minLength(1, LocationError.Empty),
   v.maxLength(64, LocationError.TooLong),
-  // Stryker disable next-line StringLiteral
   v.brand("Location"),
 );
 

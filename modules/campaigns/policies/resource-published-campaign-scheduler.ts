@@ -16,14 +16,12 @@ type Dependencies = {
 };
 
 export class ResourcePublishedCampaignScheduler {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
       Showcase.Events.RESOURCE_PUBLISHED_EVENT,
       deps.EventHandler.handle(this.onResourcePublishedEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onResourcePublishedEvent(event: Showcase.Events.ResourcePublishedEventType) {
     const command = bg.command(

@@ -10,7 +10,6 @@ class VideoIsCreatedFactory extends bg.Invariant<VideoIsCreatedConfigType, Video
     return config.video !== undefined;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "video.is.created";
   error = VideoIsCreatedError;
   kind = bg.InvariantFailureKind.forbidden;

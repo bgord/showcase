@@ -26,7 +26,6 @@ type Dependencies = {
 };
 
 export class Resource {
-  // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<ResourceEventType>({
     [Events.RESOURCE_CREATED_EVENT]: Events.ResourceCreatedEvent,
     [Events.RESOURCE_PUBLISHED_EVENT]: Events.ResourcePublishedEvent,
@@ -36,7 +35,6 @@ export class Resource {
     [Events.RESOURCE_PUBLICATION_SCHEDULED_EVENT]: Events.ResourcePublicationScheduledEvent,
     [Events.RESOURCE_PUBLICATION_CANCELED_EVENT]: Events.ResourcePublicationCanceledEvent,
   });
-  // Stryker restore all
 
   readonly id: VO.ResourceIdType;
   private state?: { kind: VO.ResourceKindEnum };

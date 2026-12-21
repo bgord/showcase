@@ -5,7 +5,6 @@ import { Location } from "../value-objects/location";
 import { ResourceId } from "../value-objects/resource-id";
 import { Title } from "../value-objects/title";
 
-// Stryker disable next-line StringLiteral
 export const PHOTO_UPLOAD_COMMAND = "PHOTO_UPLOAD_COMMAND";
 
 export const PhotoUploadCommand = v.object({

@@ -21,7 +21,6 @@ type Dependencies = {
 };
 
 export class NewsletterSignUpConfirmationNotifier {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(NEWSLETTER_SIGN_UP_REQUESTED_EVENT, deps.EventHandler.handle(this.onEvent.bind(this)));
     deps.EventBus.on(
@@ -29,7 +28,6 @@ export class NewsletterSignUpConfirmationNotifier {
       deps.EventHandler.handle(this.onEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onEvent(event: AcceptedEvent) {
     const composer = new NewsletterSignUpRequestConfirmationNotificationComposer(

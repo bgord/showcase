@@ -10,7 +10,6 @@ class AudioIsCreatedFactory extends bg.Invariant<AudioIsCreatedConfigType, Audio
     return config.audio !== undefined;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "audio.is.created";
   error = AudioIsCreatedError;
   kind = bg.InvariantFailureKind.forbidden;

@@ -14,12 +14,10 @@ type Dependencies = {
 };
 
 export class Video {
-  // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<VideoEventType>({
     [Events.VIDEO_UPLOADED_EVENT]: Events.VideoUploadedEvent,
     [Events.VIDEO_DELETED_EVENT]: Events.VideoDeletedEvent,
   });
-  // Stryker restore all
 
   readonly id: VO.ResourceIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);

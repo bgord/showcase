@@ -3,7 +3,6 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import { ResourceId } from "../value-objects/resource-id";
 
-// Stryker disable next-line StringLiteral
 export const VIDEO_DELETE_COMMAND = "VIDEO_DELETE_COMMAND";
 
 export const VideoDeleteCommand = v.object({

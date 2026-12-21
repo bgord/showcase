@@ -10,7 +10,6 @@ class NoCampaignRequestedTodayFactory extends bg.Invariant<NoCampaignRequestedTo
     return config.campaigns === 0;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "no.campaign.requested.today";
   error = NoCampaignRequestedTodayError;
   kind = bg.InvariantFailureKind.forbidden;

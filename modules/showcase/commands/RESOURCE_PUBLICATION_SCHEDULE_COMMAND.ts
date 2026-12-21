@@ -3,7 +3,6 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as VO from "+showcase/value-objects";
 
-// Stryker disable next-line StringLiteral
 export const RESOURCE_PUBLICATION_SCHEDULE_COMMAND = "RESOURCE_PUBLICATION_SCHEDULE_COMMAND";
 
 export const ResourcePublicationScheduleCommand = v.object({

@@ -8,7 +8,6 @@ type Dependencies = { Logger: bg.LoggerPort };
 
 const messages = new bg.ErrorClassifierMessageMapStrategy({
   [bg.Preferences.CommandHandlers.HandleSetUserLanguageCommandError.Missing]: {
-    // Stryker disable next-line StringLiteral: no HTTP test covers the preferences endpoint
     message: "unsupported.language",
     status: 400,
   },

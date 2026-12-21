@@ -16,7 +16,6 @@ class NewsletterSignUpRequestTokenIsActiveFactory extends bg.Invariant<Newslette
       .isBeforeOrEqual(tools.Timestamp.fromValueSafe(config.createdAt));
   }
 
-  // Stryker disable next-line StringLiteral
   message = "newsletter.sign.up.request.token.is.active";
   error = NewsletterSignUpRequestTokenIsActiveError;
   kind = bg.InvariantFailureKind.forbidden;

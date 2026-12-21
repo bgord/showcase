@@ -13,7 +13,6 @@ class PhotoConstraintsFactory extends bg.Invariant<PhotoConstraintsConfigType> {
     return VO.PhotoMimeRegistry.hasMime(config.mime);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "photo.constraints";
   error = PhotoConstraintsError;
   kind = bg.InvariantFailureKind.precondition;

@@ -19,7 +19,6 @@ type Dependencies = {
 };
 
 export class NewsletterSignUp {
-  // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<NewsletterSignUpEventType>({
     [Events.NEWSLETTER_SIGN_UP_REQUESTED_EVENT]: Events.NewsletterSignUpRequestedEvent,
     [Events.NEWSLETTER_SIGN_UP_CONFIRMED_EVENT]: Events.NewsletterSignUpConfirmedEvent,
@@ -27,7 +26,6 @@ export class NewsletterSignUp {
     [Events.NEWSLETTER_SIGN_UP_UNSUBSCRIBED_EVENT]: Events.NewsletterSignUpUnsubscribedEvent,
     [Events.NEWSLETTER_SIGN_UP_CONFIRMATION_RESENT_EVENT]: Events.NewsletterSignUpConfirmationResentEvent,
   });
-  // Stryker restore all
 
   static readonly CUTOFF = tools.Duration.Days(3);
   static readonly RESEND_CAP = tools.Int.nonNegative(3);

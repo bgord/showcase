@@ -14,12 +14,10 @@ type Dependencies = {
 };
 
 export class Audio {
-  // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<AudioEventType>({
     [Events.AUDIO_UPLOADED_EVENT]: Events.AudioUploadedEvent,
     [Events.AUDIO_DELETED_EVENT]: Events.AudioDeletedEvent,
   });
-  // Stryker restore all
 
   readonly id: VO.ResourceIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);

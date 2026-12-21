@@ -19,14 +19,12 @@ type Dependencies = {
 };
 
 export class CampaignBroadcaster {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
       CAMPAIGN_REQUESTED_EVENT,
       deps.EventHandler.handle(this.onCampaignRequestedEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onCampaignRequestedEvent(event: Campaigns.Events.CampaignRequestedEventType) {
     const recipients = await this.deps.MailingListOHQ.execute();

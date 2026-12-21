@@ -10,7 +10,6 @@ class ResourceExistsFactory extends bg.Invariant<ResourceExistsConfigType, Resou
     return config.resource !== undefined;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "resource.exists";
   error = ResourceExistsError;
   kind = bg.InvariantFailureKind.not_found;

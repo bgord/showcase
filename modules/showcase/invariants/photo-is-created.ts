@@ -10,7 +10,6 @@ class PhotoIsCreatedFactory extends bg.Invariant<PhotoIsCreatedConfigType, Photo
     return config.photo !== undefined;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "photo.is.created";
   error = PhotoIsCreatedError;
   kind = bg.InvariantFailureKind.forbidden;

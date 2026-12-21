@@ -17,14 +17,12 @@ type Dependencies = {
 };
 
 export class NewsletterSignUpExpirer {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
       bg.System.Events.HOUR_HAS_PASSED_EVENT,
       deps.EventHandler.handle(this.onHourHasPassedEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onHourHasPassedEvent(event: bg.System.Events.HourHasPassedEventType) {
     const newsletterSignUps = await this.deps.ListNewsletterSignUpsExpiredQuery.execute(
