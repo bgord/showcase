@@ -68,6 +68,7 @@ describe("GET /api/ingest", async () => {
     using _ = spyOn(di.Adapters.Showcase.GetResourceQuery, "execute").mockResolvedValue(
       mocks.resourcePublished,
     );
+    using remoteFileStorageGetStream = spyOn(di.Adapters.System.RemoteFileStorage, "getStream");
     using remoteFileStorageHead = spyOn(di.Adapters.System.RemoteFileStorage, "head").mockResolvedValue({
       exists: false,
     });
@@ -75,6 +76,7 @@ describe("GET /api/ingest", async () => {
     const response = await server.request(url, { method: "GET" }, mocks.ip);
 
     expect(remoteFileStorageHead).toHaveBeenCalledTimes(1);
+    expect(remoteFileStorageGetStream).not.toHaveBeenCalled();
     expect(response.status).toEqual(404);
   });
 
