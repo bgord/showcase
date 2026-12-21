@@ -25,7 +25,7 @@ describe("ResourcePublishedCampaignScheduler", async () => {
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       expect(async () => policy.onResourcePublishedEvent(mocks.GenericResourcePublishedAudioEvent)).toThrow(
-        Campaigns.Invariants.MailingListHasRecipients.error,
+        "mailing.list.has.recipients",
       ),
     );
 
@@ -44,7 +44,7 @@ describe("ResourcePublishedCampaignScheduler", async () => {
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       expect(async () => policy.onResourcePublishedEvent(mocks.GenericResourcePublishedAudioEvent)).toThrow(
-        Campaigns.Invariants.NoCampaignRequestedToday.error,
+        "no.campaign.requested.today",
       ),
     );
 
@@ -106,5 +106,16 @@ describe("ResourcePublishedCampaignScheduler", async () => {
     );
 
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericCampaignRequestedPhotoEvent]);
+  });
+
+  test("subscriptions", async () => {
+    using eventBusOn = spyOn(di.Tools.EventBus, "on").mockImplementation(() => {});
+
+    new Campaigns.Policies.ResourcePublishedCampaignScheduler({
+      ...di.Tools,
+      ...di.Adapters.System,
+    });
+
+    expect(eventBusOn).toHaveBeenCalledWith("RESOURCE_PUBLISHED_EVENT", expect.any(Function));
   });
 });

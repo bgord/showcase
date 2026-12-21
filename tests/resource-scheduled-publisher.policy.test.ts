@@ -128,4 +128,17 @@ describe("ResourceScheduledPublisher", async () => {
 
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericResourcePublishedAudioEvent]);
   });
+
+  test("subscriptions", async () => {
+    using eventBusOn = spyOn(di.Tools.EventBus, "on").mockImplementation(() => {});
+
+    new Showcase.Policies.ResourceScheduledPublisher({
+      ...di.Tools,
+      ...di.Adapters.System,
+      ListResourcesScheduledForPublicationQuery:
+        di.Adapters.Showcase.ListResourcesScheduledForPublicationQuery,
+    });
+
+    expect(eventBusOn).toHaveBeenCalledWith("HOUR_HAS_PASSED_EVENT", expect.any(Function));
+  });
 });

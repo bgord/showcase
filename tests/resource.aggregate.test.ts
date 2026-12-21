@@ -122,7 +122,7 @@ describe("Resource", async () => {
         deps,
       );
 
-      expect(() => resource.publish()).toThrow(Showcase.Invariants.ResourceExists.error);
+      expect(() => resource.publish()).toThrow("resource.exists");
     });
   });
 

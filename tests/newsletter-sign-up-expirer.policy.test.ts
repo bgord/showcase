@@ -44,7 +44,7 @@ describe("NewsletterSignUpExpirer", async () => {
       bg.CorrelationStorage.run(mocks.correlationId, async () =>
         policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent),
       ),
-    ).toThrow(Newsletter.Invariants.NewsletterSignUpRequestTokenIsExpired.error);
+    ).toThrow("newsletter.sign.up.request.token.is.expired");
   });
 
   test("onHourHasPassedEvent - revision mismatch", async () => {
@@ -76,5 +76,17 @@ describe("NewsletterSignUpExpirer", async () => {
     );
 
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericNewsletterSignUpExpiredEvent]);
+  });
+
+  test("subscriptions", async () => {
+    using eventBusOn = spyOn(di.Tools.EventBus, "on").mockImplementation(() => {});
+
+    new Newsletter.Policies.NewsletterSignUpExpirer({
+      ...di.Tools,
+      ...di.Adapters.System,
+      ListNewsletterSignUpsExpiredQuery: di.Adapters.Newsletter.ListNewsletterSignUpsExpiredQuery,
+    });
+
+    expect(eventBusOn).toHaveBeenCalledWith("HOUR_HAS_PASSED_EVENT", expect.any(Function));
   });
 });

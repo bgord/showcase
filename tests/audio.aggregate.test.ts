@@ -51,7 +51,7 @@ describe("Audio", async () => {
     test("AudioIsCreated - draft", async () => {
       const audio = Showcase.Aggregates.Audio.build(mocks.resourceId, [], deps);
 
-      expect(() => audio.delete()).toThrow(Showcase.Invariants.AudioIsCreated.error);
+      expect(() => audio.delete()).toThrow("audio.is.created");
     });
 
     test("AudioIsCreated - deleted", async () => {
@@ -61,7 +61,7 @@ describe("Audio", async () => {
         deps,
       );
 
-      expect(() => audio.delete()).toThrow(Showcase.Invariants.AudioIsCreated.error);
+      expect(() => audio.delete()).toThrow("audio.is.created");
     });
 
     test("revision mismatch", async () => {

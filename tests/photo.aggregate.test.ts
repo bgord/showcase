@@ -55,7 +55,7 @@ describe("Photo", async () => {
     test("PhotoIsCreated - draft", async () => {
       const photo = Showcase.Aggregates.Photo.build(mocks.resourceId, [], deps);
 
-      expect(() => photo.delete()).toThrow(Showcase.Invariants.PhotoIsCreated.error);
+      expect(() => photo.delete()).toThrow("photo.is.created");
     });
 
     test("PhotoIsCreated - deleted", async () => {
@@ -65,7 +65,7 @@ describe("Photo", async () => {
         deps,
       );
 
-      expect(() => photo.delete()).toThrow(Showcase.Invariants.PhotoIsCreated.error);
+      expect(() => photo.delete()).toThrow("photo.is.created");
     });
 
     test("revision mismatch", async () => {

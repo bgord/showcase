@@ -51,7 +51,7 @@ describe("Video", async () => {
     test("VideoIsCreated - draft", async () => {
       const video = Showcase.Aggregates.Video.build(mocks.resourceId, [], deps);
 
-      expect(() => video.delete()).toThrow(Showcase.Invariants.VideoIsCreated.error);
+      expect(() => video.delete()).toThrow("video.is.created");
     });
 
     test("VideoIsCreated - deleted", async () => {
@@ -61,7 +61,7 @@ describe("Video", async () => {
         deps,
       );
 
-      expect(() => video.delete()).toThrow(Showcase.Invariants.VideoIsCreated.error);
+      expect(() => video.delete()).toThrow("video.is.created");
     });
 
     test("revision mismatch", async () => {
