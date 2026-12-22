@@ -39,7 +39,7 @@ export function CampaignList() {
             </div>
 
             <Components.Timestamp>
-              {/* biome-ignore lint: lint/style/noRestrictedGlobals */}
+              {/* eslint-disable-next-line no-restricted-globals */}
               {t("campaign.created_at", { date: new Date(campaign.createdAt).toDateString() })}
             </Components.Timestamp>
           </li>

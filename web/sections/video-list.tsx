@@ -21,6 +21,7 @@ export function VideoList() {
             data-stack="x"
             key={video.id}
           >
+            {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
             <video
               controls
               src={`/api/ingest?key=${encodeURIComponent(video.key)}`}

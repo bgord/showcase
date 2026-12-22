@@ -13,7 +13,6 @@ export function Newsletter() {
   const { signUps } = newsletterRoute.useLoaderData();
   const router = useRouter();
 
-  // biome-ignore lint: lint/correctness/useExhaustiveDependencies
   useEffect(() => {
     const source = new EventSource("/api/sse/newsletter");
 
@@ -25,6 +24,7 @@ export function Newsletter() {
     );
 
     return () => source.close();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -54,7 +54,7 @@ export function Newsletter() {
             </div>
 
             <Timestamp>
-              {/* biome-ignore lint: lint/style/noRestrictedGlobals */}
+              {/* eslint-disable-next-line no-restricted-globals */}
               {t("newsletter.updated_at", { date: new Date(signUp.updatedAt).toDateString() })}
             </Timestamp>
           </li>

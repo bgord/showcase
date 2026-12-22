@@ -35,7 +35,7 @@ describe("NewsletterSignUpRequestConfirmationNotificationComposer", async () => 
             <a
               href="${
                 di.Env.BASE_URL
-              }/api/newsletter/${mocks.newsletterSignUpId}/confirm/${mocks.newsletterSignUpRequestToken}/${1}"
+              }/api/newsletter/${mocks.newsletterSignUpId}/confirm/${mocks.newsletterSignUpRequestToken}/1"
               >this link</a
             >
             to confirm the newsletter access.

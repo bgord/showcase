@@ -21,7 +21,7 @@ export function ResourceCancel(props: ResourceSnapshot) {
     <form data-gap="3" data-stack="y" onSubmit={mutation.handleSubmit}>
       {props.scheduledFor && (
         <Components.Timestamp>
-          {/* biome-ignore lint: lint/style/noRestrictedGlobals */}
+          {/* eslint-disable-next-line no-restricted-globals */}
           {t("resource.scheduled_for", { date: new Date(props.scheduledFor).toDateString() })}
         </Components.Timestamp>
       )}

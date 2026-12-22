@@ -15,13 +15,13 @@ type Dependencies = {
 
 export function createNewsletterAdapters(deps: Dependencies) {
   return {
-    ListNewsletterSignUpsExpiredQuery: ListNewsletterSignUpsExpiredQuery,
+    ListNewsletterSignUpsExpiredQuery,
     GetEmailCountQuery,
     NewsletterSignUpRepository: new bg.EventSourcedRepositoryAdapter(
       { aggregate: Newsletter.Aggregates.NewsletterSignUp },
       deps,
     ),
-    ListNewsletterSignUpsQuery: ListNewsletterSignUpsQuery,
+    ListNewsletterSignUpsQuery,
     MailingListOHQ,
     MailingListRecipientsCountOHQ,
   };

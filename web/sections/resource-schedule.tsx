@@ -20,7 +20,7 @@ export function ResourceSchedule(props: ResourceSnapshot) {
         credentials: "include",
         headers: bg.WeakETag.fromRevision(props.revision),
         // TODO
-        // biome-ignore lint: lint/style/noRestrictedGlobals
+        // eslint-disable-next-line no-restricted-globals
         body: JSON.stringify({ scheduledFor: new Date(scheduledFor.value ?? "").getTime() }),
       }),
     onSuccess: () => router.invalidate({ filter: () => true, sync: true }),

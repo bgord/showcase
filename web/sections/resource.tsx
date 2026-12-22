@@ -22,7 +22,7 @@ export function Resource(props: ResourceListItem) {
       {props.actions.delete.available && <ResourceDelete {...props} />}
 
       <Components.Timestamp data-ml="auto" data-mt="auto">
-        {/* biome-ignore lint: lint/style/noRestrictedGlobals */}
+        {/* eslint-disable-next-line no-restricted-globals */}
         {t("resource.updated_at", { date: new Date(props.updatedAt).toDateString() })}
       </Components.Timestamp>
     </div>

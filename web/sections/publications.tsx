@@ -1,5 +1,6 @@
 import * as bg from "@bgord/ui";
 import type { ShowcaseSnapshot } from "../../modules/showcase/queries/list-showcase";
+import { ResourceKindEnum } from "../../modules/showcase/value-objects/resource-kind-enum";
 
 type Props = { publications: ReadonlyArray<ShowcaseSnapshot> };
 
@@ -7,10 +8,10 @@ export function Publications(props: Props) {
   return (
     <ul data-gap="16" data-stack="y">
       {props.publications.map((publication) => {
-        if (publication.kind === "audio")
+        if (publication.kind === ResourceKindEnum.audio)
           return (
             <li id={publication.id} key={publication.id}>
-              {/* biome-ignore lint: lint/a11y/useMediaCaption */}
+              {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
               <audio
                 controls
                 data-width="100%"
@@ -28,9 +29,10 @@ export function Publications(props: Props) {
               </div>
             </li>
           );
-        if (publication.kind === "video")
+        if (publication.kind === ResourceKindEnum.video)
           return (
             <li id={publication.id} key={publication.id}>
+              {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
               <video
                 controls
                 data-object-fit="contain"
@@ -68,7 +70,8 @@ export function Publications(props: Props) {
 
               <div data-fs="xs" data-ml="auto" data-transform="nowrap">
                 <span>{publication.location}</span>
-                <span data-mx="2">{"//"}</span>
+                {/* eslint-disable-next-line react/jsx-no-comment-textnodes */}
+                <span data-mx="2">//</span>
                 <span>{publication.date}</span>
               </div>
             </div>

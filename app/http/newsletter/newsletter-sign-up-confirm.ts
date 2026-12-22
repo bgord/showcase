@@ -29,7 +29,7 @@ export const NewsletterSignUpConfirm =
       await deps.CommandBus.emit(command);
 
       return new Response("Newsletter sign up successful.");
-    } catch (error) {
+    } catch {
       return new Response("Something went wrong.");
     }
   };

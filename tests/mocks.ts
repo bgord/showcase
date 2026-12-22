@@ -472,23 +472,23 @@ export const GenericHourHasPassedEvent = {
 
 const user = {
   name: email,
-  email: email,
+  email,
   emailVerified: false,
   image: null,
-  // biome-ignore lint: lint/style/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   createdAt: new Date(),
-  // biome-ignore lint: lint/style/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   updatedAt: new Date(),
   id: userId,
 } satisfies User;
 
 const session: Session = {
-  // biome-ignore lint: lint/style/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   expiresAt: new Date(),
   token: "wyNm82TTSvBtxXSh1mb7lZJ4WF557tv4",
-  // biome-ignore lint: lint/style/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   createdAt: new Date(),
-  // biome-ignore lint: lint/style/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   updatedAt: new Date(),
   ipAddress: "",
   userAgent: "Mozilla/5.0",
@@ -639,7 +639,7 @@ export const campaign: Campaigns.VO.CampaignSnapshot = {
 
 export const GenericSendEmailJob = {
   id: expectAnyId,
-  correlationId: correlationId,
+  correlationId,
   createdAt: T0.ms,
   name: bg.System.Jobs.SEND_EMAIL_JOB,
   revision: v.parse(tools.RevisionValue, 0),

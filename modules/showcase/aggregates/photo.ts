@@ -54,8 +54,8 @@ export class Photo {
       Photo.getStream(id),
       {
         id,
-        original: original,
-        thumbnail: thumbnail,
+        original,
+        thumbnail,
         title: description.title,
         location: description.location,
         date: description.date,

@@ -1,4 +1,5 @@
 import * as bg from "@bgord/ui";
+// eslint-disable-next-line import/no-named-as-default
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { Form } from "../../app/services/newsletter-signup-form";
 import * as Components from "../components";
@@ -19,7 +20,7 @@ export function NewsletterSignUp() {
       return fetch("/api/newsletter/request", {
         method: "POST",
         credentials: "include",
-        body: JSON.stringify({ email: email.value, ["h-captcha-response"]: token }),
+        body: JSON.stringify({ email: email.value, "h-captcha-response": token }),
       });
     },
     onSuccess: () => {

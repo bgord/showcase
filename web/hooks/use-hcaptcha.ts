@@ -1,8 +1,9 @@
+// eslint-disable-next-line import/no-named-as-default
 import type HCaptcha from "@hcaptcha/react-hcaptcha";
-import React from "react";
+import { useRef } from "react";
 
 export function useHcaptcha() {
-  const ref = React.useRef<HCaptcha>(null);
+  const ref = useRef<HCaptcha>(null);
 
   async function execute(): Promise<string> {
     const result = await ref.current?.execute({ async: true });

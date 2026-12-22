@@ -6,7 +6,6 @@ export * from "./photo-upload";
 export * from "./publications";
 export * from "./resource-delete";
 export * from "./resource-get";
-export * from "./resource-get";
 export * from "./resource-publication-cancel";
 export * from "./resource-publication-schedule";
 export * from "./resource-publish";
