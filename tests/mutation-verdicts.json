@@ -7,94 +7,9 @@
       "note": "modules/campaigns/invariants/mailing-list-has-recipients.ts - recipients is a non-negative integer, so > 0 and != 0 agree"
     },
     {
-      "review_key": "06c32479381545ac",
-      "verdict": "equivalent",
-      "note": "modules/campaigns/commands/CAMPAIGN_REQUEST_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
-    },
-    {
-      "review_key": "a8507fe48445aa18",
-      "verdict": "equivalent",
-      "note": "modules/newsletter/commands/NEWSLETTER_SIGN_UP_CONFIRMATION_RESEND_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
-    },
-    {
-      "review_key": "45b1301374a7e493",
-      "verdict": "equivalent",
-      "note": "modules/newsletter/commands/NEWSLETTER_SIGN_UP_CONFIRM_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
-    },
-    {
-      "review_key": "1d68a2825f89b3aa",
-      "verdict": "equivalent",
-      "note": "modules/newsletter/commands/NEWSLETTER_SIGN_UP_EXPIRE_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
-    },
-    {
-      "review_key": "647449a09d186925",
-      "verdict": "equivalent",
-      "note": "modules/newsletter/commands/NEWSLETTER_SIGN_UP_REQUEST_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
-    },
-    {
-      "review_key": "4c7ab541da7ebb8f",
-      "verdict": "equivalent",
-      "note": "modules/newsletter/commands/NEWSLETTER_SIGN_UP_UNSUBSCRIBE_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
-    },
-    {
       "review_key": "5531ad68ad3d8504",
       "verdict": "equivalent",
       "note": "modules/newsletter/invariants/newsletter-sign-up-exists.ts - invariant cannot fail, state is always set together with the unconfirmed status guarded earlier, so the message is never surfaced"
-    },
-    {
-      "review_key": "5a30a69831c7207c",
-      "verdict": "equivalent",
-      "note": "modules/showcase/commands/AUDIO_DELETE_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
-    },
-    {
-      "review_key": "0f8c7351fc1bf12a",
-      "verdict": "equivalent",
-      "note": "modules/showcase/commands/AUDIO_UPLOAD_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
-    },
-    {
-      "review_key": "e526384b02555667",
-      "verdict": "equivalent",
-      "note": "modules/showcase/commands/PHOTO_DELETE_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
-    },
-    {
-      "review_key": "f06d4182d076b130",
-      "verdict": "equivalent",
-      "note": "modules/showcase/commands/PHOTO_UPLOAD_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
-    },
-    {
-      "review_key": "83f17e9acee63c4c",
-      "verdict": "equivalent",
-      "note": "modules/showcase/commands/RESOURCE_DELETE_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
-    },
-    {
-      "review_key": "e21267c9237df8b2",
-      "verdict": "equivalent",
-      "note": "modules/showcase/commands/RESOURCE_PUBLICATION_CANCEL_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
-    },
-    {
-      "review_key": "cb31edd488d21e0a",
-      "verdict": "equivalent",
-      "note": "modules/showcase/commands/RESOURCE_PUBLICATION_SCHEDULE_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
-    },
-    {
-      "review_key": "1df5c696065660cc",
-      "verdict": "equivalent",
-      "note": "modules/showcase/commands/RESOURCE_PUBLISH_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
-    },
-    {
-      "review_key": "3781691815d7fedb",
-      "verdict": "equivalent",
-      "note": "modules/showcase/commands/RESOURCE_UNPUBLISH_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
-    },
-    {
-      "review_key": "be6adb1beded0ca1",
-      "verdict": "equivalent",
-      "note": "modules/showcase/commands/VIDEO_DELETE_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
-    },
-    {
-      "review_key": "926466aa717ee066",
-      "verdict": "equivalent",
-      "note": "modules/showcase/commands/VIDEO_UPLOAD_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
     }
   ]
 }

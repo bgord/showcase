@@ -3,7 +3,8 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as VO from "+newsletter/value-objects";
 
-export const NEWSLETTER_SIGN_UP_CONFIRMATION_RESEND_COMMAND = "NEWSLETTER_SIGNUP_CONFIRMATION_RESEND_COMMAND";
+export const NEWSLETTER_SIGN_UP_CONFIRMATION_RESEND_COMMAND =
+  "NEWSLETTER_SIGN_UP_CONFIRMATION_RESEND_COMMAND";
 
 export const NewsletterSignUpConfirmationResendCommand = v.object({
   ...bg.CommandEnvelopeSchema,
