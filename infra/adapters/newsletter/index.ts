@@ -1,10 +1,10 @@
 import * as bg from "@bgord/bun";
 import * as Newsletter from "+newsletter";
 import { GetEmailCountQuery } from "./get-email-count.adapter";
-import { ListNewsletterSignUpsQuery } from "./list-newsletter-sign-ups.adapter";
 import { ListNewsletterSignUpsExpiredQuery } from "./list-newsletter-sign-ups-expired.adapter";
-import { MailingListOHQ } from "./mailing-list.adapter";
+import { ListNewsletterSignUpsQuery } from "./list-newsletter-sign-ups.adapter";
 import { MailingListRecipientsCountOHQ } from "./mailing-list-recipients-count.adapter";
+import { MailingListOHQ } from "./mailing-list.adapter";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
