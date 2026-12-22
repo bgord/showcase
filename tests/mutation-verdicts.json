@@ -12,11 +12,6 @@
       "note": "modules/campaigns/commands/CAMPAIGN_REQUEST_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
     },
     {
-      "review_key": "5f048b061dafb519",
-      "verdict": "equivalent",
-      "note": "modules/campaigns/value-objects/campaign-id.ts - v.brand is type-only, no runtime effect"
-    },
-    {
       "review_key": "a8507fe48445aa18",
       "verdict": "equivalent",
       "note": "modules/newsletter/commands/NEWSLETTER_SIGN_UP_CONFIRMATION_RESEND_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
@@ -45,16 +40,6 @@
       "review_key": "5531ad68ad3d8504",
       "verdict": "equivalent",
       "note": "modules/newsletter/invariants/newsletter-sign-up-exists.ts - invariant cannot fail, state is always set together with the unconfirmed status guarded earlier, so the message is never surfaced"
-    },
-    {
-      "review_key": "58312a4c23025217",
-      "verdict": "equivalent",
-      "note": "modules/newsletter/value-objects/newsletter-sign-up-id.ts - v.brand is type-only, no runtime effect"
-    },
-    {
-      "review_key": "251efeee93398828",
-      "verdict": "equivalent",
-      "note": "modules/newsletter/value-objects/newsletter-sign-up-request-token.ts - v.brand is type-only, no runtime effect"
     },
     {
       "review_key": "5a30a69831c7207c",
@@ -110,21 +95,6 @@
       "review_key": "926466aa717ee066",
       "verdict": "equivalent",
       "note": "modules/showcase/commands/VIDEO_UPLOAD_COMMAND.ts - command name is read back from the same v.literal schema that validates it, so renaming the constant is unobservable"
-    },
-    {
-      "review_key": "0cf5c2e170bfdaa8",
-      "verdict": "equivalent",
-      "note": "modules/showcase/value-objects/location.ts - v.brand is type-only, no runtime effect"
-    },
-    {
-      "review_key": "984e17c061a0891a",
-      "verdict": "equivalent",
-      "note": "modules/showcase/value-objects/resource-id.ts - v.brand is type-only, no runtime effect"
-    },
-    {
-      "review_key": "c11ed1b8d2494b52",
-      "verdict": "equivalent",
-      "note": "modules/showcase/value-objects/title.ts - v.brand is type-only, no runtime effect"
     }
   ]
 }
