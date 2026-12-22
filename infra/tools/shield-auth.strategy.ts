@@ -32,6 +32,7 @@ export function createShieldAuth(Env: EnvironmentResultType, deps: Dependencies)
     advanced: { database: { generateId: () => crypto.randomUUID() }, useSecureCookies: production },
     session: { expiresIn: tools.Duration.Days(30).seconds, updateAge: tools.Duration.Days(1).seconds },
     rateLimit: { enabled: true, window: tools.Duration.Minutes(5).seconds, max: 100 },
+    disabledPaths: ["/sign-up/email"],
     user: {
       deleteUser: {
         enabled: true,
