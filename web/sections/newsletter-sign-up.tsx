@@ -44,7 +44,7 @@ export function NewsletterSignUp() {
       {...bg.Rhythm(768).times(1).width}
     >
       <legend data-color="neutral-400" data-fs="sm" data-transform="center">
-        {t("newsletter.signup.description")}
+        {t("newsletter.sign_up.description")}
       </legend>
 
       <div
