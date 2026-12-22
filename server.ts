@@ -167,7 +167,6 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   publishing.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
   publishing.post(
     "/:resourceId/publish",
-    Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
     bg.EndpointHonoAdapter.adapt(HTTP.Showcase.ResourcePublish(deps)),
   );
@@ -200,7 +199,6 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   showcase.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
   showcase.post(
     "/photo/upload",
-    Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
     new bg.FileUploaderHonoMiddleware(
       {
@@ -214,7 +212,6 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   );
   showcase.post(
     "/audio/upload",
-    Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
     new bg.FileUploaderHonoMiddleware(
       {
@@ -228,7 +225,6 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   );
   showcase.post(
     "/video/upload",
-    Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
     new bg.FileUploaderHonoMiddleware(
       {
@@ -242,7 +238,6 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   );
   showcase.get(
     "/photo/list",
-    Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
     bg.EndpointHonoAdapter.adapt(
       HTTP.Showcase.ListPhotos({ ListPhotosQuery: Adapters.Showcase.ListPhotosQuery }),
@@ -250,7 +245,6 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   );
   showcase.get(
     "/audio/list",
-    Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
     bg.EndpointHonoAdapter.adapt(
       HTTP.Showcase.ListAudios({ ListAudiosQuery: Adapters.Showcase.ListAudiosQuery }),
@@ -258,7 +252,6 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   );
   showcase.get(
     "/video/list",
-    Tools.ShieldCaptcha.handle(),
     Tools.ShieldRateLimit.handle(),
     bg.EndpointHonoAdapter.adapt(
       HTTP.Showcase.ListVideos({ ListVideosQuery: Adapters.Showcase.ListVideosQuery }),
@@ -299,7 +292,6 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   //Preferences =================
   server.post(
     "/preferences/user-language/update",
-    Tools.ShieldCaptcha.handle(),
     Tools.Auth.ShieldAuth.attach,
     Tools.Auth.ShieldAuth.verify,
     bg.EndpointHonoAdapter.adapt(bg.Preferences.HTTP.UpdateUserLanguage(deps)),
