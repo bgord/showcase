@@ -90,7 +90,6 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
           deps,
         ),
         registry: Tools.SseRegistry,
-        HashContent: Tools.HashContent,
       },
     ).handle(),
   );

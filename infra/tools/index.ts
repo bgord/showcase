@@ -41,7 +41,7 @@ export async function createTools(Env: EnvironmentResultType, deps: Dependencies
     Auth: createShieldAuth(Env, { ...deps, EventStore, CommitConfig, JobDispatcher }),
     CronScheduler,
     ShieldBasicAuth: createShieldBasicAuth(Env),
-    ShieldCaptcha: createShieldCaptcha(Env),
+    ShieldCaptcha: createShieldCaptcha(Env, deps),
     ShieldRateLimit: createShieldRateLimit(Env, { ...deps, HashContent }),
     ShieldTimeout,
     EventHandler: createEventHandler(deps),
