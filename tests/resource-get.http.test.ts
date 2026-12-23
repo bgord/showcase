@@ -168,4 +168,22 @@ describe("GET /api/ingest", async () => {
 
     expect(response.status).toEqual(200);
   });
+
+  test("happy path - unrecognized if-none-match", async () => {
+    using spies = new DisposableStack();
+    spies.use(
+      spyOn(di.Adapters.Showcase.GetResourceQuery, "execute").mockResolvedValue(mocks.resourcePublished),
+    );
+    spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "head").mockResolvedValue(mocks.head));
+    spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "getStream").mockResolvedValue(mocks.stream()));
+
+    const response = await server.request(
+      url,
+      { method: "GET", headers: { "If-None-Match": 'W/"abc"' } },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(response.headers.get("ETag")).toEqual(mocks.head.etag.get());
+  });
 });
